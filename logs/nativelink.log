@@ -1,0 +1,116 @@
+Info: *******************************************************************
+Info: Running Quartus Prime Shell
+    Info: Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
+    Info: Copyright (C) 2017  Intel Corporation. All rights reserved.
+    Info: Your use of Intel Corporation's design tools, logic functions 
+    Info: and other software and tools, and its AMPP partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Intel Program License 
+    Info: Subscription Agreement, the Intel Quartus Prime License Agreement,
+    Info: the Intel FPGA IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Intel and sold by Intel or its authorized distributors.  Please
+    Info: refer to the applicable agreement for further details.
+    Info: Processing started: Tue Dec 01 13:26:47 2026
+Info: Command: quartus_sh -t D:\1Z_2026EDA\quartus\common\tcl\internal\nativelink\qnativesim.tcl --rtl_sim --no_gui --no_prompt traffic_smart traffic_smart
+Info: Quartus(args): --rtl_sim --no_gui --no_prompt traffic_smart traffic_smart
+Info: Info: Start Nativelink Simulation process
+Info: Info: NativeLink has detected Verilog design -- Verilog simulation models will be used
+Info: Info: Starting NativeLink simulation with ModelSim-Altera software
+Info: Info: Generated ModelSim-Altera script file D:/EDA-work/traffic_smart/simulation/modelsim/traffic_smart_run_msim_rtl_verilog.do File: D:/EDA-work/traffic_smart/simulation/modelsim/traffic_smart_run_msim_rtl_verilog.do Line: 0
+Info: Probing transcript
+Info: ModelSim-Altera Info: # do traffic_smart_run_msim_rtl_verilog.do
+Info: ModelSim-Altera Info: # if {[file exists rtl_work]} {
+Info: ModelSim-Altera Info: #     vdel -lib rtl_work -all
+Info: ModelSim-Altera Info: # }
+Info: ModelSim-Altera Info: # vlib rtl_work
+Info: ModelSim-Altera Info: # vmap work rtl_work
+Info: ModelSim-Altera Info: # Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
+Info: ModelSim-Altera Info: # vmap work rtl_work 
+Info: ModelSim-Altera Info: # Copying D:/1Z_2026EDA/modelsim_ase/win32aloem/../modelsim.ini to modelsim.ini
+Info: ModelSim-Altera Info: # Modifying modelsim.ini
+Info: ModelSim-Altera Info: # 
+Info: ModelSim-Altera Info: # vlog -vlog01compat -work work +incdir+D:/EDA-work/traffic_smart/rtl {D:/EDA-work/traffic_smart/rtl/smart_support.v}
+Info: ModelSim-Altera Info: # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+Info: ModelSim-Altera Info: # Start time: 13:26:48 on Dec 01,2026
+Info: ModelSim-Altera Info: # vlog -vlog01compat -work work "+incdir+D:/EDA-work/traffic_smart/rtl" D:/EDA-work/traffic_smart/rtl/smart_support.v 
+Info: ModelSim-Altera Info: # -- Compiling module smart_timebase
+Info: ModelSim-Altera Info: # -- Compiling module smart_button
+Info: ModelSim-Altera Info: # -- Compiling module smart_flow_stats
+Info: ModelSim-Altera Info: # -- Compiling module smart_hex7
+Info: ModelSim-Altera Info: # 
+Info: ModelSim-Altera Info: # Top level modules:
+Info: ModelSim-Altera Info: #     smart_timebase
+Info: ModelSim-Altera Info: #     smart_button
+Info: ModelSim-Altera Info: #     smart_flow_stats
+Info: ModelSim-Altera Info: #     smart_hex7
+Info: ModelSim-Altera Info: # End time: 13:26:48 on Dec 01,2026, Elapsed time: 0:00:00
+Info: ModelSim-Altera Info: # Errors: 0, Warnings: 0
+Info: ModelSim-Altera Info: # vlog -vlog01compat -work work +incdir+D:/EDA-work/traffic_smart/rtl {D:/EDA-work/traffic_smart/rtl/smart_traffic_core.v}
+Info: ModelSim-Altera Info: # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+Info: ModelSim-Altera Info: # Start time: 13:26:48 on Dec 01,2026
+Info: ModelSim-Altera Info: # vlog -vlog01compat -work work "+incdir+D:/EDA-work/traffic_smart/rtl" D:/EDA-work/traffic_smart/rtl/smart_traffic_core.v 
+Info: ModelSim-Altera Info: # -- Compiling module smart_traffic_core
+Info: ModelSim-Altera Info: # 
+Info: ModelSim-Altera Info: # Top level modules:
+Info: ModelSim-Altera Info: #     smart_traffic_core
+Info: ModelSim-Altera Info: # End time: 13:26:48 on Dec 01,2026, Elapsed time: 0:00:00
+Info: ModelSim-Altera Info: # Errors: 0, Warnings: 0
+Info: ModelSim-Altera Info: # vlog -vlog01compat -work work +incdir+D:/EDA-work/traffic_smart/rtl {D:/EDA-work/traffic_smart/rtl/traffic_smart.v}
+Info: ModelSim-Altera Info: # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+Info: ModelSim-Altera Info: # Start time: 13:26:48 on Dec 01,2026
+Info: ModelSim-Altera Info: # vlog -vlog01compat -work work "+incdir+D:/EDA-work/traffic_smart/rtl" D:/EDA-work/traffic_smart/rtl/traffic_smart.v 
+Info: ModelSim-Altera Info: # -- Compiling module traffic_smart
+Info: ModelSim-Altera Info: # 
+Info: ModelSim-Altera Info: # Top level modules:
+Info: ModelSim-Altera Info: #     traffic_smart
+Info: ModelSim-Altera Info: # End time: 13:26:48 on Dec 01,2026, Elapsed time: 0:00:00
+Info: ModelSim-Altera Info: # Errors: 0, Warnings: 0
+Info: ModelSim-Altera Info: # 
+Info: ModelSim-Altera Info: # vlog -sv -work work +incdir+D:/EDA-work/traffic_smart/tb {D:/EDA-work/traffic_smart/tb/traffic_smart_board_tb.sv}
+Info: ModelSim-Altera Info: # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+Info: ModelSim-Altera Info: # Start time: 13:26:48 on Dec 01,2026
+Info: ModelSim-Altera Info: # vlog -sv -work work "+incdir+D:/EDA-work/traffic_smart/tb" D:/EDA-work/traffic_smart/tb/traffic_smart_board_tb.sv 
+Info: ModelSim-Altera Info: # -- Compiling module traffic_smart_board_tb
+Info: ModelSim-Altera Info: # 
+Info: ModelSim-Altera Info: # Top level modules:
+Info: ModelSim-Altera Info: #     traffic_smart_board_tb
+Info: ModelSim-Altera Info: # End time: 13:26:49 on Dec 01,2026, Elapsed time: 0:00:01
+Info: ModelSim-Altera Info: # Errors: 0, Warnings: 0
+Info: ModelSim-Altera Info: # 
+Info: ModelSim-Altera Info: # vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cyclonev_ver -L cyclonev_hssi_ver -L cyclonev_pcie_hip_ver -L rtl_work -L work -voptargs="+acc"  traffic_smart_board_tb
+Info: ModelSim-Altera Info: # vsim -t 1ps -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cyclonev_ver -L cyclonev_hssi_ver -L cyclonev_pcie_hip_ver -L rtl_work -L work -voptargs=""+acc"" traffic_smart_board_tb 
+Info: ModelSim-Altera Info: # Start time: 13:26:49 on Dec 01,2026
+Info: ModelSim-Altera Info: # Loading sv_std.std
+Info: ModelSim-Altera Info: # Loading work.traffic_smart_board_tb
+Info: ModelSim-Altera Info: # Loading work.traffic_smart
+Info: ModelSim-Altera Info: # Loading work.smart_timebase
+Info: ModelSim-Altera Info: # Loading work.smart_button
+Info: ModelSim-Altera Info: # Loading work.smart_flow_stats
+Info: ModelSim-Altera Info: # Loading work.smart_traffic_core
+Info: ModelSim-Altera Info: # Loading work.smart_hex7
+Info: ModelSim-Altera Info: # 
+Info: ModelSim-Altera Info: #add wave *
+Info: ModelSim-Altera Info: #view structure
+Info: ModelSim-Altera Info: #view signals
+Info: ModelSim-Altera Info: # run 5 ms
+Info: ModelSim-Altera Info: # BOARD_SCENARIO reset,50MHz-parameterized timebase,20ms priority debounce and held input
+Info: ModelSim-Altera Info: # BOARD_SCENARIO held pedestrian input emits one request and reaches independent crossing
+Info: ModelSim-Altera Info: # BOARD_SCENARIO switch traffic tokens counted each second and KEY3 adds one selected vehicle
+Info: ModelSim-Altera Info: # BOARD_SCENARIO raw night switch change waits safe phase boundary
+Info: ModelSim-Altera Info: # TRAFFIC_SMART_BOARD_PASS checks=1104566 scenarios=4 CLK_HZ=1000 debounce_cycles=20
+Info: ModelSim-Altera Info: # ** Note: $finish    : D:/EDA-work/traffic_smart/tb/traffic_smart_board_tb.sv(89)
+Info: ModelSim-Altera Info: #    Time: 1370927 ns  Iteration: 0  Instance: /traffic_smart_board_tb
+Info: ModelSim-Altera Info: # End time: 13:26:55 on Dec 01,2026, Elapsed time: 0:00:06
+Info: ModelSim-Altera Info: # Errors: 0, Warnings: 0
+Info: Info: NativeLink simulation flow was successful
+Info: Info: For messages from NativeLink scripts, check the file D:/EDA-work/traffic_smart/traffic_smart_nativelink_simulation.rpt File: D:/EDA-work/traffic_smart/traffic_smart_nativelink_simulation.rpt Line: 0
+Info (23030): Evaluation of Tcl script D:\1Z_2026EDA\quartus\common\tcl\internal\nativelink\qnativesim.tcl was successful
+Info: Quartus Prime Shell was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 4745 megabytes
+    Info: Processing ended: Tue Dec 01 13:26:56 2026
+    Info: Elapsed time: 00:00:09
+    Info: Total CPU time (on all processors): 00:00:08

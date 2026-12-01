@@ -1,0 +1,42 @@
+Smart traffic capstone implementation contract, 2026-12-01
+Authoritative project: C:/Users/YonglinBao/Desktop/subjects/3-1/EDA-exp/capstone/traffic_smart
+Independent short-path build copy: D:/EDA-work/traffic_smart
+Target: Quartus Standard 17.1.0.590, ModelSim Starter 10.5b, Cyclone V 5CSEMA5F31C6, DE1-SoC CLOCK_50.
+This iteration implements the mandatory intelligent-control body (90 points). No trained AI is claimed. Prediction input ports are reserved; board ties prediction_valid low.
+
+Core module smart_traffic_core, file rtl/smart_traffic_core.v, Verilog-2001:
+parameters MIN_GREEN_SEC=15, MAX_GREEN_SEC=45, YELLOW_SEC=3, ALL_RED_SEC=1, PED_GREEN_SEC=8, EMERGENCY_GREEN_SEC=15, BUS_GREEN_SEC=30.
+inputs clk, rst (synchronous active-high), sec_tick (one-cycle enable), plan_req[1:0], adapt_enable;
+priority_req[3:0] event pulses: bit0=general EW, bit1=general NS, bit2=urgent EW, bit3=urgent NS;
+ped_req[1:0] event pulses: bit0=EW crossing, bit1=NS crossing; all vehicle lights must be red during either pedestrian crossing.
+queue_ew[7:0],queue_ns[7:0],flow_ew[7:0],flow_ns[7:0],stats_valid;
+prediction_valid,predicted_ew[7:0],predicted_ns[7:0] reserved future predictor input; when valid may augment adaptive demand, no model in this iteration.
+outputs reg veh_red[3:0],veh_yellow[3:0],veh_green[3:0],ped_green[1:0];
+outputs reg phase_id[2:0],stage[2:0],countdown[5:0],active_plan[1:0],service_level[1:0],pending_priority[3:0],pending_ped[1:0],elapsed[5:0].
+phase 0=EW straight,1=EW left,2=NS straight,3=NS left,4=ped EW,5=ped NS.
+stage 0=GREEN,1=YELLOW,2=ALL_RED,3=NIGHT_FLASH. service_level 0=normal,1=general,2=urgent.
+
+Normal sequence 0->1->2->3->0; save the next normal phase while servicing priority/pedestrian, then resume that sequence and original active timing plan.
+Plans: 0=peak [30,20,20,15] seconds; 1=normal [20,15,20,15]; 2=night flashing all vehicle yellows with one-second on/off. 3 aliases plan1.
+Global safety constraints: every vehicle green lasts >=15 and <=45 seconds, including interrupted general service. Urgent completes 15 seconds; general can last30 and urgent can preempt it once its15-second minimum is met. Pedestrian green lasts independent8 seconds; higher-priority requests wait for an active pedestrian crossing to finish.
+Every vehicle green transition passes its yellow3s then all-red1s. Reset starts all-red. Pedestrian completion goes directly to all-red. Requests arriving during yellow never change yellow/clearance timing; decide target at the END of all-red using the highest currently pending request.
+At all-red end: urgent > general > pedestrian (if last served was not a pedestrian) > normal vehicle (or night). Use direction round-robin within equal priorities and pedestrian round-robin. After a pedestrian service, force a normal vehicle service before another pedestrian (except higher-priority requests); a held physical button generates only one request.
+New plan commits only at all-red end. Enter/leave night through yellow+all-red; urgent/pedestrian can be served from night through the same safe clearance. Requests remain latched until selected; requests for the already active pedestrian crossing need not be requeued.
+Adaptive normal budget = clamp(base_plan + demand contribution from queue and latest flow/prediction,15,45). Update only from stats_valid or prediction_valid, and evaluate ending only at sec_tick. No hard-cut due to raw switch change. Include explicit documented priority matrix in core comments.
+
+Support rtl/smart_support.v:
+smart_timebase #(CLK_HZ=50000000) (clk,rst,sec_tick);
+smart_button #(CLK_HZ=50000000,DEBOUNCE_MS=20) (clk,rst,button_n,pulse,pressed); two-stage sync, stable-count debounce, one pulse per press, no repeats while held.
+smart_flow_stats #(QUEUE_BITS=8,SERVICE_RATE=2) (clk,rst,sec_tick,arrival_ew[3:0],arrival_ns[3:0],serve_ew,serve_ns,flow_ew[7:0],flow_ns[7:0],queue_ew[7:0],queue_ns[7:0],stats_valid); accept number of arrivals each cycle, one-second published count and queue estimate, saturating arithmetic, arrival simultaneous with publication must not be lost. Stats data stable with one-cycle stats_valid.
+smart_hex7 (value[3:0],segments_n[6:0]) active-low hexadecimal decoder.
+
+Board top rtl/traffic_smart.v: module traffic_smart #(CLK_HZ=50000000) with input CLOCK_50, input KEY[3:0],SW[9:0], outputs LEDR[9:0], HEX0..HEX5 each[6:0].
+KEY0 active-low reset (asynchronous assert/synchronous release reset synchronizer); KEY1 priority request; SW4 selects urgent1/general0 and SW2 selects NS1/EW0. KEY2 pedestrian request in SW2 direction. KEY3 one vehicle arrival in SW3 direction.
+SW1:0 plan; SW6:5 automatic EW arrivals0..3 per second; SW8:7 automatic NS arrivals0..3 per second; SW9 adaptive enable. Two-stage synchronize switches.
+LEDR3:0 four vehicle greens, LEDR4 any vehicle yellow, LEDR5 pedEW green, LEDR6 pedNS green, LEDR7 active priority, LEDR8 night stage, LEDR9 one-second heartbeat.
+HEX1:0 decimal countdown; HEX2 phase0..5; HEX3 active plan; HEX4 EW queue saturated at15; HEX5 NS queue saturated at15. External 12-lamp GPIO outputs not necessary: all lamps are available on core simulation signals; board LEDs expose the safety-relevant active greens plus any yellow.
+Wrapper may generate automatic arrival token counts from synchronized SW at sec_tick; ensure stats count every generated token exactly once. Support stats overflow saturation must be tested.
+
+Testbenches owned separately: tb/smart_traffic_core_tb.sv and tb/traffic_smart_board_tb.sv plus support TB as useful. Use real default15/45/3/1/8/15 durations with accelerated sec_tick for core; board CLK_HZ=1000 means20-clock20ms debounce and1000-clock1s. Require fail -> nonzero simulator exit via scripts, PASS only with real assertions. Log scenario coverage counts and VCD/WLF. Verify every-clock mutual exclusion/one-hot/lamps, exact yellow/all-red durations, all four phases, plan safe commits, min/max boundaries, both priority levels/preemption/yellow-arrival arbitration,15s urgent duration and normal-resume, pedestrian8s dual requests fairness/non-repeat, night entry/exit/emergency, adaptive variation/saturation and flow valid/count/saturation/reset. Random mixed requests augment directed cases. Watchdog must prevent stalled TB passing.
+
+Agent ownership: controller agent only rtl/smart_traffic_core.v + core_design_notes.txt; board agent only rtl/smart_support.v + rtl/traffic_smart.v + support_design_notes.txt; test agent only tb/*.v + testbench_notes.txt. Root owns project files/scripts/docs/integration and runs actual tools. Coordinate contract deviations before changing ports. No installation or license changes needed.

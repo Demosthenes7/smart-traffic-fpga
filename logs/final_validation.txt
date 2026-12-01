@@ -1,0 +1,8 @@
+FINAL_VALIDATION_PASS
+Final RTL matches the short-path compiled RTL.
+All three ModelSim regressions passed, including 14 core scenarios and 2500 logical seconds of seeded mixed inputs.
+Quartus full compile:0 errors,3 explained warnings; SOF hash verified;50MHz setup+9.776ns,hold+0.165ns.
+All67 final compiler pin assignments matched the board reference.
+NativeLink automatic board simulation passed.
+Compiled deliverable archive checked:3 RTL files,3 SV test benches,SOF present.
+AI model and physical board download are outside this completed main-body milestone.

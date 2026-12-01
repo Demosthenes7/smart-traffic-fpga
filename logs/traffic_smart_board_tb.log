@@ -1,0 +1,59 @@
+# set TB traffic_smart_board_tb
+# traffic_smart_board_tb
+#  do scripts/run_tb.do
+# if {![file isdirectory work]} {vlib work}
+# vmap work work
+# Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
+# vmap work work 
+# Modifying modelsim.ini
+# vlog -work work rtl/smart_support.v rtl/smart_traffic_core.v rtl/traffic_smart.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 13:26:20 on Dec 01,2026
+# vlog -work work rtl/smart_support.v rtl/smart_traffic_core.v rtl/traffic_smart.v 
+# -- Compiling module smart_timebase
+# -- Compiling module smart_button
+# -- Compiling module smart_flow_stats
+# -- Compiling module smart_hex7
+# -- Compiling module smart_traffic_core
+# -- Compiling module traffic_smart
+# 
+# Top level modules:
+# 	traffic_smart
+# End time: 13:26:20 on Dec 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -work work -sv tb/smart_support_tb.sv tb/smart_traffic_core_tb.sv tb/traffic_smart_board_tb.sv
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 13:26:20 on Dec 01,2026
+# vlog -work work -sv tb/smart_support_tb.sv tb/smart_traffic_core_tb.sv tb/traffic_smart_board_tb.sv 
+# -- Compiling module smart_support_tb
+# -- Compiling module smart_traffic_core_tb
+# -- Compiling module traffic_smart_board_tb
+# 
+# Top level modules:
+# 	smart_support_tb
+# 	smart_traffic_core_tb
+# 	traffic_smart_board_tb
+# End time: 13:26:20 on Dec 01,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -wlf waves/$TB.wlf -onfinish exit -voptargs=+acc work.$TB
+# vsim -wlf waves/traffic_smart_board_tb.wlf -onfinish exit -voptargs="+acc" work.traffic_smart_board_tb 
+# Start time: 13:26:20 on Dec 01,2026
+# Loading sv_std.std
+# Loading work.traffic_smart_board_tb
+# Loading work.traffic_smart
+# Loading work.smart_timebase
+# Loading work.smart_button
+# Loading work.smart_flow_stats
+# Loading work.smart_traffic_core
+# Loading work.smart_hex7
+# log -r /*
+# run -all
+# BOARD_SCENARIO reset,50MHz-parameterized timebase,20ms priority debounce and held input
+# BOARD_SCENARIO held pedestrian input emits one request and reaches independent crossing
+# BOARD_SCENARIO switch traffic tokens counted each second and KEY3 adds one selected vehicle
+# BOARD_SCENARIO raw night switch change waits safe phase boundary
+# TRAFFIC_SMART_BOARD_PASS checks=1104566 scenarios=4 CLK_HZ=1000 debounce_cycles=20
+# ** Note: $finish    : tb/traffic_smart_board_tb.sv(89)
+#    Time: 1370927 ns  Iteration: 0  Instance: /traffic_smart_board_tb
+# End time: 13:26:26 on Dec 01,2026, Elapsed time: 0:00:06
+# Errors: 0, Warnings: 0

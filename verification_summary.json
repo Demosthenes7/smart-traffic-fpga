@@ -1,0 +1,79 @@
+{
+  "Date": "2026-12-01",
+  "Project": "traffic_smart",
+  "SourceRoot": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart",
+  "BuildRoot": "D:\\EDA-work\\traffic_smart",
+  "Target": "5CSEMA5F31C6",
+  "Quartus": "Standard17.1.0.590",
+  "ModelSim": "Starter10.5b",
+  "Build": {
+    "Project": "traffic_smart",
+    "ExitCode": 0,
+    "SOF": "D:\\EDA-work\\traffic_smart\\output_files\\traffic_smart.sof",
+    "Bytes": 6690384,
+    "SHA256": "4A08A2FF7F5E9FB65A02B0E88283A163B317D4BB216301861696773E68B840BC",
+    "Finished": "2026-12-01T13:28:21.8510478+08:00"
+  },
+  "CompileErrors": 0,
+  "CompileWarnings": 3,
+  "CriticalWarnings": 0,
+  "ResourceALM": 335,
+  "Registers": 281,
+  "DSP": 0,
+  "BlockMemoryBits": 0,
+  "ClockMHz": 50,
+  "WorstSetupSlackNs": 9.776,
+  "WorstHoldSlackNs": 0.165,
+  "PinCount": 67,
+  "PinsMatchedActualCompilerReport": true,
+  "Simulations": [
+    {
+      "TestBench": "smart_support_tb",
+      "ExitCode": 0,
+      "PassLine": "# SMART_SUPPORT_PASS checks=37 scenarios=5",
+      "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_support_tb.log"
+    },
+    {
+      "TestBench": "smart_traffic_core_tb",
+      "ExitCode": 0,
+      "PassLine": "# SMART_TRAFFIC_CORE_PASS checks=71041 scenarios=14 green_visits=145 yellow_checks=124 clearance_checks=176 random_seed=5eed1234",
+      "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_traffic_core_tb.log"
+    },
+    {
+      "TestBench": "traffic_smart_board_tb",
+      "ExitCode": 0,
+      "PassLine": "# TRAFFIC_SMART_BOARD_PASS checks=1104566 scenarios=4 CLK_HZ=1000 debounce_cycles=20",
+      "Log": "D:\\EDA-work\\traffic_smart\\logs\\traffic_smart_board_tb.log"
+    }
+  ],
+  "NativeLinkPassed": true,
+  "NativeLinkRealTbPass": true,
+  "AIModelImplemented": false,
+  "HardwareDownloadPerformed": false,
+  "SourceHashes": [
+    {
+      "Path": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\rtl\\smart_support.v",
+      "Hash": "E92848A1189587B2043820F6BF925B733BAC759219EB7E7C861838DC826BDA99"
+    },
+    {
+      "Path": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\rtl\\smart_traffic_core.v",
+      "Hash": "31A1D2D226306E5F320BC86866D4A81D9AB9164B50421B941BD9E726892507DC"
+    },
+    {
+      "Path": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\rtl\\traffic_smart.v",
+      "Hash": "8AA36170116E2A274F18F69D899878118CF2CF7D10384131BB45EDC1B798D046"
+    },
+    {
+      "Path": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\tb\\smart_support_tb.sv",
+      "Hash": "185FF78CC2C8683F368D97AC9FF2609A87B964CE5785C44E04079363DE4CC6B8"
+    },
+    {
+      "Path": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\tb\\smart_traffic_core_tb.sv",
+      "Hash": "E89221343ED21CABDA17ADB8FFE3F41B91FCB1A30C770FD0C0475A3A5D3ADC23"
+    },
+    {
+      "Path": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\tb\\traffic_smart_board_tb.sv",
+      "Hash": "2CD43E8637F23D13B3BA08843053742C6A71B8FF0416786152096F7816EAFDA8"
+    }
+  ]
+}

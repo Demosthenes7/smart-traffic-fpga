@@ -1,0 +1,46 @@
+# Quartus / ModelSim generated caches
+/db/
+/incremental_db/
+/simulation/
+/work/
+**/work/
+/tb/check/
+/corecheck/
+/requirements/render/
+*.vcd
+*.wlf
+!/waves/smart_traffic_core_tb.wlf
+modelsim.ini
+transcript
+*.qws
+*.smsg
+*.rdb
+c5_pin_model_dump.txt
+# Keep final build artifacts and concise verification evidence
+/output_files/*
+!/output_files/*.sof
+!/output_files/*.fit.summary
+!/output_files/*.sta.summary
+!/output_files/*.sta.rpt
+!/output_files/*.pin
+/logs/*
+!/logs/full_compile.log
+!/logs/compile_result.json
+!/logs/simulation_results.json
+!/logs/smart_support_tb.log
+!/logs/smart_traffic_core_tb.log
+!/logs/traffic_smart_board_tb.log
+!/logs/nativelink.log
+!/logs/core_trace.log
+!/logs/final_validation.txt
+# Machine credentials and tool distributions
+.env
+.env.*
+licenses/
+license.dat
+*.pem
+*.key
+*.dll
+*.exe
+*.qdz
+*.tar

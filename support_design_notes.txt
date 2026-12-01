@@ -1,0 +1,34 @@
+板级接口与基础模块说明 2026-12-01
+
+smart_support.v 含四个独立可综合模块：
+1. smart_timebase 默认50MHz，每50,000,000个系统时钟给出一次sec_tick。
+   所有逻辑使用同一个系统时钟，sec_tick仅为时钟使能，不派生时钟域。
+2. smart_button 在两级同步后，按下/松开均要求连续稳定20ms。
+   默认1,000,000个50MHz周期；仿真CLK_HZ=1000时为20周期。
+   pressed是去抖后的持续按下电平，pulse仅在每次接受新按下时为1周期；持键不重复。
+3. smart_flow_stats 每拍接收0..15个arrival token，窗口流量与内部队列分别做饱和计算。
+   sec_tick同拍的arrival计入本次flow和queue输出，stats_valid同拍沿后置1并持续一周期。
+   公开flow/queue在两个统计有效周期之间保持不变。
+   queue内部每拍记到达车辆，只有sec_tick时按该拍正在放行的方向扣除SERVICE_RATE=2。
+   先计算旧队列+到达-放行，再钳位0..255；窗口流量也钳位255，不回卷。
+   QUEUE_BITS可用1..8限制队列容量，超出该范围钳位，接口输出始终为8位。
+4. smart_hex7 译码0..F到低有效七段码，段顺序g..a，与DE1-SoC HEX端口一致。
+
+traffic_smart.v 顶层默认CLK_HZ=50,000,000，端口为CLOCK_50、KEY、SW、LEDR、HEX0..5。
+KEY0复位链有FPGA上电初始值11，低电平异步置位，两级时钟同步释放。
+SW采用两级同步；KEY1/2/3经三个独立消抖模块。
+KEY1优先请求：SW4=1紧急/0一般，SW2=1南北/0东西。
+KEY2行人请求：SW2选择方向；KEY3车流单次脉冲：SW3选择方向。
+SW1:0选方案；SW6:5与SW8:7分别产生0..3辆/秒的东西、南北自动车流。
+自动车流在sec_tick同拍组合产生，不经下一拍寄存而导致窗口错位。
+SW9为逻辑自适应开关。预留的AI prediction_valid固定0，未伪造AI模型。
+
+LEDR3..0为四车相绿灯；LEDR4为任意车黄灯；LEDR5/6为东西/南北行人绿灯；
+LEDR7仅在优先车辆绿灯正在放行时亮；LEDR8为夜间黄闪状态；LEDR9每秒翻转。
+HEX1:0为剩余秒数十进制；HEX2为相位0..5，HEX3为当前方案；
+HEX4/5为东西/南北队列0..F，超过15显示F，内部统计仍保留到255。
+
+关键层次名：u_timebase、u_priority、u_ped、u_arrival、u_stats、u_core。
+内部调试网包含rst、sec_tick、sw_sync、priority_req、ped_req、arrival_ew/ns，
+veh_red/yellow/green、ped_green、stage、phase_id、countdown、queue_ew/ns、flow_ew/ns、stats_valid。
+所有队列与灯控制均实际连接到核心，不是孤立演示模块。
