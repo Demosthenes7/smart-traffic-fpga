@@ -1,0 +1,25 @@
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Setup Transfers                                                                                                                                                                           ;
++--------------------------------------------------------------------+--------------------------------------------------------------------+----------+----------+------------+--------------+
+; From Clock                                                         ; To Clock                                                           ; RR Paths ; FR Paths ; RF Paths   ; FF Paths     ;
++--------------------------------------------------------------------+--------------------------------------------------------------------+----------+----------+------------+--------------+
+; CLOCK_50                                                           ; CLOCK_50                                                           ; 542753   ; 0        ; 0          ; 0            ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; CLOCK_50                                                           ; 1        ; 0        ; 0          ; 0            ;
+; CLOCK_50                                                           ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 48       ; 0        ; 0          ; 0            ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 240      ; 1108928  ; 1715097793 ; > 2147483647 ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; VGA_DAC_CLOCK                                                      ; 0        ; 25       ; 0          ; 0            ;
++--------------------------------------------------------------------+--------------------------------------------------------------------+----------+----------+------------+--------------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Hold Transfers                                                                                                                                                                            ;
++--------------------------------------------------------------------+--------------------------------------------------------------------+----------+----------+------------+--------------+
+; From Clock                                                         ; To Clock                                                           ; RR Paths ; FR Paths ; RF Paths   ; FF Paths     ;
++--------------------------------------------------------------------+--------------------------------------------------------------------+----------+----------+------------+--------------+
+; CLOCK_50                                                           ; CLOCK_50                                                           ; 542753   ; 0        ; 0          ; 0            ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; CLOCK_50                                                           ; 1        ; 0        ; 0          ; 0            ;
+; CLOCK_50                                                           ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 48       ; 0        ; 0          ; 0            ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 240      ; 1108928  ; 1715097793 ; > 2147483647 ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; VGA_DAC_CLOCK                                                      ; 0        ; 25       ; 0          ; 0            ;
++--------------------------------------------------------------------+--------------------------------------------------------------------+----------+----------+------------+--------------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.

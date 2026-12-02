@@ -1,0 +1,703 @@
+<div id="traffic-replay-panel">
+  <style>
+    #traffic-replay-panel {
+      --east-west: var(--blue, #4b84dc);
+      --north-south: var(--orange, #dc8a43);
+      --lamp-red: var(--red, #f04e53);
+      --lamp-yellow: var(--yellow, #f2c14a);
+      --lamp-green: var(--green, #35ad70);
+      color-scheme: light dark;
+      display: grid;
+      gap: var(--font-size-base, 14px);
+      color: var(--foreground, #17212b);
+    }
+    #traffic-replay-panel .tr-content {
+      display: grid;
+      grid-template-columns: minmax(0, 2.45fr) minmax(205px, 1fr);
+      gap: calc(1.5 * var(--font-size-base, 14px));
+      align-items: start;
+    }
+    #traffic-replay-panel h2 { font-weight: 500; }
+    #traffic-replay-panel canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 480 / 370;
+    }
+    #traffic-replay-panel .tr-board, #traffic-replay-panel .tr-side,
+    #traffic-replay-panel .tr-controls, #traffic-replay-panel .tr-request {
+      display: grid;
+      gap: var(--font-size-base, 14px);
+      min-width: 0;
+    }
+    #traffic-replay-panel .tr-status { display: grid; gap: 8px; }
+    #traffic-replay-panel .tr-phase, #traffic-replay-panel .tr-countdown { display: flex; align-items: baseline; gap: 8px; }
+    #traffic-replay-panel .tr-countdown h1 { font-weight: 500; }
+    #traffic-replay-panel .tr-light {
+      align-self: center;
+      flex: 0 0 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--phase-ink, var(--lamp-green));
+    }
+    #traffic-replay-panel [data-tone="yellow"] { --phase-ink: var(--lamp-yellow); }
+    #traffic-replay-panel [data-tone="red"] { --phase-ink: var(--lamp-red); }
+    #traffic-replay-panel [data-tone="pedestrian"] { --phase-ink: var(--east-west); }
+    #traffic-replay-panel [data-tone="night-off"] { --phase-ink: var(--muted-foreground); }
+    #traffic-replay-panel [data-service] { justify-self: start; }
+    #traffic-replay-panel [data-service][hidden] { display: none; }
+    #traffic-replay-panel .tr-row { display: flex; gap: 8px 12px; flex-wrap: wrap; align-items: center; }
+    #traffic-replay-panel .tr-select { flex: 1 1 128px; min-width: 0; }
+    #traffic-replay-panel .tr-speed { flex: 0 0 72px; }
+    #traffic-replay-panel .tr-range { display: grid; gap: 4px; }
+    #traffic-replay-panel .tr-range > span { display: flex; justify-content: space-between; gap: 8px; }
+    #traffic-replay-panel .tr-track { display: flex; height: 4px; gap: 1px; overflow: hidden; }
+    #traffic-replay-panel .tr-track span { min-width: 0; background: var(--phase-ink, var(--lamp-green)); opacity: 0.75; }
+    #traffic-replay-panel .tr-request { gap: 4px; overflow-wrap: anywhere; }
+    #traffic-replay-panel .tr-side hr, #traffic-replay-panel .tr-side table { margin: 0; }
+    #traffic-replay-panel .tr-side th, #traffic-replay-panel .tr-side td { padding-inline: 0; }
+    #traffic-replay-panel .tr-side th + th, #traffic-replay-panel .tr-side td + td { padding-inline-start: 6px; }
+    #traffic-replay-panel .tr-direction {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-inline-end: 6px;
+      border-radius: 50%;
+      background: var(--east-west);
+    }
+    #traffic-replay-panel .tr-direction-ns { background: var(--north-south); }
+    @media (max-width: 580px) {
+      #traffic-replay-panel .tr-content { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+
+  <h2>智能路口</h2>
+  <div class="tr-content">
+    <div class="tr-board">
+      <canvas data-map width="480" height="370" role="img"
+        aria-label="十字路口俯视动画。四个来车方向各看对面的一组机动车灯，东西向竖排，南北向横排。斑马线两端设有独立行人灯。">十字路口信号和车流动画</canvas>
+      <span class="text-small text-muted">每个来车方向看对面的一组车灯，左转看箭头。斑马线两端是行人灯。</span>
+      <div class="tr-controls">
+        <div class="tr-row">
+          <button type="button" class="btn btn-primary" data-play>播放</button>
+          <select class="form-select tr-select" aria-label="仿真场景" data-scene>
+            <option value="1">四相位循环</option>
+            <option value="2">一般请求与紧急优先</option>
+            <option value="3">双向行人排队</option>
+            <option value="4">车流与自适应配时</option>
+            <option value="5">夜间黄闪切换</option>
+          </select>
+          <span class="tr-speed">
+          <select class="form-select" aria-label="播放速度" data-speed>
+            <option value="1">1×</option>
+            <option value="4" selected>4×</option>
+            <option value="8">8×</option>
+          </select>
+          </span>
+        </div>
+        <label class="tr-range">
+          <span><span>仿真时间</span><output class="tabular-nums" data-time></output></span>
+          <input type="range" class="form-range" min="1" max="88" step="1" value="1" data-seek />
+        </label>
+        <div class="tr-track" data-track aria-hidden="true"></div>
+      </div>
+    </div>
+    <section class="tr-side" aria-label="当前交通状态">
+      <div class="card tr-status">
+        <span class="text-small" data-mode></span>
+        <div class="tr-phase"><span class="tr-light" data-phase-dot aria-hidden="true"></span>
+          <h2 data-state aria-live="polite"></h2>
+        </div>
+        <div class="tr-countdown">
+          <span data-count-label></span><h1 class="tabular-nums" data-count></h1><span>秒</span>
+        </div>
+        <span class="viz-badge" data-service hidden></span>
+      </div>
+      <table class="table table-sm tabular-nums" aria-label="模拟来车和等待队列">
+        <thead><tr><th scope="col">方向</th><th scope="col" class="text-end">来车 / 秒</th><th scope="col" class="text-end">排队</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="tr-direction" aria-hidden="true"></span>东西</th><td class="text-end" data-flow-ew></td><td class="text-end" data-queue-ew></td></tr>
+          <tr><th scope="row"><span class="tr-direction tr-direction-ns" aria-hidden="true"></span>南北</th><td class="text-end" data-flow-ns></td><td class="text-end" data-queue-ns></td></tr>
+        </tbody>
+      </table>
+      <div class="tr-request"><span class="text-muted text-small">待处理请求</span><span data-pending></span></div>
+      <span class="text-muted text-small">ModelSim 回放 · 车辆与行人位置为示意</span>
+    </section>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById("traffic-replay-panel");
+      const field = name => root.querySelector("[data-" + name + "]");
+      const trace = {"1":[[1,0,0,1,20,0,14,0,1,0,0,0,2,1,2,1,0],[2,0,0,1,19,0,14,0,1,0,0,0,2,1,2,2,0],[3,0,0,1,18,0,14,0,1,0,0,0,2,1,2,3,0],[4,0,0,1,17,0,14,0,1,0,0,0,2,1,2,4,0],[5,0,0,1,16,0,14,0,1,0,0,0,2,1,2,5,0],[6,0,0,1,15,0,14,0,1,0,0,0,2,1,2,6,0],[7,0,0,1,14,0,14,0,1,0,0,0,2,1,2,7,0],[8,0,0,1,13,0,14,0,1,0,0,0,2,1,2,8,0],[9,0,0,1,12,0,14,0,1,0,0,0,2,1,2,9,0],[10,0,0,1,11,0,14,0,1,0,0,0,2,1,2,10,0],[11,0,0,1,10,0,14,0,1,0,0,0,2,1,2,11,0],[12,0,0,1,9,0,14,0,1,0,0,0,2,1,2,12,0],[13,0,0,1,8,0,14,0,1,0,0,0,2,1,2,13,0],[14,0,0,1,7,0,14,0,1,0,0,0,2,1,2,14,0],[15,0,0,1,6,0,14,0,1,0,0,0,2,1,2,15,0],[16,0,0,1,5,0,14,0,1,0,0,0,2,1,2,16,0],[17,0,0,1,4,0,14,0,1,0,0,0,2,1,2,17,0],[18,0,0,1,3,0,14,0,1,0,0,0,2,1,2,18,0],[19,0,0,1,2,0,14,0,1,0,0,0,2,1,2,19,0],[20,0,0,1,1,0,14,0,1,0,0,0,2,1,2,20,0],[21,1,0,1,3,0,14,1,0,0,0,0,2,1,2,21,0],[22,1,0,1,2,0,14,1,0,0,0,0,2,1,4,22,0],[23,1,0,1,1,0,14,1,0,0,0,0,2,1,6,23,0],[24,2,0,1,1,0,15,0,0,0,0,0,2,1,8,24,0],[25,0,1,1,15,0,13,0,2,0,0,0,2,1,10,25,0],[26,0,1,1,14,0,13,0,2,0,0,0,2,1,10,26,0],[27,0,1,1,13,0,13,0,2,0,0,0,2,1,10,27,0],[28,0,1,1,12,0,13,0,2,0,0,0,2,1,10,28,0],[29,0,1,1,11,0,13,0,2,0,0,0,2,1,10,29,0],[30,0,1,1,10,0,13,0,2,0,0,0,2,1,10,30,0],[31,0,1,1,9,0,13,0,2,0,0,0,2,1,10,31,0],[32,0,1,1,8,0,13,0,2,0,0,0,2,1,10,32,0],[33,0,1,1,7,0,13,0,2,0,0,0,2,1,10,33,0],[34,0,1,1,6,0,13,0,2,0,0,0,2,1,10,34,0],[35,0,1,1,5,0,13,0,2,0,0,0,2,1,10,35,0],[36,0,1,1,4,0,13,0,2,0,0,0,2,1,10,36,0],[37,0,1,1,3,0,13,0,2,0,0,0,2,1,10,37,0],[38,0,1,1,2,0,13,0,2,0,0,0,2,1,10,38,0],[39,0,1,1,1,0,13,0,2,0,0,0,2,1,10,39,0],[40,1,1,1,3,0,13,2,0,0,0,0,2,1,10,40,0],[41,1,1,1,2,0,13,2,0,0,0,0,2,1,12,41,0],[42,1,1,1,1,0,13,2,0,0,0,0,2,1,14,42,0],[43,2,1,1,1,0,15,0,0,0,0,0,2,1,16,43,0],[44,0,2,1,20,0,11,0,4,0,0,0,2,1,18,44,0],[45,0,2,1,19,0,11,0,4,0,0,0,2,1,20,43,0],[46,0,2,1,18,0,11,0,4,0,0,0,2,1,22,42,0],[47,0,2,1,17,0,11,0,4,0,0,0,2,1,24,41,0],[48,0,2,1,16,0,11,0,4,0,0,0,2,1,26,40,0],[49,0,2,1,15,0,11,0,4,0,0,0,2,1,28,39,0],[50,0,2,1,14,0,11,0,4,0,0,0,2,1,30,38,0],[51,0,2,1,13,0,11,0,4,0,0,0,2,1,32,37,0],[52,0,2,1,12,0,11,0,4,0,0,0,2,1,34,36,0],[53,0,2,1,11,0,11,0,4,0,0,0,2,1,36,35,0],[54,0,2,1,10,0,11,0,4,0,0,0,2,1,38,34,0],[55,0,2,1,9,0,11,0,4,0,0,0,2,1,40,33,0],[56,0,2,1,8,0,11,0,4,0,0,0,2,1,42,32,0],[57,0,2,1,7,0,11,0,4,0,0,0,2,1,44,31,0],[58,0,2,1,6,0,11,0,4,0,0,0,2,1,46,30,0],[59,0,2,1,5,0,11,0,4,0,0,0,2,1,48,29,0],[60,0,2,1,4,0,11,0,4,0,0,0,2,1,50,28,0],[61,0,2,1,3,0,11,0,4,0,0,0,2,1,52,27,0],[62,0,2,1,2,0,11,0,4,0,0,0,2,1,54,26,0],[63,0,2,1,1,0,11,0,4,0,0,0,2,1,56,25,0],[64,1,2,1,3,0,11,4,0,0,0,0,2,1,58,24,0],[65,1,2,1,2,0,11,4,0,0,0,0,2,1,60,25,0],[66,1,2,1,1,0,11,4,0,0,0,0,2,1,62,26,0],[67,2,2,1,1,0,15,0,0,0,0,0,2,1,64,27,0],[68,0,3,1,15,0,7,0,8,0,0,0,2,1,66,28,0],[69,0,3,1,14,0,7,0,8,0,0,0,2,1,68,27,0],[70,0,3,1,13,0,7,0,8,0,0,0,2,1,70,26,0],[71,0,3,1,12,0,7,0,8,0,0,0,2,1,72,25,0],[72,0,3,1,11,0,7,0,8,0,0,0,2,1,74,24,0],[73,0,3,1,10,0,7,0,8,0,0,0,2,1,76,23,0],[74,0,3,1,9,0,7,0,8,0,0,0,2,1,78,22,0],[75,0,3,1,8,0,7,0,8,0,0,0,2,1,80,21,0],[76,0,3,1,7,0,7,0,8,0,0,0,2,1,82,20,0],[77,0,3,1,6,0,7,0,8,0,0,0,2,1,84,19,0],[78,0,3,1,5,0,7,0,8,0,0,0,2,1,86,18,0],[79,0,3,1,4,0,7,0,8,0,0,0,2,1,88,17,0],[80,0,3,1,3,0,7,0,8,0,0,0,2,1,90,16,0],[81,0,3,1,2,0,7,0,8,0,0,0,2,1,92,15,0],[82,0,3,1,1,0,7,0,8,0,0,0,2,1,94,14,0],[83,1,3,1,3,0,7,8,0,0,0,0,2,1,96,13,0],[84,1,3,1,2,0,7,8,0,0,0,0,2,1,98,14,0],[85,1,3,1,1,0,7,8,0,0,0,0,2,1,100,15,0],[86,2,3,1,1,0,15,0,0,0,0,0,2,1,102,16,0],[87,0,0,1,20,0,14,0,1,0,0,0,2,1,104,17,0],[88,0,0,1,19,0,14,0,1,0,0,0,2,1,104,18,0]],"2":[[1,0,0,1,20,0,14,0,1,0,0,0,1,1,1,1,0],[2,0,0,1,19,0,14,0,1,0,0,0,1,1,0,2,0],[3,0,0,1,18,0,14,0,1,0,9,0,1,1,0,3,0],[4,0,0,1,17,0,14,0,1,0,9,0,1,1,0,4,0],[5,0,0,1,16,0,14,0,1,0,9,0,1,1,0,5,0],[6,0,0,1,15,0,14,0,1,0,9,0,1,1,0,6,0],[7,0,0,1,14,0,14,0,1,0,9,0,1,1,0,7,0],[8,0,0,1,13,0,14,0,1,0,9,0,1,1,0,8,0],[9,0,0,1,12,0,14,0,1,0,9,0,1,1,0,9,0],[10,0,0,1,11,0,14,0,1,0,9,0,1,1,0,10,0],[11,0,0,1,10,0,14,0,1,0,9,0,1,1,0,11,0],[12,0,0,1,9,0,14,0,1,0,9,0,1,1,0,12,0],[13,0,0,1,8,0,14,0,1,0,9,0,1,1,0,13,0],[14,0,0,1,7,0,14,0,1,0,9,0,1,1,0,14,0],[15,0,0,1,6,0,14,0,1,0,9,0,1,1,0,15,0],[16,1,0,1,3,0,14,1,0,0,9,0,1,1,0,16,0],[17,1,0,1,2,0,14,1,0,0,9,0,1,1,1,17,0],[18,1,0,1,1,0,14,1,0,0,9,0,1,1,2,18,0],[19,2,0,1,1,0,15,0,0,0,9,0,1,1,3,19,0],[20,0,2,1,15,2,11,0,4,0,1,0,1,1,4,20,0],[21,0,2,1,14,2,11,0,4,0,1,0,1,1,5,19,0],[22,0,2,1,13,2,11,0,4,0,1,0,1,1,6,18,0],[23,0,2,1,12,2,11,0,4,0,1,0,1,1,7,17,0],[24,0,2,1,11,2,11,0,4,0,1,0,1,1,8,16,0],[25,0,2,1,10,2,11,0,4,0,1,0,1,1,9,15,0],[26,0,2,1,9,2,11,0,4,0,1,0,1,1,10,14,0],[27,0,2,1,8,2,11,0,4,0,1,0,1,1,11,13,0],[28,0,2,1,7,2,11,0,4,0,1,0,1,1,12,12,0],[29,0,2,1,6,2,11,0,4,0,1,0,1,1,13,11,0],[30,0,2,1,5,2,11,0,4,0,1,0,1,1,14,10,0],[31,0,2,1,4,2,11,0,4,0,1,0,1,1,15,9,0],[32,0,2,1,3,2,11,0,4,0,1,0,1,1,16,8,0],[33,0,2,1,2,2,11,0,4,0,1,0,1,1,17,7,0],[34,0,2,1,1,2,11,0,4,0,1,0,1,1,18,6,0],[35,1,2,1,3,2,11,4,0,0,1,0,1,1,19,5,0],[36,1,2,1,2,2,11,4,0,0,1,0,1,1,20,6,0],[37,1,2,1,1,2,11,4,0,0,1,0,1,1,21,7,0],[38,2,2,1,1,2,15,0,0,0,1,0,1,1,22,8,0],[39,0,0,1,30,1,14,0,1,0,0,0,1,1,23,9,0],[40,0,0,1,29,1,14,0,1,0,0,0,1,1,22,10,0],[41,0,0,1,28,1,14,0,1,0,0,0,1,1,21,11,0],[42,0,0,1,27,1,14,0,1,0,0,0,1,1,20,12,0],[43,0,0,1,26,1,14,0,1,0,0,0,1,1,19,13,0],[44,0,0,1,25,1,14,0,1,0,0,0,1,1,18,14,0],[45,0,0,1,24,1,14,0,1,0,0,0,1,1,17,15,0],[46,0,0,1,23,1,14,0,1,0,0,0,1,1,16,16,0],[47,0,0,1,22,1,14,0,1,0,0,0,1,1,15,17,0],[48,0,0,1,21,1,14,0,1,0,0,0,1,1,14,18,0],[49,0,0,1,20,1,14,0,1,0,0,0,1,1,13,19,0],[50,0,0,1,19,1,14,0,1,0,0,0,1,1,12,20,0],[51,0,0,1,18,1,14,0,1,0,0,0,1,1,11,21,0],[52,0,0,1,17,1,14,0,1,0,0,0,1,1,10,22,0],[53,0,0,1,16,1,14,0,1,0,0,0,1,1,9,23,0],[54,0,0,1,15,1,14,0,1,0,0,0,1,1,8,24,0],[55,0,0,1,14,1,14,0,1,0,0,0,1,1,7,25,0],[56,0,0,1,13,1,14,0,1,0,0,0,1,1,6,26,0],[57,0,0,1,12,1,14,0,1,0,0,0,1,1,5,27,0],[58,0,0,1,11,1,14,0,1,0,0,0,1,1,4,28,0],[59,0,0,1,10,1,14,0,1,0,0,0,1,1,3,29,0],[60,0,0,1,9,1,14,0,1,0,0,0,1,1,2,30,0],[61,0,0,1,8,1,14,0,1,0,0,0,1,1,1,31,0],[62,0,0,1,7,1,14,0,1,0,0,0,1,1,0,32,0],[63,0,0,1,6,1,14,0,1,0,0,0,1,1,0,33,0],[64,0,0,1,5,1,14,0,1,0,0,0,1,1,0,34,0],[65,0,0,1,4,1,14,0,1,0,0,0,1,1,0,35,0],[66,0,0,1,3,1,14,0,1,0,0,0,1,1,0,36,0],[67,0,0,1,2,1,14,0,1,0,0,0,1,1,0,37,0],[68,0,0,1,1,1,14,0,1,0,0,0,1,1,0,38,0],[69,1,0,1,3,1,14,1,0,0,0,0,1,1,0,39,0],[70,1,0,1,2,1,14,1,0,0,0,0,1,1,1,40,0],[71,1,0,1,1,1,14,1,0,0,0,0,1,1,2,41,0],[72,2,0,1,1,1,15,0,0,0,0,0,1,1,3,42,0],[73,0,1,1,15,0,13,0,2,0,0,0,1,1,4,43,0],[74,0,1,1,14,0,13,0,2,0,0,0,1,1,3,44,0],[75,0,1,1,13,0,13,0,2,0,0,0,1,1,2,45,0]],"3":[[1,0,0,1,20,0,14,0,1,0,0,0,1,1,1,1,0],[2,0,0,1,19,0,14,0,1,0,0,0,1,1,0,2,0],[3,0,0,1,18,0,14,0,1,0,0,3,1,1,0,3,0],[4,0,0,1,17,0,14,0,1,0,0,3,1,1,0,4,0],[5,0,0,1,16,0,14,0,1,0,0,3,1,1,0,5,0],[6,0,0,1,15,0,14,0,1,0,0,3,1,1,0,6,0],[7,0,0,1,14,0,14,0,1,0,0,3,1,1,0,7,0],[8,0,0,1,13,0,14,0,1,0,0,3,1,1,0,8,0],[9,0,0,1,12,0,14,0,1,0,0,3,1,1,0,9,0],[10,0,0,1,11,0,14,0,1,0,0,3,1,1,0,10,0],[11,0,0,1,10,0,14,0,1,0,0,3,1,1,0,11,0],[12,0,0,1,9,0,14,0,1,0,0,3,1,1,0,12,0],[13,0,0,1,8,0,14,0,1,0,0,3,1,1,0,13,0],[14,0,0,1,7,0,14,0,1,0,0,3,1,1,0,14,0],[15,0,0,1,6,0,14,0,1,0,0,3,1,1,0,15,0],[16,1,0,1,3,0,14,1,0,0,0,3,1,1,0,16,0],[17,1,0,1,2,0,14,1,0,0,0,3,1,1,1,17,0],[18,1,0,1,1,0,14,1,0,0,0,3,1,1,2,18,0],[19,2,0,1,1,0,15,0,0,0,0,3,1,1,3,19,0],[20,0,4,1,8,0,15,0,0,1,0,2,1,1,4,20,0],[21,0,4,1,7,0,15,0,0,1,0,2,1,1,5,21,0],[22,0,4,1,6,0,15,0,0,1,0,2,1,1,6,22,0],[23,0,4,1,5,0,15,0,0,1,0,2,1,1,7,23,0],[24,0,4,1,4,0,15,0,0,1,0,2,1,1,8,24,0],[25,0,4,1,3,0,15,0,0,1,0,2,1,1,9,25,0],[26,0,4,1,2,0,15,0,0,1,0,2,1,1,10,26,0],[27,0,4,1,1,0,15,0,0,1,0,2,1,1,11,27,0],[28,2,4,1,1,0,15,0,0,0,0,2,1,1,12,28,0],[29,0,1,1,15,0,13,0,2,0,0,2,1,1,13,29,0],[30,0,1,1,14,0,13,0,2,0,0,2,1,1,12,30,0],[31,0,1,1,13,0,13,0,2,0,0,2,1,1,11,31,0],[32,0,1,1,12,0,13,0,2,0,0,2,1,1,10,32,0],[33,0,1,1,11,0,13,0,2,0,0,2,1,1,9,33,0],[34,0,1,1,10,0,13,0,2,0,0,2,1,1,8,34,0],[35,0,1,1,9,0,13,0,2,0,0,2,1,1,7,35,0],[36,0,1,1,8,0,13,0,2,0,0,2,1,1,6,36,0],[37,0,1,1,7,0,13,0,2,0,0,2,1,1,5,37,0],[38,0,1,1,6,0,13,0,2,0,0,2,1,1,4,38,0],[39,0,1,1,5,0,13,0,2,0,0,2,1,1,3,39,0],[40,0,1,1,4,0,13,0,2,0,0,2,1,1,2,40,0],[41,0,1,1,3,0,13,0,2,0,0,2,1,1,1,41,0],[42,0,1,1,2,0,13,0,2,0,0,2,1,1,0,42,0],[43,0,1,1,1,0,13,0,2,0,0,2,1,1,0,43,0],[44,1,1,1,3,0,13,2,0,0,0,2,1,1,0,44,0],[45,1,1,1,2,0,13,2,0,0,0,2,1,1,1,45,0],[46,1,1,1,1,0,13,2,0,0,0,2,1,1,2,46,0],[47,2,1,1,1,0,15,0,0,0,0,2,1,1,3,47,0],[48,0,5,1,8,0,15,0,0,2,0,0,1,1,4,48,0],[49,0,5,1,7,0,15,0,0,2,0,0,1,1,5,49,0],[50,0,5,1,6,0,15,0,0,2,0,0,1,1,6,50,0],[51,0,5,1,5,0,15,0,0,2,0,0,1,1,7,51,0],[52,0,5,1,4,0,15,0,0,2,0,0,1,1,8,52,0],[53,0,5,1,3,0,15,0,0,2,0,0,1,1,9,53,0],[54,0,5,1,2,0,15,0,0,2,0,0,1,1,10,54,0],[55,0,5,1,1,0,15,0,0,2,0,0,1,1,11,55,0],[56,2,5,1,1,0,15,0,0,0,0,0,1,1,12,56,0],[57,0,2,1,20,0,11,0,4,0,0,0,1,1,13,57,0],[58,0,2,1,19,0,11,0,4,0,0,0,1,1,14,56,0],[59,0,2,1,18,0,11,0,4,0,0,0,1,1,15,55,0],[60,0,2,1,17,0,11,0,4,0,0,0,1,1,16,54,0],[61,0,2,1,16,0,11,0,4,0,0,0,1,1,17,53,0],[62,0,2,1,15,0,11,0,4,0,0,0,1,1,18,52,0]],"4":[[1,0,0,1,20,0,14,0,1,0,0,0,0,0,0,0,0],[2,0,0,1,19,0,14,0,1,0,0,0,0,0,0,0,0],[3,0,0,1,18,0,14,0,1,0,0,0,0,0,0,0,0],[4,0,0,1,17,0,14,0,1,0,0,0,3,0,1,0,0],[5,0,0,1,16,0,14,0,1,0,0,0,3,0,2,0,0],[6,0,0,1,15,0,14,0,1,0,0,0,3,0,3,0,0],[7,0,0,1,14,0,14,0,1,0,0,0,3,0,4,0,0],[8,0,0,1,13,0,14,0,1,0,0,0,3,0,5,0,0],[9,0,0,1,12,0,14,0,1,0,0,0,3,0,6,0,1],[10,0,0,1,20,0,14,0,1,0,0,0,3,0,7,0,1],[11,0,0,1,19,0,14,0,1,0,0,0,3,0,8,0,1],[12,0,0,1,19,0,14,0,1,0,0,0,3,0,9,0,1],[13,0,0,1,18,0,14,0,1,0,0,0,3,0,10,0,1],[14,0,0,1,18,0,14,0,1,0,0,0,3,0,11,0,1],[15,0,0,1,17,0,14,0,1,0,0,0,3,0,12,0,1],[16,0,0,1,17,0,14,0,1,0,0,0,3,0,13,0,1],[17,0,0,1,16,0,14,0,1,0,0,0,3,0,14,0,1],[18,0,0,1,16,0,14,0,1,0,0,0,3,0,15,0,1],[19,0,0,1,15,0,14,0,1,0,0,0,3,0,16,0,1],[20,0,0,1,15,0,14,0,1,0,0,0,3,0,17,0,1],[21,0,0,1,14,0,14,0,1,0,0,0,3,0,18,0,1],[22,0,0,1,14,0,14,0,1,0,0,0,3,0,19,0,1],[23,0,0,1,13,0,14,0,1,0,0,0,3,0,20,0,1],[24,0,0,1,13,0,14,0,1,0,0,0,3,0,21,0,1],[25,0,0,1,12,0,14,0,1,0,0,0,3,2,22,2,1],[26,0,0,1,12,0,14,0,1,0,0,0,3,2,23,4,1],[27,0,0,1,11,0,14,0,1,0,0,0,3,2,24,6,1],[28,0,0,1,11,0,14,0,1,0,0,0,3,2,25,8,1],[29,0,0,1,10,0,14,0,1,0,0,0,3,2,26,10,1],[30,0,0,1,10,0,14,0,1,0,0,0,3,2,27,12,1],[31,0,0,1,9,0,14,0,1,0,0,0,3,2,28,14,1],[32,0,0,1,9,0,14,0,1,0,0,0,3,2,29,16,1],[33,0,0,1,8,0,14,0,1,0,0,0,3,2,30,18,1],[34,0,0,1,8,0,14,0,1,0,0,0,3,2,31,20,1],[35,0,0,1,7,0,14,0,1,0,0,0,3,2,32,22,1],[36,0,0,1,7,0,14,0,1,0,0,0,3,2,33,24,1],[37,0,0,1,6,0,14,0,1,0,0,0,3,2,34,26,1],[38,0,0,1,6,0,14,0,1,0,0,0,3,2,35,28,1],[39,0,0,1,5,0,14,0,1,0,0,0,3,2,36,30,1],[40,0,0,1,5,0,14,0,1,0,0,0,3,2,37,32,1],[41,0,0,1,4,0,14,0,1,0,0,0,3,2,38,34,1],[42,0,0,1,4,0,14,0,1,0,0,0,3,2,39,36,1],[43,0,0,1,3,0,14,0,1,0,0,0,3,2,40,38,1],[44,0,0,1,2,0,14,0,1,0,0,0,3,2,41,40,1],[45,0,0,1,1,0,14,0,1,0,0,0,3,2,42,42,1],[46,1,0,1,3,0,14,1,0,0,0,0,3,2,43,44,1],[47,1,0,1,2,0,14,1,0,0,0,0,3,2,46,46,1],[48,1,0,1,1,0,14,1,0,0,0,0,3,2,49,48,1],[49,2,0,1,1,0,15,0,0,0,0,0,3,2,52,50,1],[50,0,1,1,45,0,13,0,2,0,0,0,3,2,55,52,1],[51,0,1,1,44,0,13,0,2,0,0,0,3,2,56,54,1],[52,0,1,1,43,0,13,0,2,0,0,0,3,2,57,56,1],[53,0,1,1,42,0,13,0,2,0,0,0,3,2,58,58,1],[54,0,1,1,41,0,13,0,2,0,0,0,3,2,59,60,1],[55,0,1,1,40,0,13,0,2,0,0,0,3,2,60,62,1],[56,0,1,1,39,0,13,0,2,0,0,0,3,2,61,64,1],[57,0,1,1,38,0,13,0,2,0,0,0,3,2,62,66,1],[58,0,1,1,37,0,13,0,2,0,0,0,3,2,63,68,1],[59,0,1,1,36,0,13,0,2,0,0,0,3,2,64,70,1],[60,0,1,1,35,0,13,0,2,0,0,0,3,2,65,72,1],[61,0,1,1,34,0,13,0,2,0,0,0,3,2,66,74,1],[62,0,1,1,33,0,13,0,2,0,0,0,3,2,67,76,1],[63,0,1,1,32,0,13,0,2,0,0,0,3,2,68,78,1],[64,0,1,1,31,0,13,0,2,0,0,0,3,2,69,80,1],[65,0,1,1,30,0,13,0,2,0,0,0,3,2,70,82,1],[66,0,1,1,29,0,13,0,2,0,0,0,3,2,71,84,1]],"5":[[1,0,0,1,20,0,14,0,1,0,0,0,1,0,1,0,0],[2,0,0,1,19,0,14,0,1,0,0,0,1,0,0,0,0],[3,0,0,1,18,0,14,0,1,0,0,0,1,0,0,0,0],[4,0,0,1,17,0,14,0,1,0,0,0,1,0,0,0,0],[5,0,0,1,16,0,14,0,1,0,0,0,1,0,0,0,0],[6,0,0,1,15,0,14,0,1,0,0,0,1,0,0,0,0],[7,0,0,1,14,0,14,0,1,0,0,0,1,0,0,0,0],[8,0,0,1,13,0,14,0,1,0,0,0,1,0,0,0,0],[9,0,0,1,12,0,14,0,1,0,0,0,1,0,0,0,0],[10,0,0,1,11,0,14,0,1,0,0,0,1,0,0,0,0],[11,0,0,1,10,0,14,0,1,0,0,0,1,0,0,0,0],[12,0,0,1,9,0,14,0,1,0,0,0,1,0,0,0,0],[13,0,0,1,8,0,14,0,1,0,0,0,1,0,0,0,0],[14,0,0,1,7,0,14,0,1,0,0,0,1,0,0,0,0],[15,0,0,1,6,0,14,0,1,0,0,0,1,0,0,0,0],[16,0,0,1,5,0,14,0,1,0,0,0,1,0,0,0,0],[17,0,0,1,4,0,14,0,1,0,0,0,1,0,0,0,0],[18,0,0,1,3,0,14,0,1,0,0,0,1,0,0,0,0],[19,0,0,1,2,0,14,0,1,0,0,0,1,0,0,0,0],[20,0,0,1,1,0,14,0,1,0,0,0,1,0,0,0,0],[21,1,0,1,3,0,14,1,0,0,0,0,1,0,0,0,0],[22,1,0,1,2,0,14,1,0,0,0,0,1,0,1,0,0],[23,1,0,1,1,0,14,1,0,0,0,0,1,0,2,0,0],[24,2,0,1,1,0,15,0,0,0,0,0,1,0,3,0,0],[25,3,0,2,1,0,0,15,0,0,0,0,1,0,4,0,0],[26,3,0,2,1,0,0,0,0,0,0,0,1,0,5,0,0],[27,3,0,2,1,0,0,15,0,0,0,0,1,0,6,0,0],[28,3,0,2,1,0,0,0,0,0,0,0,1,0,7,0,0],[29,3,0,2,1,0,0,15,0,0,0,0,1,0,8,0,0],[30,3,0,2,1,0,0,0,0,0,0,0,1,0,9,0,0],[31,3,0,2,1,0,0,15,0,0,0,0,1,0,10,0,0],[32,3,0,2,1,0,0,0,0,0,0,0,1,0,11,0,0],[33,3,0,2,1,0,0,15,0,0,0,0,1,0,12,0,0],[34,1,0,2,3,0,0,15,0,0,0,0,1,0,13,0,0],[35,1,0,2,2,0,0,15,0,0,0,0,1,0,14,0,0],[36,1,0,2,1,0,0,15,0,0,0,0,1,0,15,0,0],[37,2,0,2,1,0,15,0,0,0,0,0,1,0,16,0,0],[38,0,1,1,15,0,13,0,2,0,0,0,1,0,17,0,0],[39,0,1,1,14,0,13,0,2,0,0,0,1,0,16,0,0],[40,0,1,1,13,0,13,0,2,0,0,0,1,0,15,0,0],[41,0,1,1,12,0,13,0,2,0,0,0,1,0,14,0,0],[42,0,1,1,11,0,13,0,2,0,0,0,1,0,13,0,0],[43,0,1,1,10,0,13,0,2,0,0,0,1,0,12,0,0]]};
+      const canvas = field("map"), foreground = canvas.getContext("2d");
+      const backdrop = document.createElement("canvas");
+      let ctx = foreground, backdropKey = "";
+      const play = field("play"), seek = field("seek"), pick = field("scene"), speed = field("speed");
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      const names = ["东西直行", "东西左转", "南北直行", "南北左转", "东西行人", "南北行人"];
+      const plans = ["高峰", "平峰", "夜间"];
+      const requestNames = ["东西一般", "南北一般", "东西紧急", "南北紧急"];
+      const laneWidth = 30, roadCenterX = 240, roadCenterY = 185;
+      function laneCenters(middle, side) {
+        return { straight: middle + side * laneWidth * 1.5, left: middle + side * laneWidth * 0.5 };
+      }
+      const eastbound = laneCenters(roadCenterY, 1);
+      const westbound = laneCenters(roadCenterY, -1);
+      const southbound = laneCenters(roadCenterX, -1);
+      const northbound = laneCenters(roadCenterX, 1);
+      const approaches = [
+        { horizontal: true, lanes: eastbound, heading: 0, away: -1, stopAt: 143 },
+        { horizontal: true, lanes: westbound, heading: Math.PI, away: 1, stopAt: 337 },
+        { horizontal: false, lanes: southbound, heading: Math.PI / 2, away: -1, stopAt: 88 },
+        { horizontal: false, lanes: northbound, heading: -Math.PI / 2, away: 1, stopAt: 282 }
+      ];
+      function lanePoint(approach, along, across) {
+        return approach.horizontal ? [along, across] : [across, along];
+      }
+      function bend(start, from, corner, to, end) {
+        const curve = [];
+        for (let i = 0; i <= 16; i++) {
+          const t = i / 16, inverse = 1 - t;
+          curve.push(from.map((coordinate, axis) =>
+            inverse * inverse * coordinate + 2 * inverse * t * corner[axis] + t * t * to[axis]));
+        }
+        return [start, ...curve, end];
+      }
+      const turns = [
+        [[[140, eastbound.straight], [492, eastbound.straight]], [[340, westbound.straight], [-12, westbound.straight]]],
+        [
+          bend([140, eastbound.left], [206, eastbound.left], [northbound.left, eastbound.left], [northbound.left, 151], [northbound.left, -12]),
+          bend([340, westbound.left], [274, westbound.left], [southbound.left, westbound.left], [southbound.left, 219], [southbound.left, 382])
+        ],
+        [[[southbound.straight, 84], [southbound.straight, 382]], [[northbound.straight, 286], [northbound.straight, -12]]],
+        [
+          bend([southbound.left, 84], [southbound.left, 151], [southbound.left, eastbound.left], [274, eastbound.left], [492, eastbound.left]),
+          bend([northbound.left, 286], [northbound.left, 219], [northbound.left, westbound.left], [206, westbound.left], [-12, westbound.left])
+        ]
+      ].map(pair => pair.map(points => {
+        const spans = points.slice(1).map(([x, y], i) => Math.hypot(x - points[i][0], y - points[i][1]));
+        return { points, spans, length: spans.reduce((sum, distance) => sum + distance, 0) };
+      }));
+      const vehicleSignals = [
+        { x: 241, y: 64, label: "南来 ↑", labelX: 139, labelY: 75, through: 2, arm: [172, 92, 307, 92], mount: [267, 84, 267, 92] },
+        { x: 185, y: 280, label: "北来 ↓", labelX: 343, labelY: 293, through: 2, arm: [307, 278, 172, 278], mount: [212, 285, 212, 278] },
+        { x: 124, y: 129, label: "东来 ←", labelX: 88, labelY: 119, through: 0, turnRotation: -Math.PI / 2, vertical: true, arm: [147, 117, 147, 251], mount: [142, 153, 147, 153] },
+        { x: 332, y: 190, label: "西来 →", labelX: 393, labelY: 194, through: 0, turnRotation: Math.PI / 2, vertical: true, arm: [331, 251, 331, 117], mount: [337, 214, 331, 214] }
+      ];
+      const pedestrianSignals = [
+        [170, 105, 1], [310, 105, 1], [170, 270, 1], [310, 270, 1],
+        [149, 117, 2], [149, 253, 2], [328, 117, 2], [328, 253, 2]
+      ];
+      const markDistanceFromStop = 46;
+      // Exact supplied SVG paths: uniform scale from 375-unit lanes to laneWidth.
+      // Preserve outline placement relative to each source lane center, including the right-offset left shaft.
+      const roadMarkScale = laneWidth / 375;
+      function sourceRoadMark(path, sourceLaneCenter) {
+        const mark = new Path2D();
+        mark.addPath(new Path2D(path), new DOMMatrix([
+          roadMarkScale, 0, 0, roadMarkScale,
+          -sourceLaneCenter * roadMarkScale, -385 * roadMarkScale
+        ]));
+        return mark;
+      }
+      const straightRoadMark = sourceRoadMark("M 602.5 160 L 660.805 340 L 621.935 340 L 621.935 610 L 583.065 610 L 583.065 340 L 544.195 340 Z", 602.5);
+      const leftRoadMark = sourceRoadMark("M 132.015 280 L 182.715 160 L 182.715 235 L 322.985 317 L 322.985 610 L 284.115 610 L 284.115 384.277108 L 182.715 325 L 182.715 393 Z", 227.5);
+      let scene = "1", time = 0, playing = false, last = 0, request = 0, lastIndex = -1;
+
+      function text(name, value) {
+        const element = field(name);
+        const next = String(value);
+        if (element.textContent !== next) element.textContent = next;
+      }
+
+      function palette() {
+        const dark = (getComputedStyle(document.documentElement).colorScheme === "dark") ||
+          (getComputedStyle(document.documentElement).colorScheme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        const map = (day, night) => dark ? night : day;
+        return {
+          daytime: {
+            grass: map("#bad4b6", "#2c4944"), lawn: map("#abc99f", "#25423c"),
+            canopy: map("#54835e", "#476c59"), canopyLit: map("#78a578", "#638775"),
+            curb: map("#ece8d8", "#8e9d97"), walkway: map("#d3d7bc", "#586d62"),
+            road: map("#3c4a52", "#34434c"), center: map("#44545c", "#3a4d56"),
+            mark: map("#eef3ec", "#d6e3de"), dash: map("#a8b8b7", "#849c9a"),
+            median: map("#dfbd75", "#bb9b5b"), roof: map("#f2e1cd", "#73878a"),
+            roofEdge: map("#b7806d", "#446270"), glass: map("#719291", "#9dbcc1")
+          },
+          nighttime: {
+            grass: map("#263746", "#182b36"), lawn: map("#213647", "#142934"),
+            canopy: map("#3b5f63", "#304e52"), canopyLit: map("#4f7872", "#45726e"),
+            curb: map("#647e86", "#546d76"), walkway: map("#3f6370", "#344f5e"),
+            road: map("#243141", "#1d2c38"), center: map("#2e3c4a", "#273945"),
+            mark: map("#c9d7db", "#c2d4d7"), dash: map("#839ca6", "#718c97"),
+            median: map("#c09e62", "#b38c54"), roof: map("#627384", "#4e6679"),
+            roofEdge: map("#394957", "#304752"), glass: map("#e2bb77", "#e3b96c")
+          },
+          signal: map("#25343b", "#203037"),
+          off: map("#526066", "#46575f"),
+          lens: map("#eaf6f6", "#d2ecf0"),
+          roadPaint: map("#f5f8f3", "#f0f7f3"),
+          ew: map("#63bbeb", "#74cdf5"),
+          ns: map("#f5a264", "#ffb078"),
+          red: map("#ff6c69", "#ff7872"),
+          yellow: map("#ffcd65", "#ffd476"),
+          green: map("#6ae4a6", "#72edaa")
+        };
+      }
+
+      let colors = palette();
+      function box(x, y, w, h, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, w, h);
+      }
+      function shape(x, y, w, h, radius, color) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, radius);
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+      function dot(x, y, radius, color) {
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+      function leftArrow(x, y, color) {
+        ctx.beginPath();
+        ctx.moveTo(x - 7.2, y);
+        ctx.lineTo(x - 0.4, y - 6.1);
+        ctx.lineTo(x - 0.4, y - 2.4);
+        ctx.lineTo(x + 6.8, y - 2.4);
+        ctx.lineTo(x + 6.8, y + 2.4);
+        ctx.lineTo(x - 0.4, y + 2.4);
+        ctx.lineTo(x - 0.4, y + 6.1);
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+
+      function metalLine([x1, y1, x2, y2], color, thickness) {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = thickness;
+        ctx.lineCap = "round";
+        ctx.stroke();
+      }
+      function drawVehicleSignal({ x, y, label, labelX, labelY, through, arm, mount, vertical = false, turnRotation = 0 }, red, yellow, green, map) {
+        ctx.save();
+        dot(arm[0] + 2, arm[1] + 2, 6.5, colors.signal);
+        dot(arm[0], arm[1], 5, map.curb);
+        metalLine(arm, colors.signal, 4.5);
+        metalLine(arm, map.dash, 1.25);
+        metalLine(mount, colors.signal, 3.5);
+
+        const straightBit = 1 << through, leftBit = straightBit << 1;
+        const approachMask = straightBit | leftBit;
+        const going = Boolean(green & approachMask);
+        const warning = Boolean(yellow & approachMask);
+        const stop = Boolean(red & approachMask) && !going && !warning;
+        const showingTurn = Boolean((green | yellow) & leftBit) && !((green | yellow) & straightBit);
+        const lights = [[stop, colors.red], [warning, colors.yellow], [going, colors.green]];
+        const headWidth = vertical ? 21 : 51;
+        const headHeight = vertical ? 48 : 21;
+        shape(x + 1.5, y + 2, headWidth, headHeight, 5, map.roofEdge);
+        shape(x, y, headWidth, headHeight, 5, colors.signal);
+        lights.forEach(([active, litColor], slot) => {
+          const cx = vertical ? x + 10.5 : x + 9.5 + slot * 16;
+          const cy = vertical ? y + 8 + slot * 16 : y + 10.5;
+          dot(cx, cy, 7.3, map.road);
+          if (!active) {
+            dot(cx, cy, 5.5, colors.off);
+            return;
+          }
+          ctx.globalAlpha = 0.25;
+          dot(cx, cy, 8, litColor);
+          ctx.globalAlpha = 1;
+          if (slot === 2 && showingTurn) {
+            ctx.save();
+              ctx.translate(cx, cy);
+              ctx.rotate(turnRotation);
+              leftArrow(0, 0, litColor);
+              ctx.restore();
+          } else {
+            dot(cx, cy, 5.5, litColor);
+            ctx.globalAlpha = 0.55;
+            dot(cx - 1.5, cy - 1.5, 1.7, colors.lens);
+            ctx.globalAlpha = 1;
+          }
+        });
+
+        shape(labelX - 36, labelY - 10, 72, 20, 6, colors.signal);
+        ctx.font = "500 16px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = map.mark;
+        ctx.fillText(label, labelX, labelY + 0.5);
+        ctx.restore();
+      }
+      function drawPedestrianSignal(x, y, active, map) {
+        shape(x - 1.4, y + 5, 2.8, 13, 1, map.roofEdge);
+        shape(x - 3.8, y + 16, 7.6, 3.4, 1, map.curb);
+        shape(x - 6.5, y - 11, 13, 23, 3.5, colors.signal);
+        dot(x, y - 5, 3.8, active ? colors.off : colors.red);
+        dot(x, y + 5, 3.8, active ? colors.green : colors.off);
+        const cy = y + (active ? 5 : -5);
+        dot(x, cy - 2.1, 0.9, colors.signal);
+        metalLine([x, cy - 0.7, x, cy + 0.8], colors.signal, 0.9);
+        metalLine([x - 1.8, cy + 0.1, x + 1.7, cy + 0.1], colors.signal, 0.8);
+        metalLine(active ? [x - 1.5, cy + 2.2, x, cy + 0.8] : [x - 0.8, cy + 2.6, x, cy + 0.8], colors.signal, 0.8);
+        metalLine(active ? [x, cy + 0.8, x + 1.9, cy + 1.4] : [x, cy + 0.8, x + 0.8, cy + 2.6], colors.signal, 0.8);
+      }
+      function drawCar(x, y, heading, color, night, isMoving) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(heading);
+        ctx.globalAlpha = 0.32;
+        shape(-11, -4, 24, 12, 4, colors.signal);
+        if (night && isMoving) {
+          const light = ctx.createLinearGradient(10, 0, 23, 0);
+          light.addColorStop(0, colors.lens);
+          light.addColorStop(1, "transparent");
+          box(10, -4, 13, 8, light);
+        }
+        ctx.globalAlpha = 1;
+        shape(-11, -6, 22, 11, 4, color);
+        shape(-5, -4, 10, 7, 2, colors.signal);
+        box(-2, -4, 3, 7, color);
+        box(7, -4, 2, 2, colors.lens);
+        box(7, 1, 2, 2, colors.lens);
+        box(-9, -4, 2, 2, colors.red);
+        box(-9, 1, 2, 2, colors.red);
+        ctx.restore();
+      }
+
+      function along(path, progress) {
+        let distance = path.length * progress;
+        for (let index = 0; index < path.spans.length; index++) {
+          if (distance <= path.spans[index]) {
+            const start = path.points[index], end = path.points[index + 1];
+            const fraction = distance / path.spans[index];
+            return [
+              start[0] + (end[0] - start[0]) * fraction,
+              start[1] + (end[1] - start[1]) * fraction,
+              Math.atan2(end[1] - start[1], end[0] - start[0])
+            ];
+          }
+          distance -= path.spans[index];
+        }
+        return null;
+      }
+
+      const treePositions = [
+        [23, 25, 12], [28, 84, 10], [126, 25, 11], [151, 59, 12], [92, 100, 8],
+        [319, 34, 11], [450, 25, 14], [444, 68, 10], [352, 55, 8],
+        [23, 338, 12], [55, 316, 10], [143, 332, 13], [120, 352, 8],
+        [331, 330, 11], [454, 332, 14], [424, 350, 8], [452, 280, 12]
+      ];
+      function roadLabel(x, y, label, map) {
+        shape(x - 16, y - 13, 32, 26, 8, colors.signal);
+        ctx.font = "500 18px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = map.mark;
+        ctx.fillText(label, x, y + 0.5);
+      }
+      function paintRoad(map) {
+        box(0, 0, 480, 370, map.grass);
+        [[10, 13], [312, 13], [10, 261], [312, 261]].forEach(([x, y]) => {
+          shape(x, y, 155, 96, 12, map.lawn);
+        });
+        shape(39, 35, 77, 42, 4, map.roofEdge);
+        shape(39, 31, 75, 41, 4, map.roof);
+        shape(59, 38, 40, 5, 1, map.roofEdge);
+        for (let x = 50; x <= 97; x += 12) box(x, 55, 7, 7, map.glass);
+        shape(356, 287, 65, 41, 4, map.roofEdge);
+        shape(356, 283, 63, 41, 4, map.roof);
+        for (let x = 365; x <= 406; x += 11) box(x, 296, 6, 14, map.glass);
+        shape(371, 22, 53, 50, 13, map.walkway);
+        shape(380, 30, 35, 34, 10, map.grass);
+        shape(67, 300, 63, 26, 10, map.walkway);
+        shape(77, 308, 42, 8, 4, map.roofEdge);
+        treePositions.forEach(([x, y, radius]) => {
+          ctx.globalAlpha = 0.20;
+          dot(x + 3, y + 4, radius, colors.signal);
+          ctx.globalAlpha = 1;
+          dot(x, y, radius, map.canopy);
+          dot(x - radius * 0.22, y - radius * 0.23, radius * 0.64, map.canopyLit);
+          dot(x + radius * 0.27, y + radius * 0.15, radius * 0.55, map.canopy);
+        });
+
+        const curb = new Path2D("M0 118H165Q174 118 174 109V0H306V109Q306 118 315 118H480V252H315Q306 252 306 261V370H174V261Q174 252 165 252H0Z");
+        ctx.fillStyle = map.curb;
+        ctx.fill(curb);
+        const road = new Path2D("M0 125H165Q180 125 180 110V0H300V110Q300 125 315 125H480V245H315Q300 245 300 260V370H180V260Q180 245 165 245H0Z");
+        ctx.fillStyle = map.road;
+        ctx.fill(road);
+        shape(166, 110, 148, 150, 15, map.center);
+
+        [-3, 3].forEach(offset => {
+          const x = roadCenterX + offset - 0.75, y = roadCenterY + offset - 0.75;
+          box(0, y, 140, 1.5, map.median);
+          box(340, y, 140, 1.5, map.median);
+          box(x, 0, 1.5, 86, map.median);
+          box(x, 284, 1.5, 86, map.median);
+        });
+        for (let x = 0; x < 146; x += 18) {
+          [-laneWidth, laneWidth].forEach(offset => {
+            const y = roadCenterY + offset - 0.7;
+            box(x, y, 9, 1.4, map.dash);
+            box(480 - x - 9, y, 9, 1.4, map.dash);
+          });
+        }
+        for (let y = 0; y < 86; y += 17) {
+          [-laneWidth, laneWidth].forEach(offset => {
+            const x = roadCenterX + offset - 0.7;
+            box(x, y, 1.4, 8, map.dash);
+            box(x, 370 - y - 8, 1.4, 8, map.dash);
+          });
+        }
+        for (let i = 0; i < 10; i++) {
+          box(151, 129 + 11.7 * i, 13, 5.5, map.mark);
+          box(316, 129 + 11.7 * i, 13, 5.5, map.mark);
+          box(184 + 11.7 * i, 95, 5.5, 13, map.mark);
+          box(184 + 11.7 * i, 262, 5.5, 13, map.mark);
+        }
+        box(143, 191, 3, 52, map.mark);
+        box(334, 127, 3, 52, map.mark);
+        box(184, 88, 51, 3, map.mark);
+        box(245, 279, 51, 3, map.mark);
+        // Use separate white straight and left-turn markings on the incoming lanes.
+        approaches.forEach(approach => {
+          const along = approach.stopAt + approach.away * markDistanceFromStop;
+          [[approach.lanes.straight, straightRoadMark], [approach.lanes.left, leftRoadMark]].forEach(([center, mark]) => {
+            ctx.save();
+            ctx.translate(...lanePoint(approach, along, center));
+            ctx.rotate(approach.heading + Math.PI / 2);
+            ctx.fillStyle = colors.roadPaint;
+            ctx.fill(mark);
+            ctx.restore();
+          });
+        });
+        [[160, 18, "北"], [323, 352, "南"], [18, 142, "西"], [462, 228, "东"]]
+          .forEach(([x, y, label]) => roadLabel(x, y, label, map));
+      }
+
+      function paint(rows, index, fraction) {
+        const row = rows[index];
+        const [, stage, phase, plan, left, , red, yellow, green, ped, , , , , ew, ns] = row;
+        const night = plan === 2;
+        const map = night ? colors.nighttime : colors.daytime;
+        const size = canvas.getBoundingClientRect();
+        if (!size.width || !size.height) return;
+        const scale = Math.min(2, window.devicePixelRatio || 1);
+        const width = Math.round(size.width * scale), height = Math.round(size.height * scale);
+        if (canvas.width !== width || canvas.height !== height) {
+          canvas.width = width;
+          canvas.height = height;
+        }
+        const key = width + ":" + height + ":" + night;
+        if (key !== backdropKey) {
+          backdrop.width = width;
+          backdrop.height = height;
+          ctx = backdrop.getContext("2d");
+          ctx.setTransform(width / 480, 0, 0, height / 370, 0, 0);
+          paintRoad(map);
+          ctx = foreground;
+          backdropKey = key;
+        }
+        ctx.setTransform(width / 480, 0, 0, height / 370, 0, 0);
+        ctx.drawImage(backdrop, 0, 0, 480, 370);
+
+        if (green && phase < 4) {
+          ctx.save();
+          ctx.beginPath();
+          turns[phase].forEach(route => {
+            route.points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+          });
+          ctx.strokeStyle = phase < 2 ? colors.ew : colors.ns;
+          ctx.globalAlpha = 0.5;
+          ctx.setLineDash([5, 6]);
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        const queued = [Math.ceil(ew / 2), Math.floor(ew / 2), Math.ceil(ns / 2), Math.floor(ns / 2)];
+        approaches.forEach((approach, i) => {
+          const color = approach.horizontal ? colors.ew : colors.ns;
+          const capacity = approach.horizontal ? 4 : 3;
+          for (let j = 0; j < Math.min(queued[i], capacity); j++) {
+            const center = j % 2 === 0 ? approach.lanes.straight : approach.lanes.left;
+            const distance = 17 + 25 * Math.floor(j / 2);
+            const along = approach.stopAt + approach.away * distance;
+            drawCar(...lanePoint(approach, along, center), approach.heading, color, night, false);
+          }
+        });
+
+        // Start moving vehicles only from a green sample. Cars already in
+        // the intersection can finish their path during the yellow interval.
+        const instant = index + fraction;
+        for (let launch = Math.max(0, index - 2); launch <= index; launch++) {
+          const state = rows[launch];
+          const phase = state[2];
+          if (!state[8] || phase >= 4) continue;
+          const direction = phase < 2 ? 0 : 1;
+          if (!(state[12 + direction] || state[14 + direction])) continue;
+          turns[phase].forEach((route, i) => {
+            const travel = (instant - launch - i * 0.24) / 1.65;
+            if (travel < 0 || travel > 1) return;
+            const point = along(route, travel);
+            if (point) drawCar(...point, direction === 0 ? colors.ew : colors.ns, night, true);
+          });
+        }
+
+        if (ped) {
+          const progress = Math.max(0, Math.min(1, (8 - left + fraction) / 8));
+          const walker = (x, y, color) => {
+            dot(x, y + 2, 4.8, colors.signal);
+            dot(x, y + 1, 4.3, color);
+            dot(x, y - 2.2, 2.4, map.mark);
+          };
+          if (ped & 1) {
+            walker(183 + 113 * progress, 102, colors.ew);
+            walker(296 - 113 * progress, 269, colors.ew);
+          }
+          if (ped & 2) {
+            walker(157, 128 + 115 * progress, colors.ns);
+            walker(323, 243 - 115 * progress, colors.ns);
+          }
+        }
+
+        vehicleSignals.forEach(signal => drawVehicleSignal(signal, red, yellow, green, map));
+        pedestrianSignals.forEach(([x, y, direction]) => drawPedestrianSignal(x, y, Boolean(ped & direction), map));
+        if (stage === 2) {
+          shape(194, 171, 92, 28, 6, colors.signal);
+          ctx.fillStyle = colors.red;
+          ctx.font = "500 16px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("全红清空", 240, 185);
+        }
+      }
+
+      function tone(row) {
+        const stage = row[1];
+        if (stage === 3) return row[7] ? "yellow" : "night-off";
+        if (stage === 2) return "red";
+        if (stage === 1) return "yellow";
+        return row[9] ? "pedestrian" : "green";
+      }
+      function renderTrack(rows) {
+        const track = field("track");
+        track.replaceChildren();
+        let previous = "", segment;
+        let length = 0;
+        rows.forEach(row => {
+          const color = tone(row);
+          if (color !== previous) {
+            previous = color;
+            length = 0;
+            segment = document.createElement("span");
+            segment.dataset.tone = color;
+            track.append(segment);
+          }
+          segment.style.flexGrow = ++length;
+        });
+      }
+
+      function render() {
+        const rows = trace[scene];
+        const index = Math.min(rows.length - 1, Math.floor(time));
+        const row = rows[index];
+        const [second, stage, phase, plan, countdown, service, , yellow, , , priority, pedestrian, ewFlow, nsFlow, ewQueue, nsQueue, adapt] = row;
+        if (index !== lastIndex) {
+          lastIndex = index;
+          text("time", second + " / " + rows.length + " 秒");
+          text("mode", plans[plan] + "方案 · 自适应" + (adapt ? "开" : "关"));
+          text("state", stage === 3 ? (yellow ? "夜间黄灯亮" : "夜间黄灯灭") :
+            stage === 2 ? "全红清空" : names[phase] + (stage === 1 ? " · 黄灯" : " · 放行"));
+          field("phase-dot").dataset.tone = tone(row);
+          text("count", stage === 3 ? "01" : String(countdown).padStart(2, "0"));
+          text("count-label", stage === 3 ? "闪烁间隔" : "剩余");
+          text("service", stage === 0 && service ? (service === 2 ? "紧急优先" : "一般优先") : "");
+          field("service").hidden = !(stage === 0 && service);
+          text("flow-ew", ewFlow);
+          text("flow-ns", nsFlow);
+          text("queue-ew", ewQueue);
+          text("queue-ns", nsQueue);
+          const pending = requestNames.filter((_, i) => priority & (1 << i));
+          if (pedestrian & 1) pending.push("东西行人");
+          if (pedestrian & 2) pending.push("南北行人");
+          text("pending", pending.length ? pending.join("、") : "无");
+          seek.value = second;
+        }
+        paint(rows, index, reduced.matches ? 0 : time - index);
+      }
+
+      function save() {
+        window.openai?.setWidgetState?.({ modelContent: { scene }, privateContent: { scene, time, speed: speed.value } })?.catch(() => {});
+      }
+      function stop() {
+        playing = false;
+        cancelAnimationFrame(request);
+        play.textContent = "播放";
+      }
+      function tick(now) {
+        if (!playing) return;
+        if (last) time += Math.min((now - last) / 1000, 0.15) * Number(speed.value);
+        last = now;
+        if (time >= trace[scene].length) {
+          time = trace[scene].length - 1;
+          stop();
+          render();
+          save();
+          return;
+        }
+        render();
+        request = requestAnimationFrame(tick);
+      }
+      function loadScene(key, position) {
+        if (!Object.hasOwn(trace, key)) return;
+        stop();
+        scene = key;
+        pick.value = key;
+        seek.max = trace[key].length;
+        renderTrack(trace[key]);
+        lastIndex = -1;
+        time = Math.max(0, Math.min(trace[key].length - 1, Number(position) || 0));
+        render();
+      }
+      function restore(state) {
+        const history = state?.privateContent;
+        if (!history || !Object.hasOwn(trace, history.scene)) return;
+        if (["1", "4", "8"].includes(history.speed)) speed.value = history.speed;
+        loadScene(history.scene, history.time);
+      }
+      play.addEventListener("click", () => {
+        if (playing) {
+          stop();
+          save();
+          return;
+        }
+        if (time >= trace[scene].length - 1) time = 0;
+        playing = true;
+        last = 0;
+        play.textContent = "暂停";
+        request = requestAnimationFrame(tick);
+      });
+      pick.addEventListener("change", () => { loadScene(pick.value, 0); save(); });
+      seek.addEventListener("input", () => { time = Number(seek.value) - 1; render(); });
+      seek.addEventListener("change", save);
+      speed.addEventListener("change", save);
+      window.addEventListener("openai:set_globals", event => restore(event.detail?.globals?.widgetState));
+      new ResizeObserver(render).observe(canvas);
+      function updatePalette() { colors = palette(); backdropKey = ""; render(); }
+      matchMedia("(prefers-color-scheme: dark)").addEventListener("change", updatePalette);
+      new MutationObserver(updatePalette)
+        .observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-theme"] });
+      loadScene("1", 0);
+      restore(window.openai?.widgetState);
+    })();
+  </script>
+</div>

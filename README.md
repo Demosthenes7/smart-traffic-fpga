@@ -1,5 +1,26 @@
 # 智能交通灯大作业主体工程
 
+## VGA 路口界面（2026-12-02 合入）
+
+新增独立工程 `traffic_smart_vga.qpf`，顶层 `traffic_smart_vga`。双击 `compile_vga.cmd` 完整编译，生成 `output_files/traffic_smart_vga.sof`；`run_vga_sim.cmd` 运行画面、VGA 时序和跨时钟快照自检。原 `traffic_smart.qpf` 和全部 KEY/SW/LED/HEX 操作保持兼容。
+
+板端输出 640×480、25.2 MHz 像素时钟（60 Hz），由 FPGA 自己生成 VGA 信号，不需要电脑向板子发送视频。使用 DE1-SoC VGA 口和支持该时序的有源 VGA→HDMI 转换器。新界面尚未实板验收，不能把编译/仿真结果当成显示器接线和转换器兼容性的验证。
+
+画面取自确认后的路口：等宽车道、按参考 SVG 原始轮廓等比缩放的路面箭头、远端机动车灯、独立行人灯；东西左转绿箭头分别朝下/朝上，南北机动车灯位于各自驶入车道的正对面。道路及中文标签存储为 RGB332 图形 ROM，灯态、剩余秒数、相位/方案编号和队列直接读取原控制器。50 MHz 到像素域使用请求/应答握手，每帧垂直消隐时取得一致快照。右侧待处理值为 `{pending_priority[3:0],pending_ped[1:0]}` 的十进制位图值。
+
+车辆是队列驱动的示意动画：有队列时在对应车道显示最多两辆车，绿灯时运动，左转路径折向出路；原统计只有东西/南北聚合队列，不能表示每条车道的真实车辆数量。底部六段指示相位 0–5（东西直行、东西左转、南北直行、南北左转、东西行人、南北行人）。640×480 板端采用紧凑布局与有限色深，电脑浏览器预览保留原布局与抗锯齿效果。
+
+- `rtl/traffic_scene.v`：同步图形 ROM、灯态合成、数字、车辆动画。
+- `rtl/traffic_smart_vga.v`：PLL、完整状态快照、VGA 输出连接。
+- `assets/intersection.hex` / `panel.hex`：可直接用于综合的 ROM 内容。
+- `assets/road-arrows-reference.svg`：用户指定的路面箭头尺寸和位置参考。
+- `preview/intersection.html`：确认后的电脑预览源码（内嵌 ModelSim 历史轨迹，不是实时上板数据）。
+- `scripts/export_scene.cjs`：用 Playwright 和 Edge 从确认版界面重建图形 ROM；需安装 Playwright 或设置 `PLAYWRIGHT_MODULE`。
+- `scripts/make_panel.py`：使用 Pillow 和微软雅黑重建中文面板 ROM。
+- `evidence/board-left-turn.png`：由真实 RTL 仿真逐像素导出的板端画面。
+
+下面的主体工程验证数据是此前非 VGA 版本的记录；新增 VGA 工程结果见 `evidence/vga-validation.txt` 及 `logs/vga_*.log`。
+
 本工程按附件“大作业”的必做智能控制部分实现，并于 2026-12-01 用本机 Quartus Prime Standard 17.1.0.590 和 ModelSim Intel FPGA Starter 10.5b 完成真实编译及自检。工程目标是 DE1-SoC 的 `5CSEMA5F31C6`，板级默认时钟 50 MHz。
 
 主体已经跑通，AI 预测模型尚未训练或部署，未进行实板下载。当前可直接打开工程查看 RTL、重跑仿真、完整编译并使用已生成的 SOF。

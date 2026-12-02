@@ -2,7 +2,7 @@ $ErrorActionPreference='Stop'
 $source=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 & (Join-Path $PSScriptRoot 'prepare.ps1')
 $build='D:\EDA-work\traffic_smart'
-$env:QUARTUS_ROOTDIR='D:\1Z_2026EDA\quartus'
+$env:QUARTUS_ROOTDIR='D:\intelFPGA\17.1\quartus'
 $env:ALTERAD_LICENSE_FILE='D:\EDA-work\licenses\quartus17_local.dat'
 $started=Get-Date
 Push-Location -LiteralPath $build

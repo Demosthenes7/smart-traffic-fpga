@@ -1,0 +1,61 @@
+# vlog +define+FPGA_SYNTHESIS rtl/traffic_scene.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 09:22:33 on Dec 02,2026
+# vlog "+define+FPGA_SYNTHESIS" rtl/traffic_scene.v
+# -- Compiling module traffic_scene
+#
+# Top level modules:
+# 	traffic_scene
+# End time: 09:22:33 on Dec 02,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+#  vsim -L altera_mf_ver -onfinish exit work.traffic_scene_tb
+# vsim -L altera_mf_ver -onfinish exit work.traffic_scene_tb
+# Start time: 09:22:33 on Dec 02,2026
+# Loading sv_std.std
+# Loading work.traffic_scene_tb
+# Loading work.smart_traffic_core
+# Loading work.traffic_scene
+# Loading altera_mf_ver.altsyncram
+# Loading altera_mf_ver.altsyncram_body
+# Loading altera_mf_ver.ALTERA_DEVICE_FAMILIES
+# Loading altera_mf_ver.ALTERA_MF_MEMORY_INITIALIZATION
+# ** Warning: (vsim-3017) rtl/traffic_scene.v(28): [TFMPC] - Too few port connections. Expected 23, found 8.
+#    Time: 0 ps  Iteration: 0  Instance: /traffic_scene_tb/dut/map_rom File: /build/swbuild/SJ/nightly/17.1std/590/l64/work/modelsim/eda/sim_lib/altera_mf.v
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(28): [TFMPC] - Missing connection for port 'wren_b'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(28): [TFMPC] - Missing connection for port 'rden_b'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(28): [TFMPC] - Missing connection for port 'data_b'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(28): [TFMPC] - Missing connection for port 'address_b'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(28): [TFMPC] - Missing connection for port 'clock1'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(28): [TFMPC] - Missing connection for port 'clocken1'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(28): [TFMPC] - Missing connection for port 'clocken2'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(28): [TFMPC] - Missing connection for port 'clocken3'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(28): [TFMPC] - Missing connection for port 'aclr1'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(28): [TFMPC] - Missing connection for port 'byteena_a'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(28): [TFMPC] - Missing connection for port 'byteena_b'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(28): [TFMPC] - Missing connection for port 'addressstall_a'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(28): [TFMPC] - Missing connection for port 'addressstall_b'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(28): [TFMPC] - Missing connection for port 'q_b'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(28): [TFMPC] - Missing connection for port 'eccstatus'.
+# ** Warning: (vsim-3017) rtl/traffic_scene.v(35): [TFMPC] - Too few port connections. Expected 23, found 8.
+#    Time: 0 ps  Iteration: 0  Instance: /traffic_scene_tb/dut/panel_rom File: /build/swbuild/SJ/nightly/17.1std/590/l64/work/modelsim/eda/sim_lib/altera_mf.v
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(35): [TFMPC] - Missing connection for port 'wren_b'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(35): [TFMPC] - Missing connection for port 'rden_b'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(35): [TFMPC] - Missing connection for port 'data_b'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(35): [TFMPC] - Missing connection for port 'address_b'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(35): [TFMPC] - Missing connection for port 'clock1'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(35): [TFMPC] - Missing connection for port 'clocken1'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(35): [TFMPC] - Missing connection for port 'clocken2'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(35): [TFMPC] - Missing connection for port 'clocken3'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(35): [TFMPC] - Missing connection for port 'aclr1'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(35): [TFMPC] - Missing connection for port 'byteena_a'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(35): [TFMPC] - Missing connection for port 'byteena_b'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(35): [TFMPC] - Missing connection for port 'addressstall_a'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(35): [TFMPC] - Missing connection for port 'addressstall_b'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(35): [TFMPC] - Missing connection for port 'q_b'.
+# ** Warning: (vsim-3722) rtl/traffic_scene.v(35): [TFMPC] - Missing connection for port 'eccstatus'.
+#  run -all
+# TRAFFIC_SCENE_PASS checks=9 logical_seconds=87
+# ** Note: $finish    : tb/traffic_scene_tb.sv(61)
+#    Time: 12295461 ns  Iteration: 0  Instance: /traffic_scene_tb
+# End time: 09:22:41 on Dec 02,2026, Elapsed time: 0:00:08
+# Errors: 0, Warnings: 32

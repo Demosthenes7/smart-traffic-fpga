@@ -13,6 +13,9 @@ module traffic_smart #(
     output wire [6:0] HEX3,
     output wire [6:0] HEX4,
     output wire [6:0] HEX5
+`ifdef TRAFFIC_VGA
+    ,output wire [68:0] video_status
+`endif
 );
     // Quartus implements this initial value as the FPGA power-up reset state.
     // KEY0 asserts asynchronously; its release traverses both clocked stages.
@@ -92,6 +95,12 @@ module traffic_smart #(
     wire [7:0] flow_ew;
     wire [7:0] flow_ns;
     wire stats_valid;
+`ifdef TRAFFIC_VGA
+    assign video_status = {veh_red, veh_yellow, veh_green, ped_green,
+        phase_id, stage, countdown, active_plan, service_level,
+        pending_priority, pending_ped, queue_ew, queue_ns, flow_ew, flow_ns,
+        sw_sync[9]};
+`endif
 
     smart_flow_stats u_stats (
         .clk(CLOCK_50), .rst(rst), .sec_tick(sec_tick),

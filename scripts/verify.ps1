@@ -2,7 +2,7 @@ $ErrorActionPreference='Stop'
 $source=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 & (Join-Path $PSScriptRoot 'prepare.ps1')
 $build='D:\EDA-work\traffic_smart'
-$vsim='D:\1Z_2026EDA\modelsim_ase\win32aloem\vsim.exe'
+$vsim='D:\intelFPGA\17.1\modelsim_ase\win32aloem\vsim.exe'
 $tests=@('smart_support_tb','smart_traffic_core_tb','traffic_smart_board_tb')
 $results=@()
 Push-Location -LiteralPath $build

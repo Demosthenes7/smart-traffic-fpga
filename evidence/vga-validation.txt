@@ -1,0 +1,16 @@
+VGA integration validation, 2026-12-02 (Asia/Shanghai)
+Quartus 17.1 Standard: full compilation successful, 0 errors, 83 warnings.
+No critical timing warning in release build. Minimum setup +2.156 ns, hold +0.174 ns.
+Fitter: 1480/32070 ALMs, 462 registers, 96 pins, 362/397 M10K blocks (91%).
+No illegal/unconstrained clocks or input/output paths in post-fit report_ucp.
+Scene + real controller: TRAFFIC_SCENE_PASS checks=9 logical_seconds=87.
+Vendor altsyncram/MIF: same test PASS; 640x480 exported frame identical to behavioral ROM frame.
+VGA timing: VGA_VIDEO_PASS frames=2 samples=840000.
+Clock-domain handshake: TRAFFIC_VGA_CDC_PASS coherent_snapshots=20.
+Original support/core/board regression PASS: 37 / 71041 / 1104566 checks.
+SOF bytes: 6690396
+SOF SHA256: 776F8E80E5EDC163315687936AC7BD070BAF771FAC6CB0D3375059ADEB270B61
+Synthesis warnings concern unused exported status bits/ROM data ports, optimized nodes,
+constant HEX3[1]/VGA_SYNC_N, and conservative HDL case/shift diagnostics. No inferred latch.
+Vendor ROM simulation emits 32 warnings for unused optional altsyncram ports with library defaults.
+Board/monitor/adapter: not tested for this new bitstream; no programming performed.

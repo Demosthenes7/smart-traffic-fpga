@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="664" height="616" viewBox="0 0 830 770" preserveAspectRatio="xMidYMid meet" xml:lang="zh-CN">
+  <title>左转与直行双车道俯视图</title>
+  <desc>行车方向朝上。左车道左转，右车道直行。每车道按 3.75 米绘制，每个 viewBox 单位代表 1 厘米。左转箭头按整体轮廓居中，竖直箭杆靠车道中心右侧。</desc>
+  <rect id="road-surface" width="830" height="770" fill="#343A42" />
+  <g id="lane-lines">
+    <rect id="left-edge" x="25" width="15" height="770" fill="#FFC83D" />
+    <rect id="lane-divider" x="407.5" width="15" height="770" fill="#FFFFFF" />
+    <rect id="right-edge" x="790" width="15" height="770" fill="#FFFFFF" />
+  </g>
+  <g id="lane-arrows" fill="#FFFFFF">
+    <path id="left-turn-arrow" d="M 132.015 280 L 182.715 160 L 182.715 235 L 322.985 317 L 322.985 610 L 284.115 610 L 284.115 384.277108 L 182.715 325 L 182.715 393 Z" />
+    <path id="straight-arrow" d="M 602.5 160 L 660.805 340 L 621.935 340 L 621.935 610 L 583.065 610 L 583.065 340 L 544.195 340 Z" />
+  </g>
+</svg>

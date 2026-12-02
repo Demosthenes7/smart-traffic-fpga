@@ -9,6 +9,11 @@ foreach($dir in @('rtl','tb','scripts','requirements')){
     New-Item -ItemType Directory -Path $target -Force | Out-Null
     Get-ChildItem -LiteralPath (Join-Path $source $dir) -File | Copy-Item -Destination $target -Force
 }
+foreach($dir in @('assets','ip','preview')){
+    $target=Join-Path $build $dir
+    New-Item -ItemType Directory -Path $target -Force | Out-Null
+    Get-ChildItem -LiteralPath (Join-Path $source $dir) | Copy-Item -Destination $target -Recurse -Force
+}
 Get-ChildItem -LiteralPath $source -File | Where-Object {$_.Extension -in @('.qpf','.qsf','.sdc','.tcl','.cmd','.txt','.md')} | Copy-Item -Destination $build -Force
 New-Item -ItemType Directory -Path (Join-Path $build 'logs'),(Join-Path $build 'waves') -Force | Out-Null
 Write-Output "BUILD_DIR=$build"

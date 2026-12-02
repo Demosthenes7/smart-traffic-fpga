@@ -6,6 +6,7 @@
 **/work/
 /tb/check/
 /corecheck/
+/core_trace.log
 /requirements/render/
 *.vcd
 *.wlf
@@ -40,7 +41,14 @@ licenses/
 license.dat
 *.pem
 *.key
+*.ppm
+!/logs/vga_release_compile.log
+!/logs/vga_scene.log
+!/logs/vga_timing.log
+!/logs/vga_cdc.log
+!/logs/vga_rom.log
 *.dll
 *.exe
 *.qdz
 *.tar
+/assets/*.ver
