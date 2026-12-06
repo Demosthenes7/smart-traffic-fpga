@@ -1,0 +1,61 @@
+{
+  "generated": [
+    {
+      "split": "train",
+      "trace": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\train_traces.txt",
+      "manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\train_manifest.json",
+      "cases": 96,
+      "rows": 172800,
+      "mean_ew_range": [
+        0.14444444444444443,
+        0.6394444444444445
+      ],
+      "mean_ns_range": [
+        0.13833333333333334,
+        0.5722222222222222
+      ]
+    },
+    {
+      "split": "validation",
+      "trace": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_traces.txt",
+      "manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "cases": 36,
+      "rows": 64800,
+      "mean_ew_range": [
+        0.15055555555555555,
+        0.57
+      ],
+      "mean_ns_range": [
+        0.14722222222222223,
+        0.5672222222222222
+      ]
+    },
+    {
+      "split": "final_holdout",
+      "trace": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\final_holdout_traces.txt",
+      "manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\final_holdout_manifest.json",
+      "cases": 51,
+      "rows": 91800,
+      "mean_ew_range": [
+        0.15388888888888888,
+        0.5594444444444444
+      ],
+      "mean_ns_range": [
+        0.14555555555555555,
+        0.6166666666666667
+      ]
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "case_count": 183,
+    "row_count": 329400,
+    "checks": [
+      "all case seeds and realized generator seeds distinct across splits",
+      "all lengths and aggregate arrivals match",
+      "180-second drain in every case",
+      "main values 0..3 and mean0.1..0.7",
+      "trace role and parameter-OOD labels retained"
+    ]
+  }
+}

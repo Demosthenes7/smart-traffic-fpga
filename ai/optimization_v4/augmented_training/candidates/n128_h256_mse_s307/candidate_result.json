@@ -1,0 +1,52 @@
+{
+  "name": "n128_h256_mse_s307",
+  "inputs": 128,
+  "hidden": 256,
+  "loss": "mse",
+  "seed": 307,
+  "stage": "PTQ",
+  "steps": 3000,
+  "validation_q4": {
+    "mean_mae": 0.1535464381365296,
+    "samples": 374688,
+    "by_horizon": {
+      "8": {
+        "mae": 0.17962111143137757,
+        "rmse": 0.3073956678143503
+      },
+      "16": {
+        "mae": 0.16264815659962423,
+        "rmse": 0.2861453019988881
+      },
+      "32": {
+        "mae": 0.14857953483965328,
+        "rmse": 0.2595973020195592
+      },
+      "64": {
+        "mae": 0.12333694967546333,
+        "rmse": 0.21619968770169853
+      }
+    }
+  },
+  "training_and_validation_seconds": 14.096800088882446,
+  "directory": "/root/autodl-tmp/traffic_smart_v4_queue_20261206/augmented_training/candidates/n128_h256_mse_s307",
+  "cache": {
+    "train": {
+      "cases": 480,
+      "q4_output_values": 6424320,
+      "includes_drain": true,
+      "includes_cold_start": true,
+      "cold_invalid_frames": 127,
+      "bytes": 2119594
+    },
+    "validation": {
+      "cases": 144,
+      "q4_output_values": 1927296,
+      "includes_drain": true,
+      "includes_cold_start": true,
+      "cold_invalid_frames": 127,
+      "bytes": 623043
+    }
+  },
+  "export_seconds": 1.5261299181729555
+}

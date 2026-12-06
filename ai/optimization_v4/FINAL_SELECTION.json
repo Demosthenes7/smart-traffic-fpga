@@ -1,0 +1,124 @@
+{
+  "version": "V4 queue-focused asymmetric forecast with causal MA8 bootstrap",
+  "protocol_id": "EDA_traffic_AI_V4_fresh_holdout_20261206_v1",
+  "client_date": "2026-12-06",
+  "frozen_for_fresh_final": true,
+  "deployment_admitted": true,
+  "selected_model": "training/candidates/n128_h256_asym15_s619/model.json",
+  "architecture": {
+    "inputs": 128,
+    "hidden": 256,
+    "outputs": 4,
+    "lanes": 128,
+    "horizons": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "weight_bits": 12,
+    "fraction_bits": 8,
+    "prediction_fraction_bits": 4
+  },
+  "selected_control": {
+    "mpc_horizon": 32,
+    "terminal_weight": 8,
+    "expert_rule": {
+      "kind": "fixed",
+      "weights": [
+        4,
+        0,
+        0
+      ]
+    },
+    "early_qualification": "MA8 from valid sample8 through127; actual neural publication from sample128",
+    "new_sample_while_neural_busy_or_either_flow_gt15": "drop offending sample, clear both qualification histories, hold numbers invalid",
+    "after_neural_history_full_but_missing_actual_neural_publication": "grant no valid forecast; existing core fallback/expiry applies",
+    "high_water_guard": "unchanged: both published queues>=224 ->45sec ordinary adaptive budget",
+    "safety_fsm": "unchanged",
+    "mpc_candidates": [
+      15,
+      17,
+      19,
+      21,
+      23,
+      25,
+      27,
+      29,
+      31,
+      33,
+      35,
+      37,
+      39,
+      41,
+      43,
+      45
+    ],
+    "ma8_warmup_valid_samples": 8,
+    "neural_history_valid_samples": 128,
+    "post_neural_weights_q2": [
+      4,
+      0,
+      0
+    ],
+    "inference_cycles_both_directions": 1054,
+    "mpc_cycles": 83,
+    "minimum_second_tb_clocks": 2000
+  },
+  "selection_evidence": [
+    "bridge_validation/report.json",
+    "policy_research/robust_cross_summary.json",
+    "policy_research/startup_validation/report.json",
+    "decision_research/results/cross_validation.json",
+    "decision_research/results/dagger_once/report.json"
+  ],
+  "final_selection_reason": "All three validation groups beat native current and MA8. Among robust eligible finalists, pure NN warm8 has lower total queue area and lower public cost than the one-round DAgger tree; minimax screening alone is not the overall-queue decision.",
+  "dagger_tradeoff": {
+    "nn_warm8_areas": [
+      653972,
+      2134606,
+      404811
+    ],
+    "tree_areas": [
+      662106,
+      2130082,
+      408077
+    ],
+    "tree_minus_nn_total_area": 6876,
+    "tree_minimax_ratio": 0.970618,
+    "nn_minimax_ratio": 0.97268,
+    "reason_rejected": "Only expanded synthetic improves0.212%; original synthetic/public and overall area worsen; preserve raw minimax/tree_better report."
+  },
+  "fresh_content_read_before_freeze": false,
+  "old_v3_final_role": "seen regression diagnosis, never V4 independent test or primary selection score",
+  "validation_public_day3_counted_once": true,
+  "practical_gap_target_percent": 2,
+  "primary_test_comparators": [
+    "current_natural1",
+    "ma8_natural8"
+  ],
+  "secondary_no_nn": "joint mature-error EMA shift5, only current and MA8 values, natural8, no NN values or errors",
+  "point_attribution_comparators": [
+    "new_nn_shared128",
+    "current_shared128",
+    "ma8_shared128"
+  ],
+  "test_arms": {
+    "0": "legacy_logic",
+    "1": "v4_nn_warm8",
+    "2": "new_nn_shared128",
+    "3": "current_natural1",
+    "4": "ma8_natural8",
+    "5": "frozen_v3_nn_mpc128",
+    "6": "current_shared128",
+    "7": "ma8_shared128",
+    "8": "no_nn_ema_natural8",
+    "9": "frozen_v2_nn_affine8"
+  },
+  "native_qualification": "Current1, MA8/strong-noNN8, V4 MA8 samples8..127 then NN128; V3/shared ablations128; V2 independent8. Either raw flow>15 drops row and clears both-direction histories. Full startup/recovery included.",
+  "post_freeze": "No model/control tuning from fresh scores. Keep every case and negative outcome; reference performance separated from actual RTL and board.",
+  "hardware_download_performed": false,
+  "final_report_completed": false,
+  "deployment_evidence": "../../verification_summary.json",
+  "administrative_evidence_path_correction": "Corrected DAgger report path; selected_model and selected_control unchanged after fresh admission"
+}

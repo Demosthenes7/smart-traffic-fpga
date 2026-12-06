@@ -1,7 +1,23 @@
 `default_nettype none
 
 module traffic_smart #(
-    parameter integer CLK_HZ = 50000000
+    parameter integer CLK_HZ = 50000000,
+    parameter integer ENABLE_AI = 1,
+    parameter integer AI_GENERATION = 4,
+    parameter integer AI_INPUTS = 128,
+    parameter integer AI_HIDDEN = 256,
+    parameter integer AI_LANES = 128,
+    parameter integer AI_MPC_ENABLE = 1,
+    parameter integer AI_MPC_HORIZON = 32,
+    parameter integer AI_MPC_TERMINAL_WEIGHT = 8,
+    parameter integer AI_OWN_HEAD = 0,
+    parameter integer AI_OTHER_EVEN_HEAD = 2,
+    parameter integer AI_OTHER_ODD_HEAD = 0,
+    parameter integer AI_BASE_DELTA = -8,
+    parameter integer AI_OWN_QUEUE_Q4 = 8,
+    parameter integer AI_OTHER_QUEUE_Q4 = 0,
+    parameter integer AI_OWN_FORECAST = 16,
+    parameter integer AI_OTHER_FORECAST = 12
 ) (
     input  wire CLOCK_50,
     input  wire [3:0] KEY,
@@ -96,10 +112,9 @@ module traffic_smart #(
     wire [7:0] flow_ns;
     wire stats_valid;
 `ifdef TRAFFIC_VGA
-    assign video_status = {veh_red, veh_yellow, veh_green, ped_green,
-        phase_id, stage, countdown, active_plan, service_level,
-        pending_priority, pending_ped, queue_ew, queue_ns, flow_ew, flow_ns,
-        sw_sync[9]};
+    assign video_status={veh_red,veh_yellow,veh_green,ped_green,
+        phase_id,stage,countdown,active_plan,service_level,
+        pending_priority,pending_ped,queue_ew,queue_ns,flow_ew,flow_ns,sw_sync[9]};
 `endif
 
     smart_flow_stats u_stats (
@@ -110,13 +125,91 @@ module traffic_smart #(
         .queue_ew(queue_ew), .queue_ns(queue_ns), .stats_valid(stats_valid)
     );
 
-    smart_traffic_core u_core (
+    wire prediction_valid, prediction_ready, predictor_busy;
+    wire [7:0] predicted_ew, predicted_ns;
+    wire [31:0] forecast_ew, forecast_ns;
+    wire control_prediction_valid,control_prediction_ready;
+    wire [31:0] control_forecast_ew,control_forecast_ns;
+    wire [1:0] control_forecast_source;
+    wire [7:0] control_valid_samples;
+    wire mpc_budget_valid,mpc_budget_ready,mpc_busy;
+    wire [5:0] mpc_budget;
+    wire [1:0] mpc_budget_phase;
+    generate if(ENABLE_AI != 0) begin: g_ai
+      if(AI_GENERATION >= 3) begin: g_v3
+        smart_flow_predictor_v3 #(.INPUTS(AI_INPUTS),.HIDDEN(AI_HIDDEN),.LANES(AI_LANES),
+          .WEIGHTS_FILE((AI_GENERATION>=4)?"ai/model/weights_v4.hex":"ai/model/weights_v3.hex")) u_predictor (
+            .clk(CLOCK_50),.rst(rst),.stats_valid(stats_valid),.flow_ew(flow_ew),.flow_ns(flow_ns),
+            .prediction_valid(prediction_valid),.prediction_ready(prediction_ready),
+            .predicted_ew(predicted_ew),.predicted_ns(predicted_ns),.busy(predictor_busy),
+            .forecast_ew(forecast_ew),.forecast_ns(forecast_ns)
+        );
+      end else begin: g_v2
+        smart_flow_predictor u_predictor (
+            .clk(CLOCK_50), .rst(rst), .stats_valid(stats_valid),
+            .flow_ew(flow_ew), .flow_ns(flow_ns),
+            .prediction_valid(prediction_valid), .prediction_ready(prediction_ready),
+            .predicted_ew(predicted_ew), .predicted_ns(predicted_ns), .busy(predictor_busy)
+        );
+        assign forecast_ew={4{predicted_ew}};
+        assign forecast_ns={4{predicted_ns}};
+      end
+    end else begin: g_no_ai
+        assign prediction_valid=1'b0;
+        assign prediction_ready=1'b0;
+        assign predicted_ew=8'd0;
+        assign predicted_ns=8'd0;
+        assign predictor_busy=1'b0;
+        assign forecast_ew=32'd0;
+        assign forecast_ns=32'd0;
+    end endgenerate
+
+    generate if(ENABLE_AI!=0 && AI_GENERATION>=4) begin: g_bootstrap_v4
+        smart_forecast_bootstrap_v4 publisher (
+            .clk(CLOCK_50),.rst(rst),.stats_valid(stats_valid),.flow_ew(flow_ew),.flow_ns(flow_ns),
+            .neural_busy(predictor_busy),.neural_valid(prediction_valid),.neural_ready(prediction_ready),
+            .neural_forecast_ew(forecast_ew),.neural_forecast_ns(forecast_ns),
+            .forecast_valid(control_prediction_valid),.forecast_ready(control_prediction_ready),
+            .forecast_ew(control_forecast_ew),.forecast_ns(control_forecast_ns),
+            .forecast_source(control_forecast_source),.valid_samples(control_valid_samples)
+        );
+    end else begin: g_no_bootstrap_v4
+        assign control_prediction_valid=prediction_valid;assign control_prediction_ready=prediction_ready;
+        assign control_forecast_ew=forecast_ew;assign control_forecast_ns=forecast_ns;
+        assign control_forecast_source=0;assign control_valid_samples=0;
+    end endgenerate
+
+    generate if(ENABLE_AI!=0 && AI_GENERATION>=3 && AI_MPC_ENABLE!=0) begin: g_mpc
+        smart_green_mpc #(.HORIZON(AI_MPC_HORIZON),.TERMINAL_WEIGHT(AI_MPC_TERMINAL_WEIGHT),.LANES(8)) u_planner (
+            .clk(CLOCK_50),.rst(rst),.invalidate(stats_valid || !control_prediction_ready),
+            .start(control_prediction_valid && control_prediction_ready && stage==0 && phase_id<4 && service_level==0),
+            .phase(phase_id[1:0]),.elapsed(elapsed),.queue_ew(queue_ew),.queue_ns(queue_ns),
+            .forecast_ew(control_forecast_ew),.forecast_ns(control_forecast_ns),
+            .budget_valid(mpc_budget_valid),.budget_ready(mpc_budget_ready),
+            .budget(mpc_budget),.budget_phase(mpc_budget_phase),.busy(mpc_busy)
+        );
+    end else begin: g_no_mpc
+        assign mpc_budget_valid=0;assign mpc_budget_ready=0;assign mpc_budget=0;
+        assign mpc_budget_phase=0;assign mpc_busy=0;
+    end endgenerate
+
+    // V2 model and differential-forecast timing were frozen on independent
+    // closed-loop validation; the ordinary safety state machine is shared.
+    smart_traffic_core #(.PREDICTION_FRAC_BITS(4), .PREDICTION_MODE((ENABLE_AI==0)?0:((AI_GENERATION>=3)?((AI_MPC_ENABLE!=0)?5:4):3)),
+        .PRESSURE_BASE_DELTA(AI_BASE_DELTA), .PRESSURE_OWN_QUEUE_Q4(AI_OWN_QUEUE_Q4),
+        .PRESSURE_OTHER_QUEUE_Q4(AI_OTHER_QUEUE_Q4), .PRESSURE_OWN_FORECAST(AI_OWN_FORECAST),
+        .PRESSURE_OTHER_FORECAST(AI_OTHER_FORECAST),.PREDICTION_OWN_HEAD(AI_OWN_HEAD),
+        .PREDICTION_OTHER_EVEN_HEAD(AI_OTHER_EVEN_HEAD),.PREDICTION_OTHER_ODD_HEAD(AI_OTHER_ODD_HEAD)) u_core (
         .clk(CLOCK_50), .rst(rst), .sec_tick(sec_tick),
         .plan_req(sw_sync[1:0]), .adapt_enable(sw_sync[9]),
         .priority_req(priority_req), .ped_req(ped_req),
         .queue_ew(queue_ew), .queue_ns(queue_ns),
         .flow_ew(flow_ew), .flow_ns(flow_ns), .stats_valid(stats_valid),
-        .prediction_valid(1'b0), .predicted_ew(8'd0), .predicted_ns(8'd0),
+        .prediction_valid(control_prediction_valid), .prediction_available(control_prediction_ready),
+        .predicted_ew(control_forecast_ew[7:0]), .predicted_ns(control_forecast_ns[7:0]),
+        .forecast_ew(control_forecast_ew),.forecast_ns(control_forecast_ns),
+        .adaptive_budget_valid(mpc_budget_valid),.adaptive_budget_available(mpc_budget_ready),
+        .adaptive_budget(mpc_budget),.adaptive_budget_phase(mpc_budget_phase),
         .veh_red(veh_red), .veh_yellow(veh_yellow), .veh_green(veh_green),
         .ped_green(ped_green), .phase_id(phase_id), .stage(stage),
         .countdown(countdown), .active_plan(active_plan),
@@ -135,7 +228,7 @@ module traffic_smart #(
     assign LEDR[6] = ped_green[1];
     assign LEDR[7] = (stage == 3'd0) && (service_level != 2'd0);
     assign LEDR[8] = (stage == 3'd3);
-    assign LEDR[9] = heartbeat;
+    assign LEDR[9] = (ENABLE_AI!=0 && AI_GENERATION>=3 && sw_sync[9] && prediction_ready) ? 1'b1 : heartbeat;
 
     wire [5:0] countdown_tens_full = countdown / 6'd10;
     wire [5:0] countdown_units_full = countdown % 6'd10;
@@ -147,8 +240,15 @@ module traffic_smart #(
     smart_hex7 u_hex1 (.value(countdown_tens), .segments_n(HEX1));
     smart_hex7 u_hex2 (.value({1'b0,phase_id}), .segments_n(HEX2));
     smart_hex7 u_hex3 (.value({2'b00,active_plan}), .segments_n(HEX3));
-    smart_hex7 u_hex4 (.value(display_queue_ew), .segments_n(HEX4));
-    smart_hex7 u_hex5 (.value(display_queue_ns), .segments_n(HEX5));
+    wire debug_forecast=(ENABLE_AI!=0 && AI_GENERATION>=3 && arrival_pressed);
+    wire [7:0] debug_rate_q4=sw_sync[3]?forecast_ns[31:24]:forecast_ew[31:24];
+    wire [6:0] normal_hex4,normal_hex5,forecast_hex4,forecast_hex5;
+    smart_hex7 u_hex4 (.value(display_queue_ew), .segments_n(normal_hex4));
+    smart_hex7 u_hex5 (.value(display_queue_ns), .segments_n(normal_hex5));
+    smart_hex7 u_forecast_hex4 (.value(debug_rate_q4[3:0]),.segments_n(forecast_hex4));
+    smart_hex7 u_forecast_hex5 (.value(debug_rate_q4[7:4]),.segments_n(forecast_hex5));
+    assign HEX4=debug_forecast?(prediction_ready?forecast_hex4:7'h3f):normal_hex4;
+    assign HEX5=debug_forecast?(prediction_ready?forecast_hex5:7'h3f):normal_hex5;
 endmodule
 
 `default_nettype wire

@@ -1,0 +1,4 @@
+numpy==2.3.2
+torch==2.8.0
+# Plotting is optional and is not part of FPGA inference.
+matplotlib>=3.7

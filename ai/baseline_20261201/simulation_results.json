@@ -1,0 +1,20 @@
+[
+  {
+    "TestBench": "smart_support_tb",
+    "ExitCode": 0,
+    "PassLine": "# SMART_SUPPORT_PASS checks=37 scenarios=5",
+    "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_support_tb.log"
+  },
+  {
+    "TestBench": "smart_traffic_core_tb",
+    "ExitCode": 0,
+    "PassLine": "# SMART_TRAFFIC_CORE_PASS checks=71041 scenarios=14 green_visits=145 yellow_checks=124 clearance_checks=176 random_seed=5eed1234",
+    "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_traffic_core_tb.log"
+  },
+  {
+    "TestBench": "traffic_smart_board_tb",
+    "ExitCode": 0,
+    "PassLine": "# TRAFFIC_SMART_BOARD_PASS checks=1104566 scenarios=4 CLK_HZ=1000 debounce_cycles=20",
+    "Log": "D:\\EDA-work\\traffic_smart\\logs\\traffic_smart_board_tb.log"
+  }
+]

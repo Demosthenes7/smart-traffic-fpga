@@ -1,0 +1,36 @@
+{
+  "criterion": "minimum total unsaturated observer queue area over all six policy-validation scenarios; no scenario filtering",
+  "validation_seed": 2026120611,
+  "candidates": [
+    {
+      "mode": 0,
+      "policy": "max",
+      "pure_area": 49058,
+      "ai_area": 47297,
+      "improvement_percent": 3.589628602878226,
+      "scenarios": 6,
+      "logical_seconds": 5400
+    },
+    {
+      "mode": 1,
+      "policy": "replace",
+      "pure_area": 49058,
+      "ai_area": 48257,
+      "improvement_percent": 1.6327612214113907,
+      "scenarios": 6,
+      "logical_seconds": 5400
+    },
+    {
+      "mode": 2,
+      "policy": "blend",
+      "pure_area": 49058,
+      "ai_area": 48103,
+      "improvement_percent": 1.9466753638550287,
+      "scenarios": 6,
+      "logical_seconds": 5400
+    }
+  ],
+  "selected_mode": 0,
+  "selected_policy": "max",
+  "final_test_used_for_selection": false
+}

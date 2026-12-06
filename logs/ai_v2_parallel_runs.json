@@ -1,0 +1,102 @@
+{
+  "workers": [
+    {
+      "worker": 0,
+      "cases": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v2_worker_0.log",
+      "metrics": "logs/ai_v2_worker_0_metrics.csv",
+      "trace": "logs/ai_v2_worker_0_trace.csv"
+    },
+    {
+      "worker": 1,
+      "cases": [
+        1,
+        7,
+        13,
+        19,
+        25,
+        31,
+        37
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v2_worker_1.log",
+      "metrics": "logs/ai_v2_worker_1_metrics.csv",
+      "trace": "logs/ai_v2_worker_1_trace.csv"
+    },
+    {
+      "worker": 2,
+      "cases": [
+        2,
+        8,
+        14,
+        20,
+        26,
+        32,
+        38
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v2_worker_2.log",
+      "metrics": "logs/ai_v2_worker_2_metrics.csv",
+      "trace": "logs/ai_v2_worker_2_trace.csv"
+    },
+    {
+      "worker": 3,
+      "cases": [
+        3,
+        9,
+        15,
+        21,
+        27,
+        33
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v2_worker_3.log",
+      "metrics": "logs/ai_v2_worker_3_metrics.csv",
+      "trace": "logs/ai_v2_worker_3_trace.csv"
+    },
+    {
+      "worker": 4,
+      "cases": [
+        4,
+        10,
+        16,
+        22,
+        28,
+        34
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v2_worker_4.log",
+      "metrics": "logs/ai_v2_worker_4_metrics.csv",
+      "trace": "logs/ai_v2_worker_4_trace.csv"
+    },
+    {
+      "worker": 5,
+      "cases": [
+        5,
+        11,
+        17,
+        23,
+        29,
+        35
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v2_worker_5.log",
+      "metrics": "logs/ai_v2_worker_5_metrics.csv",
+      "trace": "logs/ai_v2_worker_5_trace.csv"
+    }
+  ],
+  "case_count": 39,
+  "logical_seconds": 70200,
+  "metrics_rows": 156,
+  "trace_rows": 280800,
+  "pass": true
+}

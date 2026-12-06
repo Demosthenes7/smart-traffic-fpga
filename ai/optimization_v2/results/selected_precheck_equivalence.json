@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "input": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v2\\data\\precheck_traces.txt",
+  "model": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\model\\model.json",
+  "trace": "D:\\EDA-work\\traffic_smart\\logs\\ai_v2_selected_precheck_trace.csv",
+  "metrics": "D:\\EDA-work\\traffic_smart\\logs\\ai_v2_selected_precheck_metrics.csv",
+  "parameters": [
+    -8,
+    8,
+    0,
+    16,
+    12
+  ],
+  "parameters_order": [
+    "base_delta",
+    "own_queue_q4",
+    "other_queue_q4",
+    "own_forecast",
+    "other_forecast"
+  ],
+  "formula": "clip(base+delta+((A*ownq-B*oppq+C*predownQ4-D*predoppQ4+8)>>4),15,45)",
+  "arms": {
+    "0": "original_pure_logic",
+    "1": "pressure_mlp",
+    "2": "pressure_current_flow",
+    "3": "pressure_mean8"
+  },
+  "scenarios": 8,
+  "logical_seconds": 2400,
+  "trace_rows": 9600,
+  "metrics_rows": 32,
+  "field_checks": 211936,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "checked": [
+    "case/side/second/input masks",
+    "stage/phase/service/countdown/green/ped_green",
+    "internal and unsaturated queue",
+    "raw arm Q4 forecasts and common ready qualification",
+    "cumulative departures",
+    "queue area/max/overflow/arrivals/final queue",
+    "prediction pulse count and ready seconds",
+    "zero safety_errors"
+  ],
+  "not_reconstructed": "Per-clock safety_checks count is not an independent case count; RTL monitor result is checked via safety_errors=0.",
+  "scope": "Independent event-simulator replay of actual RTL CSV; no additional EDA invocation"
+}

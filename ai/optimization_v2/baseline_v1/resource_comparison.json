@@ -1,0 +1,32 @@
+{
+  "AI": {
+    "ALM": 572,
+    "CombinationalALUT": 953,
+    "Registers": 696,
+    "IO": 67,
+    "BlockMemoryBits": 1932,
+    "M10K": 1,
+    "DSP": 1,
+    "WorstSetupSlackNs": 6.244,
+    "WorstHoldSlackNs": 0.167
+  },
+  "LogicReference": {
+    "ALM": 338,
+    "CombinationalALUT": 607,
+    "Registers": 291,
+    "IO": 67,
+    "BlockMemoryBits": 0,
+    "M10K": 0,
+    "DSP": 0,
+    "WorstSetupSlackNs": 8.172,
+    "WorstHoldSlackNs": 0.118
+  },
+  "Delta": {
+    "ALM": 234,
+    "CombinationalALUT": 346,
+    "Registers": 405,
+    "BlockMemoryBits": 1932,
+    "M10K": 1,
+    "DSP": 1
+  }
+}

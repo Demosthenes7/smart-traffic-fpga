@@ -1,0 +1,23 @@
+{
+  "tool": "ModelSim Intel FPGA Starter10.5b",
+  "scope": "standalone MPC data path/protocol, no full controller deployment claim",
+  "passed": true,
+  "pass_line": "# SMART_GREEN_MPC_PASS checks=407077 scenarios=5 states=2048 candidate_costs=32768 HORIZON=32 ETA=8 latency_cycles=83",
+  "measurements": {
+    "checks": 407077,
+    "scenarios": 5,
+    "states": 2048,
+    "candidate_costs": 32768,
+    "HORIZON": 32,
+    "ETA": 8,
+    "latency_cycles": 83
+  },
+  "sim_errors": 0,
+  "sim_warnings": 0,
+  "rtl": "rtl/smart_green_mpc.v",
+  "testbench": "tb/smart_green_mpc_tb.sv",
+  "vectors": "ai/data/mpc_vectors.txt",
+  "reference_generator": "ai/optimization_v3/mpc_experiment/generate_mpc_vectors.py",
+  "main_work_library_modified": false,
+  "active_core_or_top_modified": false
+}

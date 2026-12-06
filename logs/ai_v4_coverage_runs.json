@@ -1,0 +1,125 @@
+{
+  "source": "actual ModelSim eight-arm RTL",
+  "tag": "coverage",
+  "cases": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56,
+    64,
+    72,
+    80,
+    88,
+    96,
+    97,
+    98,
+    1000,
+    1024,
+    1048,
+    1072
+  ],
+  "case_count": 19,
+  "logical_seconds_per_arm": 7600,
+  "trace_rows": 60800,
+  "metrics_rows": 152,
+  "trace": "logs/ai_v4_coverage_trace.csv",
+  "metrics": "logs/ai_v4_coverage_metrics.csv",
+  "workers": [
+    {
+      "worker": 0,
+      "cases": [
+        0,
+        64,
+        1024
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v4_coverage_worker_0.log",
+      "metrics": "logs/ai_v4_coverage_worker_0_metrics.csv",
+      "trace": "logs/ai_v4_coverage_worker_0_trace.csv"
+    },
+    {
+      "worker": 1,
+      "cases": [
+        8,
+        72,
+        1048
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v4_coverage_worker_1.log",
+      "metrics": "logs/ai_v4_coverage_worker_1_metrics.csv",
+      "trace": "logs/ai_v4_coverage_worker_1_trace.csv"
+    },
+    {
+      "worker": 2,
+      "cases": [
+        16,
+        80,
+        1072
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v4_coverage_worker_2.log",
+      "metrics": "logs/ai_v4_coverage_worker_2_metrics.csv",
+      "trace": "logs/ai_v4_coverage_worker_2_trace.csv"
+    },
+    {
+      "worker": 3,
+      "cases": [
+        24,
+        88
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v4_coverage_worker_3.log",
+      "metrics": "logs/ai_v4_coverage_worker_3_metrics.csv",
+      "trace": "logs/ai_v4_coverage_worker_3_trace.csv"
+    },
+    {
+      "worker": 4,
+      "cases": [
+        32,
+        96
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v4_coverage_worker_4.log",
+      "metrics": "logs/ai_v4_coverage_worker_4_metrics.csv",
+      "trace": "logs/ai_v4_coverage_worker_4_trace.csv"
+    },
+    {
+      "worker": 5,
+      "cases": [
+        40,
+        97
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v4_coverage_worker_5.log",
+      "metrics": "logs/ai_v4_coverage_worker_5_metrics.csv",
+      "trace": "logs/ai_v4_coverage_worker_5_trace.csv"
+    },
+    {
+      "worker": 6,
+      "cases": [
+        48,
+        98
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v4_coverage_worker_6.log",
+      "metrics": "logs/ai_v4_coverage_worker_6_metrics.csv",
+      "trace": "logs/ai_v4_coverage_worker_6_trace.csv"
+    },
+    {
+      "worker": 7,
+      "cases": [
+        56,
+        1000
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v4_coverage_worker_7.log",
+      "metrics": "logs/ai_v4_coverage_worker_7_metrics.csv",
+      "trace": "logs/ai_v4_coverage_worker_7_trace.csv"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,190 @@
+    @torch.no_grad()
+    def predict(
+        self,
+        inputs: Inputs,
+        prediction_length: int | None = None,
+        *,
+        batch_size: int = 128,
+        context_length: int | None = None,
+        aggregation: Literal["sum", "max", "min"] | None = None,
+        aggregation_indices: Sequence[int] | None = None,
+        cross_learning: bool = True,
+        limit_prediction_length: bool = False,
+        symmetric_averaging: bool = True,
+        trend_differencing: bool = False,
+        context_upsampling: bool = True,
+        clip_nonnegative: bool = True,
+        snap_integers: bool = True,
+        nan_context_fallback: Literal["zero"] | None = "zero",
+        **kwargs,
+    ) -> list[torch.Tensor]:
+        """
+        Forecast time series given as tensors or arrays.
+
+        For pandas data and text conditioning, use ``predict_df``.
+
+        Parameters
+        ----------
+        inputs
+            The time series to forecast, in one of these formats:
+
+            - A 3-d ``torch.Tensor`` or ``np.ndarray`` of shape (batch, n_variates, history_length). The variates of
+              each series are forecast jointly (multivariate forecasting).
+            - A list of 1-d tensors/arrays of shape (history_length,) (univariate) or 2-d tensors/arrays of shape
+              (n_variates, history_length) (multivariate). Lengths may differ across elements; shorter ones are
+              left-padded.
+            - A list of dicts with the keys
+
+                - ``"target"`` (required): a 1-d or 2-d tensor/array, as above.
+                - ``"past_covariates"`` (optional): dict mapping covariate name to a 1-d tensor/array with the same
+                  length as ``target``. Includes the past values of known future covariates.
+                - ``"future_covariates"`` (optional): dict mapping covariate name to a 1-d tensor/array of length
+                  ``prediction_length``. Its keys must be a subset of the keys of ``past_covariates``.
+
+              Categorical covariates are supported as ``np.ndarray`` of strings. All dicts must share the same schema
+              (``target`` shape and covariate names).
+
+            Missing values are allowed as NaN.
+        prediction_length
+            Number of steps to forecast. Defaults to ``model_prediction_length``; longer horizons are forecast
+            autoregressively, which may reduce accuracy.
+        batch_size
+            Number of series per forward pass, counting each target and covariate as one series. Defaults to 128.
+        context_length
+            Number of most recent steps of each series that the model reads. Defaults to (and is capped at)
+            ``model_context_length``.
+        aggregation
+            One of "sum", "max" or "min". If set, forecast the quantiles of this aggregate of each target over the steps
+            in ``aggregation_indices``, instead of a forecast per step. ``prediction_length`` must then be at most
+            ``model_prediction_length``. Not supported with text. Defaults to None.
+        aggregation_indices
+            0-based steps of the forecast horizon to aggregate over. Defaults to all steps. Requires ``aggregation``.
+        cross_learning
+            If True (default), all series in a batch are forecast jointly and share information, so a forecast depends on
+            the other series in its batch (and on ``batch_size``). If False, each series (with its covariates) is forecast
+            on its own: faster, but somewhat less accurate. Ignored for items with text.
+        limit_prediction_length
+            If True, raise an error when ``prediction_length`` exceeds ``model_prediction_length``. Defaults to False.
+        symmetric_averaging
+            If True (default), average each forecast with the negated forecast of the negated series, which improves
+            accuracy at up to twice the compute. Skipped for series whose context minimum is exactly 0, for items with
+            text, and with ``aggregation``.
+        trend_differencing
+            If True, series with a clear trend (a near-linear context or a running total) are also forecast from their
+            first differences, and the two forecasts are averaged. Costs extra compute for the trending series. Skipped
+            for items with text and with ``aggregation``. Defaults to False (``predict_df`` enables it for daily or
+            coarser data).
+        context_upsampling
+            If True (default), series with at most ``upsampling_max_history`` (1024) steps of history are forecast from
+            their context upsampled ``upsampling_factor`` (4) times, and the forecast is averaged back to the original
+            resolution. More accurate for short histories, at up to 4x their compute. Skipped for items with text and
+            with ``aggregation``.
+        clip_nonnegative
+            If True (default), clip forecasts at 0 for series whose context is non-negative.
+        snap_integers
+            If True (default), round forecasts for series whose context is integer-valued. Quantile levels that
+            ``predict_quantiles`` interpolates may still be non-integer.
+        nan_context_fallback
+            What to forecast for series whose context is entirely missing: "zero" (default) forecasts 0, None returns
+            the model's raw output.
+
+        Returns
+        -------
+        predictions : list[torch.Tensor]
+            One tensor per element of ``inputs``, of shape (n_variates, len(quantiles), prediction_length), with the
+            quantile levels of ``quantiles``. With ``aggregation``, the last dimension has size 1.
+        """
+        model_prediction_length = self.model_prediction_length
+        if prediction_length is None:
+            prediction_length = model_prediction_length
+        # the maximum number of output patches of one forward pass, before the long-horizon heuristic kicks in
+        max_output_patches = kwargs.pop("max_output_patches", self.max_output_patches)
+        # the quantiles appended to the context to forecast long horizons; a subset of the model's quantiles
+        unrolled_quantiles = kwargs.pop("unrolled_quantiles", [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9])
+        after_batch_callback: Callable = kwargs.pop("after_batch", lambda: None)
+        # from predict_df: per input, the text of each of its rows (position rows included in ``inputs``)
+        text: Sequence[_ItemText] | None = kwargs.pop("text", None)
+        if len(kwargs) > 0:
+            raise TypeError(f"Unexpected keyword arguments: {list(kwargs.keys())}.")
+        if text is not None:
+            if self.text_encoder is None:
+                raise ValueError("text: this checkpoint was not trained with text")
+            # a longer forecast unrolls, and the unrolled steps would not read the text
+            limit = min(max_output_patches, self.max_output_patches) * self.model_output_patch_size
+            if prediction_length > limit:
+                raise ValueError(f"with text, prediction_length is at most {limit}")
+            # cross-learning would mix the text of different items
+            cross_learning = False
+            # the text describes the series as given, not negated, differenced or upsampled
+            symmetric_averaging = trend_differencing = context_upsampling = False
+        aggregation_mask = None
+        if aggregation is not None or aggregation_indices is not None:
+            aggregation_mask = self._aggregation_mask(
+                aggregation, aggregation_indices, prediction_length, max_output_patches, text
+            )
+            # the aggregation head was trained and evaluated on raw forecasts
+            symmetric_averaging = trend_differencing = context_upsampling = False
+
+        if not set(unrolled_quantiles).issubset(self.quantiles):
+            raise ValueError(
+                f"Unrolled quantiles must be a subset of the model's quantiles. "
+                f"Found: {unrolled_quantiles=}, model_quantiles={self.quantiles}"
+            )
+        if nan_context_fallback not in (None, "zero"):
+            raise ValueError(f"nan_context_fallback must be None or 'zero', found {nan_context_fallback!r}")
+        levels = torch.tensor(self.quantiles, dtype=torch.float64)
+        if symmetric_averaging and not torch.allclose(levels, 1 - levels.flip(0)):
+            raise ValueError("symmetric_averaging needs symmetric quantile levels; pass symmetric_averaging=False")
+
+        if prediction_length > model_prediction_length:
+            msg = (
+                f"We recommend keeping prediction length <= {model_prediction_length}. "
+                "The quality of longer predictions may degrade since the model is not optimized for it. "
+            )
+            if limit_prediction_length:
+                msg += "You can turn off this check by setting `limit_prediction_length=False`."
+                raise ValueError(msg)
+            warnings.warn(msg)
+
+        if context_length is None:
+            context_length = self.model_context_length
+        if context_length < 1:
+            raise ValueError(f"context_length must be at least 1, found {context_length}")
+        if context_length > self.model_context_length:
+            warnings.warn(
+                f"The specified context_length {context_length} is greater than the model's default context length "
+                f"{self.model_context_length}. Resetting context_length to {self.model_context_length}."
+            )
+            context_length = self.model_context_length
+
+        prepared = [_truncated(x, context_length) for x in prepare_inputs(inputs, prediction_length)]
+        order = None
+        if not cross_learning and text is None and sum(len(x["context"]) for x in prepared) > batch_size:
+            # each input's forecast does not depend on its batch: batch by context length (less left padding)
+            order = sorted(range(len(prepared)), key=lambda i: -prepared[i]["context"].shape[-1])
+            prepared = [prepared[i] for i in order]
+
+        predictions = self._forecast(
+            prepared,
+            batch_size=batch_size,
+            cross_learning=cross_learning,
+            symmetric_averaging=symmetric_averaging,
+            trend_differencing=trend_differencing,
+            context_upsampling=context_upsampling,
+            clip_nonnegative=clip_nonnegative,
+            snap_integers=snap_integers,
+            nan_context_fallback=nan_context_fallback,
+            text=text,
+            after_batch=after_batch_callback,
+            unrolled_quantiles=torch.tensor(unrolled_quantiles),
+            prediction_length=prediction_length,
+            max_output_patches=max_output_patches,
+            aggregation=aggregation,
+            aggregation_mask=aggregation_mask,
+        )
+        if order is not None:
+            unsorted: list[torch.Tensor] = [torch.empty(0)] * len(order)
+            for position, i in enumerate(order):
+                unsorted[i] = predictions[position]
+            predictions = unsorted
+        return predictions

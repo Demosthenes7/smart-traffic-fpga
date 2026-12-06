@@ -1,0 +1,12 @@
+Loading weights:   0%|          | 0/170 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 126/170 [00:00<00:00, 1254.58it/s]Loading weights: 100%|██████████| 170/170 [00:00<00:00, 1235.16it/s]
+PREDICTION_PROGRESS 64/3240
+PREDICTION_PROGRESS 576/3240
+PREDICTION_PROGRESS 1088/3240
+PREDICTION_PROGRESS 1600/3240
+PREDICTION_PROGRESS 2112/3240
+PREDICTION_PROGRESS 2624/3240
+PREDICTION_PROGRESS 3136/3240
+TEACHER_RESULT {"model": "amazon/chronos-2", "scores": {"marginal_median_time_mean_raw": 0.3060149619226649, "quantile_integral_time_mean_raw": 0.22410472833299472, "marginal_median_nonnegative": 0.3059339977845378, "quantile_integral_nonnegative": 0.2252915720582186, "marginal_median_nonnegative_q4": 0.3092894000771605, "quantile_integral_nonnegative_q4": 0.22536530671296295}}
+Loading weights:   0%|          | 0/304 [00:00<?, ?it/s]Loading weights:  73%|███████▎  | 221/304 [00:00<00:00, 2197.54it/s]Loading weights: 100%|██████████| 304/304 [00:00<00:00, 2010.96it/s]
+TEACHER_FAILED {"ran": false, "seconds": 2.019317538011819, "error": "Traceback (most recent call last):\n  File \"/root/autodl-tmp/traffic_smart_v3_capacity_20261206/foundation_benchmark/teacher_benchmark.py\", line 217, in main\n    metadata['batch_isolation_probe']=independence_probe(pipeline,data)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/autodl-tmp/traffic_smart_v3_capacity_20261206/foundation_benchmark/teacher_benchmark.py\", line 137, in independence_probe\n    if not passed:raise RuntimeError(f'Independent-task batch probe failed: maxdifference={error}')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Independent-task batch probe failed: maxdifference=1.0\n"}
+FOUNDATION_BENCHMARK_COMPLETE {"teacher_candidate": {"model_id": "amazon/chronos-2", "module": "chronos.chronos2.pipeline", "class": "Chronos2Pipeline", "method": "quantile_integral_nonnegative_q4", "mae": 0.22536530671296295, "gain": -39.319972274187386, "ci_lower": -47.49046350247121}, "labels_generated": false, "reason": "No teacher meets the frozen5%improvement plus positive paired95%lower-bound gate; no distillation labels generated."}

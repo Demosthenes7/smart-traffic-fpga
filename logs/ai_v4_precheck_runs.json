@@ -1,0 +1,103 @@
+{
+  "source": "actual ModelSim eight-arm RTL",
+  "tag": "precheck",
+  "cases": [
+    0,
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    191
+  ],
+  "case_count": 8,
+  "logical_seconds_per_arm": 2400,
+  "trace_rows": 19200,
+  "metrics_rows": 64,
+  "trace": "logs/ai_v4_precheck_trace.csv",
+  "metrics": "logs/ai_v4_precheck_metrics.csv",
+  "workers": [
+    {
+      "worker": 0,
+      "cases": [
+        0
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v4_precheck_worker_0.log",
+      "metrics": "logs/ai_v4_precheck_worker_0_metrics.csv",
+      "trace": "logs/ai_v4_precheck_worker_0_trace.csv"
+    },
+    {
+      "worker": 1,
+      "cases": [
+        16
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v4_precheck_worker_1.log",
+      "metrics": "logs/ai_v4_precheck_worker_1_metrics.csv",
+      "trace": "logs/ai_v4_precheck_worker_1_trace.csv"
+    },
+    {
+      "worker": 2,
+      "cases": [
+        32
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v4_precheck_worker_2.log",
+      "metrics": "logs/ai_v4_precheck_worker_2_metrics.csv",
+      "trace": "logs/ai_v4_precheck_worker_2_trace.csv"
+    },
+    {
+      "worker": 3,
+      "cases": [
+        48
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v4_precheck_worker_3.log",
+      "metrics": "logs/ai_v4_precheck_worker_3_metrics.csv",
+      "trace": "logs/ai_v4_precheck_worker_3_trace.csv"
+    },
+    {
+      "worker": 4,
+      "cases": [
+        64
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v4_precheck_worker_4.log",
+      "metrics": "logs/ai_v4_precheck_worker_4_metrics.csv",
+      "trace": "logs/ai_v4_precheck_worker_4_trace.csv"
+    },
+    {
+      "worker": 5,
+      "cases": [
+        80
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v4_precheck_worker_5.log",
+      "metrics": "logs/ai_v4_precheck_worker_5_metrics.csv",
+      "trace": "logs/ai_v4_precheck_worker_5_trace.csv"
+    },
+    {
+      "worker": 6,
+      "cases": [
+        96
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v4_precheck_worker_6.log",
+      "metrics": "logs/ai_v4_precheck_worker_6_metrics.csv",
+      "trace": "logs/ai_v4_precheck_worker_6_trace.csv"
+    },
+    {
+      "worker": 7,
+      "cases": [
+        191
+      ],
+      "exit_code": 0,
+      "log": "logs/ai_v4_precheck_worker_7.log",
+      "metrics": "logs/ai_v4_precheck_worker_7_metrics.csv",
+      "trace": "logs/ai_v4_precheck_worker_7_trace.csv"
+    }
+  ],
+  "passed": true
+}

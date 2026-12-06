@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-06",
+  "python": "3.13.5",
+  "numpy": "2.5.4",
+  "frozen_model_ROM_vectors_bitstream_direct_content_match": true,
+  "fixed_point_vector_windows": 2563,
+  "fixed_point_output_values": 10252,
+  "export_reproduction_identical": true,
+  "ordinary_v4_top": "elaboration and100ns reset smoke; full original V4 validation retained separately",
+  "vga_logic_variant": "separate library without neural modules;20coherent snapshot CDC PASS",
+  "new_model_training_performed": false,
+  "joint_ai_vga_fitting_claimed": false,
+  "model_parameters_changed": false,
+  "markdown_links": "PASS"
+}

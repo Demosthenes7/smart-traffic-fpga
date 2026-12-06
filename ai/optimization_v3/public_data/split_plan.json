@@ -1,0 +1,13 @@
+{
+  "date_fixed_before_model_evaluation": "2026-12-06",
+  "Xuancheng": {
+    "2023-04-01": "train",
+    "2023-04-02": "train",
+    "2023-04-03": "validation",
+    "2023-04-04": "temporal_holdout"
+  },
+  "Jinan": "external_city_holdout",
+  "Hangzhou": "external_city_holdout",
+  "split_rule": "Entire calendar date/network/entrance stays in a single role. No random split of overlapping windows.",
+  "scores_used_for_date_selection": false
+}

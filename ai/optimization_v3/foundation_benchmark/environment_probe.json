@@ -1,0 +1,32 @@
+{
+  "python": "3.12.3",
+  "executable": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/foundation_benchmark/venv/bin/python",
+  "packages": {
+    "torch": "2.8.0+cu128",
+    "numpy": "2.3.2",
+    "chronos-forecasting": "3.0.0",
+    "transformers": "5.26.0",
+    "accelerate": "1.16.0",
+    "pandas": "3.1.2",
+    "huggingface-hub": "2.6.0",
+    "safetensors": "0.8.0"
+  },
+  "pipelines": {
+    "Chronos2Pipeline": {
+      "available": true,
+      "predict_signature": "(self, inputs: Union[torch.Tensor, numpy.ndarray, Sequence[torch.Tensor | numpy.ndarray], Sequence[Mapping[str, Union[torch.Tensor, numpy.ndarray, Mapping[str, torch.Tensor | numpy.ndarray]]]], Sequence[chronos.chronos2.preprocess.PreparedInput]], prediction_length: int | None = None, batch_size: int = 256, context_length: int | None = None, cross_learning: bool = False, limit_prediction_length: bool = False, **kwargs) -> list[torch.Tensor]",
+      "predict_quantiles_signature": "(self, inputs: Union[torch.Tensor, numpy.ndarray, Sequence[torch.Tensor | numpy.ndarray], Sequence[Mapping[str, Union[torch.Tensor, numpy.ndarray, Mapping[str, torch.Tensor | numpy.ndarray]]]], Sequence[chronos.chronos2.preprocess.PreparedInput]], prediction_length: int | None = None, quantile_levels: list[float] = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], **predict_kwargs) -> tuple[list[torch.Tensor], list[torch.Tensor]]",
+      "source_file": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/foundation_benchmark/venv/lib/python3.12/site-packages/chronos/chronos2/pipeline.py"
+    },
+    "Chronos3Pipeline": {
+      "available": true,
+      "predict_signature": "(self, inputs: Union[torch.Tensor, numpy.ndarray, Sequence[torch.Tensor | numpy.ndarray], Sequence[Mapping[str, Union[torch.Tensor, numpy.ndarray, Mapping[str, torch.Tensor | numpy.ndarray]]]], Sequence[chronos.chronos2.preprocess.PreparedInput]], prediction_length: int | None = None, *, batch_size: int = 128, context_length: int | None = None, aggregation: Optional[Literal['sum', 'max', 'min']] = None, aggregation_indices: Optional[Sequence[int]] = None, cross_learning: bool = True, limit_prediction_length: bool = False, symmetric_averaging: bool = True, trend_differencing: bool = False, context_upsampling: bool = True, clip_nonnegative: bool = True, snap_integers: bool = True, nan_context_fallback: Optional[Literal['zero']] = 'zero', **kwargs) -> list[torch.Tensor]",
+      "predict_quantiles_signature": "(self, inputs: Union[torch.Tensor, numpy.ndarray, Sequence[torch.Tensor | numpy.ndarray], Sequence[Mapping[str, Union[torch.Tensor, numpy.ndarray, Mapping[str, torch.Tensor | numpy.ndarray]]]], Sequence[chronos.chronos2.preprocess.PreparedInput]], prediction_length: int | None = None, quantile_levels: list[float] = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], *, aggregation: Optional[Literal['sum', 'max', 'min']] = None, aggregation_indices: Optional[Sequence[int]] = None, **predict_kwargs) -> tuple[list[torch.Tensor], list[torch.Tensor]]",
+      "source_file": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/foundation_benchmark/venv/lib/python3.12/site-packages/chronos/chronos3/pipeline.py"
+    }
+  },
+  "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+  "system_torch_preserved": true,
+  "chronos_module": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/foundation_benchmark/venv/lib/python3.12/site-packages/chronos/__init__.py",
+  "chronos_version": "3.0.0"
+}

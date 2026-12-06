@@ -1,0 +1,41 @@
+{
+  "scope": "3 references + previously train-screened best no-NN rule; no new grid",
+  "configs": [
+    {
+      "kind": "fixed",
+      "weights": [
+        4,
+        0,
+        0
+      ],
+      "id": 14
+    },
+    {
+      "kind": "fixed",
+      "weights": [
+        0,
+        4,
+        0
+      ],
+      "id": 4
+    },
+    {
+      "kind": "fixed",
+      "weights": [
+        0,
+        0,
+        4
+      ],
+      "id": 0
+    },
+    {
+      "kind": "online_select",
+      "shift": 5,
+      "grouping": "joint",
+      "nn_margin_q4": 0,
+      "id": 65
+    }
+  ],
+  "numeric_nn_forecasts_used": false,
+  "read_final": false
+}

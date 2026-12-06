@@ -1,0 +1,141 @@
+{
+  "uses_final": false,
+  "fixed_tree_recommended": false,
+  "fixed_best": "nn_warm8",
+  "cross_evidence": "results/cross_validation.json",
+  "no_rtl_deployment_claim": true,
+  "dagger_tree_recommended_for_total_queue": false,
+  "minimax_tree_better": true,
+  "tree_union_total_area": 3200265,
+  "neural_union_total_area": 3193389,
+  "tree_weighted_ratio_better": false,
+  "best_tree": {
+    "name": "dagger_three_d3_l128_warm8",
+    "qualification": "warm8",
+    "groups": {
+      "original_synthetic": {
+        "queue_area": 662106,
+        "peak": 93,
+        "improvement_percent": {
+          "current_native": 8.580336320795748,
+          "ma8_native": 8.863592567102547,
+          "nn_common": -0.650321968660501,
+          "nn_warm8": -1.2437841375471732
+        },
+        "ratio_to_best_native_simple": 0.9141966367920425
+      },
+      "expanded_synthetic": {
+        "queue_area": 2130082,
+        "peak": 131,
+        "improvement_percent": {
+          "current_native": 5.02513615883823,
+          "ma8_native": 2.9381717171809227,
+          "nn_common": 0.999678842307855,
+          "nn_warm8": 0.21193606689009586
+        },
+        "ratio_to_best_native_simple": 0.9706182828281907
+      },
+      "public_day3": {
+        "queue_area": 408077,
+        "peak": 69,
+        "improvement_percent": {
+          "current_native": 11.820328925901997,
+          "ma8_native": 3.572120587720998,
+          "nn_common": 1.1450954932607242,
+          "nn_warm8": -0.806796258006823
+        },
+        "ratio_to_best_native_simple": 0.96427879412279
+      }
+    },
+    "worst_ratio": 0.9706182828281907,
+    "weighted_ratio": 0.9533431269664534
+  },
+  "best_pure_neural": {
+    "name": "nn_warm8",
+    "qualification": "warm8",
+    "groups": {
+      "original_synthetic": {
+        "queue_area": 653972,
+        "peak": 86,
+        "improvement_percent": {
+          "current_native": 9.703430726172904,
+          "ma8_native": 9.983207157604955,
+          "nn_common": 0.5861714612330274,
+          "nn_warm8": 0.0
+        },
+        "ratio_to_best_native_simple": 0.902965692738271
+      },
+      "expanded_synthetic": {
+        "queue_area": 2134606,
+        "peak": 131,
+        "improvement_percent": {
+          "current_native": 4.823422664232194,
+          "ma8_native": 2.7320257983141967,
+          "nn_common": 0.7894158322841097,
+          "nn_warm8": 0.0
+        },
+        "ratio_to_best_native_simple": 0.972679742016858
+      },
+      "public_day3": {
+        "queue_area": 404811,
+        "peak": 68,
+        "improvement_percent": {
+          "current_native": 12.526065357330388,
+          "ma8_native": 4.343870659791963,
+          "nn_common": 1.9362699973837463,
+          "nn_warm8": 0.0
+        },
+        "ratio_to_best_native_simple": 0.9565612934020804
+      }
+    },
+    "worst_ratio": 0.972679742016858,
+    "weighted_ratio": 0.9471920053898224
+  },
+  "best_no_nn": {
+    "name": "dagger_no_nn_d3_l64_native",
+    "qualification": "native_ma8",
+    "groups": {
+      "original_synthetic": {
+        "queue_area": 716996,
+        "peak": 105,
+        "improvement_percent": {
+          "current_native": 1.0014511583723278,
+          "ma8_native": 1.3081899518238127,
+          "nn_common": -8.994448396845376,
+          "nn_warm8": -9.637109845681467
+        },
+        "ratio_to_best_native_simple": 0.9899854884162768
+      },
+      "expanded_synthetic": {
+        "queue_area": 2178354,
+        "peak": 130,
+        "improvement_percent": {
+          "current_native": 2.8728121509640916,
+          "ma8_native": 0.7385528410680582,
+          "nn_common": -1.2438702337014795,
+          "nn_warm8": -2.049464866115808
+        },
+        "ratio_to_best_native_simple": 0.9926144715893194
+      },
+      "public_day3": {
+        "queue_area": 441798,
+        "peak": 62,
+        "improvement_percent": {
+          "current_native": 4.5336975100425905,
+          "ma8_native": -4.396092572200929,
+          "nn_common": -7.023672251237875,
+          "nn_warm8": -9.136856458940098
+        },
+        "ratio_to_best_native_simple": 1.0439609257220093
+      }
+    },
+    "worst_ratio": 1.0439609257220093,
+    "weighted_ratio": 1.0176304528624036
+  },
+  "dagger_evidence": "results/dagger_once/report.json",
+  "rounds": 1,
+  "further_rounds": false,
+  "mainline_decision": "pure asymNN + MA8 warm8; no tree deployment",
+  "decision_before_fresh_final_admission": true,
+  "original_minimax_report_unchanged": true
+}

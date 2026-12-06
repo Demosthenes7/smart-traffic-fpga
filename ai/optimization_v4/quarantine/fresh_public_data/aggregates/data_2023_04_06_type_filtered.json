@@ -1,0 +1,57 @@
+{
+  "city": "Xuancheng",
+  "source_file": "data_2023_04_06_type_filtered.json",
+  "source_date": "2023-04-06",
+  "role": "fresh_public_final_holdout",
+  "source_url": "https://ndownloader.figshare.com/files/57238487",
+  "raw_source": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v4\\quarantine\\raw\\data_2023_04_06_type_filtered.json",
+  "aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v4\\quarantine\\fresh_public_data\\aggregates\\data_2023_04_06_type_filtered.npz",
+  "per_entry_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v4\\quarantine\\fresh_public_data\\traces\\Xuancheng\\data_2023_04_06_type_filtered.npz",
+  "source_metadata": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v4\\quarantine\\fresh_public_data\\traces\\Xuancheng\\data_2023_04_06_type_filtered.json",
+  "original_seconds": 86400,
+  "selected_generated_events": 31109,
+  "source_records": 367301,
+  "excluded_records": {
+    "first_road_not_boundary": 329850,
+    "ambiguous_or_missing_first_road_geometry": 6342
+  },
+  "entrances": 46,
+  "entrances_ew_ns": [
+    20,
+    26
+  ],
+  "statistics": {
+    "seconds": 86400,
+    "vehicles_ew_ns": [
+      19402,
+      11707
+    ],
+    "mean_ew_ns": [
+      0.2245601851851852,
+      0.13549768518518518
+    ],
+    "max_ew_ns": [
+      6,
+      4
+    ],
+    "seconds_either_above15": 0,
+    "bins_above3": 156,
+    "bin_histogram": {
+      "0": 148878,
+      "1": 18075,
+      "2": 4696,
+      "3": 995,
+      "4": 125,
+      "5": 29,
+      "6": 2
+    }
+  },
+  "same_second_axis_aggregation": true,
+  "count_conservation_verified": true,
+  "projected_constant_speed_counts_used": false,
+  "time_compression": false,
+  "clipping": false,
+  "duplication": false,
+  "cluster_identity": "Xuancheng/2023-04-06",
+  "not_original_single_junction_measurement": true
+}

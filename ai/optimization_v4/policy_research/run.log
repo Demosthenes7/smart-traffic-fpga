@@ -1,0 +1,9 @@
+CAUSALITY_CHECK {"passed": true, "future_mutation_starts_at": 700, "unchanged_prefix_values": 67200, "truth_window": "At t, origin=t-h; target=sum(flow[origin+1:t+1]); issue must have common-ready qualification"}
+SCORED 20 BEST 2798950
+SCORED 40 BEST 2783531
+SCORED 60 BEST 2783531
+SCORED 80 BEST 2783531
+SCORED 100 BEST 2783531
+SCORED 120 BEST 2783531
+SCORED 20 BEST 1090061
+POLICY_RESEARCH_COMPLETE {"configuration": {"kind": "fixed", "weights": [3, 0, 1], "id": 12}, "area": 1090061, "maximum_queue": 105, "improvement_percent": {"nn": 0.4799519408975293, "ma8": 5.127278993743973, "current": 10.09309380394628}}

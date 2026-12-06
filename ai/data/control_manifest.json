@@ -1,0 +1,17 @@
+{
+  "seed": 77123,
+  "seconds_per_case": 1800,
+  "drain_seconds": 180,
+  "cases": [
+    "steady_low",
+    "ew_platoon",
+    "ns_platoon",
+    "alternating_platoons",
+    "random_bursty",
+    "spike_then_drop",
+    "overload",
+    "priority_pedestrian",
+    "out_of_domain"
+  ],
+  "selection": "frozen before training; no case removed based on outcome"
+}

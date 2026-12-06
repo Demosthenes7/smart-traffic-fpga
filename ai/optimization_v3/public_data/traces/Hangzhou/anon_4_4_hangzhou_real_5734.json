@@ -1,0 +1,626 @@
+{
+  "city": "Hangzhou",
+  "network": "4_4",
+  "source_file": "anon_4_4_hangzhou_real_5734.json",
+  "source_url": "https://raw.githubusercontent.com/wingsweihua/colight/master/data/Hangzhou/4_4/anon_4_4_hangzhou_real_5734.json",
+  "source_calendar_date": "not provided by the benchmark filename; variants are not asserted independent days",
+  "role": "external_city_holdout",
+  "raw_source_location": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\raw\\Hangzhou\\4_4\\anon_4_4_hangzhou_real_5734.json",
+  "observation_seconds": 3600,
+  "projected_observation_seconds": 3670,
+  "bin_seconds": 1,
+  "timestamp_reference": "upstream virtual-boundary scheduled generation; not realized insertion or stop-line passage",
+  "projected_timestamp_reference": "DERIVED constant-speed first-road projection: floor(generation_time+polyline_length/min(lane_speed,vehicle_speed)); no acceleration/queue/insertion delay modeled",
+  "mapping": "Only route[0], virtual origin -> immediately controlled end; no downstream route roads counted at origin time",
+  "axis_dominance_ratio": 2.0,
+  "unobserved_axes": "zeros mean no selected boundary entrance, not proof of zero total traffic",
+  "npz_array_layout": {
+    "entry_counts": "[second, entrance_column] uint32, raw counts never clipped",
+    "projected_counts": "[derived_second, entrance_column] uint32, preserves generation total if speed exists",
+    "intersection_entry_counts": "[second, target_column, board_axis(EW0 NS1)] boundary external demand only",
+    "intersection_axis_coverage": "[target_column,axis] observed boundary entrance present"
+  },
+  "entrances": [
+    {
+      "column": 0,
+      "road_id": "road_0_1_0",
+      "start_intersection": "intersection_0_1",
+      "first_controlled_intersection": "intersection_1_1",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 800,
+      "heading_dy": 0,
+      "approach_start_point": {
+        "x": -800,
+        "y": 0
+      },
+      "approach_end_point": {
+        "x": 0,
+        "y": 0
+      },
+      "polyline_length_m": 800.0,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Hangzhou/4_4/not provided by the benchmark filename; variants are not asserted independent days/anon_4_4_hangzhou_real_5734.json/road_0_1_0",
+      "leakage_family": "Hangzhou/4_4",
+      "vehicles": 875,
+      "max_count_per_second": 1
+    },
+    {
+      "column": 1,
+      "road_id": "road_0_2_0",
+      "start_intersection": "intersection_0_2",
+      "first_controlled_intersection": "intersection_1_2",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 800,
+      "heading_dy": 0,
+      "approach_start_point": {
+        "x": -800,
+        "y": 600
+      },
+      "approach_end_point": {
+        "x": 0,
+        "y": 600
+      },
+      "polyline_length_m": 800.0,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Hangzhou/4_4/not provided by the benchmark filename; variants are not asserted independent days/anon_4_4_hangzhou_real_5734.json/road_0_2_0",
+      "leakage_family": "Hangzhou/4_4",
+      "vehicles": 611,
+      "max_count_per_second": 1
+    },
+    {
+      "column": 2,
+      "road_id": "road_0_3_0",
+      "start_intersection": "intersection_0_3",
+      "first_controlled_intersection": "intersection_1_3",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 800,
+      "heading_dy": 0,
+      "approach_start_point": {
+        "x": -800,
+        "y": 1200
+      },
+      "approach_end_point": {
+        "x": 0,
+        "y": 1200
+      },
+      "polyline_length_m": 800.0,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Hangzhou/4_4/not provided by the benchmark filename; variants are not asserted independent days/anon_4_4_hangzhou_real_5734.json/road_0_3_0",
+      "leakage_family": "Hangzhou/4_4",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 3,
+      "road_id": "road_0_4_0",
+      "start_intersection": "intersection_0_4",
+      "first_controlled_intersection": "intersection_1_4",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 800,
+      "heading_dy": 0,
+      "approach_start_point": {
+        "x": -800,
+        "y": 1800
+      },
+      "approach_end_point": {
+        "x": 0,
+        "y": 1800
+      },
+      "polyline_length_m": 800.0,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Hangzhou/4_4/not provided by the benchmark filename; variants are not asserted independent days/anon_4_4_hangzhou_real_5734.json/road_0_4_0",
+      "leakage_family": "Hangzhou/4_4",
+      "vehicles": 1525,
+      "max_count_per_second": 1
+    },
+    {
+      "column": 4,
+      "road_id": "road_1_0_1",
+      "start_intersection": "intersection_1_0",
+      "first_controlled_intersection": "intersection_1_1",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 0,
+      "heading_dy": 600,
+      "approach_start_point": {
+        "x": 0,
+        "y": -600
+      },
+      "approach_end_point": {
+        "x": 0,
+        "y": 0
+      },
+      "polyline_length_m": 600.0,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Hangzhou/4_4/not provided by the benchmark filename; variants are not asserted independent days/anon_4_4_hangzhou_real_5734.json/road_1_0_1",
+      "leakage_family": "Hangzhou/4_4",
+      "vehicles": 413,
+      "max_count_per_second": 1
+    },
+    {
+      "column": 5,
+      "road_id": "road_1_5_3",
+      "start_intersection": "intersection_1_5",
+      "first_controlled_intersection": "intersection_1_4",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 0,
+      "heading_dy": -600,
+      "approach_start_point": {
+        "x": 0,
+        "y": 2400
+      },
+      "approach_end_point": {
+        "x": 0,
+        "y": 1800
+      },
+      "polyline_length_m": 600.0,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Hangzhou/4_4/not provided by the benchmark filename; variants are not asserted independent days/anon_4_4_hangzhou_real_5734.json/road_1_5_3",
+      "leakage_family": "Hangzhou/4_4",
+      "vehicles": 413,
+      "max_count_per_second": 1
+    },
+    {
+      "column": 6,
+      "road_id": "road_2_0_1",
+      "start_intersection": "intersection_2_0",
+      "first_controlled_intersection": "intersection_2_1",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 0,
+      "heading_dy": 600,
+      "approach_start_point": {
+        "x": 800,
+        "y": -600
+      },
+      "approach_end_point": {
+        "x": 800,
+        "y": 0
+      },
+      "polyline_length_m": 600.0,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Hangzhou/4_4/not provided by the benchmark filename; variants are not asserted independent days/anon_4_4_hangzhou_real_5734.json/road_2_0_1",
+      "leakage_family": "Hangzhou/4_4",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 7,
+      "road_id": "road_2_5_3",
+      "start_intersection": "intersection_2_5",
+      "first_controlled_intersection": "intersection_2_4",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 0,
+      "heading_dy": -600,
+      "approach_start_point": {
+        "x": 800,
+        "y": 2400
+      },
+      "approach_end_point": {
+        "x": 800,
+        "y": 1800
+      },
+      "polyline_length_m": 600.0,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Hangzhou/4_4/not provided by the benchmark filename; variants are not asserted independent days/anon_4_4_hangzhou_real_5734.json/road_2_5_3",
+      "leakage_family": "Hangzhou/4_4",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 8,
+      "road_id": "road_3_0_1",
+      "start_intersection": "intersection_3_0",
+      "first_controlled_intersection": "intersection_3_1",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 0,
+      "heading_dy": 600,
+      "approach_start_point": {
+        "x": 1600,
+        "y": -600
+      },
+      "approach_end_point": {
+        "x": 1600,
+        "y": 0
+      },
+      "polyline_length_m": 600.0,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Hangzhou/4_4/not provided by the benchmark filename; variants are not asserted independent days/anon_4_4_hangzhou_real_5734.json/road_3_0_1",
+      "leakage_family": "Hangzhou/4_4",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 9,
+      "road_id": "road_3_5_3",
+      "start_intersection": "intersection_3_5",
+      "first_controlled_intersection": "intersection_3_4",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 0,
+      "heading_dy": -600,
+      "approach_start_point": {
+        "x": 1600,
+        "y": 2400
+      },
+      "approach_end_point": {
+        "x": 1600,
+        "y": 1800
+      },
+      "polyline_length_m": 600.0,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Hangzhou/4_4/not provided by the benchmark filename; variants are not asserted independent days/anon_4_4_hangzhou_real_5734.json/road_3_5_3",
+      "leakage_family": "Hangzhou/4_4",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 10,
+      "road_id": "road_4_0_1",
+      "start_intersection": "intersection_4_0",
+      "first_controlled_intersection": "intersection_4_1",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 0,
+      "heading_dy": 600,
+      "approach_start_point": {
+        "x": 2400,
+        "y": -600
+      },
+      "approach_end_point": {
+        "x": 2400,
+        "y": 0
+      },
+      "polyline_length_m": 600.0,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Hangzhou/4_4/not provided by the benchmark filename; variants are not asserted independent days/anon_4_4_hangzhou_real_5734.json/road_4_0_1",
+      "leakage_family": "Hangzhou/4_4",
+      "vehicles": 415,
+      "max_count_per_second": 1
+    },
+    {
+      "column": 11,
+      "road_id": "road_4_5_3",
+      "start_intersection": "intersection_4_5",
+      "first_controlled_intersection": "intersection_4_4",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 0,
+      "heading_dy": -600,
+      "approach_start_point": {
+        "x": 2400,
+        "y": 2400
+      },
+      "approach_end_point": {
+        "x": 2400,
+        "y": 1800
+      },
+      "polyline_length_m": 600.0,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Hangzhou/4_4/not provided by the benchmark filename; variants are not asserted independent days/anon_4_4_hangzhou_real_5734.json/road_4_5_3",
+      "leakage_family": "Hangzhou/4_4",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 12,
+      "road_id": "road_5_1_2",
+      "start_intersection": "intersection_5_1",
+      "first_controlled_intersection": "intersection_4_1",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -800,
+      "heading_dy": 0,
+      "approach_start_point": {
+        "x": 3200,
+        "y": 0
+      },
+      "approach_end_point": {
+        "x": 2400,
+        "y": 0
+      },
+      "polyline_length_m": 800.0,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Hangzhou/4_4/not provided by the benchmark filename; variants are not asserted independent days/anon_4_4_hangzhou_real_5734.json/road_5_1_2",
+      "leakage_family": "Hangzhou/4_4",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 13,
+      "road_id": "road_5_2_2",
+      "start_intersection": "intersection_5_2",
+      "first_controlled_intersection": "intersection_4_2",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -800,
+      "heading_dy": 0,
+      "approach_start_point": {
+        "x": 3200,
+        "y": 600
+      },
+      "approach_end_point": {
+        "x": 2400,
+        "y": 600
+      },
+      "polyline_length_m": 800.0,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Hangzhou/4_4/not provided by the benchmark filename; variants are not asserted independent days/anon_4_4_hangzhou_real_5734.json/road_5_2_2",
+      "leakage_family": "Hangzhou/4_4",
+      "vehicles": 611,
+      "max_count_per_second": 1
+    },
+    {
+      "column": 14,
+      "road_id": "road_5_3_2",
+      "start_intersection": "intersection_5_3",
+      "first_controlled_intersection": "intersection_4_3",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -800,
+      "heading_dy": 0,
+      "approach_start_point": {
+        "x": 3200,
+        "y": 1200
+      },
+      "approach_end_point": {
+        "x": 2400,
+        "y": 1200
+      },
+      "polyline_length_m": 800.0,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Hangzhou/4_4/not provided by the benchmark filename; variants are not asserted independent days/anon_4_4_hangzhou_real_5734.json/road_5_3_2",
+      "leakage_family": "Hangzhou/4_4",
+      "vehicles": 415,
+      "max_count_per_second": 1
+    },
+    {
+      "column": 15,
+      "road_id": "road_5_4_2",
+      "start_intersection": "intersection_5_4",
+      "first_controlled_intersection": "intersection_4_4",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -800,
+      "heading_dy": 0,
+      "approach_start_point": {
+        "x": 3200,
+        "y": 1800
+      },
+      "approach_end_point": {
+        "x": 2400,
+        "y": 1800
+      },
+      "polyline_length_m": 800.0,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Hangzhou/4_4/not provided by the benchmark filename; variants are not asserted independent days/anon_4_4_hangzhou_real_5734.json/road_5_4_2",
+      "leakage_family": "Hangzhou/4_4",
+      "vehicles": 1260,
+      "max_count_per_second": 1
+    }
+  ],
+  "target_intersections": [
+    {
+      "column": 0,
+      "id": "intersection_1_1",
+      "axis_coverage": [
+        1,
+        1
+      ],
+      "selected_generation_events": 1288
+    },
+    {
+      "column": 1,
+      "id": "intersection_1_2",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 611
+    },
+    {
+      "column": 2,
+      "id": "intersection_1_3",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 3,
+      "id": "intersection_1_4",
+      "axis_coverage": [
+        1,
+        1
+      ],
+      "selected_generation_events": 1938
+    },
+    {
+      "column": 4,
+      "id": "intersection_2_1",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 5,
+      "id": "intersection_2_4",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 6,
+      "id": "intersection_3_1",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 7,
+      "id": "intersection_3_4",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 8,
+      "id": "intersection_4_1",
+      "axis_coverage": [
+        1,
+        1
+      ],
+      "selected_generation_events": 415
+    },
+    {
+      "column": 9,
+      "id": "intersection_4_2",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 611
+    },
+    {
+      "column": 10,
+      "id": "intersection_4_3",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 415
+    },
+    {
+      "column": 11,
+      "id": "intersection_4_4",
+      "axis_coverage": [
+        1,
+        1
+      ],
+      "selected_generation_events": 1260
+    }
+  ],
+  "source_records": 6538,
+  "selected_source_records": 6538,
+  "generated_events": 6538,
+  "selected_generated_events": 6538,
+  "excluded_records": {},
+  "excluded_roads": {
+    "not_boundary_origin": 64
+  },
+  "time_quality": {
+    "min_start_time": 0.0,
+    "max_start_time": 3597.0,
+    "fractional_start_records": 0,
+    "invalid_time_records": 0,
+    "end_minus_start_histogram": {
+      "0.0": 6538
+    },
+    "interval_histogram": {
+      "1.0": 6538
+    }
+  },
+  "raw_statistics": {
+    "shape": [
+      3600,
+      16
+    ],
+    "vehicles": 6538,
+    "mean_vehicles_per_second_per_entrance": 0.11350694444444444,
+    "max_count_per_second": 1,
+    "fraction_bins_zero": 0.8864930555555556,
+    "fraction_bins_0_to_3": 1.0,
+    "fraction_bins_above_3": 0.0,
+    "fraction_bins_above_15": 0.0,
+    "vehicles_in_bins_above_3": 0,
+    "count_histogram": {
+      "0": 51062,
+      "1": 6538
+    }
+  },
+  "projected_statistics": {
+    "shape": [
+      3670,
+      16
+    ],
+    "vehicles": 6538,
+    "mean_vehicles_per_second_per_entrance": 0.11134196185286103,
+    "max_count_per_second": 1,
+    "fraction_bins_zero": 0.888658038147139,
+    "fraction_bins_0_to_3": 1.0,
+    "fraction_bins_above_3": 0.0,
+    "fraction_bins_above_15": 0.0,
+    "vehicles_in_bins_above_3": 0,
+    "count_histogram": {
+      "0": 52182,
+      "1": 6538
+    }
+  },
+  "projected_missing_speed_events": 0,
+  "scaling": "none; counts above3 and15 retained; no clipping, resampling to fake seconds, or speed-to-flow conversion",
+  "grouping": "Whole city/network/date/entrance retained; windows must be constructed inside one group and one role"
+}

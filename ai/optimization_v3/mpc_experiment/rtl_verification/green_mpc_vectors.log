@@ -1,0 +1,15 @@
+# vsim -c -onfinish exit -l green_mpc_vectors.log work.smart_green_mpc_tb -do "onerror {quit -f -code 1}; onbreak {quit -f -code 1}; run -all; quit -f -code 1" 
+# Start time: 04:59:08 on Dec 06,2026
+# Loading sv_std.std
+# Loading work.smart_green_mpc_tb
+# Loading work.smart_green_mpc
+# onerror {quit -f -code 1}
+#  Warning: onerror command for use within macro
+#  onbreak {quit -f -code 1}
+#  Warning: onbreak command for use within macro
+#  run -all
+# SMART_GREEN_MPC_PASS checks=407077 scenarios=5 states=2048 candidate_costs=32768 HORIZON=32 ETA=8 latency_cycles=83
+# ** Note: $finish    : C:/Users/YonglinBao/Desktop/subjects/3-1/EDA-exp/capstone/traffic_smart/tb/smart_green_mpc_tb.sv(157)
+#    Time: 1768297 ns  Iteration: 0  Instance: /smart_green_mpc_tb
+# End time: 04:59:09 on Dec 06,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

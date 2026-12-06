@@ -1,0 +1,145 @@
+{
+  "protocol_id": "EDA_traffic_AI_V4_fresh_holdout_20261206_v1",
+  "created_client_date": "2026-12-06",
+  "status": "Fresh holdout roles/seed plan fixed locally; optimization target locked before fresh-final admission. Initial V4 validation screening has already been observed.",
+  "scope": "Independent V4 evaluation and baseline protocol; V3/active RTL unchanged",
+  "development_allowlist": {
+    "synthetic_train": "../optimization_v3/data/train_traces.txt",
+    "synthetic_validation": "../optimization_v3/data/validation_traces.txt",
+    "mixed_train": "../optimization_v3/public_data/mixed_v3_data/train_traces.txt",
+    "mixed_validation": "../optimization_v3/public_data/mixed_v3_data/validation_traces.txt",
+    "public_dates": {
+      "2023-04-01": "train",
+      "2023-04-02": "train",
+      "2023-04-03": "validation"
+    },
+    "V4_augmentation_train_plan": {
+      "synthetic_cases": 384,
+      "synthetic_per_family": 64,
+      "extended_range_fraction": 0.5,
+      "synthetic_seed_base": 910010000,
+      "public_original_day1_day2_cases": 96,
+      "total_cases": 480
+    },
+    "V4_augmentation_validation_plan": {
+      "synthetic_cases": 96,
+      "synthetic_per_family": 16,
+      "extended_range_fraction": 0.5,
+      "synthetic_seed_base": 920010000,
+      "public_original_day3_cases": 48,
+      "total_cases": 144
+    },
+    "original_V3_validation_reporting": {
+      "cases": 84,
+      "synthetic_cases": 36,
+      "public_day3_cases_reused": 48,
+      "parallel_report": true,
+      "not_additive_independent_validation_cases": true,
+      "public48_not_double_weighted_in_pooled_objective": true
+    }
+  },
+  "seen_V3_final": {
+    "synthetic_51": "regression_observation_only_for_V4",
+    "public_60": "regression_observation_only_for_V4",
+    "can_diagnose": true,
+    "new_independent_performance_claim": false,
+    "include_as_new_training_loss_or_primary_selection_score": false,
+    "historical_V3_reports_unchanged": true
+  },
+  "fresh_synthetic": {
+    "seed_plan": "quarantine/fresh_synthetic_seed_plan.json",
+    "main_cases": 96,
+    "stress_cases": 3,
+    "generator": "quarantine/v3_generator_snapshot.py",
+    "materialize_before_model_policy_freeze": false,
+    "read_by_training_or_search": false,
+    "upload_before_freeze": false,
+    "primary_confirmation": "96new randomized cases, family-stratified paired case-seed bootstrap; deterministic overload is separate",
+    "seed_base": 1210010000,
+    "range_labels": "extended ranges are relative to V3 original training only; V4 augmentation includes both ranges, so not claimed V4-OOD",
+    "seed_disjoint_from_v4_augmentation_bases": [
+      910010000,
+      920010000
+    ]
+  },
+  "fresh_public": {
+    "dates": [
+      "2023-04-05",
+      "2023-04-06"
+    ],
+    "status": "metadata-only discovery or unopened quarantine download permitted",
+    "raw_directory": "quarantine/raw",
+    "parse_before_freeze": false,
+    "aggregate_before_freeze": false,
+    "feature_or_normalization_calibration_before_freeze": false,
+    "read_by_training_or_search": false,
+    "upload_before_freeze": false,
+    "evaluation_rule": "Original continuous1s counts, verified same axis adaptation, nonoverlapping1800s blocks plus180s appended zeros; no clipping/time compression or replacing original last180s",
+    "inference_unit": "Two dates are only two heldout days; report per-day descriptive paired outcomes, never pretend chunks are independent days",
+    "availability": "Both dates confirmed in official Figshare v5 metadata",
+    "download_status": "Complete unopened local quarantine",
+    "downloaded_bytes_by_date": {
+      "2023-04-05": 157667232,
+      "2023-04-06": 207191063
+    },
+    "contents_parsed": false,
+    "uploaded_to_server": false,
+    "materializer": "materialize_fresh_public.py; script only, not executed before V4 freeze",
+    "expected_export_after_admission": {
+      "days": 2,
+      "chunks_per_day": 48,
+      "original_seconds_per_chunk": 1800,
+      "appended_zero_seconds": 180,
+      "rows_if_each_raw_day_is86400seconds": 190080,
+      "raw_date_count_verified_after_parsing_only": true
+    }
+  },
+  "selection_objective": {
+    "primary_data": "existing train/validation only",
+    "primary_comparators": [
+      "same_V4_controller_current_flow",
+      "same_V4_controller_MA8"
+    ],
+    "domains_must_be_reported_separately": [
+      "synthetic",
+      "public"
+    ],
+    "direction_required": "Lower total unbounded observer queue area than BOTH comparators in EACH domain; no pooled-domain win hides a domain loss",
+    "secondary_reports": [
+      "legacy and frozenV3/V2 comparison",
+      "every family/source group",
+      "paired win/tie/loss counts",
+      "worst family and direction harms",
+      "maximum/final queues",
+      "departures and internal overflow",
+      "all safety constraints"
+    ],
+    "practical_gap_target_percent": 2.0,
+    "practical_gap_target_kind": "optimization target, not a deletion/cherry-picking or retrospective hard acceptance rule",
+    "target_emphasis": "Both domains should beat same-controller current andMA8; public pooled gain should preferably reach2percent; per-day results remain explicit",
+    "target_lock_timing": "After initial12candidate screen52 validation observations, but before any fresh-final content admission or scoring",
+    "cold_start_scope": "Full native start-up and reset/domain-recovery cost included; no warm-up prefix omitted from queue metrics"
+  },
+  "paired_baselines": {
+    "common_inputs": "same arrivals, requests, reset, active+drain seconds and queue observers",
+    "same_controller_attribution": "same controller parameters and numerical bounds; current/MA8 raw values update each valid snapshot even before shared acceptance; qualification/cold/domain-reset rules explicitly matched",
+    "learned_gate_disclosure": "If the baseline still calls a neural uncertainty gate, label it point-prediction ablation, not a practical no-AI controller",
+    "practical_comparator_recommended": "Also report deterministic-current/MA8 natural startup eligibility when practical no-neural substitution is claimed",
+    "native_startup_reporting": "Report practical native startup separately from common-admission point-attribution ablations; never use neural warm-up to silently handicap a practical no-neural comparator. Native readiness/domain policies must be declared in the V4 freeze record."
+  },
+  "freeze_admission_contract": {
+    "protocol_id": "EDA_traffic_AI_V4_fresh_holdout_20261206_v1",
+    "frozen_for_fresh_final": true,
+    "selected_model": "must identify deployed weights/architecture",
+    "selected_control": "control or selected_control must identify numerical rule/parameters",
+    "action": "Only after this record is written may materialize_fresh_synthetic.py or a heldout-date parser run"
+  },
+  "post_freeze_rules": {
+    "no_case_deletion_or_score_based_source_replacement": true,
+    "all_negative_outcomes_preserved": true,
+    "changing_model_or_control_after_fresh_scores_creates_a_new_development_round": true,
+    "full_event_reference_not_mislabeled_RTL": true,
+    "actual_RTL_scope_stated_by_cases_rows": true
+  },
+  "prohibited_checks": "No SHA-family digest calculation or comparison"
+}

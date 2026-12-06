@@ -1,0 +1,276 @@
+{
+  "rule_candidates": [
+    {
+      "configuration": {
+        "kind": "fixed",
+        "weights": [
+          4,
+          0,
+          0
+        ],
+        "id": 14
+      },
+      "areas_original_syn_expanded_syn_public": [
+        657828,
+        2151591,
+        412804
+      ],
+      "ratios_to_better_simple": [
+        0.913553569345458,
+        0.9639947615384374,
+        0.9624804148325002
+      ],
+      "worst_ratio": 0.9639947615384374,
+      "weighted_ratio": 0.9506272901372239
+    },
+    {
+      "configuration": {
+        "kind": "fixed",
+        "weights": [
+          3,
+          0,
+          1
+        ],
+        "id": 12
+      },
+      "areas_original_syn_expanded_syn_public": [
+        674372,
+        2166517,
+        412593
+      ],
+      "ratios_to_better_simple": [
+        0.9365289219471278,
+        0.9706821783433611,
+        0.9619884540774454
+      ],
+      "worst_ratio": 0.9706821783433611,
+      "weighted_ratio": 0.9577970021113449
+    },
+    {
+      "configuration": {
+        "kind": "online_select",
+        "shift": 3,
+        "grouping": "joint",
+        "nn_margin_q4": 0,
+        "id": 33
+      },
+      "areas_original_syn_expanded_syn_public": [
+        693855,
+        2166871,
+        417581
+      ],
+      "ratios_to_better_simple": [
+        0.9635857881668046,
+        0.9708407838337098,
+        0.9736183130642394
+      ],
+      "worst_ratio": 0.9736183130642394,
+      "weighted_ratio": 0.9704157995322482
+    },
+    {
+      "configuration": {
+        "kind": "online_select",
+        "shift": 5,
+        "grouping": "head",
+        "nn_margin_q4": 0,
+        "id": 59
+      },
+      "areas_original_syn_expanded_syn_public": [
+        683236,
+        2175493,
+        418653
+      ],
+      "ratios_to_better_simple": [
+        0.9488387336892217,
+        0.9747037684037253,
+        0.9761177534880251
+      ],
+      "worst_ratio": 0.9761177534880251,
+      "weighted_ratio": 0.9689445022672494
+    },
+    {
+      "configuration": {
+        "kind": "fixed",
+        "weights": [
+          0,
+          0,
+          4
+        ],
+        "id": 0
+      },
+      "areas_original_syn_expanded_syn_public": [
+        720076,
+        2231953,
+        428896
+      ],
+      "ratios_to_better_simple": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "worst_ratio": 1.0,
+      "weighted_ratio": 1.0
+    },
+    {
+      "configuration": {
+        "kind": "fixed",
+        "weights": [
+          0,
+          4,
+          0
+        ],
+        "id": 4
+      },
+      "areas_original_syn_expanded_syn_public": [
+        733848,
+        2262345,
+        478585
+      ],
+      "ratios_to_better_simple": [
+        1.0191257589476665,
+        1.0136167741883453,
+        1.1158532604640752
+      ],
+      "worst_ratio": 1.1158532604640752,
+      "weighted_ratio": 1.0661122635160405
+    }
+  ],
+  "group_counts": [
+    36,
+    96,
+    48
+  ],
+  "public_counted_once": true,
+  "baselines": {
+    "current": [
+      733848,
+      2262345,
+      478585
+    ],
+    "ma8": [
+      720076,
+      2231953,
+      428896
+    ]
+  },
+  "recommended": {
+    "status": "validation recommendation only; parent must independently freeze final admission",
+    "model_relative_to_v4": "training/candidates/n128_h256_asym15_s619/model.json",
+    "model_stage": "PTQ, asymmetric MSE underprediction penalty1.5, not QAT or distilled",
+    "architecture": {
+      "inputs": 128,
+      "hidden": 256,
+      "outputs": 4,
+      "lanes": 128,
+      "horizons": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "weight_bits": 12,
+      "fraction_bits": 8,
+      "prediction_fraction_bits": 4
+    },
+    "control": {
+      "mpc_horizon": 32,
+      "terminal_weight": 8,
+      "expert_rule": {
+        "kind": "fixed",
+        "weights": [
+          4,
+          0,
+          0
+        ]
+      },
+      "early_qualification": "MA8 from valid sample8 through127; actual neural publication from sample128",
+      "new_sample_while_neural_busy_or_either_flow_gt15": "drop offending sample, clear both qualification histories, hold numbers invalid",
+      "after_neural_history_full_but_missing_actual_neural_publication": "grant no valid forecast; existing core fallback/expiry applies",
+      "high_water_guard": "unchanged: both published queues>=224 ->45sec ordinary adaptive budget",
+      "safety_fsm": "unchanged"
+    },
+    "startup_only_effect_percent": {
+      "original_synthetic": 0.5861714612330274,
+      "expanded_synthetic": 0.7894158322841097,
+      "public_day3": 1.9362699973837463
+    },
+    "validation_warm8_groups": {
+      "original_synthetic": {
+        "queue_area": 653972,
+        "peak": 86,
+        "departures": 43684,
+        "arrivals": 43684,
+        "overflow": 0,
+        "final_queue": 0,
+        "improvement_percent": {
+          "nn_shared128": 0.5861714612330274,
+          "nn_warm8": 0.0,
+          "current_shared128": 10.884542848110236,
+          "ma8_shared128": 9.180142096112077,
+          "current_natural1": 9.703430726172904,
+          "ma8_natural8": 9.983207157604955,
+          "no_nn_ema_natural8": 7.913575866128205,
+          "no_nn_ema_shared128": 8.060255445976058
+        }
+      },
+      "expanded_synthetic": {
+        "queue_area": 2134606,
+        "peak": 131,
+        "departures": 125848,
+        "arrivals": 125848,
+        "overflow": 0,
+        "final_queue": 0,
+        "improvement_percent": {
+          "nn_shared128": 0.7894158322841097,
+          "nn_warm8": 0.0,
+          "current_shared128": 5.64630947092508,
+          "ma8_shared128": 4.361516573153646,
+          "current_natural1": 4.823422664232194,
+          "ma8_natural8": 2.7320257983141967,
+          "no_nn_ema_natural8": 3.5394235066524895,
+          "no_nn_ema_shared128": 4.380323885769166
+        }
+      },
+      "public_day3": {
+        "queue_area": 404811,
+        "peak": 68,
+        "departures": 30194,
+        "arrivals": 30194,
+        "overflow": 0,
+        "final_queue": 0,
+        "improvement_percent": {
+          "nn_shared128": 1.9362699973837463,
+          "nn_warm8": 0.0,
+          "current_shared128": 15.415025544051735,
+          "ma8_shared128": 5.615580467059614,
+          "current_natural1": 12.526065357330388,
+          "ma8_natural8": 4.343870659791963,
+          "no_nn_ema_natural8": 4.154759339803342,
+          "no_nn_ema_shared128": 5.666607632221622
+        }
+      }
+    },
+    "read_fresh_final": false,
+    "read_seen_V3_final_for_this_selection": false,
+    "NN_influence_isolated_by": "shared128 current/MA8 plus matched-training-budget noNN rules; natural1/8 baselines separately reported",
+    "forecast_stream_api": "forecast_api.py:CausalForecastPublisher",
+    "protocol_audits": {
+      "forecast_protocol": {
+        "passed": true,
+        "named_scenarios": 7,
+        "neural_history": 128,
+        "ma8_warmup": 8,
+        "future_prefix_unchanged": true,
+        "both_histories_cleared_on_either_ood_or_overrun": true
+      },
+      "online_score_protocol": {
+        "passed": true,
+        "integer_score_bias_values_compared": 7680,
+        "natural8_ood_flush": true,
+        "future_mutation_prefix_unchanged": true,
+        "legacy_shared128_without_ood_outputs_unchanged": true,
+        "reason_for_continuity_guard": "Invalidate all still-unmatured issues at reset; do not score forecasts from before an OOD interruption"
+      }
+    }
+  }
+}

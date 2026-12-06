@@ -1,0 +1,139 @@
+{
+  "source": "independent event-equivalent reference model plus existing C++ MPC; NOT a ModelSim RTL run",
+  "input": "precheck_inputs/precheck_traces.txt",
+  "manifest": null,
+  "role": "explicit precheck input",
+  "case_count": 8,
+  "logical_seconds_per_side": 2400,
+  "sides": {
+    "0": "legacy_logic",
+    "1": "frozen_v3_mlp_mpc",
+    "2": "same_mpc_current_flow",
+    "3": "same_mpc_ma8",
+    "4": "frozen_v2_mlp_affine"
+  },
+  "metrics": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/results/precheck_reference/precheck_metrics.csv",
+  "trace": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/results/precheck_reference/precheck_trace.csv",
+  "case_notes": [
+    {
+      "case": 0,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 1,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 2,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 3,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 4,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 5,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 6,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 7,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "totals": {
+    "0": {
+      "arrivals": 1562,
+      "departures": 1459,
+      "queue_area": 27501,
+      "overflow": 0,
+      "safety_errors": 0
+    },
+    "1": {
+      "arrivals": 1562,
+      "departures": 1507,
+      "queue_area": 25991,
+      "overflow": 0,
+      "safety_errors": 0
+    },
+    "2": {
+      "arrivals": 1562,
+      "departures": 1452,
+      "queue_area": 28007,
+      "overflow": 0,
+      "safety_errors": 0
+    },
+    "3": {
+      "arrivals": 1562,
+      "departures": 1508,
+      "queue_area": 26294,
+      "overflow": 0,
+      "safety_errors": 0
+    },
+    "4": {
+      "arrivals": 1562,
+      "departures": 1463,
+      "queue_area": 26790,
+      "overflow": 0,
+      "safety_errors": 0
+    }
+  },
+  "seconds": 0.45647548604756594,
+  "policy_or_model_changed": false,
+  "safety_check_scope": "per-second phase/green/pedestrian state, completed transition durations and directional conservation; counts are not RTL per-clock monitor counts"
+}

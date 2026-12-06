@@ -1,0 +1,45 @@
+{
+  "configs": [
+    {
+      "kind": "fixed",
+      "weights": [
+        4,
+        0,
+        0
+      ],
+      "id": 14
+    },
+    {
+      "kind": "fixed",
+      "weights": [
+        0,
+        4,
+        0
+      ],
+      "id": 4
+    },
+    {
+      "kind": "fixed",
+      "weights": [
+        0,
+        0,
+        4
+      ],
+      "id": 0
+    },
+    {
+      "kind": "online_select",
+      "shift": 5,
+      "grouping": "joint",
+      "nn_margin_q4": 0,
+      "id": 65
+    }
+  ],
+  "mpc": [
+    32,
+    8
+  ],
+  "uses_final": false,
+  "selection_objective": "closed-loop train queue area, not forecast MAE",
+  "model": "/root/autodl-tmp/traffic_smart_v4_queue_20261206/training/candidates/n128_h256_asym15_s619"
+}

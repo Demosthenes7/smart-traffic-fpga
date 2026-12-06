@@ -1,0 +1,5767 @@
+{
+  "meaning": "ARTIFICIAL evaluation-only drain edits; original full-day NPZ unchanged",
+  "case_seconds": 1800,
+  "drain_seconds": 180,
+  "cases": [
+    {
+      "split": "train",
+      "id": 0,
+      "name": "Xuancheng/2023-04-01/seconds_0_1800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        0,
+        1800
+      ],
+      "retained_real_demand_interval_seconds": [
+        0,
+        1620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        10,
+        6
+      ],
+      "evaluation_vehicles_ew_ns": [
+        89,
+        52
+      ],
+      "max_input_ew_ns": [
+        2,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 1,
+      "name": "Xuancheng/2023-04-01/seconds_1800_3600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        1800,
+        3600
+      ],
+      "retained_real_demand_interval_seconds": [
+        1800,
+        3420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        8,
+        6
+      ],
+      "evaluation_vehicles_ew_ns": [
+        34,
+        23
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 2,
+      "name": "Xuancheng/2023-04-01/seconds_3600_5400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        3600,
+        5400
+      ],
+      "retained_real_demand_interval_seconds": [
+        3600,
+        5220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        6,
+        5
+      ],
+      "evaluation_vehicles_ew_ns": [
+        42,
+        27
+      ],
+      "max_input_ew_ns": [
+        1,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 3,
+      "name": "Xuancheng/2023-04-01/seconds_5400_7200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        5400,
+        7200
+      ],
+      "retained_real_demand_interval_seconds": [
+        5400,
+        7020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        3,
+        2
+      ],
+      "evaluation_vehicles_ew_ns": [
+        37,
+        23
+      ],
+      "max_input_ew_ns": [
+        2,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 4,
+      "name": "Xuancheng/2023-04-01/seconds_7200_9000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        7200,
+        9000
+      ],
+      "retained_real_demand_interval_seconds": [
+        7200,
+        8820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        4,
+        0
+      ],
+      "evaluation_vehicles_ew_ns": [
+        34,
+        19
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 5,
+      "name": "Xuancheng/2023-04-01/seconds_9000_10800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        9000,
+        10800
+      ],
+      "retained_real_demand_interval_seconds": [
+        9000,
+        10620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        2,
+        1
+      ],
+      "evaluation_vehicles_ew_ns": [
+        25,
+        23
+      ],
+      "max_input_ew_ns": [
+        1,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 6,
+      "name": "Xuancheng/2023-04-01/seconds_10800_12600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        10800,
+        12600
+      ],
+      "retained_real_demand_interval_seconds": [
+        10800,
+        12420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        3,
+        0
+      ],
+      "evaluation_vehicles_ew_ns": [
+        26,
+        10
+      ],
+      "max_input_ew_ns": [
+        1,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 7,
+      "name": "Xuancheng/2023-04-01/seconds_12600_14400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        12600,
+        14400
+      ],
+      "retained_real_demand_interval_seconds": [
+        12600,
+        14220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        0,
+        1
+      ],
+      "evaluation_vehicles_ew_ns": [
+        27,
+        9
+      ],
+      "max_input_ew_ns": [
+        1,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 8,
+      "name": "Xuancheng/2023-04-01/seconds_14400_16200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        14400,
+        16200
+      ],
+      "retained_real_demand_interval_seconds": [
+        14400,
+        16020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        4,
+        2
+      ],
+      "evaluation_vehicles_ew_ns": [
+        29,
+        7
+      ],
+      "max_input_ew_ns": [
+        2,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 9,
+      "name": "Xuancheng/2023-04-01/seconds_16200_18000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        16200,
+        18000
+      ],
+      "retained_real_demand_interval_seconds": [
+        16200,
+        17820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        6,
+        2
+      ],
+      "evaluation_vehicles_ew_ns": [
+        44,
+        15
+      ],
+      "max_input_ew_ns": [
+        2,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 10,
+      "name": "Xuancheng/2023-04-01/seconds_18000_19800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        18000,
+        19800
+      ],
+      "retained_real_demand_interval_seconds": [
+        18000,
+        19620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        19,
+        4
+      ],
+      "evaluation_vehicles_ew_ns": [
+        60,
+        23
+      ],
+      "max_input_ew_ns": [
+        2,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 11,
+      "name": "Xuancheng/2023-04-01/seconds_19800_21600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        19800,
+        21600
+      ],
+      "retained_real_demand_interval_seconds": [
+        19800,
+        21420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        14,
+        6
+      ],
+      "evaluation_vehicles_ew_ns": [
+        125,
+        48
+      ],
+      "max_input_ew_ns": [
+        3,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 12,
+      "name": "Xuancheng/2023-04-01/seconds_21600_23400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        21600,
+        23400
+      ],
+      "retained_real_demand_interval_seconds": [
+        21600,
+        23220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        33,
+        17
+      ],
+      "evaluation_vehicles_ew_ns": [
+        216,
+        112
+      ],
+      "max_input_ew_ns": [
+        3,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 13,
+      "name": "Xuancheng/2023-04-01/seconds_23400_25200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        23400,
+        25200
+      ],
+      "retained_real_demand_interval_seconds": [
+        23400,
+        25020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        35,
+        13
+      ],
+      "evaluation_vehicles_ew_ns": [
+        314,
+        200
+      ],
+      "max_input_ew_ns": [
+        3,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 14,
+      "name": "Xuancheng/2023-04-01/seconds_25200_27000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        25200,
+        27000
+      ],
+      "retained_real_demand_interval_seconds": [
+        25200,
+        26820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        56,
+        41
+      ],
+      "evaluation_vehicles_ew_ns": [
+        413,
+        243
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 15,
+      "name": "Xuancheng/2023-04-01/seconds_27000_28800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        27000,
+        28800
+      ],
+      "retained_real_demand_interval_seconds": [
+        27000,
+        28620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        69,
+        42
+      ],
+      "evaluation_vehicles_ew_ns": [
+        566,
+        342
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 16,
+      "name": "Xuancheng/2023-04-01/seconds_28800_30600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        28800,
+        30600
+      ],
+      "retained_real_demand_interval_seconds": [
+        28800,
+        30420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        65,
+        45
+      ],
+      "evaluation_vehicles_ew_ns": [
+        615,
+        428
+      ],
+      "max_input_ew_ns": [
+        5,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 17,
+      "name": "Xuancheng/2023-04-01/seconds_30600_32400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        30600,
+        32400
+      ],
+      "retained_real_demand_interval_seconds": [
+        30600,
+        32220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        58,
+        34
+      ],
+      "evaluation_vehicles_ew_ns": [
+        605,
+        418
+      ],
+      "max_input_ew_ns": [
+        5,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 18,
+      "name": "Xuancheng/2023-04-01/seconds_32400_34200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        32400,
+        34200
+      ],
+      "retained_real_demand_interval_seconds": [
+        32400,
+        34020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        53,
+        33
+      ],
+      "evaluation_vehicles_ew_ns": [
+        561,
+        433
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 19,
+      "name": "Xuancheng/2023-04-01/seconds_34200_36000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        34200,
+        36000
+      ],
+      "retained_real_demand_interval_seconds": [
+        34200,
+        35820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        56,
+        67
+      ],
+      "evaluation_vehicles_ew_ns": [
+        566,
+        430
+      ],
+      "max_input_ew_ns": [
+        3,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 20,
+      "name": "Xuancheng/2023-04-01/seconds_36000_37800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        36000,
+        37800
+      ],
+      "retained_real_demand_interval_seconds": [
+        36000,
+        37620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        71,
+        56
+      ],
+      "evaluation_vehicles_ew_ns": [
+        497,
+        472
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 21,
+      "name": "Xuancheng/2023-04-01/seconds_37800_39600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        37800,
+        39600
+      ],
+      "retained_real_demand_interval_seconds": [
+        37800,
+        39420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        71,
+        54
+      ],
+      "evaluation_vehicles_ew_ns": [
+        561,
+        519
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 22,
+      "name": "Xuancheng/2023-04-01/seconds_39600_41400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        39600,
+        41400
+      ],
+      "retained_real_demand_interval_seconds": [
+        39600,
+        41220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        73,
+        51
+      ],
+      "evaluation_vehicles_ew_ns": [
+        618,
+        467
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 23,
+      "name": "Xuancheng/2023-04-01/seconds_41400_43200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        41400,
+        43200
+      ],
+      "retained_real_demand_interval_seconds": [
+        41400,
+        43020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        55,
+        42
+      ],
+      "evaluation_vehicles_ew_ns": [
+        626,
+        516
+      ],
+      "max_input_ew_ns": [
+        5,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 24,
+      "name": "Xuancheng/2023-04-01/seconds_43200_45000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        43200,
+        45000
+      ],
+      "retained_real_demand_interval_seconds": [
+        43200,
+        44820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        47,
+        40
+      ],
+      "evaluation_vehicles_ew_ns": [
+        517,
+        399
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 25,
+      "name": "Xuancheng/2023-04-01/seconds_45000_46800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        45000,
+        46800
+      ],
+      "retained_real_demand_interval_seconds": [
+        45000,
+        46620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        71,
+        45
+      ],
+      "evaluation_vehicles_ew_ns": [
+        543,
+        380
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 26,
+      "name": "Xuancheng/2023-04-01/seconds_46800_48600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        46800,
+        48600
+      ],
+      "retained_real_demand_interval_seconds": [
+        46800,
+        48420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        58,
+        41
+      ],
+      "evaluation_vehicles_ew_ns": [
+        499,
+        381
+      ],
+      "max_input_ew_ns": [
+        5,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 27,
+      "name": "Xuancheng/2023-04-01/seconds_48600_50400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        48600,
+        50400
+      ],
+      "retained_real_demand_interval_seconds": [
+        48600,
+        50220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        63,
+        49
+      ],
+      "evaluation_vehicles_ew_ns": [
+        595,
+        436
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 28,
+      "name": "Xuancheng/2023-04-01/seconds_50400_52200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        50400,
+        52200
+      ],
+      "retained_real_demand_interval_seconds": [
+        50400,
+        52020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        62,
+        45
+      ],
+      "evaluation_vehicles_ew_ns": [
+        524,
+        463
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 29,
+      "name": "Xuancheng/2023-04-01/seconds_52200_54000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        52200,
+        54000
+      ],
+      "retained_real_demand_interval_seconds": [
+        52200,
+        53820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        47,
+        50
+      ],
+      "evaluation_vehicles_ew_ns": [
+        572,
+        459
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 30,
+      "name": "Xuancheng/2023-04-01/seconds_54000_55800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        54000,
+        55800
+      ],
+      "retained_real_demand_interval_seconds": [
+        54000,
+        55620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        49,
+        41
+      ],
+      "evaluation_vehicles_ew_ns": [
+        556,
+        435
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 31,
+      "name": "Xuancheng/2023-04-01/seconds_55800_57600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        55800,
+        57600
+      ],
+      "retained_real_demand_interval_seconds": [
+        55800,
+        57420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        70,
+        28
+      ],
+      "evaluation_vehicles_ew_ns": [
+        533,
+        372
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 32,
+      "name": "Xuancheng/2023-04-01/seconds_57600_59400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        57600,
+        59400
+      ],
+      "retained_real_demand_interval_seconds": [
+        57600,
+        59220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        71,
+        42
+      ],
+      "evaluation_vehicles_ew_ns": [
+        653,
+        486
+      ],
+      "max_input_ew_ns": [
+        5,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 33,
+      "name": "Xuancheng/2023-04-01/seconds_59400_61200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        59400,
+        61200
+      ],
+      "retained_real_demand_interval_seconds": [
+        59400,
+        61020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        99,
+        72
+      ],
+      "evaluation_vehicles_ew_ns": [
+        805,
+        768
+      ],
+      "max_input_ew_ns": [
+        5,
+        5
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 34,
+      "name": "Xuancheng/2023-04-01/seconds_61200_63000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        61200,
+        63000
+      ],
+      "retained_real_demand_interval_seconds": [
+        61200,
+        62820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        98,
+        87
+      ],
+      "evaluation_vehicles_ew_ns": [
+        1099,
+        814
+      ],
+      "max_input_ew_ns": [
+        6,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 35,
+      "name": "Xuancheng/2023-04-01/seconds_63000_64800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        63000,
+        64800
+      ],
+      "retained_real_demand_interval_seconds": [
+        63000,
+        64620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        79,
+        42
+      ],
+      "evaluation_vehicles_ew_ns": [
+        949,
+        682
+      ],
+      "max_input_ew_ns": [
+        6,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 36,
+      "name": "Xuancheng/2023-04-01/seconds_64800_66600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        64800,
+        66600
+      ],
+      "retained_real_demand_interval_seconds": [
+        64800,
+        66420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        52,
+        32
+      ],
+      "evaluation_vehicles_ew_ns": [
+        716,
+        400
+      ],
+      "max_input_ew_ns": [
+        5,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 37,
+      "name": "Xuancheng/2023-04-01/seconds_66600_68400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        66600,
+        68400
+      ],
+      "retained_real_demand_interval_seconds": [
+        66600,
+        68220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        63,
+        35
+      ],
+      "evaluation_vehicles_ew_ns": [
+        562,
+        422
+      ],
+      "max_input_ew_ns": [
+        5,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 38,
+      "name": "Xuancheng/2023-04-01/seconds_68400_70200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        68400,
+        70200
+      ],
+      "retained_real_demand_interval_seconds": [
+        68400,
+        70020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        68,
+        23
+      ],
+      "evaluation_vehicles_ew_ns": [
+        491,
+        270
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 39,
+      "name": "Xuancheng/2023-04-01/seconds_70200_72000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        70200,
+        72000
+      ],
+      "retained_real_demand_interval_seconds": [
+        70200,
+        71820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        48,
+        14
+      ],
+      "evaluation_vehicles_ew_ns": [
+        404,
+        276
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 40,
+      "name": "Xuancheng/2023-04-01/seconds_72000_73800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        72000,
+        73800
+      ],
+      "retained_real_demand_interval_seconds": [
+        72000,
+        73620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        30,
+        28
+      ],
+      "evaluation_vehicles_ew_ns": [
+        447,
+        290
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 41,
+      "name": "Xuancheng/2023-04-01/seconds_73800_75600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        73800,
+        75600
+      ],
+      "retained_real_demand_interval_seconds": [
+        73800,
+        75420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        24,
+        16
+      ],
+      "evaluation_vehicles_ew_ns": [
+        316,
+        209
+      ],
+      "max_input_ew_ns": [
+        3,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 42,
+      "name": "Xuancheng/2023-04-01/seconds_75600_77400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        75600,
+        77400
+      ],
+      "retained_real_demand_interval_seconds": [
+        75600,
+        77220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        19,
+        8
+      ],
+      "evaluation_vehicles_ew_ns": [
+        237,
+        132
+      ],
+      "max_input_ew_ns": [
+        3,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 43,
+      "name": "Xuancheng/2023-04-01/seconds_77400_79200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        77400,
+        79200
+      ],
+      "retained_real_demand_interval_seconds": [
+        77400,
+        79020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        14,
+        11
+      ],
+      "evaluation_vehicles_ew_ns": [
+        155,
+        105
+      ],
+      "max_input_ew_ns": [
+        2,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 44,
+      "name": "Xuancheng/2023-04-01/seconds_79200_81000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        79200,
+        81000
+      ],
+      "retained_real_demand_interval_seconds": [
+        79200,
+        80820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        18,
+        9
+      ],
+      "evaluation_vehicles_ew_ns": [
+        126,
+        104
+      ],
+      "max_input_ew_ns": [
+        2,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 45,
+      "name": "Xuancheng/2023-04-01/seconds_81000_82800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        81000,
+        82800
+      ],
+      "retained_real_demand_interval_seconds": [
+        81000,
+        82620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        3,
+        5
+      ],
+      "evaluation_vehicles_ew_ns": [
+        117,
+        52
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 46,
+      "name": "Xuancheng/2023-04-01/seconds_82800_84600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        82800,
+        84600
+      ],
+      "retained_real_demand_interval_seconds": [
+        82800,
+        84420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        10,
+        2
+      ],
+      "evaluation_vehicles_ew_ns": [
+        103,
+        43
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 47,
+      "name": "Xuancheng/2023-04-01/seconds_84600_86400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238469",
+      "source_date": "2023-04-01",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "source_interval_seconds": [
+        84600,
+        86400
+      ],
+      "retained_real_demand_interval_seconds": [
+        84600,
+        86220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        6,
+        3
+      ],
+      "evaluation_vehicles_ew_ns": [
+        89,
+        63
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 48,
+      "name": "Xuancheng/2023-04-02/seconds_0_1800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        0,
+        1800
+      ],
+      "retained_real_demand_interval_seconds": [
+        0,
+        1620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        5,
+        3
+      ],
+      "evaluation_vehicles_ew_ns": [
+        76,
+        47
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 49,
+      "name": "Xuancheng/2023-04-02/seconds_1800_3600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        1800,
+        3600
+      ],
+      "retained_real_demand_interval_seconds": [
+        1800,
+        3420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        5,
+        2
+      ],
+      "evaluation_vehicles_ew_ns": [
+        66,
+        29
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 50,
+      "name": "Xuancheng/2023-04-02/seconds_3600_5400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        3600,
+        5400
+      ],
+      "retained_real_demand_interval_seconds": [
+        3600,
+        5220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        5,
+        2
+      ],
+      "evaluation_vehicles_ew_ns": [
+        43,
+        25
+      ],
+      "max_input_ew_ns": [
+        2,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 51,
+      "name": "Xuancheng/2023-04-02/seconds_5400_7200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        5400,
+        7200
+      ],
+      "retained_real_demand_interval_seconds": [
+        5400,
+        7020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        3,
+        4
+      ],
+      "evaluation_vehicles_ew_ns": [
+        48,
+        21
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 52,
+      "name": "Xuancheng/2023-04-02/seconds_7200_9000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        7200,
+        9000
+      ],
+      "retained_real_demand_interval_seconds": [
+        7200,
+        8820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        8,
+        1
+      ],
+      "evaluation_vehicles_ew_ns": [
+        20,
+        32
+      ],
+      "max_input_ew_ns": [
+        1,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 53,
+      "name": "Xuancheng/2023-04-02/seconds_9000_10800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        9000,
+        10800
+      ],
+      "retained_real_demand_interval_seconds": [
+        9000,
+        10620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        3,
+        0
+      ],
+      "evaluation_vehicles_ew_ns": [
+        25,
+        13
+      ],
+      "max_input_ew_ns": [
+        1,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 54,
+      "name": "Xuancheng/2023-04-02/seconds_10800_12600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        10800,
+        12600
+      ],
+      "retained_real_demand_interval_seconds": [
+        10800,
+        12420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        4,
+        1
+      ],
+      "evaluation_vehicles_ew_ns": [
+        37,
+        12
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 55,
+      "name": "Xuancheng/2023-04-02/seconds_12600_14400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        12600,
+        14400
+      ],
+      "retained_real_demand_interval_seconds": [
+        12600,
+        14220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        3,
+        1
+      ],
+      "evaluation_vehicles_ew_ns": [
+        26,
+        17
+      ],
+      "max_input_ew_ns": [
+        1,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 56,
+      "name": "Xuancheng/2023-04-02/seconds_14400_16200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        14400,
+        16200
+      ],
+      "retained_real_demand_interval_seconds": [
+        14400,
+        16020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        2,
+        0
+      ],
+      "evaluation_vehicles_ew_ns": [
+        32,
+        15
+      ],
+      "max_input_ew_ns": [
+        2,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 57,
+      "name": "Xuancheng/2023-04-02/seconds_16200_18000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        16200,
+        18000
+      ],
+      "retained_real_demand_interval_seconds": [
+        16200,
+        17820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        0,
+        2
+      ],
+      "evaluation_vehicles_ew_ns": [
+        47,
+        11
+      ],
+      "max_input_ew_ns": [
+        2,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 58,
+      "name": "Xuancheng/2023-04-02/seconds_18000_19800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        18000,
+        19800
+      ],
+      "retained_real_demand_interval_seconds": [
+        18000,
+        19620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        3,
+        4
+      ],
+      "evaluation_vehicles_ew_ns": [
+        44,
+        39
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 59,
+      "name": "Xuancheng/2023-04-02/seconds_19800_21600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        19800,
+        21600
+      ],
+      "retained_real_demand_interval_seconds": [
+        19800,
+        21420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        21,
+        7
+      ],
+      "evaluation_vehicles_ew_ns": [
+        115,
+        43
+      ],
+      "max_input_ew_ns": [
+        2,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 60,
+      "name": "Xuancheng/2023-04-02/seconds_21600_23400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        21600,
+        23400
+      ],
+      "retained_real_demand_interval_seconds": [
+        21600,
+        23220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        22,
+        21
+      ],
+      "evaluation_vehicles_ew_ns": [
+        200,
+        102
+      ],
+      "max_input_ew_ns": [
+        3,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 61,
+      "name": "Xuancheng/2023-04-02/seconds_23400_25200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        23400,
+        25200
+      ],
+      "retained_real_demand_interval_seconds": [
+        23400,
+        25020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        42,
+        29
+      ],
+      "evaluation_vehicles_ew_ns": [
+        279,
+        174
+      ],
+      "max_input_ew_ns": [
+        3,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 62,
+      "name": "Xuancheng/2023-04-02/seconds_25200_27000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        25200,
+        27000
+      ],
+      "retained_real_demand_interval_seconds": [
+        25200,
+        26820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        58,
+        48
+      ],
+      "evaluation_vehicles_ew_ns": [
+        394,
+        241
+      ],
+      "max_input_ew_ns": [
+        3,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 63,
+      "name": "Xuancheng/2023-04-02/seconds_27000_28800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        27000,
+        28800
+      ],
+      "retained_real_demand_interval_seconds": [
+        27000,
+        28620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        65,
+        44
+      ],
+      "evaluation_vehicles_ew_ns": [
+        500,
+        289
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 64,
+      "name": "Xuancheng/2023-04-02/seconds_28800_30600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        28800,
+        30600
+      ],
+      "retained_real_demand_interval_seconds": [
+        28800,
+        30420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        64,
+        46
+      ],
+      "evaluation_vehicles_ew_ns": [
+        578,
+        394
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 65,
+      "name": "Xuancheng/2023-04-02/seconds_30600_32400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        30600,
+        32400
+      ],
+      "retained_real_demand_interval_seconds": [
+        30600,
+        32220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        49,
+        39
+      ],
+      "evaluation_vehicles_ew_ns": [
+        614,
+        344
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 66,
+      "name": "Xuancheng/2023-04-02/seconds_32400_34200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        32400,
+        34200
+      ],
+      "retained_real_demand_interval_seconds": [
+        32400,
+        34020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        67,
+        47
+      ],
+      "evaluation_vehicles_ew_ns": [
+        614,
+        386
+      ],
+      "max_input_ew_ns": [
+        5,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 67,
+      "name": "Xuancheng/2023-04-02/seconds_34200_36000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        34200,
+        36000
+      ],
+      "retained_real_demand_interval_seconds": [
+        34200,
+        35820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        70,
+        39
+      ],
+      "evaluation_vehicles_ew_ns": [
+        585,
+        455
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 68,
+      "name": "Xuancheng/2023-04-02/seconds_36000_37800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        36000,
+        37800
+      ],
+      "retained_real_demand_interval_seconds": [
+        36000,
+        37620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        53,
+        47
+      ],
+      "evaluation_vehicles_ew_ns": [
+        581,
+        522
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 69,
+      "name": "Xuancheng/2023-04-02/seconds_37800_39600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        37800,
+        39600
+      ],
+      "retained_real_demand_interval_seconds": [
+        37800,
+        39420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        53,
+        55
+      ],
+      "evaluation_vehicles_ew_ns": [
+        595,
+        525
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 70,
+      "name": "Xuancheng/2023-04-02/seconds_39600_41400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        39600,
+        41400
+      ],
+      "retained_real_demand_interval_seconds": [
+        39600,
+        41220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        47,
+        47
+      ],
+      "evaluation_vehicles_ew_ns": [
+        567,
+        583
+      ],
+      "max_input_ew_ns": [
+        3,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 71,
+      "name": "Xuancheng/2023-04-02/seconds_41400_43200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        41400,
+        43200
+      ],
+      "retained_real_demand_interval_seconds": [
+        41400,
+        43020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        65,
+        60
+      ],
+      "evaluation_vehicles_ew_ns": [
+        634,
+        528
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 72,
+      "name": "Xuancheng/2023-04-02/seconds_43200_45000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        43200,
+        45000
+      ],
+      "retained_real_demand_interval_seconds": [
+        43200,
+        44820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        87,
+        48
+      ],
+      "evaluation_vehicles_ew_ns": [
+        575,
+        485
+      ],
+      "max_input_ew_ns": [
+        4,
+        5
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 73,
+      "name": "Xuancheng/2023-04-02/seconds_45000_46800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        45000,
+        46800
+      ],
+      "retained_real_demand_interval_seconds": [
+        45000,
+        46620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        75,
+        53
+      ],
+      "evaluation_vehicles_ew_ns": [
+        623,
+        466
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 74,
+      "name": "Xuancheng/2023-04-02/seconds_46800_48600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        46800,
+        48600
+      ],
+      "retained_real_demand_interval_seconds": [
+        46800,
+        48420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        65,
+        58
+      ],
+      "evaluation_vehicles_ew_ns": [
+        652,
+        488
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 75,
+      "name": "Xuancheng/2023-04-02/seconds_48600_50400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        48600,
+        50400
+      ],
+      "retained_real_demand_interval_seconds": [
+        48600,
+        50220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        70,
+        55
+      ],
+      "evaluation_vehicles_ew_ns": [
+        639,
+        525
+      ],
+      "max_input_ew_ns": [
+        6,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 76,
+      "name": "Xuancheng/2023-04-02/seconds_50400_52200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        50400,
+        52200
+      ],
+      "retained_real_demand_interval_seconds": [
+        50400,
+        52020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        61,
+        59
+      ],
+      "evaluation_vehicles_ew_ns": [
+        609,
+        518
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 77,
+      "name": "Xuancheng/2023-04-02/seconds_52200_54000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        52200,
+        54000
+      ],
+      "retained_real_demand_interval_seconds": [
+        52200,
+        53820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        70,
+        60
+      ],
+      "evaluation_vehicles_ew_ns": [
+        579,
+        558
+      ],
+      "max_input_ew_ns": [
+        5,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 78,
+      "name": "Xuancheng/2023-04-02/seconds_54000_55800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        54000,
+        55800
+      ],
+      "retained_real_demand_interval_seconds": [
+        54000,
+        55620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        57,
+        62
+      ],
+      "evaluation_vehicles_ew_ns": [
+        609,
+        529
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 79,
+      "name": "Xuancheng/2023-04-02/seconds_55800_57600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        55800,
+        57600
+      ],
+      "retained_real_demand_interval_seconds": [
+        55800,
+        57420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        57,
+        56
+      ],
+      "evaluation_vehicles_ew_ns": [
+        596,
+        543
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 80,
+      "name": "Xuancheng/2023-04-02/seconds_57600_59400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        57600,
+        59400
+      ],
+      "retained_real_demand_interval_seconds": [
+        57600,
+        59220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        72,
+        47
+      ],
+      "evaluation_vehicles_ew_ns": [
+        655,
+        544
+      ],
+      "max_input_ew_ns": [
+        5,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 81,
+      "name": "Xuancheng/2023-04-02/seconds_59400_61200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        59400,
+        61200
+      ],
+      "retained_real_demand_interval_seconds": [
+        59400,
+        61020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        92,
+        99
+      ],
+      "evaluation_vehicles_ew_ns": [
+        759,
+        635
+      ],
+      "max_input_ew_ns": [
+        5,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 82,
+      "name": "Xuancheng/2023-04-02/seconds_61200_63000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        61200,
+        63000
+      ],
+      "retained_real_demand_interval_seconds": [
+        61200,
+        62820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        77,
+        69
+      ],
+      "evaluation_vehicles_ew_ns": [
+        992,
+        724
+      ],
+      "max_input_ew_ns": [
+        5,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 83,
+      "name": "Xuancheng/2023-04-02/seconds_63000_64800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        63000,
+        64800
+      ],
+      "retained_real_demand_interval_seconds": [
+        63000,
+        64620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        76,
+        46
+      ],
+      "evaluation_vehicles_ew_ns": [
+        898,
+        519
+      ],
+      "max_input_ew_ns": [
+        5,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 84,
+      "name": "Xuancheng/2023-04-02/seconds_64800_66600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        64800,
+        66600
+      ],
+      "retained_real_demand_interval_seconds": [
+        64800,
+        66420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        68,
+        37
+      ],
+      "evaluation_vehicles_ew_ns": [
+        699,
+        440
+      ],
+      "max_input_ew_ns": [
+        5,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 85,
+      "name": "Xuancheng/2023-04-02/seconds_66600_68400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        66600,
+        68400
+      ],
+      "retained_real_demand_interval_seconds": [
+        66600,
+        68220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        56,
+        29
+      ],
+      "evaluation_vehicles_ew_ns": [
+        658,
+        453
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 86,
+      "name": "Xuancheng/2023-04-02/seconds_68400_70200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        68400,
+        70200
+      ],
+      "retained_real_demand_interval_seconds": [
+        68400,
+        70020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        41,
+        19
+      ],
+      "evaluation_vehicles_ew_ns": [
+        615,
+        358
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 87,
+      "name": "Xuancheng/2023-04-02/seconds_70200_72000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        70200,
+        72000
+      ],
+      "retained_real_demand_interval_seconds": [
+        70200,
+        71820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        32,
+        21
+      ],
+      "evaluation_vehicles_ew_ns": [
+        426,
+        297
+      ],
+      "max_input_ew_ns": [
+        3,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 88,
+      "name": "Xuancheng/2023-04-02/seconds_72000_73800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        72000,
+        73800
+      ],
+      "retained_real_demand_interval_seconds": [
+        72000,
+        73620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        41,
+        17
+      ],
+      "evaluation_vehicles_ew_ns": [
+        367,
+        241
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 89,
+      "name": "Xuancheng/2023-04-02/seconds_73800_75600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        73800,
+        75600
+      ],
+      "retained_real_demand_interval_seconds": [
+        73800,
+        75420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        20,
+        22
+      ],
+      "evaluation_vehicles_ew_ns": [
+        324,
+        172
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 90,
+      "name": "Xuancheng/2023-04-02/seconds_75600_77400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        75600,
+        77400
+      ],
+      "retained_real_demand_interval_seconds": [
+        75600,
+        77220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        15,
+        4
+      ],
+      "evaluation_vehicles_ew_ns": [
+        218,
+        130
+      ],
+      "max_input_ew_ns": [
+        2,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 91,
+      "name": "Xuancheng/2023-04-02/seconds_77400_79200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        77400,
+        79200
+      ],
+      "retained_real_demand_interval_seconds": [
+        77400,
+        79020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        19,
+        11
+      ],
+      "evaluation_vehicles_ew_ns": [
+        177,
+        105
+      ],
+      "max_input_ew_ns": [
+        3,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 92,
+      "name": "Xuancheng/2023-04-02/seconds_79200_81000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        79200,
+        81000
+      ],
+      "retained_real_demand_interval_seconds": [
+        79200,
+        80820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        13,
+        8
+      ],
+      "evaluation_vehicles_ew_ns": [
+        114,
+        82
+      ],
+      "max_input_ew_ns": [
+        2,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 93,
+      "name": "Xuancheng/2023-04-02/seconds_81000_82800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        81000,
+        82800
+      ],
+      "retained_real_demand_interval_seconds": [
+        81000,
+        82620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        12,
+        5
+      ],
+      "evaluation_vehicles_ew_ns": [
+        108,
+        76
+      ],
+      "max_input_ew_ns": [
+        2,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 94,
+      "name": "Xuancheng/2023-04-02/seconds_82800_84600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        82800,
+        84600
+      ],
+      "retained_real_demand_interval_seconds": [
+        82800,
+        84420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        9,
+        3
+      ],
+      "evaluation_vehicles_ew_ns": [
+        89,
+        50
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "train",
+      "id": 95,
+      "name": "Xuancheng/2023-04-02/seconds_84600_86400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238472",
+      "source_date": "2023-04-02",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "source_interval_seconds": [
+        84600,
+        86400
+      ],
+      "retained_real_demand_interval_seconds": [
+        84600,
+        86220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        0,
+        0
+      ],
+      "evaluation_vehicles_ew_ns": [
+        63,
+        30
+      ],
+      "max_input_ew_ns": [
+        3,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 0,
+      "name": "Xuancheng/2023-04-03/seconds_0_1800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        0,
+        1800
+      ],
+      "retained_real_demand_interval_seconds": [
+        0,
+        1620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        10,
+        5
+      ],
+      "evaluation_vehicles_ew_ns": [
+        67,
+        36
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 1,
+      "name": "Xuancheng/2023-04-03/seconds_1800_3600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        1800,
+        3600
+      ],
+      "retained_real_demand_interval_seconds": [
+        1800,
+        3420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        5,
+        4
+      ],
+      "evaluation_vehicles_ew_ns": [
+        44,
+        25
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 2,
+      "name": "Xuancheng/2023-04-03/seconds_3600_5400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        3600,
+        5400
+      ],
+      "retained_real_demand_interval_seconds": [
+        3600,
+        5220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        5,
+        2
+      ],
+      "evaluation_vehicles_ew_ns": [
+        44,
+        20
+      ],
+      "max_input_ew_ns": [
+        2,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 3,
+      "name": "Xuancheng/2023-04-03/seconds_5400_7200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        5400,
+        7200
+      ],
+      "retained_real_demand_interval_seconds": [
+        5400,
+        7020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        1,
+        4
+      ],
+      "evaluation_vehicles_ew_ns": [
+        22,
+        18
+      ],
+      "max_input_ew_ns": [
+        1,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 4,
+      "name": "Xuancheng/2023-04-03/seconds_7200_9000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        7200,
+        9000
+      ],
+      "retained_real_demand_interval_seconds": [
+        7200,
+        8820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        2,
+        2
+      ],
+      "evaluation_vehicles_ew_ns": [
+        27,
+        14
+      ],
+      "max_input_ew_ns": [
+        1,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 5,
+      "name": "Xuancheng/2023-04-03/seconds_9000_10800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        9000,
+        10800
+      ],
+      "retained_real_demand_interval_seconds": [
+        9000,
+        10620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        4,
+        0
+      ],
+      "evaluation_vehicles_ew_ns": [
+        28,
+        16
+      ],
+      "max_input_ew_ns": [
+        2,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 6,
+      "name": "Xuancheng/2023-04-03/seconds_10800_12600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        10800,
+        12600
+      ],
+      "retained_real_demand_interval_seconds": [
+        10800,
+        12420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        11,
+        0
+      ],
+      "evaluation_vehicles_ew_ns": [
+        18,
+        17
+      ],
+      "max_input_ew_ns": [
+        1,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 7,
+      "name": "Xuancheng/2023-04-03/seconds_12600_14400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        12600,
+        14400
+      ],
+      "retained_real_demand_interval_seconds": [
+        12600,
+        14220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        6,
+        2
+      ],
+      "evaluation_vehicles_ew_ns": [
+        27,
+        8
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 8,
+      "name": "Xuancheng/2023-04-03/seconds_14400_16200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        14400,
+        16200
+      ],
+      "retained_real_demand_interval_seconds": [
+        14400,
+        16020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        9,
+        1
+      ],
+      "evaluation_vehicles_ew_ns": [
+        37,
+        17
+      ],
+      "max_input_ew_ns": [
+        1,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 9,
+      "name": "Xuancheng/2023-04-03/seconds_16200_18000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        16200,
+        18000
+      ],
+      "retained_real_demand_interval_seconds": [
+        16200,
+        17820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        5,
+        0
+      ],
+      "evaluation_vehicles_ew_ns": [
+        23,
+        19
+      ],
+      "max_input_ew_ns": [
+        1,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 10,
+      "name": "Xuancheng/2023-04-03/seconds_18000_19800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        18000,
+        19800
+      ],
+      "retained_real_demand_interval_seconds": [
+        18000,
+        19620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        9,
+        4
+      ],
+      "evaluation_vehicles_ew_ns": [
+        46,
+        27
+      ],
+      "max_input_ew_ns": [
+        2,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 11,
+      "name": "Xuancheng/2023-04-03/seconds_19800_21600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        19800,
+        21600
+      ],
+      "retained_real_demand_interval_seconds": [
+        19800,
+        21420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        11,
+        3
+      ],
+      "evaluation_vehicles_ew_ns": [
+        123,
+        42
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 12,
+      "name": "Xuancheng/2023-04-03/seconds_21600_23400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        21600,
+        23400
+      ],
+      "retained_real_demand_interval_seconds": [
+        21600,
+        23220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        28,
+        35
+      ],
+      "evaluation_vehicles_ew_ns": [
+        167,
+        97
+      ],
+      "max_input_ew_ns": [
+        3,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 13,
+      "name": "Xuancheng/2023-04-03/seconds_23400_25200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        23400,
+        25200
+      ],
+      "retained_real_demand_interval_seconds": [
+        23400,
+        25020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        40,
+        29
+      ],
+      "evaluation_vehicles_ew_ns": [
+        377,
+        199
+      ],
+      "max_input_ew_ns": [
+        3,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 14,
+      "name": "Xuancheng/2023-04-03/seconds_25200_27000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        25200,
+        27000
+      ],
+      "retained_real_demand_interval_seconds": [
+        25200,
+        26820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        87,
+        45
+      ],
+      "evaluation_vehicles_ew_ns": [
+        591,
+        285
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 15,
+      "name": "Xuancheng/2023-04-03/seconds_27000_28800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        27000,
+        28800
+      ],
+      "retained_real_demand_interval_seconds": [
+        27000,
+        28620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        71,
+        41
+      ],
+      "evaluation_vehicles_ew_ns": [
+        813,
+        462
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 16,
+      "name": "Xuancheng/2023-04-03/seconds_28800_30600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        28800,
+        30600
+      ],
+      "retained_real_demand_interval_seconds": [
+        28800,
+        30420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        51,
+        37
+      ],
+      "evaluation_vehicles_ew_ns": [
+        679,
+        401
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 17,
+      "name": "Xuancheng/2023-04-03/seconds_30600_32400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        30600,
+        32400
+      ],
+      "retained_real_demand_interval_seconds": [
+        30600,
+        32220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        53,
+        22
+      ],
+      "evaluation_vehicles_ew_ns": [
+        623,
+        386
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 18,
+      "name": "Xuancheng/2023-04-03/seconds_32400_34200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        32400,
+        34200
+      ],
+      "retained_real_demand_interval_seconds": [
+        32400,
+        34020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        61,
+        43
+      ],
+      "evaluation_vehicles_ew_ns": [
+        588,
+        373
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 19,
+      "name": "Xuancheng/2023-04-03/seconds_34200_36000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        34200,
+        36000
+      ],
+      "retained_real_demand_interval_seconds": [
+        34200,
+        35820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        56,
+        37
+      ],
+      "evaluation_vehicles_ew_ns": [
+        538,
+        406
+      ],
+      "max_input_ew_ns": [
+        5,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 20,
+      "name": "Xuancheng/2023-04-03/seconds_36000_37800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        36000,
+        37800
+      ],
+      "retained_real_demand_interval_seconds": [
+        36000,
+        37620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        57,
+        47
+      ],
+      "evaluation_vehicles_ew_ns": [
+        534,
+        438
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 21,
+      "name": "Xuancheng/2023-04-03/seconds_37800_39600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        37800,
+        39600
+      ],
+      "retained_real_demand_interval_seconds": [
+        37800,
+        39420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        75,
+        53
+      ],
+      "evaluation_vehicles_ew_ns": [
+        571,
+        437
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 22,
+      "name": "Xuancheng/2023-04-03/seconds_39600_41400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        39600,
+        41400
+      ],
+      "retained_real_demand_interval_seconds": [
+        39600,
+        41220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        81,
+        27
+      ],
+      "evaluation_vehicles_ew_ns": [
+        679,
+        415
+      ],
+      "max_input_ew_ns": [
+        5,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 23,
+      "name": "Xuancheng/2023-04-03/seconds_41400_43200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        41400,
+        43200
+      ],
+      "retained_real_demand_interval_seconds": [
+        41400,
+        43020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        41,
+        39
+      ],
+      "evaluation_vehicles_ew_ns": [
+        626,
+        372
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 24,
+      "name": "Xuancheng/2023-04-03/seconds_43200_45000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        43200,
+        45000
+      ],
+      "retained_real_demand_interval_seconds": [
+        43200,
+        44820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        55,
+        40
+      ],
+      "evaluation_vehicles_ew_ns": [
+        557,
+        336
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 25,
+      "name": "Xuancheng/2023-04-03/seconds_45000_46800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        45000,
+        46800
+      ],
+      "retained_real_demand_interval_seconds": [
+        45000,
+        46620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        44,
+        31
+      ],
+      "evaluation_vehicles_ew_ns": [
+        465,
+        330
+      ],
+      "max_input_ew_ns": [
+        3,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 26,
+      "name": "Xuancheng/2023-04-03/seconds_46800_48600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        46800,
+        48600
+      ],
+      "retained_real_demand_interval_seconds": [
+        46800,
+        48420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        60,
+        29
+      ],
+      "evaluation_vehicles_ew_ns": [
+        525,
+        309
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 27,
+      "name": "Xuancheng/2023-04-03/seconds_48600_50400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        48600,
+        50400
+      ],
+      "retained_real_demand_interval_seconds": [
+        48600,
+        50220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        62,
+        36
+      ],
+      "evaluation_vehicles_ew_ns": [
+        678,
+        323
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 28,
+      "name": "Xuancheng/2023-04-03/seconds_50400_52200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        50400,
+        52200
+      ],
+      "retained_real_demand_interval_seconds": [
+        50400,
+        52020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        61,
+        33
+      ],
+      "evaluation_vehicles_ew_ns": [
+        534,
+        394
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 29,
+      "name": "Xuancheng/2023-04-03/seconds_52200_54000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        52200,
+        54000
+      ],
+      "retained_real_demand_interval_seconds": [
+        52200,
+        53820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        41,
+        36
+      ],
+      "evaluation_vehicles_ew_ns": [
+        482,
+        285
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 30,
+      "name": "Xuancheng/2023-04-03/seconds_54000_55800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        54000,
+        55800
+      ],
+      "retained_real_demand_interval_seconds": [
+        54000,
+        55620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        55,
+        50
+      ],
+      "evaluation_vehicles_ew_ns": [
+        490,
+        316
+      ],
+      "max_input_ew_ns": [
+        3,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 31,
+      "name": "Xuancheng/2023-04-03/seconds_55800_57600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        55800,
+        57600
+      ],
+      "retained_real_demand_interval_seconds": [
+        55800,
+        57420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        61,
+        48
+      ],
+      "evaluation_vehicles_ew_ns": [
+        538,
+        342
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 32,
+      "name": "Xuancheng/2023-04-03/seconds_57600_59400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        57600,
+        59400
+      ],
+      "retained_real_demand_interval_seconds": [
+        57600,
+        59220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        58,
+        34
+      ],
+      "evaluation_vehicles_ew_ns": [
+        592,
+        439
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 33,
+      "name": "Xuancheng/2023-04-03/seconds_59400_61200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        59400,
+        61200
+      ],
+      "retained_real_demand_interval_seconds": [
+        59400,
+        61020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        110,
+        121
+      ],
+      "evaluation_vehicles_ew_ns": [
+        933,
+        630
+      ],
+      "max_input_ew_ns": [
+        5,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 34,
+      "name": "Xuancheng/2023-04-03/seconds_61200_63000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        61200,
+        63000
+      ],
+      "retained_real_demand_interval_seconds": [
+        61200,
+        62820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        100,
+        79
+      ],
+      "evaluation_vehicles_ew_ns": [
+        1371,
+        1023
+      ],
+      "max_input_ew_ns": [
+        6,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 35,
+      "name": "Xuancheng/2023-04-03/seconds_63000_64800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        63000,
+        64800
+      ],
+      "retained_real_demand_interval_seconds": [
+        63000,
+        64620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        75,
+        34
+      ],
+      "evaluation_vehicles_ew_ns": [
+        958,
+        540
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 36,
+      "name": "Xuancheng/2023-04-03/seconds_64800_66600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        64800,
+        66600
+      ],
+      "retained_real_demand_interval_seconds": [
+        64800,
+        66420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        65,
+        25
+      ],
+      "evaluation_vehicles_ew_ns": [
+        566,
+        336
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 37,
+      "name": "Xuancheng/2023-04-03/seconds_66600_68400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        66600,
+        68400
+      ],
+      "retained_real_demand_interval_seconds": [
+        66600,
+        68220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        41,
+        30
+      ],
+      "evaluation_vehicles_ew_ns": [
+        449,
+        274
+      ],
+      "max_input_ew_ns": [
+        3,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 38,
+      "name": "Xuancheng/2023-04-03/seconds_68400_70200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        68400,
+        70200
+      ],
+      "retained_real_demand_interval_seconds": [
+        68400,
+        70020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        24,
+        15
+      ],
+      "evaluation_vehicles_ew_ns": [
+        340,
+        181
+      ],
+      "max_input_ew_ns": [
+        3,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 39,
+      "name": "Xuancheng/2023-04-03/seconds_70200_72000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        70200,
+        72000
+      ],
+      "retained_real_demand_interval_seconds": [
+        70200,
+        71820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        28,
+        13
+      ],
+      "evaluation_vehicles_ew_ns": [
+        355,
+        207
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 40,
+      "name": "Xuancheng/2023-04-03/seconds_72000_73800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        72000,
+        73800
+      ],
+      "retained_real_demand_interval_seconds": [
+        72000,
+        73620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        16,
+        31
+      ],
+      "evaluation_vehicles_ew_ns": [
+        357,
+        303
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 41,
+      "name": "Xuancheng/2023-04-03/seconds_73800_75600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        73800,
+        75600
+      ],
+      "retained_real_demand_interval_seconds": [
+        73800,
+        75420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        19,
+        10
+      ],
+      "evaluation_vehicles_ew_ns": [
+        288,
+        178
+      ],
+      "max_input_ew_ns": [
+        3,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 42,
+      "name": "Xuancheng/2023-04-03/seconds_75600_77400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        75600,
+        77400
+      ],
+      "retained_real_demand_interval_seconds": [
+        75600,
+        77220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        12,
+        8
+      ],
+      "evaluation_vehicles_ew_ns": [
+        188,
+        142
+      ],
+      "max_input_ew_ns": [
+        2,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 43,
+      "name": "Xuancheng/2023-04-03/seconds_77400_79200",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        77400,
+        79200
+      ],
+      "retained_real_demand_interval_seconds": [
+        77400,
+        79020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        5,
+        6
+      ],
+      "evaluation_vehicles_ew_ns": [
+        135,
+        115
+      ],
+      "max_input_ew_ns": [
+        2,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 44,
+      "name": "Xuancheng/2023-04-03/seconds_79200_81000",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        79200,
+        81000
+      ],
+      "retained_real_demand_interval_seconds": [
+        79200,
+        80820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        6,
+        10
+      ],
+      "evaluation_vehicles_ew_ns": [
+        106,
+        93
+      ],
+      "max_input_ew_ns": [
+        3,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 45,
+      "name": "Xuancheng/2023-04-03/seconds_81000_82800",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        81000,
+        82800
+      ],
+      "retained_real_demand_interval_seconds": [
+        81000,
+        82620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        9,
+        6
+      ],
+      "evaluation_vehicles_ew_ns": [
+        80,
+        51
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 46,
+      "name": "Xuancheng/2023-04-03/seconds_82800_84600",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        82800,
+        84600
+      ],
+      "retained_real_demand_interval_seconds": [
+        82800,
+        84420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        7,
+        8
+      ],
+      "evaluation_vehicles_ew_ns": [
+        57,
+        61
+      ],
+      "max_input_ew_ns": [
+        2,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    },
+    {
+      "split": "validation",
+      "id": 47,
+      "name": "Xuancheng/2023-04-03/seconds_84600_86400",
+      "family": "public_Xuancheng_boundary_aggregate",
+      "seed": null,
+      "seed_usage": "none: exact existing source counts, no random generation or sampling",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        84600,
+        86400
+      ],
+      "retained_real_demand_interval_seconds": [
+        84600,
+        86220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        5,
+        3
+      ],
+      "evaluation_vehicles_ew_ns": [
+        69,
+        51
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+PREPARED train: cases=48 pure_area=626414
+SCORED 100/1792 best_queue_improvement=11.537%
+SCORED 200/1792 best_queue_improvement=11.537%
+SCORED 300/1792 best_queue_improvement=11.537%
+SCORED 400/1792 best_queue_improvement=11.537%
+SCORED 500/1792 best_queue_improvement=11.537%
+SCORED 600/1792 best_queue_improvement=11.537%
+SCORED 700/1792 best_queue_improvement=11.537%
+SCORED 800/1792 best_queue_improvement=11.537%
+SCORED 900/1792 best_queue_improvement=11.537%
+SCORED 1000/1792 best_queue_improvement=11.537%
+SCORED 1100/1792 best_queue_improvement=11.537%
+SCORED 1200/1792 best_queue_improvement=11.537%
+SCORED 1300/1792 best_queue_improvement=11.537%
+SCORED 1400/1792 best_queue_improvement=11.537%
+SCORED 1500/1792 best_queue_improvement=11.537%
+SCORED 1600/1792 best_queue_improvement=11.537%
+SCORED 1700/1792 best_queue_improvement=11.537%
+PREPARED validation: cases=24 pure_area=408029
+SCORED 100/168 best_queue_improvement=9.235%
+CONTROL_POLICY_FROZEN {"model": "mae_47", "parameters": [-8, 8, 0, 16, 12], "source": "mlp", "area": 366376, "baseline_area": 408029, "improvement_percent": 10.20834303444118, "family_ratios": [0.8986406665931608, 0.915270524865022, 0.9345339692769067, 0.9188170032410871, 0.8467365380093386, 0.8725142943885038], "worst_family_ratio": 0.9345339692769067, "score": 1.0436945455242015, "case_areas": {"0": 21291, "1": 10217, "2": 18295, "3": 19171, "4": 21346, "5": 19144, "6": 10856, "7": 21040, "8": 15960, "9": 15201, "10": 12357, "11": 15067, "12": 17489, "13": 9618, "14": 17261, "15": 12684, "16": 16564, "17": 13462, "18": 16914, "19": 12026, "20": 7625, "21": 11740, "22": 11205, "23": 19843}, "direction_areas": [188209, 178167], "departures": 23581, "versus_current_improvement_percent": 1.8782020895098677, "versus_mean8_improvement_percent": 1.4434742375088099, "forecast_ablation_wins": true, "all_families_improve": true}

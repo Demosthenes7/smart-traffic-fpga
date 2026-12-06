@@ -1,6 +1,6 @@
 """Draw an SVG timing diagram from actual ModelSim samples (stdlib only)."""
 from pathlib import Path
-import hashlib, json, html
+import json, html
 
 root=Path(__file__).resolve().parent.parent
 trace=root/'logs'/'core_trace.log'
@@ -52,5 +52,5 @@ for index,(scenario,title) in enumerate(panels):
 text(70,1055,'来源：ModelSim逐秒采样 core_trace.log；图中状态未重新模拟。安全过渡和放行时长由自检断言独立核验。',17,'#526477')
 parts.append('</svg>')
 (out/'simulation_timeline.svg').write_text(''.join(parts),encoding='utf-8')
-(out/'timeline_provenance.json').write_text(json.dumps({'source':str(trace),'sha256':hashlib.sha256(trace.read_bytes()).hexdigest(),'sample_count':len(rows),'scenarios':[x[0] for x in panels]},ensure_ascii=False,indent=2),encoding='utf-8')
+(out/'timeline_provenance.json').write_text(json.dumps({'source':str(trace),'sample_count':len(rows),'scenarios':[x[0] for x in panels]},ensure_ascii=False,indent=2),encoding='utf-8')
 print('PLOT_FROM_REAL_MODELSIM_TRACE_PASS',len(rows))

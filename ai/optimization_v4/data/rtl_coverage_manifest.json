@@ -1,0 +1,31 @@
+{
+  "role": "actual_RTL_coverage_not_full_performance",
+  "rule": "First standard/extended replica per synthetic family (steady first/ninth), all3 stress; each new public day fixed00:00 and12:00 blocks; first400s",
+  "case_ids": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56,
+    64,
+    72,
+    80,
+    88,
+    96,
+    97,
+    98,
+    1000,
+    1024,
+    1048,
+    1072
+  ],
+  "case_count": 19,
+  "seconds_per_case": 400,
+  "logical_seconds_per_arm": 7600,
+  "case_scores_used_for_selection": false,
+  "fixed_after_reference_run_started": true,
+  "performance_scope": "Full195 fresh cases retained separately; never use this subset as the statistical headline"
+}

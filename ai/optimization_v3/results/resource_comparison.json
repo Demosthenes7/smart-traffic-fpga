@@ -1,0 +1,54 @@
+{
+  "AI": {
+    "ALM": 9458,
+    "CombinationalALUT": 14620,
+    "Registers": 13692,
+    "IO": 67,
+    "BlockMemoryBits": 791040,
+    "M10K": 154,
+    "DSP": 87,
+    "WorstSetupSlackNs": 5.094,
+    "WorstHoldSlackNs": 0.121,
+    "EvidenceFolder": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\output_files"
+  },
+  "LogicReference": {
+    "ALM": 338,
+    "CombinationalALUT": 607,
+    "Registers": 291,
+    "IO": 67,
+    "BlockMemoryBits": 0,
+    "M10K": 0,
+    "DSP": 0,
+    "WorstSetupSlackNs": 8.172,
+    "WorstHoldSlackNs": 0.118,
+    "EvidenceFolder": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\results\\logic_reference"
+  },
+  "FrozenV2Reference": {
+    "ALM": 675,
+    "CombinationalALUT": 1123,
+    "Registers": 714,
+    "IO": 67,
+    "BlockMemoryBits": 1932,
+    "M10K": 1,
+    "DSP": 1,
+    "WorstSetupSlackNs": 5.254,
+    "WorstHoldSlackNs": 0.132
+  },
+  "Delta": {
+    "ALM": 9120,
+    "CombinationalALUT": 14013,
+    "Registers": 13401,
+    "BlockMemoryBits": 791040,
+    "M10K": 154,
+    "DSP": 87
+  },
+  "DeltaVersusFrozenV2": {
+    "ALM": 8783,
+    "CombinationalALUT": 13497,
+    "Registers": 12978,
+    "BlockMemoryBits": 789108,
+    "M10K": 153,
+    "DSP": 86
+  },
+  "Scope": "Actual full traffic_smart board top with frozen V3 MLP and MPC, not structural capacity profile"
+}

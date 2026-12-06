@@ -1,0 +1,46 @@
+{
+  "id": 29925824,
+  "title": "City-scale high-resolution traffic datasets with refined networks for hierarchical traffic control",
+  "doi": "10.6084/m9.figshare.29925824.v5",
+  "url_public_html": "https://figshare.com/articles/dataset/An_integrated_platform_for_b_hierarchical_b_traffic_control_with_b_city-scale_high-resolution_b_data/29925824",
+  "version": 5,
+  "published_date": "2026-02-27T07:51:10Z",
+  "modified_date": "2026-02-27T07:51:11Z",
+  "license": {
+    "value": null,
+    "name": null,
+    "url": null
+  },
+  "files": [
+    {
+      "id": 57238469,
+      "name": "data_2023_04_01_type_filtered.json",
+      "size": 200210220,
+      "download_url": "https://ndownloader.figshare.com/files/57238469"
+    },
+    {
+      "id": 57238472,
+      "name": "data_2023_04_02_type_filtered.json",
+      "size": 198598785,
+      "download_url": "https://ndownloader.figshare.com/files/57238472"
+    },
+    {
+      "id": 57238481,
+      "name": "data_2023_04_03_type_filtered.json",
+      "size": 213008752,
+      "download_url": "https://ndownloader.figshare.com/files/57238481"
+    },
+    {
+      "id": 57238478,
+      "name": "data_2023_04_04_type_filtered.json",
+      "size": 213003967,
+      "download_url": "https://ndownloader.figshare.com/files/57238478"
+    },
+    {
+      "id": 57238370,
+      "name": "roadnet_xuancheng250319.json",
+      "size": 6583764,
+      "download_url": "https://ndownloader.figshare.com/files/57238370"
+    }
+  ]
+}

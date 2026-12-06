@@ -1,0 +1,226 @@
+{
+  "actual_source": "supplied ModelSim RTL trace",
+  "reference_source": "independent frozen event model plus checked C++ MPC",
+  "trace_comparison": {
+    "passed": true,
+    "rows": 12000,
+    "cases": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "field_checks": 348000,
+    "fields_compared": [
+      "scenario",
+      "second",
+      "side",
+      "arrival_ew",
+      "arrival_ns",
+      "true_queue_ew",
+      "true_queue_ns",
+      "internal_queue_ew",
+      "internal_queue_ns",
+      "stage",
+      "phase",
+      "service",
+      "countdown",
+      "green",
+      "ped_green",
+      "predicted_ew_q4",
+      "predicted_ns_q4",
+      "prediction_ready",
+      "priority_req",
+      "ped_req",
+      "departures_ew",
+      "departures_ns",
+      "forecast_ew_all",
+      "forecast_ns_all",
+      "own_head",
+      "opponent_head",
+      "adaptive_budget",
+      "budget_ready",
+      "budget_phase"
+    ],
+    "actual_extra_fields_not_compared": [],
+    "mismatch_count": 0,
+    "mismatch_examples": [],
+    "actual_trace": "precheck_inputs/ai_v3_trace.csv",
+    "event_reference_trace": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/results/precheck_reference/precheck_trace.csv",
+    "scope": "Per-second public controller state, countdown, queues, departures, numerical forecast buses and adaptive planner handshake. No claim of cycle-level or board measurements."
+  },
+  "generated_reference_metadata": {
+    "source": "independent event-equivalent reference model plus existing C++ MPC; NOT a ModelSim RTL run",
+    "input": "precheck_inputs/precheck_traces.txt",
+    "manifest": null,
+    "role": "explicit precheck input",
+    "case_count": 8,
+    "logical_seconds_per_side": 2400,
+    "sides": {
+      "0": "legacy_logic",
+      "1": "frozen_v3_mlp_mpc",
+      "2": "same_mpc_current_flow",
+      "3": "same_mpc_ma8",
+      "4": "frozen_v2_mlp_affine"
+    },
+    "metrics": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/results/precheck_reference/precheck_metrics.csv",
+    "trace": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/results/precheck_reference/precheck_trace.csv",
+    "case_notes": [
+      {
+        "case": 0,
+        "high_water_guard_seconds_by_side": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "case": 1,
+        "high_water_guard_seconds_by_side": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "case": 2,
+        "high_water_guard_seconds_by_side": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "case": 3,
+        "high_water_guard_seconds_by_side": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "case": 4,
+        "high_water_guard_seconds_by_side": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "case": 5,
+        "high_water_guard_seconds_by_side": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "case": 6,
+        "high_water_guard_seconds_by_side": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "case": 7,
+        "high_water_guard_seconds_by_side": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "totals": {
+      "0": {
+        "arrivals": 1562,
+        "departures": 1459,
+        "queue_area": 27501,
+        "overflow": 0,
+        "safety_errors": 0
+      },
+      "1": {
+        "arrivals": 1562,
+        "departures": 1507,
+        "queue_area": 25991,
+        "overflow": 0,
+        "safety_errors": 0
+      },
+      "2": {
+        "arrivals": 1562,
+        "departures": 1452,
+        "queue_area": 28007,
+        "overflow": 0,
+        "safety_errors": 0
+      },
+      "3": {
+        "arrivals": 1562,
+        "departures": 1508,
+        "queue_area": 26294,
+        "overflow": 0,
+        "safety_errors": 0
+      },
+      "4": {
+        "arrivals": 1562,
+        "departures": 1463,
+        "queue_area": 26790,
+        "overflow": 0,
+        "safety_errors": 0
+      }
+    },
+    "seconds": 0.45647548604756594,
+    "policy_or_model_changed": false,
+    "safety_check_scope": "per-second phase/green/pedestrian state, completed transition durations and directional conservation; counts are not RTL per-clock monitor counts",
+    "kernel": {
+      "kernel": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/mpc_experiment/libmpc.so",
+      "bytes": 15520,
+      "python_reference_check": {
+        "passed": true,
+        "candidate_costs_compared": 3456,
+        "states": 216,
+        "tie_break": "shortest absolute green budget",
+        "seed": 2026120691
+      },
+      "configuration": {
+        "horizon": 32,
+        "terminal_weight": 8
+      },
+      "rebuilt_by_this_script": false
+    },
+    "arithmetic_audit": {
+      "passed": true,
+      "vectors": 67,
+      "q8_and_q4_values": 268,
+      "mode": "GPU FP64 versus CPU int64"
+    }
+  },
+  "metrics_comparison": {
+    "passed": true,
+    "case_sides": 40,
+    "field_checks": 1000,
+    "mismatch_count": 0,
+    "mismatch_examples": [],
+    "excluded_field": "safety_checks: RTL per-clock versus reference per-second monitor counts"
+  },
+  "passed": true
+}

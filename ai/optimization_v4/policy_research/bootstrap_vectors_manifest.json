@@ -1,0 +1,22 @@
+{
+  "generator": "write_bootstrap_vectors.py",
+  "reference": "forecast_api.py:CausalForecastPublisher",
+  "seed": 20261206941,
+  "frames": 1024,
+  "neural_frames": 111,
+  "warm_ma8_frames": 810,
+  "invalid_frames": 12,
+  "columns": [
+    "flow_ew",
+    "flow_ns",
+    "neural_busy_at_stats",
+    "actual_neural_publication",
+    "neural_ew_packed",
+    "neural_ns_packed",
+    "expected_valid_samples",
+    "expected_ready",
+    "expected_source",
+    "expected_ew_packed",
+    "expected_ns_packed"
+  ]
+}

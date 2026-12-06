@@ -1,0 +1,51 @@
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/root/miniconda3/lib/python3.12/concurrent/futures/process.py", line 263, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/concurrent/futures/process.py", line 212, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "/root/autodl-tmp/traffic_smart_v4_queue_20261206/decision_research/dagger_once.py", line 22, in collect_visitation
+    c.step(row,np.r_[g.PACKETS[case][i],int(neural_ready)],bool(g.READY[case]['native_ma8'][i]),return_state=False)
+  File "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/event_sim.py", line 317, in step
+    self.budget = self.normal_budget(self.plan, self.phase, True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/final_reference_eval.py", line 124, in normal_budget
+    value=super().normal_budget(plan,phase,have_prediction)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/event_sim.py", line 184, in normal_budget
+    length = int(self.policy(context))
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/traffic_smart_v4_queue_20261206/decision_research/validation_support.py", line 12, in __call__
+    return g.mpc(x,expert)
+           ^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/traffic_smart_v4_queue_20261206/decision_research/train_gate.py", line 87, in mpc
+    return int(bounded.LIB.mpc_choose(x.phase,x.elapsed,*x.queue,buf,32,8,None))
+               ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'mpc_choose'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/autodl-tmp/traffic_smart_v4_queue_20261206/decision_research/dagger_once.py", line 118, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/root/autodl-tmp/traffic_smart_v4_queue_20261206/decision_research/dagger_once.py", line 63, in main
+    for index,part in enumerate(pool.map(collect_visitation,[(k,quota) for k in g.CASES],chunksize=1)):
+  File "/root/miniconda3/lib/python3.12/concurrent/futures/process.py", line 642, in _chain_from_iterable_of_lists
+    for element in iterable:
+  File "/root/miniconda3/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+AttributeError: 'NoneType' object has no attribute 'mpc_choose'

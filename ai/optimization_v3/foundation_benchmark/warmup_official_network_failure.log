@@ -1,0 +1,8 @@
+'[Errno 101] Network is unreachable' thrown while requesting HEAD https://huggingface.co/amazon/chronos-2/resolve/main/adapter_config.json
+Retrying in 1s [Retry 1/5].
+'[Errno 101] Network is unreachable' thrown while requesting HEAD https://huggingface.co/amazon/chronos-2/resolve/main/adapter_config.json
+Retrying in 2s [Retry 2/5].
+'[Errno 101] Network is unreachable' thrown while requesting HEAD https://huggingface.co/amazon/chronos-2/resolve/main/adapter_config.json
+Retrying in 4s [Retry 3/5].
+'[Errno 101] Network is unreachable' thrown while requesting HEAD https://huggingface.co/amazon/chronos-2/resolve/main/adapter_config.json
+Retrying in 8s [Retry 4/5].

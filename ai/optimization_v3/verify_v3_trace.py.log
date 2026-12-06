@@ -1,0 +1,9 @@
+FINAL_REFERENCE_CASE {"prefix": "precheck", "case": 0, "seconds": 300, "areas": [5227, 5101, 5187, 5072, 4815]}
+FINAL_REFERENCE_CASE {"prefix": "precheck", "case": 1, "seconds": 300, "areas": [5107, 3910, 4311, 3858, 3158]}
+FINAL_REFERENCE_CASE {"prefix": "precheck", "case": 2, "seconds": 300, "areas": [2927, 2825, 3754, 2704, 5137]}
+FINAL_REFERENCE_CASE {"prefix": "precheck", "case": 3, "seconds": 300, "areas": [5932, 6095, 6309, 6309, 5174]}
+FINAL_REFERENCE_CASE {"prefix": "precheck", "case": 4, "seconds": 300, "areas": [3695, 3691, 3707, 3970, 4047]}
+FINAL_REFERENCE_CASE {"prefix": "precheck", "case": 5, "seconds": 300, "areas": [4069, 3888, 4261, 3899, 3858]}
+FINAL_REFERENCE_CASE {"prefix": "precheck", "case": 6, "seconds": 300, "areas": [340, 293, 281, 285, 361]}
+FINAL_REFERENCE_CASE {"prefix": "precheck", "case": 7, "seconds": 300, "areas": [204, 188, 197, 197, 240]}
+{"passed": true, "rows": 12000, "trace_mismatches": 0, "metric_mismatches": 0, "output": "results/final_reference/precheck_verification.json"}

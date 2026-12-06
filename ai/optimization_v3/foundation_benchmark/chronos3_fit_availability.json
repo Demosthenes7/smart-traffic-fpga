@@ -1,0 +1,8 @@
+{
+  "class": "Chronos3Pipeline",
+  "official_package_version": "3.0.0",
+  "fit_signature": "(self, *args, **kwargs)",
+  "fit_source": "    def fit(self, *args, **kwargs):\n        raise NotImplementedError(\"Fine-tuning Chronos-3 is not supported\")\n",
+  "official_finetuning_supported": false,
+  "action": "Do not modify library or invent unsupported finetuning"
+}

@@ -1,0 +1,61 @@
+{
+  "checked_client_date": "2026-12-06",
+  "source_api": "https://api.figshare.com/v2/articles/29925824",
+  "article_id": 29925824,
+  "version": 5,
+  "doi": "10.6084/m9.figshare.29925824.v5",
+  "article_title": "City-scale high-resolution traffic datasets with refined networks for hierarchical traffic control",
+  "license": {
+    "value": null,
+    "name": null,
+    "url": null
+  },
+  "metadata_file_count": 64,
+  "requested_dates": [
+    "2023-04-05",
+    "2023-04-06"
+  ],
+  "all_requested_dates_available": true,
+  "records": [
+    {
+      "id": 57238415,
+      "name": "data_2023_04_05_type_filtered.json",
+      "size": 157667232,
+      "download_url": "https://ndownloader.figshare.com/files/57238415",
+      "calendar_date": "2023-04-05",
+      "role": "fresh_public_holdout_quarantine",
+      "content_access_before_v4_freeze": "forbidden; metadata and raw-byte download only",
+      "contents_parsed": false,
+      "status": "downloaded_unopened_quarantine",
+      "retrieval_url": "https://figshare.com/ndownloader/files/57238415?download=1",
+      "downloaded_bytes": 157667232,
+      "local_path": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v4\\quarantine\\raw\\data_2023_04_05_type_filtered.json",
+      "response_headers": {
+        "Content-Type": "application/json",
+        "Last-Modified": "Sat, 07 Nov 2026 03:16:37 GMT"
+      }
+    },
+    {
+      "id": 57238487,
+      "name": "data_2023_04_06_type_filtered.json",
+      "size": 207191063,
+      "download_url": "https://ndownloader.figshare.com/files/57238487",
+      "calendar_date": "2023-04-06",
+      "role": "fresh_public_holdout_quarantine",
+      "content_access_before_v4_freeze": "forbidden; metadata and raw-byte download only",
+      "contents_parsed": false,
+      "status": "downloaded_unopened_quarantine",
+      "retrieval_url": "https://figshare.com/ndownloader/files/57238487?download=1",
+      "downloaded_bytes": 207191063,
+      "local_path": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v4\\quarantine\\raw\\data_2023_04_06_type_filtered.json",
+      "response_headers": {
+        "Content-Type": "application/json",
+        "Last-Modified": "Sat, 07 Nov 2026 03:17:03 GMT"
+      }
+    }
+  ],
+  "arrival_contents_parsed": false,
+  "model_scores_read": false,
+  "uploaded_to_server": false,
+  "access_rule": "No parser, feature/normalization calibration, training, selection or queue evaluation before V4 model-policy freeze."
+}

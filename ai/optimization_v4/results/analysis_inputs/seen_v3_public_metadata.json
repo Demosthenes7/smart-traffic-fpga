@@ -1,0 +1,27 @@
+{
+  "evidence_kind": "event_model_reference",
+  "actual_full_rtl_run": false,
+  "role": "seen_regression_not_independent",
+  "input": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/final_inputs/public.txt",
+  "manifest": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/final_inputs/public_manifest.json",
+  "case_count": 60,
+  "logical_seconds_per_arm": 118800,
+  "arms": {
+    "0": "legacy_logic",
+    "1": "v4_nn_warm8",
+    "2": "new_nn_shared128",
+    "3": "current_natural1",
+    "4": "ma8_natural8",
+    "5": "frozen_v3_nn_mpc128",
+    "6": "current_shared128",
+    "7": "ma8_shared128",
+    "8": "no_nn_ema_natural8",
+    "9": "frozen_v2_nn_affine8"
+  },
+  "trace_rows": 1188000,
+  "metric_rows": 600,
+  "trace": "/root/autodl-tmp/traffic_smart_v4_queue_20261206/results/final_reference/seen_v3_public_trace.csv",
+  "metrics": "/root/autodl-tmp/traffic_smart_v4_queue_20261206/results/final_reference/seen_v3_public_metrics.csv",
+  "seconds": 56.05153703689575,
+  "model_or_control_tuned": false
+}

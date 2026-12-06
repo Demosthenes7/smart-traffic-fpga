@@ -1,0 +1,126 @@
+{
+  "v3_mae": {
+    "selected": {
+      "three_expert": "three_d3_l64",
+      "no_nn": "no_nn_d3_l64"
+    },
+    "effects": {
+      "synthetic": {
+        "current_common": 5.966494423913399,
+        "ma8_common": 4.1680322632611,
+        "no_nn_d3_l64": 6.581731491672318,
+        "current_native": 4.72019982077987,
+        "ma8_native": 5.015416379903647
+      },
+      "public": {
+        "current_common": 10.013059331153295,
+        "ma8_common": -0.4122211445198836,
+        "no_nn_d3_l64": 7.841312028281195,
+        "current_native": 6.939597518469939,
+        "ma8_native": -1.765147899072293
+      }
+    },
+    "pairings": {
+      "current_common": {
+        "wins": 52,
+        "ties": 4,
+        "losses": 28,
+        "worst_case": 81,
+        "worst_area_increase_percent": 32.193308550185876
+      },
+      "ma8_common": {
+        "wins": 45,
+        "ties": 1,
+        "losses": 38,
+        "worst_case": 46,
+        "worst_area_increase_percent": 43.19371727748691
+      },
+      "no_nn_d3_l64": {
+        "wins": 50,
+        "ties": 4,
+        "losses": 30,
+        "worst_case": 81,
+        "worst_area_increase_percent": 32.193308550185876
+      }
+    },
+    "training_states": 10176,
+    "informative_states": 4480,
+    "selected_size": {
+      "nodes": 15,
+      "leaves": 8,
+      "depth": 3,
+      "features": [
+        4,
+        15,
+        16,
+        18,
+        20,
+        34
+      ]
+    }
+  },
+  "v4_asym15": {
+    "selected": {
+      "three_expert": "three_d4_l64",
+      "no_nn": "no_nn_d3_l64"
+    },
+    "effects": {
+      "synthetic": {
+        "current_common": 7.96609107063043,
+        "ma8_common": 6.205872713435804,
+        "no_nn_d3_l64": 5.33650658828839,
+        "current_native": 6.7462985796321435,
+        "ma8_native": 7.035237439779766
+      },
+      "public": {
+        "current_common": 12.569971896319359,
+        "ma8_common": 2.4409180780422295,
+        "no_nn_d3_l64": 8.213123097036862,
+        "current_native": 9.583840234755682,
+        "ma8_native": 1.1264337396087847
+      }
+    },
+    "pairings": {
+      "current_common": {
+        "wins": 54,
+        "ties": 3,
+        "losses": 27,
+        "worst_case": 16,
+        "worst_area_increase_percent": 45.42462747965993
+      },
+      "ma8_common": {
+        "wins": 55,
+        "ties": 0,
+        "losses": 29,
+        "worst_case": 46,
+        "worst_area_increase_percent": 35.20942408376963
+      },
+      "no_nn_d3_l64": {
+        "wins": 51,
+        "ties": 3,
+        "losses": 30,
+        "worst_case": 10,
+        "worst_area_increase_percent": 37.3287376130978
+      }
+    },
+    "training_states": 10176,
+    "informative_states": 4925,
+    "selected_size": {
+      "nodes": 25,
+      "leaves": 13,
+      "depth": 4,
+      "features": [
+        0,
+        4,
+        6,
+        7,
+        18,
+        23,
+        24,
+        28,
+        31,
+        33
+      ]
+    }
+  }
+}

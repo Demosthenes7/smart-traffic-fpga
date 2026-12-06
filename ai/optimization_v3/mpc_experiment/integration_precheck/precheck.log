@@ -1,0 +1,27 @@
+# vsim -c -onfinish exit -l logs/precheck.log "+INPUT=ai/optimization_v3/data/precheck_traces.txt" work.smart_ai_v3_comparison_tb -do "onerror {quit -f -code 1}; onbreak {quit -f -code 1}; run -all; quit -f -code 1" 
+# Start time: 05:08:27 on Dec 06,2026
+# Loading sv_std.std
+# Loading work.smart_ai_v3_comparison_tb
+# Loading work.smart_flow_predictor_v3
+# Loading work.smart_flow_predictor
+# Loading work.smart_flow_stats
+# Loading work.smart_traffic_core
+# Loading work.smart_green_mpc
+# onerror {quit -f -code 1}
+#  Warning: onerror command for use within macro
+#  onbreak {quit -f -code 1}
+#  Warning: onbreak command for use within macro
+#  run -all
+# AI_V3_COMPARISON_SCENARIO 0
+# AI_V3_COMPARISON_SCENARIO 1
+# AI_V3_COMPARISON_SCENARIO 2
+# AI_V3_COMPARISON_SCENARIO 3
+# AI_V3_COMPARISON_SCENARIO 4
+# AI_V3_COMPARISON_SCENARIO 5
+# AI_V3_COMPARISON_SCENARIO 6
+# AI_V3_COMPARISON_SCENARIO 7
+# SMART_AI_V3_COMPARISON_PASS scenarios=8 logical_seconds=2400
+# ** Note: $finish    : tb/smart_ai_v3_comparison_tb.sv(415)
+#    Time: 48000487 ns  Iteration: 0  Instance: /smart_ai_v3_comparison_tb
+# End time: 05:13:24 on Dec 06,2026, Elapsed time: 0:04:57
+# Errors: 0, Warnings: 0

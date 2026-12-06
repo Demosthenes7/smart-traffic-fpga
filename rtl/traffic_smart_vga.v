@@ -10,7 +10,8 @@ module traffic_smart_vga (
     output wire       VGA_CLK, VGA_BLANK_N, VGA_HS, VGA_VS, VGA_SYNC_N
 );
     wire [68:0] live_status;
-    traffic_smart u_traffic (
+    // Preserve the independently validated pure-logic VGA variant.
+    traffic_smart #(.ENABLE_AI(0)) u_traffic (
         .CLOCK_50(CLOCK_50), .KEY(KEY), .SW(SW), .LEDR(LEDR),
         .HEX0(HEX0), .HEX1(HEX1), .HEX2(HEX2),
         .HEX3(HEX3), .HEX4(HEX4), .HEX5(HEX5), .video_status(live_status)

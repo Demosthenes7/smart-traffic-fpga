@@ -1,0 +1,78 @@
+# cd D:/EDA-work/traffic_smart
+# reading modelsim.ini
+#  set TB smart_ai_optimization_tb
+# smart_ai_optimization_tb
+#  set SIM_OPTIONS {+INPUT=ai/optimization_v2/data/precheck_traces.txt +METRICS=logs/ai_v2_selected_precheck_metrics.csv +TRACE=logs/ai_v2_selected_precheck_trace.csv}
+# +INPUT=ai/optimization_v2/data/precheck_traces.txt +METRICS=logs/ai_v2_selected_precheck_metrics.csv +TRACE=logs/ai_v2_selected_precheck_trace.csv
+#  do scripts/run_tb.do
+# if {![file isdirectory work]} {vlib work}
+# vmap work work
+# Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
+# vmap work work 
+# Modifying modelsim.ini
+# vlog -work work rtl/smart_support.v rtl/smart_flow_predictor.v rtl/smart_traffic_core.v rtl/traffic_smart.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 02:43:22 on Dec 06,2026
+# vlog -work work rtl/smart_support.v rtl/smart_flow_predictor.v rtl/smart_traffic_core.v rtl/traffic_smart.v 
+# -- Compiling module smart_timebase
+# -- Compiling module smart_button
+# -- Compiling module smart_flow_stats
+# -- Compiling module smart_hex7
+# -- Compiling module smart_flow_predictor
+# -- Compiling module smart_traffic_core
+# -- Compiling module traffic_smart
+# 
+# Top level modules:
+# 	traffic_smart
+# End time: 02:43:22 on Dec 06,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -work work -sv tb/smart_support_tb.sv tb/smart_traffic_core_tb.sv tb/traffic_smart_board_tb.sv tb/smart_flow_predictor_tb.sv tb/smart_ai_comparison_tb.sv tb/smart_ai_contract_tb.sv tb/smart_ai_optimization_tb.sv
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 02:43:22 on Dec 06,2026
+# vlog -work work -sv tb/smart_support_tb.sv tb/smart_traffic_core_tb.sv tb/traffic_smart_board_tb.sv tb/smart_flow_predictor_tb.sv tb/smart_ai_comparison_tb.sv tb/smart_ai_contract_tb.sv tb/smart_ai_optimization_tb.sv 
+# -- Compiling module smart_support_tb
+# -- Compiling module smart_traffic_core_tb
+# -- Compiling module traffic_smart_board_tb
+# -- Compiling module smart_flow_predictor_tb
+# -- Compiling module smart_ai_comparison_tb
+# -- Compiling module smart_ai_contract_tb
+# -- Compiling module smart_ai_optimization_tb
+# 
+# Top level modules:
+# 	smart_support_tb
+# 	smart_traffic_core_tb
+# 	traffic_smart_board_tb
+# 	smart_flow_predictor_tb
+# 	smart_ai_comparison_tb
+# 	smart_ai_contract_tb
+# 	smart_ai_optimization_tb
+# End time: 02:43:22 on Dec 06,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# if {![info exists SIM_OPTIONS]} {set SIM_OPTIONS {}}
+# if {$TB eq "smart_ai_optimization_tb"} {
+#     vsim -wlf waves/$TB.wlf -onfinish exit {*}$SIM_OPTIONS work.$TB
+# } else {
+#     vsim -wlf waves/$TB.wlf -onfinish exit -voptargs=+acc {*}$SIM_OPTIONS work.$TB
+# }
+# vsim -wlf waves/smart_ai_optimization_tb.wlf -onfinish exit "+INPUT=ai/optimization_v2/data/precheck_traces.txt" "+METRICS=logs/ai_v2_selected_precheck_metrics.csv" "+TRACE=logs/ai_v2_selected_precheck_trace.csv" work.smart_ai_optimization_tb 
+# Start time: 02:43:22 on Dec 06,2026
+# Loading sv_std.std
+# Loading work.smart_ai_optimization_tb
+# Loading work.smart_flow_predictor
+# Loading work.smart_flow_stats
+# Loading work.smart_traffic_core
+# if {$TB ni {smart_ai_comparison_tb smart_flow_predictor_tb smart_ai_optimization_tb}} {log -r /*}
+# run -all
+# AI_OPTIMIZATION_SCENARIO 0
+# AI_OPTIMIZATION_SCENARIO 1
+# AI_OPTIMIZATION_SCENARIO 2
+# AI_OPTIMIZATION_SCENARIO 3
+# AI_OPTIMIZATION_SCENARIO 4
+# AI_OPTIMIZATION_SCENARIO 5
+# AI_OPTIMIZATION_SCENARIO 6
+# AI_OPTIMIZATION_SCENARIO 7
+# SMART_AI_OPTIMIZATION_PASS scenarios=8 logical_seconds=2400
+# ** Note: $finish    : tb/smart_ai_optimization_tb.sv(343)
+#    Time: 24000487 ns  Iteration: 0  Instance: /smart_ai_optimization_tb
+# End time: 02:43:55 on Dec 06,2026, Elapsed time: 0:00:33
+# Errors: 0, Warnings: 0

@@ -1,0 +1,46 @@
+{
+  "AI": {
+    "ALM": 9493,
+    "CombinationalALUT": 14669,
+    "Registers": 13854,
+    "IO": 67,
+    "BlockMemoryBits": 791040,
+    "M10K": 154,
+    "DSP": 87,
+    "WorstSetupSlackNs": 5.088,
+    "WorstHoldSlackNs": 0.12,
+    "EvidenceFolder": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\output_files"
+  },
+  "LogicReference": {
+    "ALM": 338,
+    "CombinationalALUT": 607,
+    "Registers": 291,
+    "IO": 67,
+    "BlockMemoryBits": 0,
+    "M10K": 0,
+    "DSP": 0,
+    "WorstSetupSlackNs": 8.172,
+    "WorstHoldSlackNs": 0.118,
+    "EvidenceFolder": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\results\\logic_reference"
+  },
+  "FrozenV3": {
+    "ALM": 9458,
+    "CombinationalALUT": 14620,
+    "Registers": 13692,
+    "IO": 67,
+    "BlockMemoryBits": 791040,
+    "M10K": 154,
+    "DSP": 87,
+    "WorstSetupSlackNs": 5.094,
+    "WorstHoldSlackNs": 0.121,
+    "EvidenceFolder": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\output_files"
+  },
+  "DeltaVersusV3": {
+    "ALM": 35,
+    "CombinationalALUT": 49,
+    "Registers": 162,
+    "M10K": 0,
+    "DSP": 0,
+    "BlockMemoryBits": 0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "role": "training_integration_only",
+  "cases": [
+    0,
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    191
+  ],
+  "seconds_per_case": 300,
+  "selection": "first training replica per family plus final public training chunk; no score selection"
+}

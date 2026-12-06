@@ -1,0 +1,80 @@
+{
+  "source": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\mixed_v3_data\\train_traces.txt",
+  "role": "optimization_train",
+  "cases": [
+    {
+      "id": 0,
+      "source_train_case": 0,
+      "source_name": "steady_low/replica0",
+      "source_seconds": [
+        0,
+        300
+      ]
+    },
+    {
+      "id": 1,
+      "source_train_case": 16,
+      "source_name": "ew_platoon/replica0",
+      "source_seconds": [
+        0,
+        300
+      ]
+    },
+    {
+      "id": 2,
+      "source_train_case": 32,
+      "source_name": "ns_platoon/replica0",
+      "source_seconds": [
+        0,
+        300
+      ]
+    },
+    {
+      "id": 3,
+      "source_train_case": 48,
+      "source_name": "alternating_platoons/replica0",
+      "source_seconds": [
+        0,
+        300
+      ]
+    },
+    {
+      "id": 4,
+      "source_train_case": 64,
+      "source_name": "random_bursty/replica0",
+      "source_seconds": [
+        0,
+        300
+      ]
+    },
+    {
+      "id": 5,
+      "source_train_case": 80,
+      "source_name": "spike_then_drop/replica0",
+      "source_seconds": [
+        0,
+        300
+      ]
+    },
+    {
+      "id": 6,
+      "source_train_case": 96,
+      "source_name": "public_xuancheng_boundary_aggregate/2023-04-01/0",
+      "source_seconds": [
+        0,
+        300
+      ]
+    },
+    {
+      "id": 7,
+      "source_train_case": 144,
+      "source_name": "public_xuancheng_boundary_aggregate/2023-04-02/0",
+      "source_seconds": [
+        0,
+        300
+      ]
+    }
+  ],
+  "source_values_changed_except_id": false,
+  "reads_final": false
+}

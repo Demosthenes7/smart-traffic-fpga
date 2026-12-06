@@ -1,0 +1,2530 @@
+{
+  "metadata": {
+    "split": "train",
+    "role": "optimization_train",
+    "data": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/public_mixed",
+    "model": "/root/autodl-tmp/traffic_smart_v4_queue_20261206/training/candidates/n128_h256_asym15_s619",
+    "cases": 192,
+    "seconds": 345600,
+    "family_counts": {
+      "alternating_platoons": 16,
+      "ew_platoon": 16,
+      "ns_platoon": 16,
+      "public_xuancheng_boundary_aggregate": 96,
+      "random_bursty": 16,
+      "spike_then_drop": 16,
+      "steady_low": 16
+    }
+  },
+  "audit": {
+    "passed": true,
+    "fixed_expert_frames_compared": 6300,
+    "causal_prefix_packet_values": 22400,
+    "future_cut": 700,
+    "scope": "Train cases only; packet widths and causal feature generation; neural cache producer is unchanged"
+  },
+  "samples": 10176,
+  "rollouts": 15925,
+  "all_experts_same_action": 4427,
+  "future_hard_request_overrides": 0,
+  "informative_cost_states": 4925,
+  "case_sampling": [
+    {
+      "case": 0,
+      "seen_by_actor": [
+        108,
+        170,
+        199
+      ],
+      "unique_pool": 157,
+      "rollouts": 78,
+      "all_experts_same_action": 28,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 1,
+      "seen_by_actor": [
+        133,
+        145,
+        167
+      ],
+      "unique_pool": 158,
+      "rollouts": 73,
+      "all_experts_same_action": 33,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 2,
+      "seen_by_actor": [
+        96,
+        108,
+        194
+      ],
+      "unique_pool": 154,
+      "rollouts": 72,
+      "all_experts_same_action": 34,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 3,
+      "seen_by_actor": [
+        126,
+        220,
+        199
+      ],
+      "unique_pool": 159,
+      "rollouts": 77,
+      "all_experts_same_action": 29,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 4,
+      "seen_by_actor": [
+        122,
+        98,
+        127
+      ],
+      "unique_pool": 156,
+      "rollouts": 74,
+      "all_experts_same_action": 32,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 5,
+      "seen_by_actor": [
+        149,
+        513,
+        569
+      ],
+      "unique_pool": 159,
+      "rollouts": 75,
+      "all_experts_same_action": 31,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 6,
+      "seen_by_actor": [
+        109,
+        168,
+        233
+      ],
+      "unique_pool": 159,
+      "rollouts": 82,
+      "all_experts_same_action": 24,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 7,
+      "seen_by_actor": [
+        107,
+        144,
+        204
+      ],
+      "unique_pool": 158,
+      "rollouts": 82,
+      "all_experts_same_action": 24,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 8,
+      "seen_by_actor": [
+        101,
+        120,
+        131
+      ],
+      "unique_pool": 151,
+      "rollouts": 69,
+      "all_experts_same_action": 37,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 9,
+      "seen_by_actor": [
+        126,
+        311,
+        426
+      ],
+      "unique_pool": 159,
+      "rollouts": 83,
+      "all_experts_same_action": 23,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 10,
+      "seen_by_actor": [
+        126,
+        254,
+        313
+      ],
+      "unique_pool": 158,
+      "rollouts": 79,
+      "all_experts_same_action": 27,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 11,
+      "seen_by_actor": [
+        110,
+        143,
+        168
+      ],
+      "unique_pool": 157,
+      "rollouts": 77,
+      "all_experts_same_action": 29,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 12,
+      "seen_by_actor": [
+        121,
+        98,
+        112
+      ],
+      "unique_pool": 155,
+      "rollouts": 73,
+      "all_experts_same_action": 33,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 13,
+      "seen_by_actor": [
+        135,
+        331,
+        501
+      ],
+      "unique_pool": 158,
+      "rollouts": 78,
+      "all_experts_same_action": 28,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 14,
+      "seen_by_actor": [
+        130,
+        184,
+        282
+      ],
+      "unique_pool": 158,
+      "rollouts": 83,
+      "all_experts_same_action": 23,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 15,
+      "seen_by_actor": [
+        133,
+        247,
+        359
+      ],
+      "unique_pool": 159,
+      "rollouts": 83,
+      "all_experts_same_action": 23,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 16,
+      "seen_by_actor": [
+        205,
+        450,
+        496
+      ],
+      "unique_pool": 159,
+      "rollouts": 81,
+      "all_experts_same_action": 25,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 17,
+      "seen_by_actor": [
+        120,
+        250,
+        581
+      ],
+      "unique_pool": 158,
+      "rollouts": 91,
+      "all_experts_same_action": 15,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 18,
+      "seen_by_actor": [
+        110,
+        310,
+        328
+      ],
+      "unique_pool": 158,
+      "rollouts": 83,
+      "all_experts_same_action": 23,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 19,
+      "seen_by_actor": [
+        218,
+        420,
+        686
+      ],
+      "unique_pool": 158,
+      "rollouts": 76,
+      "all_experts_same_action": 30,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 20,
+      "seen_by_actor": [
+        122,
+        474,
+        435
+      ],
+      "unique_pool": 158,
+      "rollouts": 89,
+      "all_experts_same_action": 17,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 21,
+      "seen_by_actor": [
+        232,
+        404,
+        422
+      ],
+      "unique_pool": 159,
+      "rollouts": 84,
+      "all_experts_same_action": 22,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 22,
+      "seen_by_actor": [
+        107,
+        326,
+        367
+      ],
+      "unique_pool": 158,
+      "rollouts": 84,
+      "all_experts_same_action": 22,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 23,
+      "seen_by_actor": [
+        230,
+        649,
+        632
+      ],
+      "unique_pool": 159,
+      "rollouts": 67,
+      "all_experts_same_action": 39,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 24,
+      "seen_by_actor": [
+        185,
+        580,
+        634
+      ],
+      "unique_pool": 159,
+      "rollouts": 81,
+      "all_experts_same_action": 25,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 25,
+      "seen_by_actor": [
+        169,
+        297,
+        365
+      ],
+      "unique_pool": 159,
+      "rollouts": 85,
+      "all_experts_same_action": 21,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 26,
+      "seen_by_actor": [
+        294,
+        469,
+        544
+      ],
+      "unique_pool": 159,
+      "rollouts": 74,
+      "all_experts_same_action": 32,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 27,
+      "seen_by_actor": [
+        154,
+        595,
+        436
+      ],
+      "unique_pool": 158,
+      "rollouts": 83,
+      "all_experts_same_action": 23,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 28,
+      "seen_by_actor": [
+        170,
+        520,
+        638
+      ],
+      "unique_pool": 159,
+      "rollouts": 81,
+      "all_experts_same_action": 25,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 29,
+      "seen_by_actor": [
+        220,
+        431,
+        472
+      ],
+      "unique_pool": 159,
+      "rollouts": 85,
+      "all_experts_same_action": 21,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 30,
+      "seen_by_actor": [
+        134,
+        465,
+        579
+      ],
+      "unique_pool": 159,
+      "rollouts": 84,
+      "all_experts_same_action": 22,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 31,
+      "seen_by_actor": [
+        200,
+        283,
+        594
+      ],
+      "unique_pool": 159,
+      "rollouts": 82,
+      "all_experts_same_action": 24,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 32,
+      "seen_by_actor": [
+        120,
+        380,
+        459
+      ],
+      "unique_pool": 158,
+      "rollouts": 84,
+      "all_experts_same_action": 22,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 33,
+      "seen_by_actor": [
+        230,
+        524,
+        514
+      ],
+      "unique_pool": 158,
+      "rollouts": 78,
+      "all_experts_same_action": 28,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 34,
+      "seen_by_actor": [
+        133,
+        362,
+        437
+      ],
+      "unique_pool": 157,
+      "rollouts": 86,
+      "all_experts_same_action": 20,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 35,
+      "seen_by_actor": [
+        176,
+        525,
+        606
+      ],
+      "unique_pool": 159,
+      "rollouts": 75,
+      "all_experts_same_action": 31,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 36,
+      "seen_by_actor": [
+        221,
+        513,
+        566
+      ],
+      "unique_pool": 158,
+      "rollouts": 70,
+      "all_experts_same_action": 36,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 37,
+      "seen_by_actor": [
+        127,
+        311,
+        330
+      ],
+      "unique_pool": 159,
+      "rollouts": 84,
+      "all_experts_same_action": 22,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 38,
+      "seen_by_actor": [
+        190,
+        311,
+        234
+      ],
+      "unique_pool": 157,
+      "rollouts": 84,
+      "all_experts_same_action": 22,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 39,
+      "seen_by_actor": [
+        131,
+        489,
+        604
+      ],
+      "unique_pool": 158,
+      "rollouts": 89,
+      "all_experts_same_action": 17,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 40,
+      "seen_by_actor": [
+        282,
+        464,
+        505
+      ],
+      "unique_pool": 158,
+      "rollouts": 84,
+      "all_experts_same_action": 22,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 41,
+      "seen_by_actor": [
+        166,
+        249,
+        194
+      ],
+      "unique_pool": 156,
+      "rollouts": 88,
+      "all_experts_same_action": 18,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 42,
+      "seen_by_actor": [
+        116,
+        333,
+        353
+      ],
+      "unique_pool": 157,
+      "rollouts": 82,
+      "all_experts_same_action": 24,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 43,
+      "seen_by_actor": [
+        238,
+        379,
+        503
+      ],
+      "unique_pool": 159,
+      "rollouts": 82,
+      "all_experts_same_action": 24,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 44,
+      "seen_by_actor": [
+        146,
+        437,
+        477
+      ],
+      "unique_pool": 156,
+      "rollouts": 85,
+      "all_experts_same_action": 21,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 45,
+      "seen_by_actor": [
+        278,
+        610,
+        723
+      ],
+      "unique_pool": 159,
+      "rollouts": 73,
+      "all_experts_same_action": 33,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 46,
+      "seen_by_actor": [
+        171,
+        267,
+        196
+      ],
+      "unique_pool": 158,
+      "rollouts": 79,
+      "all_experts_same_action": 27,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 47,
+      "seen_by_actor": [
+        374,
+        690,
+        650
+      ],
+      "unique_pool": 159,
+      "rollouts": 78,
+      "all_experts_same_action": 28,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 48,
+      "seen_by_actor": [
+        292,
+        400,
+        463
+      ],
+      "unique_pool": 156,
+      "rollouts": 70,
+      "all_experts_same_action": 36,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 49,
+      "seen_by_actor": [
+        165,
+        266,
+        419
+      ],
+      "unique_pool": 157,
+      "rollouts": 81,
+      "all_experts_same_action": 25,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 50,
+      "seen_by_actor": [
+        362,
+        436,
+        611
+      ],
+      "unique_pool": 159,
+      "rollouts": 74,
+      "all_experts_same_action": 32,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 51,
+      "seen_by_actor": [
+        219,
+        308,
+        419
+      ],
+      "unique_pool": 158,
+      "rollouts": 84,
+      "all_experts_same_action": 22,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 52,
+      "seen_by_actor": [
+        309,
+        403,
+        463
+      ],
+      "unique_pool": 159,
+      "rollouts": 77,
+      "all_experts_same_action": 29,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 53,
+      "seen_by_actor": [
+        131,
+        136,
+        215
+      ],
+      "unique_pool": 148,
+      "rollouts": 80,
+      "all_experts_same_action": 26,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 54,
+      "seen_by_actor": [
+        319,
+        437,
+        436
+      ],
+      "unique_pool": 159,
+      "rollouts": 69,
+      "all_experts_same_action": 37,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 55,
+      "seen_by_actor": [
+        207,
+        353,
+        534
+      ],
+      "unique_pool": 158,
+      "rollouts": 79,
+      "all_experts_same_action": 27,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 56,
+      "seen_by_actor": [
+        379,
+        466,
+        591
+      ],
+      "unique_pool": 159,
+      "rollouts": 73,
+      "all_experts_same_action": 33,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 57,
+      "seen_by_actor": [
+        117,
+        195,
+        289
+      ],
+      "unique_pool": 158,
+      "rollouts": 84,
+      "all_experts_same_action": 22,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 58,
+      "seen_by_actor": [
+        376,
+        452,
+        610
+      ],
+      "unique_pool": 158,
+      "rollouts": 79,
+      "all_experts_same_action": 27,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 59,
+      "seen_by_actor": [
+        220,
+        342,
+        325
+      ],
+      "unique_pool": 158,
+      "rollouts": 72,
+      "all_experts_same_action": 34,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 60,
+      "seen_by_actor": [
+        349,
+        485,
+        577
+      ],
+      "unique_pool": 159,
+      "rollouts": 83,
+      "all_experts_same_action": 23,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 61,
+      "seen_by_actor": [
+        279,
+        314,
+        366
+      ],
+      "unique_pool": 157,
+      "rollouts": 74,
+      "all_experts_same_action": 32,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 62,
+      "seen_by_actor": [
+        346,
+        523,
+        613
+      ],
+      "unique_pool": 159,
+      "rollouts": 75,
+      "all_experts_same_action": 31,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 63,
+      "seen_by_actor": [
+        395,
+        469,
+        434
+      ],
+      "unique_pool": 158,
+      "rollouts": 82,
+      "all_experts_same_action": 24,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 64,
+      "seen_by_actor": [
+        131,
+        193,
+        187
+      ],
+      "unique_pool": 157,
+      "rollouts": 84,
+      "all_experts_same_action": 22,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 65,
+      "seen_by_actor": [
+        182,
+        220,
+        184
+      ],
+      "unique_pool": 157,
+      "rollouts": 80,
+      "all_experts_same_action": 26,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 66,
+      "seen_by_actor": [
+        113,
+        150,
+        145
+      ],
+      "unique_pool": 153,
+      "rollouts": 83,
+      "all_experts_same_action": 23,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 67,
+      "seen_by_actor": [
+        104,
+        198,
+        323
+      ],
+      "unique_pool": 154,
+      "rollouts": 78,
+      "all_experts_same_action": 28,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 68,
+      "seen_by_actor": [
+        132,
+        222,
+        258
+      ],
+      "unique_pool": 159,
+      "rollouts": 80,
+      "all_experts_same_action": 26,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 69,
+      "seen_by_actor": [
+        120,
+        187,
+        190
+      ],
+      "unique_pool": 156,
+      "rollouts": 74,
+      "all_experts_same_action": 32,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 70,
+      "seen_by_actor": [
+        186,
+        304,
+        271
+      ],
+      "unique_pool": 159,
+      "rollouts": 79,
+      "all_experts_same_action": 27,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 71,
+      "seen_by_actor": [
+        130,
+        182,
+        235
+      ],
+      "unique_pool": 157,
+      "rollouts": 85,
+      "all_experts_same_action": 21,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 72,
+      "seen_by_actor": [
+        142,
+        276,
+        236
+      ],
+      "unique_pool": 157,
+      "rollouts": 80,
+      "all_experts_same_action": 26,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 73,
+      "seen_by_actor": [
+        121,
+        233,
+        324
+      ],
+      "unique_pool": 158,
+      "rollouts": 85,
+      "all_experts_same_action": 21,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 74,
+      "seen_by_actor": [
+        137,
+        215,
+        238
+      ],
+      "unique_pool": 159,
+      "rollouts": 77,
+      "all_experts_same_action": 29,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 75,
+      "seen_by_actor": [
+        113,
+        189,
+        290
+      ],
+      "unique_pool": 157,
+      "rollouts": 80,
+      "all_experts_same_action": 26,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 76,
+      "seen_by_actor": [
+        135,
+        202,
+        228
+      ],
+      "unique_pool": 156,
+      "rollouts": 77,
+      "all_experts_same_action": 29,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 77,
+      "seen_by_actor": [
+        117,
+        210,
+        239
+      ],
+      "unique_pool": 157,
+      "rollouts": 83,
+      "all_experts_same_action": 23,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 78,
+      "seen_by_actor": [
+        145,
+        233,
+        295
+      ],
+      "unique_pool": 158,
+      "rollouts": 79,
+      "all_experts_same_action": 27,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 79,
+      "seen_by_actor": [
+        111,
+        188,
+        239
+      ],
+      "unique_pool": 158,
+      "rollouts": 82,
+      "all_experts_same_action": 24,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 80,
+      "seen_by_actor": [
+        163,
+        406,
+        554
+      ],
+      "unique_pool": 159,
+      "rollouts": 75,
+      "all_experts_same_action": 31,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 81,
+      "seen_by_actor": [
+        130,
+        309,
+        424
+      ],
+      "unique_pool": 159,
+      "rollouts": 80,
+      "all_experts_same_action": 26,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 82,
+      "seen_by_actor": [
+        151,
+        364,
+        518
+      ],
+      "unique_pool": 159,
+      "rollouts": 79,
+      "all_experts_same_action": 27,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 83,
+      "seen_by_actor": [
+        172,
+        538,
+        569
+      ],
+      "unique_pool": 159,
+      "rollouts": 72,
+      "all_experts_same_action": 34,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 84,
+      "seen_by_actor": [
+        115,
+        228,
+        355
+      ],
+      "unique_pool": 158,
+      "rollouts": 81,
+      "all_experts_same_action": 25,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 85,
+      "seen_by_actor": [
+        173,
+        429,
+        531
+      ],
+      "unique_pool": 159,
+      "rollouts": 79,
+      "all_experts_same_action": 27,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 86,
+      "seen_by_actor": [
+        166,
+        530,
+        529
+      ],
+      "unique_pool": 159,
+      "rollouts": 70,
+      "all_experts_same_action": 36,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 87,
+      "seen_by_actor": [
+        175,
+        507,
+        606
+      ],
+      "unique_pool": 159,
+      "rollouts": 71,
+      "all_experts_same_action": 35,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 88,
+      "seen_by_actor": [
+        116,
+        210,
+        327
+      ],
+      "unique_pool": 159,
+      "rollouts": 80,
+      "all_experts_same_action": 26,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 89,
+      "seen_by_actor": [
+        144,
+        418,
+        552
+      ],
+      "unique_pool": 157,
+      "rollouts": 80,
+      "all_experts_same_action": 26,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 90,
+      "seen_by_actor": [
+        148,
+        453,
+        519
+      ],
+      "unique_pool": 159,
+      "rollouts": 74,
+      "all_experts_same_action": 32,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 91,
+      "seen_by_actor": [
+        147,
+        328,
+        571
+      ],
+      "unique_pool": 158,
+      "rollouts": 78,
+      "all_experts_same_action": 28,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 92,
+      "seen_by_actor": [
+        133,
+        210,
+        311
+      ],
+      "unique_pool": 155,
+      "rollouts": 76,
+      "all_experts_same_action": 30,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 93,
+      "seen_by_actor": [
+        133,
+        233,
+        299
+      ],
+      "unique_pool": 158,
+      "rollouts": 81,
+      "all_experts_same_action": 25,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 94,
+      "seen_by_actor": [
+        154,
+        206,
+        325
+      ],
+      "unique_pool": 159,
+      "rollouts": 74,
+      "all_experts_same_action": 32,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 95,
+      "seen_by_actor": [
+        142,
+        225,
+        307
+      ],
+      "unique_pool": 156,
+      "rollouts": 82,
+      "all_experts_same_action": 24,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 96,
+      "seen_by_actor": [
+        91,
+        170,
+        510
+      ],
+      "unique_pool": 158,
+      "rollouts": 90,
+      "all_experts_same_action": 16,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 97,
+      "seen_by_actor": [
+        85,
+        134,
+        413
+      ],
+      "unique_pool": 159,
+      "rollouts": 87,
+      "all_experts_same_action": 19,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 98,
+      "seen_by_actor": [
+        84,
+        121,
+        553
+      ],
+      "unique_pool": 157,
+      "rollouts": 91,
+      "all_experts_same_action": 15,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 99,
+      "seen_by_actor": [
+        84,
+        125,
+        408
+      ],
+      "unique_pool": 155,
+      "rollouts": 85,
+      "all_experts_same_action": 21,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 100,
+      "seen_by_actor": [
+        87,
+        153,
+        367
+      ],
+      "unique_pool": 157,
+      "rollouts": 83,
+      "all_experts_same_action": 23,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 101,
+      "seen_by_actor": [
+        87,
+        114,
+        257
+      ],
+      "unique_pool": 157,
+      "rollouts": 76,
+      "all_experts_same_action": 30,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 102,
+      "seen_by_actor": [
+        84,
+        123,
+        343
+      ],
+      "unique_pool": 158,
+      "rollouts": 85,
+      "all_experts_same_action": 21,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 103,
+      "seen_by_actor": [
+        85,
+        97,
+        334
+      ],
+      "unique_pool": 158,
+      "rollouts": 83,
+      "all_experts_same_action": 23,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 104,
+      "seen_by_actor": [
+        84,
+        118,
+        348
+      ],
+      "unique_pool": 153,
+      "rollouts": 86,
+      "all_experts_same_action": 20,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 105,
+      "seen_by_actor": [
+        85,
+        117,
+        404
+      ],
+      "unique_pool": 156,
+      "rollouts": 85,
+      "all_experts_same_action": 21,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 106,
+      "seen_by_actor": [
+        85,
+        143,
+        487
+      ],
+      "unique_pool": 158,
+      "rollouts": 93,
+      "all_experts_same_action": 13,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 107,
+      "seen_by_actor": [
+        88,
+        139,
+        581
+      ],
+      "unique_pool": 158,
+      "rollouts": 92,
+      "all_experts_same_action": 14,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 108,
+      "seen_by_actor": [
+        89,
+        300,
+        405
+      ],
+      "unique_pool": 159,
+      "rollouts": 89,
+      "all_experts_same_action": 17,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 109,
+      "seen_by_actor": [
+        97,
+        263,
+        399
+      ],
+      "unique_pool": 159,
+      "rollouts": 87,
+      "all_experts_same_action": 19,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 110,
+      "seen_by_actor": [
+        96,
+        287,
+        295
+      ],
+      "unique_pool": 159,
+      "rollouts": 83,
+      "all_experts_same_action": 23,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 111,
+      "seen_by_actor": [
+        99,
+        335,
+        339
+      ],
+      "unique_pool": 159,
+      "rollouts": 86,
+      "all_experts_same_action": 20,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 112,
+      "seen_by_actor": [
+        104,
+        349,
+        332
+      ],
+      "unique_pool": 158,
+      "rollouts": 90,
+      "all_experts_same_action": 16,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 113,
+      "seen_by_actor": [
+        98,
+        301,
+        404
+      ],
+      "unique_pool": 156,
+      "rollouts": 81,
+      "all_experts_same_action": 25,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 114,
+      "seen_by_actor": [
+        106,
+        255,
+        285
+      ],
+      "unique_pool": 157,
+      "rollouts": 82,
+      "all_experts_same_action": 24,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 115,
+      "seen_by_actor": [
+        99,
+        249,
+        376
+      ],
+      "unique_pool": 157,
+      "rollouts": 87,
+      "all_experts_same_action": 19,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 116,
+      "seen_by_actor": [
+        99,
+        388,
+        437
+      ],
+      "unique_pool": 157,
+      "rollouts": 89,
+      "all_experts_same_action": 17,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 117,
+      "seen_by_actor": [
+        96,
+        322,
+        418
+      ],
+      "unique_pool": 156,
+      "rollouts": 85,
+      "all_experts_same_action": 21,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 118,
+      "seen_by_actor": [
+        103,
+        389,
+        421
+      ],
+      "unique_pool": 159,
+      "rollouts": 86,
+      "all_experts_same_action": 20,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 119,
+      "seen_by_actor": [
+        109,
+        326,
+        386
+      ],
+      "unique_pool": 158,
+      "rollouts": 84,
+      "all_experts_same_action": 22,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 120,
+      "seen_by_actor": [
+        100,
+        370,
+        434
+      ],
+      "unique_pool": 157,
+      "rollouts": 87,
+      "all_experts_same_action": 19,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 121,
+      "seen_by_actor": [
+        97,
+        317,
+        433
+      ],
+      "unique_pool": 159,
+      "rollouts": 92,
+      "all_experts_same_action": 14,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 122,
+      "seen_by_actor": [
+        100,
+        316,
+        434
+      ],
+      "unique_pool": 158,
+      "rollouts": 82,
+      "all_experts_same_action": 24,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 123,
+      "seen_by_actor": [
+        110,
+        373,
+        427
+      ],
+      "unique_pool": 159,
+      "rollouts": 88,
+      "all_experts_same_action": 18,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 124,
+      "seen_by_actor": [
+        110,
+        307,
+        406
+      ],
+      "unique_pool": 159,
+      "rollouts": 88,
+      "all_experts_same_action": 18,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 125,
+      "seen_by_actor": [
+        111,
+        387,
+        439
+      ],
+      "unique_pool": 156,
+      "rollouts": 82,
+      "all_experts_same_action": 24,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 126,
+      "seen_by_actor": [
+        97,
+        314,
+        355
+      ],
+      "unique_pool": 158,
+      "rollouts": 91,
+      "all_experts_same_action": 15,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 127,
+      "seen_by_actor": [
+        96,
+        322,
+        437
+      ],
+      "unique_pool": 157,
+      "rollouts": 87,
+      "all_experts_same_action": 19,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 128,
+      "seen_by_actor": [
+        104,
+        337,
+        420
+      ],
+      "unique_pool": 155,
+      "rollouts": 85,
+      "all_experts_same_action": 21,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 129,
+      "seen_by_actor": [
+        134,
+        247,
+        200
+      ],
+      "unique_pool": 159,
+      "rollouts": 85,
+      "all_experts_same_action": 21,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 130,
+      "seen_by_actor": [
+        187,
+        485,
+        341
+      ],
+      "unique_pool": 158,
+      "rollouts": 80,
+      "all_experts_same_action": 26,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 131,
+      "seen_by_actor": [
+        133,
+        386,
+        430
+      ],
+      "unique_pool": 158,
+      "rollouts": 81,
+      "all_experts_same_action": 25,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 132,
+      "seen_by_actor": [
+        110,
+        375,
+        515
+      ],
+      "unique_pool": 159,
+      "rollouts": 83,
+      "all_experts_same_action": 23,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 133,
+      "seen_by_actor": [
+        102,
+        406,
+        448
+      ],
+      "unique_pool": 158,
+      "rollouts": 90,
+      "all_experts_same_action": 16,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 134,
+      "seen_by_actor": [
+        98,
+        407,
+        453
+      ],
+      "unique_pool": 158,
+      "rollouts": 86,
+      "all_experts_same_action": 20,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 135,
+      "seen_by_actor": [
+        99,
+        314,
+        454
+      ],
+      "unique_pool": 159,
+      "rollouts": 89,
+      "all_experts_same_action": 17,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 136,
+      "seen_by_actor": [
+        96,
+        335,
+        438
+      ],
+      "unique_pool": 159,
+      "rollouts": 89,
+      "all_experts_same_action": 17,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 137,
+      "seen_by_actor": [
+        91,
+        332,
+        443
+      ],
+      "unique_pool": 158,
+      "rollouts": 91,
+      "all_experts_same_action": 15,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 138,
+      "seen_by_actor": [
+        99,
+        275,
+        435
+      ],
+      "unique_pool": 159,
+      "rollouts": 91,
+      "all_experts_same_action": 15,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 139,
+      "seen_by_actor": [
+        87,
+        226,
+        412
+      ],
+      "unique_pool": 158,
+      "rollouts": 91,
+      "all_experts_same_action": 15,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 140,
+      "seen_by_actor": [
+        87,
+        267,
+        438
+      ],
+      "unique_pool": 158,
+      "rollouts": 89,
+      "all_experts_same_action": 17,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 141,
+      "seen_by_actor": [
+        87,
+        202,
+        572
+      ],
+      "unique_pool": 158,
+      "rollouts": 89,
+      "all_experts_same_action": 17,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 142,
+      "seen_by_actor": [
+        88,
+        226,
+        493
+      ],
+      "unique_pool": 157,
+      "rollouts": 94,
+      "all_experts_same_action": 12,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 143,
+      "seen_by_actor": [
+        88,
+        161,
+        424
+      ],
+      "unique_pool": 152,
+      "rollouts": 82,
+      "all_experts_same_action": 24,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 144,
+      "seen_by_actor": [
+        85,
+        135,
+        487
+      ],
+      "unique_pool": 159,
+      "rollouts": 83,
+      "all_experts_same_action": 23,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 145,
+      "seen_by_actor": [
+        84,
+        196,
+        518
+      ],
+      "unique_pool": 158,
+      "rollouts": 92,
+      "all_experts_same_action": 14,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 146,
+      "seen_by_actor": [
+        84,
+        134,
+        335
+      ],
+      "unique_pool": 157,
+      "rollouts": 88,
+      "all_experts_same_action": 18,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 147,
+      "seen_by_actor": [
+        86,
+        125,
+        354
+      ],
+      "unique_pool": 159,
+      "rollouts": 83,
+      "all_experts_same_action": 23,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 148,
+      "seen_by_actor": [
+        85,
+        124,
+        275
+      ],
+      "unique_pool": 156,
+      "rollouts": 79,
+      "all_experts_same_action": 27,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 149,
+      "seen_by_actor": [
+        84,
+        107,
+        254
+      ],
+      "unique_pool": 158,
+      "rollouts": 75,
+      "all_experts_same_action": 31,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 150,
+      "seen_by_actor": [
+        87,
+        118,
+        315
+      ],
+      "unique_pool": 155,
+      "rollouts": 82,
+      "all_experts_same_action": 24,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 151,
+      "seen_by_actor": [
+        84,
+        99,
+        400
+      ],
+      "unique_pool": 155,
+      "rollouts": 82,
+      "all_experts_same_action": 24,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 152,
+      "seen_by_actor": [
+        86,
+        119,
+        365
+      ],
+      "unique_pool": 157,
+      "rollouts": 80,
+      "all_experts_same_action": 26,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 153,
+      "seen_by_actor": [
+        86,
+        128,
+        444
+      ],
+      "unique_pool": 158,
+      "rollouts": 93,
+      "all_experts_same_action": 13,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 154,
+      "seen_by_actor": [
+        88,
+        171,
+        408
+      ],
+      "unique_pool": 157,
+      "rollouts": 91,
+      "all_experts_same_action": 15,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 155,
+      "seen_by_actor": [
+        89,
+        186,
+        482
+      ],
+      "unique_pool": 158,
+      "rollouts": 88,
+      "all_experts_same_action": 18,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 156,
+      "seen_by_actor": [
+        90,
+        237,
+        400
+      ],
+      "unique_pool": 158,
+      "rollouts": 88,
+      "all_experts_same_action": 18,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 157,
+      "seen_by_actor": [
+        93,
+        312,
+        439
+      ],
+      "unique_pool": 157,
+      "rollouts": 89,
+      "all_experts_same_action": 17,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 158,
+      "seen_by_actor": [
+        97,
+        221,
+        329
+      ],
+      "unique_pool": 158,
+      "rollouts": 84,
+      "all_experts_same_action": 22,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 159,
+      "seen_by_actor": [
+        100,
+        278,
+        412
+      ],
+      "unique_pool": 159,
+      "rollouts": 86,
+      "all_experts_same_action": 20,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 160,
+      "seen_by_actor": [
+        100,
+        298,
+        326
+      ],
+      "unique_pool": 159,
+      "rollouts": 86,
+      "all_experts_same_action": 20,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 161,
+      "seen_by_actor": [
+        98,
+        390,
+        434
+      ],
+      "unique_pool": 158,
+      "rollouts": 90,
+      "all_experts_same_action": 16,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 162,
+      "seen_by_actor": [
+        111,
+        377,
+        412
+      ],
+      "unique_pool": 159,
+      "rollouts": 82,
+      "all_experts_same_action": 24,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 163,
+      "seen_by_actor": [
+        106,
+        393,
+        419
+      ],
+      "unique_pool": 159,
+      "rollouts": 87,
+      "all_experts_same_action": 19,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 164,
+      "seen_by_actor": [
+        99,
+        312,
+        432
+      ],
+      "unique_pool": 159,
+      "rollouts": 88,
+      "all_experts_same_action": 18,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 165,
+      "seen_by_actor": [
+        109,
+        399,
+        432
+      ],
+      "unique_pool": 159,
+      "rollouts": 87,
+      "all_experts_same_action": 19,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 166,
+      "seen_by_actor": [
+        105,
+        344,
+        346
+      ],
+      "unique_pool": 153,
+      "rollouts": 87,
+      "all_experts_same_action": 19,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 167,
+      "seen_by_actor": [
+        100,
+        401,
+        421
+      ],
+      "unique_pool": 157,
+      "rollouts": 85,
+      "all_experts_same_action": 21,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 168,
+      "seen_by_actor": [
+        106,
+        380,
+        276
+      ],
+      "unique_pool": 156,
+      "rollouts": 88,
+      "all_experts_same_action": 18,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 169,
+      "seen_by_actor": [
+        98,
+        327,
+        365
+      ],
+      "unique_pool": 154,
+      "rollouts": 92,
+      "all_experts_same_action": 14,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 170,
+      "seen_by_actor": [
+        97,
+        401,
+        428
+      ],
+      "unique_pool": 158,
+      "rollouts": 88,
+      "all_experts_same_action": 18,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 171,
+      "seen_by_actor": [
+        97,
+        384,
+        419
+      ],
+      "unique_pool": 157,
+      "rollouts": 87,
+      "all_experts_same_action": 19,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 172,
+      "seen_by_actor": [
+        105,
+        395,
+        376
+      ],
+      "unique_pool": 156,
+      "rollouts": 88,
+      "all_experts_same_action": 18,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 173,
+      "seen_by_actor": [
+        95,
+        398,
+        431
+      ],
+      "unique_pool": 156,
+      "rollouts": 90,
+      "all_experts_same_action": 16,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 174,
+      "seen_by_actor": [
+        101,
+        391,
+        419
+      ],
+      "unique_pool": 157,
+      "rollouts": 82,
+      "all_experts_same_action": 24,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 175,
+      "seen_by_actor": [
+        104,
+        384,
+        434
+      ],
+      "unique_pool": 159,
+      "rollouts": 90,
+      "all_experts_same_action": 16,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 176,
+      "seen_by_actor": [
+        107,
+        259,
+        441
+      ],
+      "unique_pool": 158,
+      "rollouts": 86,
+      "all_experts_same_action": 20,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 177,
+      "seen_by_actor": [
+        129,
+        344,
+        240
+      ],
+      "unique_pool": 158,
+      "rollouts": 88,
+      "all_experts_same_action": 18,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 178,
+      "seen_by_actor": [
+        128,
+        390,
+        329
+      ],
+      "unique_pool": 159,
+      "rollouts": 75,
+      "all_experts_same_action": 31,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 179,
+      "seen_by_actor": [
+        161,
+        411,
+        423
+      ],
+      "unique_pool": 158,
+      "rollouts": 86,
+      "all_experts_same_action": 20,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 180,
+      "seen_by_actor": [
+        104,
+        316,
+        313
+      ],
+      "unique_pool": 158,
+      "rollouts": 84,
+      "all_experts_same_action": 22,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 181,
+      "seen_by_actor": [
+        106,
+        399,
+        431
+      ],
+      "unique_pool": 159,
+      "rollouts": 88,
+      "all_experts_same_action": 18,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 182,
+      "seen_by_actor": [
+        102,
+        338,
+        457
+      ],
+      "unique_pool": 158,
+      "rollouts": 89,
+      "all_experts_same_action": 17,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 183,
+      "seen_by_actor": [
+        103,
+        337,
+        445
+      ],
+      "unique_pool": 158,
+      "rollouts": 87,
+      "all_experts_same_action": 19,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 184,
+      "seen_by_actor": [
+        102,
+        378,
+        438
+      ],
+      "unique_pool": 159,
+      "rollouts": 87,
+      "all_experts_same_action": 19,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 185,
+      "seen_by_actor": [
+        90,
+        277,
+        417
+      ],
+      "unique_pool": 158,
+      "rollouts": 91,
+      "all_experts_same_action": 15,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 186,
+      "seen_by_actor": [
+        89,
+        219,
+        437
+      ],
+      "unique_pool": 157,
+      "rollouts": 88,
+      "all_experts_same_action": 18,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 187,
+      "seen_by_actor": [
+        94,
+        268,
+        438
+      ],
+      "unique_pool": 159,
+      "rollouts": 92,
+      "all_experts_same_action": 14,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 188,
+      "seen_by_actor": [
+        86,
+        160,
+        426
+      ],
+      "unique_pool": 158,
+      "rollouts": 92,
+      "all_experts_same_action": 14,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 189,
+      "seen_by_actor": [
+        86,
+        189,
+        428
+      ],
+      "unique_pool": 158,
+      "rollouts": 89,
+      "all_experts_same_action": 17,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 190,
+      "seen_by_actor": [
+        88,
+        158,
+        444
+      ],
+      "unique_pool": 158,
+      "rollouts": 95,
+      "all_experts_same_action": 11,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    },
+    {
+      "case": 191,
+      "seen_by_actor": [
+        86,
+        146,
+        451
+      ],
+      "unique_pool": 153,
+      "rollouts": 88,
+      "all_experts_same_action": 18,
+      "future_request_overrides": 0,
+      "sample_count": 53
+    }
+  ],
+  "cost_semantics": "J_roll under fixed MA8 follow-up, not an optimal global cost-to-go"
+}

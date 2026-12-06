@@ -1,0 +1,33 @@
+{
+  "type": "synthetic; switch and manual pulse simulation",
+  "history": 8,
+  "horizon": 8,
+  "trajectory_length": 512,
+  "families": [
+    "stationary",
+    "steps",
+    "ramp",
+    "periodic",
+    "platoon",
+    "sparse",
+    "extended"
+  ],
+  "split_before_windowing": true,
+  "splits": {
+    "train": {
+      "trajectories": 384,
+      "windows": 190848,
+      "seed": 100001
+    },
+    "validation": {
+      "trajectories": 64,
+      "windows": 31808,
+      "seed": 9000001
+    },
+    "test": {
+      "trajectories": 64,
+      "windows": 31808,
+      "seed": 19000001
+    }
+  }
+}

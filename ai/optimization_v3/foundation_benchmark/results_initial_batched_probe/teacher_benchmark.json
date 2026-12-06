@@ -1,0 +1,1041 @@
+{
+  "complete": true,
+  "environment": {
+    "python": "3.12.3",
+    "executable": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/foundation_benchmark/venv/bin/python",
+    "packages": {
+      "torch": "2.8.0+cu128",
+      "numpy": "2.3.2",
+      "chronos-forecasting": "3.0.0",
+      "transformers": "5.26.0",
+      "accelerate": "1.16.0",
+      "pandas": "3.1.2",
+      "huggingface-hub": "2.6.0",
+      "safetensors": "0.8.0"
+    },
+    "pipelines": {
+      "Chronos2Pipeline": {
+        "available": true,
+        "predict_signature": "(self, inputs: Union[torch.Tensor, numpy.ndarray, Sequence[torch.Tensor | numpy.ndarray], Sequence[Mapping[str, Union[torch.Tensor, numpy.ndarray, Mapping[str, torch.Tensor | numpy.ndarray]]]], Sequence[chronos.chronos2.preprocess.PreparedInput]], prediction_length: int | None = None, batch_size: int = 256, context_length: int | None = None, cross_learning: bool = False, limit_prediction_length: bool = False, **kwargs) -> list[torch.Tensor]",
+        "predict_quantiles_signature": "(self, inputs: Union[torch.Tensor, numpy.ndarray, Sequence[torch.Tensor | numpy.ndarray], Sequence[Mapping[str, Union[torch.Tensor, numpy.ndarray, Mapping[str, torch.Tensor | numpy.ndarray]]]], Sequence[chronos.chronos2.preprocess.PreparedInput]], prediction_length: int | None = None, quantile_levels: list[float] = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], **predict_kwargs) -> tuple[list[torch.Tensor], list[torch.Tensor]]",
+        "source_file": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/foundation_benchmark/venv/lib/python3.12/site-packages/chronos/chronos2/pipeline.py"
+      },
+      "Chronos3Pipeline": {
+        "available": true,
+        "predict_signature": "(self, inputs: Union[torch.Tensor, numpy.ndarray, Sequence[torch.Tensor | numpy.ndarray], Sequence[Mapping[str, Union[torch.Tensor, numpy.ndarray, Mapping[str, torch.Tensor | numpy.ndarray]]]], Sequence[chronos.chronos2.preprocess.PreparedInput]], prediction_length: int | None = None, *, batch_size: int = 128, context_length: int | None = None, aggregation: Optional[Literal['sum', 'max', 'min']] = None, aggregation_indices: Optional[Sequence[int]] = None, cross_learning: bool = True, limit_prediction_length: bool = False, symmetric_averaging: bool = True, trend_differencing: bool = False, context_upsampling: bool = True, clip_nonnegative: bool = True, snap_integers: bool = True, nan_context_fallback: Optional[Literal['zero']] = 'zero', **kwargs) -> list[torch.Tensor]",
+        "predict_quantiles_signature": "(self, inputs: Union[torch.Tensor, numpy.ndarray, Sequence[torch.Tensor | numpy.ndarray], Sequence[Mapping[str, Union[torch.Tensor, numpy.ndarray, Mapping[str, torch.Tensor | numpy.ndarray]]]], Sequence[chronos.chronos2.preprocess.PreparedInput]], prediction_length: int | None = None, quantile_levels: list[float] = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], *, aggregation: Optional[Literal['sum', 'max', 'min']] = None, aggregation_indices: Optional[Sequence[int]] = None, **predict_kwargs) -> tuple[list[torch.Tensor], list[torch.Tensor]]",
+        "source_file": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/foundation_benchmark/venv/lib/python3.12/site-packages/chronos/chronos3/pipeline.py"
+      }
+    },
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+    "system_torch_preserved": true,
+    "chronos_module": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/foundation_benchmark/venv/lib/python3.12/site-packages/chronos/__init__.py",
+    "chronos_version": "3.0.0"
+  },
+  "sources": {
+    "official_repository": "https://github.com/amazon-science/chronos-forecasting",
+    "official_readme": "https://raw.githubusercontent.com/amazon-science/chronos-forecasting/main/README.md",
+    "chronos2_original_report": "https://arxiv.org/abs/2510.15821",
+    "chronos2_extended_report": "https://arxiv.org/abs/2610.41956",
+    "chronos3_release_readme_date": "2026-12-06",
+    "chronos2_model_card": "https://huggingface.co/amazon/chronos-2",
+    "chronos3_model_card": "https://huggingface.co/amazon/chronos-3-small"
+  },
+  "download_endpoint": "https://hf-mirror.com",
+  "benchmark": {
+    "split": "V3 policy validation only",
+    "cases": 36,
+    "series": 3240,
+    "context": 128,
+    "stride": 32,
+    "anchors": "127..1555 at stride32; future64 lies wholly before drain",
+    "directions": "independent univariate tasks; EW and NS evaluated on identical anchors",
+    "horizon_labels": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "cross_learning": false,
+    "future_covariates": false,
+    "final_holdout_read": false
+  },
+  "baseline_models": {
+    "mlp_n128_h256_mae_s29_qat": {
+      "mean_mae": 0.16176094714506176,
+      "mean_rmse": 0.3038776540237657,
+      "by_horizon": {
+        "8": {
+          "mae": 0.18383487654320987,
+          "rmse": 0.3460919102485728
+        },
+        "16": {
+          "mae": 0.17694830246913582,
+          "rmse": 0.3496701901766122
+        },
+        "32": {
+          "mae": 0.16693672839506174,
+          "rmse": 0.31109154049308063
+        },
+        "64": {
+          "mae": 0.1193238811728395,
+          "rmse": 0.20865697517679718
+        }
+      },
+      "per_family": {
+        "alternating_platoons": {
+          "mean_mae": 0.23875144675925927,
+          "mean_rmse": 0.44688023561909646
+        },
+        "ew_platoon": {
+          "mean_mae": 0.16124131944444445,
+          "mean_rmse": 0.3127371785126835
+        },
+        "ns_platoon": {
+          "mean_mae": 0.17271412037037037,
+          "mean_rmse": 0.33327466660381533
+        },
+        "random_bursty": {
+          "mean_mae": 0.18704427083333333,
+          "mean_rmse": 0.2990446349374886
+        },
+        "spike_then_drop": {
+          "mean_mae": 0.11681857638888889,
+          "mean_rmse": 0.2448011319830788
+        },
+        "steady_low": {
+          "mean_mae": 0.09399594907407408,
+          "mean_rmse": 0.12495206690921226
+        }
+      },
+      "per_case_mean_mae": {
+        "0": 0.0953125,
+        "1": 0.09123263888888888,
+        "2": 0.07938368055555556,
+        "3": 0.09778645833333334,
+        "4": 0.10442708333333334,
+        "5": 0.09583333333333334,
+        "6": 0.2017795138888889,
+        "7": 0.1439236111111111,
+        "8": 0.14157986111111112,
+        "9": 0.1935763888888889,
+        "10": 0.150390625,
+        "11": 0.13619791666666667,
+        "12": 0.1505642361111111,
+        "13": 0.15694444444444444,
+        "14": 0.18802083333333333,
+        "15": 0.21102430555555557,
+        "16": 0.17608506944444444,
+        "17": 0.15364583333333334,
+        "18": 0.25616319444444446,
+        "19": 0.2679253472222222,
+        "20": 0.21571180555555555,
+        "21": 0.24613715277777778,
+        "22": 0.17625868055555555,
+        "23": 0.2703125,
+        "24": 0.112890625,
+        "25": 0.19084201388888888,
+        "26": 0.15933159722222223,
+        "27": 0.2584201388888889,
+        "28": 0.2095920138888889,
+        "29": 0.1911892361111111,
+        "30": 0.10789930555555556,
+        "31": 0.10946180555555556,
+        "32": 0.12786458333333334,
+        "33": 0.12643229166666667,
+        "34": 0.12261284722222222,
+        "35": 0.106640625
+      },
+      "kind": "trained student fixed12bit Q4 output",
+      "inputs": 128
+    },
+    "mlp_n16_h32_mae_s47_qat": {
+      "mean_mae": 0.1925142264660494,
+      "mean_rmse": 0.3443738836590573,
+      "by_horizon": {
+        "8": {
+          "mae": 0.20729166666666668,
+          "rmse": 0.3800806799910634
+        },
+        "16": {
+          "mae": 0.19955632716049382,
+          "rmse": 0.3863243191315674
+        },
+        "32": {
+          "mae": 0.19745370370370371,
+          "rmse": 0.3611787129564826
+        },
+        "64": {
+          "mae": 0.16575520833333332,
+          "rmse": 0.24991182255711603
+        }
+      },
+      "per_family": {
+        "alternating_platoons": {
+          "mean_mae": 0.29126880787037035,
+          "mean_rmse": 0.5023404199676504
+        },
+        "ew_platoon": {
+          "mean_mae": 0.2086082175925926,
+          "mean_rmse": 0.3847991486970352
+        },
+        "ns_platoon": {
+          "mean_mae": 0.19926215277777778,
+          "mean_rmse": 0.3571612447213482
+        },
+        "random_bursty": {
+          "mean_mae": 0.19767795138888888,
+          "mean_rmse": 0.3200927642304237
+        },
+        "spike_then_drop": {
+          "mean_mae": 0.1428023726851852,
+          "mean_rmse": 0.2780978922624997
+        },
+        "steady_low": {
+          "mean_mae": 0.11546585648148149,
+          "mean_rmse": 0.1488033077818793
+        }
+      },
+      "per_case_mean_mae": {
+        "0": 0.11475694444444444,
+        "1": 0.11423611111111111,
+        "2": 0.10733506944444444,
+        "3": 0.11940104166666667,
+        "4": 0.12170138888888889,
+        "5": 0.11536458333333334,
+        "6": 0.24500868055555555,
+        "7": 0.17326388888888888,
+        "8": 0.2504340277777778,
+        "9": 0.23671875,
+        "10": 0.16514756944444445,
+        "11": 0.18107638888888888,
+        "12": 0.176953125,
+        "13": 0.19835069444444445,
+        "14": 0.2298611111111111,
+        "15": 0.22560763888888888,
+        "16": 0.15525173611111112,
+        "17": 0.20954861111111112,
+        "18": 0.30850694444444443,
+        "19": 0.31297743055555555,
+        "20": 0.2740451388888889,
+        "21": 0.3033420138888889,
+        "22": 0.223046875,
+        "23": 0.32569444444444445,
+        "24": 0.12261284722222222,
+        "25": 0.21384548611111112,
+        "26": 0.17894965277777777,
+        "27": 0.27586805555555555,
+        "28": 0.22964409722222223,
+        "29": 0.16514756944444445,
+        "30": 0.1295138888888889,
+        "31": 0.1290798611111111,
+        "32": 0.15069444444444444,
+        "33": 0.15299479166666666,
+        "34": 0.15160590277777777,
+        "35": 0.14292534722222222
+      },
+      "kind": "trained student fixed12bit Q4 output",
+      "inputs": 16
+    },
+    "persistence": {
+      "mean_mae": 0.4517855420524691,
+      "mean_rmse": 0.6563170288180029,
+      "by_horizon": {
+        "8": {
+          "mae": 0.37507716049382717,
+          "rmse": 0.5727798658222529
+        },
+        "16": {
+          "mae": 0.4251543209876543,
+          "rmse": 0.6337010080413259
+        },
+        "32": {
+          "mae": 0.4875385802469136,
+          "rmse": 0.7002625203558474
+        },
+        "64": {
+          "mae": 0.5193721064814815,
+          "rmse": 0.7185247210525856
+        }
+      },
+      "per_family": {
+        "alternating_platoons": {
+          "mean_mae": 0.48015769675925923,
+          "mean_rmse": 0.8362288968360552
+        },
+        "ew_platoon": {
+          "mean_mae": 0.48506944444444444,
+          "mean_rmse": 0.727342087235041
+        },
+        "ns_platoon": {
+          "mean_mae": 0.4777488425925926,
+          "mean_rmse": 0.7031357702364426
+        },
+        "random_bursty": {
+          "mean_mae": 0.4737630208333333,
+          "mean_rmse": 0.6562202890926494
+        },
+        "spike_then_drop": {
+          "mean_mae": 0.3997757523148148,
+          "mean_rmse": 0.49888848984175377
+        },
+        "steady_low": {
+          "mean_mae": 0.3941984953703704,
+          "mean_rmse": 0.4496984405439517
+        }
+      },
+      "per_case_mean_mae": {
+        "0": 0.39071180555555557,
+        "1": 0.3909722222222222,
+        "2": 0.3397135416666667,
+        "3": 0.4937065972222222,
+        "4": 0.4017361111111111,
+        "5": 0.34835069444444444,
+        "6": 0.4022135416666667,
+        "7": 0.4483506944444444,
+        "8": 0.7263020833333333,
+        "9": 0.47508680555555555,
+        "10": 0.38250868055555554,
+        "11": 0.4759548611111111,
+        "12": 0.4334635416666667,
+        "13": 0.49192708333333335,
+        "14": 0.5565104166666667,
+        "15": 0.5689236111111111,
+        "16": 0.3748697916666667,
+        "17": 0.4407986111111111,
+        "18": 0.47456597222222224,
+        "19": 0.4547309027777778,
+        "20": 0.4830729166666667,
+        "21": 0.44110243055555554,
+        "22": 0.40542534722222223,
+        "23": 0.6220486111111111,
+        "24": 0.4077690972222222,
+        "25": 0.5514322916666666,
+        "26": 0.42582465277777776,
+        "27": 0.5870659722222222,
+        "28": 0.5295572916666667,
+        "29": 0.3409288194444444,
+        "30": 0.39444444444444443,
+        "31": 0.40086805555555555,
+        "32": 0.3753472222222222,
+        "33": 0.3396267361111111,
+        "34": 0.461328125,
+        "35": 0.42703993055555556
+      }
+    },
+    "moving_average8": {
+      "mean_mae": 0.3021424093364198,
+      "mean_rmse": 0.5566479712141301,
+      "by_horizon": {
+        "8": {
+          "mae": 0.26936728395061726,
+          "rmse": 0.510886499559441
+        },
+        "16": {
+          "mae": 0.285570987654321,
+          "rmse": 0.5447561466007146
+        },
+        "32": {
+          "mae": 0.32038966049382717,
+          "rmse": 0.5868574311389647
+        },
+        "64": {
+          "mae": 0.3332417052469136,
+          "rmse": 0.5840918075574004
+        }
+      },
+      "per_family": {
+        "alternating_platoons": {
+          "mean_mae": 0.49422019675925927,
+          "mean_rmse": 0.8161190627700157
+        },
+        "ew_platoon": {
+          "mean_mae": 0.3443142361111111,
+          "mean_rmse": 0.6410377227427155
+        },
+        "ns_platoon": {
+          "mean_mae": 0.3534866898148148,
+          "mean_rmse": 0.6651368284092873
+        },
+        "random_bursty": {
+          "mean_mae": 0.30580873842592593,
+          "mean_rmse": 0.4811711498580616
+        },
+        "spike_then_drop": {
+          "mean_mae": 0.16391059027777777,
+          "mean_rmse": 0.27904246336606275
+        },
+        "steady_low": {
+          "mean_mae": 0.15111400462962962,
+          "mean_rmse": 0.1903068031516745
+        }
+      },
+      "per_case_mean_mae": {
+        "0": 0.15763888888888888,
+        "1": 0.15303819444444444,
+        "2": 0.13572048611111112,
+        "3": 0.1655815972222222,
+        "4": 0.14930555555555555,
+        "5": 0.14539930555555555,
+        "6": 0.28763020833333336,
+        "7": 0.27890625,
+        "8": 0.58125,
+        "9": 0.36440972222222223,
+        "10": 0.25438368055555555,
+        "11": 0.29930555555555555,
+        "12": 0.2905815972222222,
+        "13": 0.35529513888888886,
+        "14": 0.44149305555555557,
+        "15": 0.3900173611111111,
+        "16": 0.3095920138888889,
+        "17": 0.33394097222222224,
+        "18": 0.4753472222222222,
+        "19": 0.47217881944444445,
+        "20": 0.4701388888888889,
+        "21": 0.49796006944444443,
+        "22": 0.35542534722222224,
+        "23": 0.6942708333333333,
+        "24": 0.19917534722222222,
+        "25": 0.36636284722222223,
+        "26": 0.24900173611111112,
+        "27": 0.45598958333333334,
+        "28": 0.32235243055555557,
+        "29": 0.2419704861111111,
+        "30": 0.15911458333333334,
+        "31": 0.13480902777777778,
+        "32": 0.17543402777777778,
+        "33": 0.15230034722222222,
+        "34": 0.19535590277777778,
+        "35": 0.1664496527777778
+      }
+    }
+  },
+  "best_forecast_student": "n128_h256_mae_s29_qat",
+  "control_selected_student": "n16_h32_mae_s47_qat",
+  "teachers": {
+    "amazon/chronos-2": {
+      "ran": true,
+      "metadata": {
+        "public": true,
+        "gated": false,
+        "license": "apache-2.0",
+        "model_card": "https://huggingface.co/amazon/chronos-2",
+        "class": "Chronos2Pipeline",
+        "parameter_count": 119477664,
+        "predict_signature": "(self, inputs: Union[torch.Tensor, numpy.ndarray, Sequence[torch.Tensor | numpy.ndarray], Sequence[Mapping[str, Union[torch.Tensor, numpy.ndarray, Mapping[str, torch.Tensor | numpy.ndarray]]]], Sequence[chronos.chronos2.preprocess.PreparedInput]], prediction_length: int | None = None, batch_size: int = 256, context_length: int | None = None, cross_learning: bool = False, limit_prediction_length: bool = False, **kwargs) -> list[torch.Tensor]",
+        "native_quantile_levels": [
+          0.01,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          0.99
+        ],
+        "load_seconds": 4.711510326713324,
+        "official_mean_slot": "median (q0.5), verified in official predict_quantiles source; not arithmetic expectation",
+        "batch_isolation_probe": {
+          "passed": true,
+          "maximum_absolute_difference": 5.960464477539062e-07,
+          "atol": 0.0001,
+          "rtol": 0.0001,
+          "comparison": "same first prefix alone, with another task, and reversed batch order; cross_learning=False"
+        }
+      },
+      "timing": {
+        "inference_seconds": 1.094366345088929,
+        "series": 3240,
+        "batch_size": 64,
+        "context": 128,
+        "prediction_steps": 64,
+        "cross_learning": false,
+        "input_shape": "[batch,1,128]; each item is an independent univariate task",
+        "future_covariates": null,
+        "same_anchor_multivariate_grouping": false
+      },
+      "metrics": {
+        "marginal_median_time_mean_raw": {
+          "mean_mae": 0.3060149619226649,
+          "mean_rmse": 0.4860318190524652,
+          "by_horizon": {
+            "8": {
+              "mae": 0.2705030697670961,
+              "rmse": 0.46458376987714095
+            },
+            "16": {
+              "mae": 0.29460006555331075,
+              "rmse": 0.484098894932393
+            },
+            "32": {
+              "mae": 0.32835300680717744,
+              "rmse": 0.5159320598432253
+            },
+            "64": {
+              "mae": 0.3306037055630755,
+              "rmse": 0.4795125515571016
+            }
+          },
+          "per_family": {
+            "alternating_platoons": {
+              "mean_mae": 0.37989530344904643,
+              "mean_rmse": 0.6742263517919047
+            },
+            "ew_platoon": {
+              "mean_mae": 0.3232148438137234,
+              "mean_rmse": 0.52765983509641
+            },
+            "ns_platoon": {
+              "mean_mae": 0.3104408049571416,
+              "mean_rmse": 0.5366821935461085
+            },
+            "random_bursty": {
+              "mean_mae": 0.33147480834062054,
+              "mean_rmse": 0.4506153954480134
+            },
+            "spike_then_drop": {
+              "mean_mae": 0.2408060374600205,
+              "mean_rmse": 0.3403513793315068
+            },
+            "steady_low": {
+              "mean_mae": 0.2502579735154372,
+              "mean_rmse": 0.28201923206167606
+            }
+          },
+          "per_case_mean_mae": {
+            "0": 0.27784019668922866,
+            "1": 0.2551597568756228,
+            "2": 0.20378596300724894,
+            "3": 0.2606980844459031,
+            "4": 0.27832115240550287,
+            "5": 0.225742687669117,
+            "6": 0.4000916534671786,
+            "7": 0.22147095854711046,
+            "8": 0.3002133414951257,
+            "9": 0.4116274621679622,
+            "10": 0.31080004096600333,
+            "11": 0.29508560623895996,
+            "12": 0.29598083717509227,
+            "13": 0.24061714854065536,
+            "14": 0.29303888979678355,
+            "15": 0.4165368363649274,
+            "16": 0.2605971790253534,
+            "17": 0.3558739388400378,
+            "18": 0.34707416614182873,
+            "19": 0.49974077756180324,
+            "20": 0.3508451021787348,
+            "21": 0.4528545069789592,
+            "22": 0.2807462643676748,
+            "23": 0.34811100346527785,
+            "24": 0.2657821778615471,
+            "25": 0.37486907152407284,
+            "26": 0.31025868401694523,
+            "27": 0.408262684291953,
+            "28": 0.37880517542491565,
+            "29": 0.2508710569242895,
+            "30": 0.22050923639617395,
+            "31": 0.19444440038253863,
+            "32": 0.26328389129711366,
+            "33": 0.22828692036887838,
+            "34": 0.2839364453561656,
+            "35": 0.2543753309592527
+          }
+        },
+        "quantile_integral_time_mean_raw": {
+          "mean_mae": 0.22410472833299472,
+          "mean_rmse": 0.4044152064121759,
+          "by_horizon": {
+            "8": {
+              "mae": 0.22808425675540767,
+              "rmse": 0.3999382344452178
+            },
+            "16": {
+              "mae": 0.2279783749313684,
+              "rmse": 0.41214956783020645
+            },
+            "32": {
+              "mae": 0.23475882248471272,
+              "rmse": 0.42658912913890884
+            },
+            "64": {
+              "mae": 0.20559745916049005,
+              "rmse": 0.3789838942343705
+            }
+          },
+          "per_family": {
+            "alternating_platoons": {
+              "mean_mae": 0.39983828252963705,
+              "mean_rmse": 0.6077557955687128
+            },
+            "ew_platoon": {
+              "mean_mae": 0.23933827775684494,
+              "mean_rmse": 0.4447422180825228
+            },
+            "ns_platoon": {
+              "mean_mae": 0.24821997449561606,
+              "mean_rmse": 0.4407855608619731
+            },
+            "random_bursty": {
+              "mean_mae": 0.2408212284165789,
+              "mean_rmse": 0.3803106383931996
+            },
+            "spike_then_drop": {
+              "mean_mae": 0.12236809413086776,
+              "mean_rmse": 0.24890232312135618
+            },
+            "steady_low": {
+              "mean_mae": 0.09404251266842335,
+              "mean_rmse": 0.12285843823893816
+            }
+          },
+          "per_case_mean_mae": {
+            "0": 0.09587411143147781,
+            "1": 0.09259091369523635,
+            "2": 0.08142036424474403,
+            "3": 0.09463007542529439,
+            "4": 0.1026438336629605,
+            "5": 0.09709577755082704,
+            "6": 0.34141109608197723,
+            "7": 0.1512068052247317,
+            "8": 0.19913420769527307,
+            "9": 0.35632519548954833,
+            "10": 0.21591080747888836,
+            "11": 0.1720415545706508,
+            "12": 0.23707043217888307,
+            "13": 0.165642904369146,
+            "14": 0.20205527712353957,
+            "15": 0.36781833545914566,
+            "16": 0.25468314844392365,
+            "17": 0.2620497493990584,
+            "18": 0.4138573288468175,
+            "19": 0.5121749536224768,
+            "20": 0.39447355385538446,
+            "21": 0.48767888168643786,
+            "22": 0.26769652694698015,
+            "23": 0.3231484502197256,
+            "24": 0.14032448389817728,
+            "25": 0.25338613831276113,
+            "26": 0.23517390659294002,
+            "27": 0.32937700226733996,
+            "28": 0.26676127632620045,
+            "29": 0.21990456310205467,
+            "30": 0.11554248854399016,
+            "31": 0.1078513091984019,
+            "32": 0.14544945842915735,
+            "33": 0.1209398245434972,
+            "34": 0.1338548991900623,
+            "35": 0.11057058488009758
+          }
+        },
+        "marginal_median_nonnegative": {
+          "mean_mae": 0.3059339977845378,
+          "mean_rmse": 0.48597635781336945,
+          "by_horizon": {
+            "8": {
+              "mae": 0.27043274374740534,
+              "rmse": 0.4645208711521268
+            },
+            "16": {
+              "mae": 0.29451168302984126,
+              "rmse": 0.4840422107873935
+            },
+            "32": {
+              "mae": 0.32827030198118956,
+              "rmse": 0.5158820556436012
+            },
+            "64": {
+              "mae": 0.33052126237971496,
+              "rmse": 0.4794602936703562
+            }
+          },
+          "per_family": {
+            "alternating_platoons": {
+              "mean_mae": 0.3798468229578214,
+              "mean_rmse": 0.6741851445670255
+            },
+            "ew_platoon": {
+              "mean_mae": 0.32314845681202886,
+              "mean_rmse": 0.5276268486971318
+            },
+            "ns_platoon": {
+              "mean_mae": 0.3104108230313782,
+              "mean_rmse": 0.5366648146984545
+            },
+            "random_bursty": {
+              "mean_mae": 0.331286695543073,
+              "mean_rmse": 0.45047315313751557
+            },
+            "spike_then_drop": {
+              "mean_mae": 0.24074560256509964,
+              "mean_rmse": 0.34030099101449984
+            },
+            "steady_low": {
+              "mean_mae": 0.2501655857978255,
+              "mean_rmse": 0.28192872328436636
+            }
+          },
+          "per_case_mean_mae": {
+            "0": 0.2776873493489499,
+            "1": 0.2551070968840375,
+            "2": 0.20376670069914932,
+            "3": 0.26057506189358215,
+            "4": 0.2782009194100586,
+            "5": 0.22565638655117556,
+            "6": 0.40004943084843236,
+            "7": 0.22140228036862228,
+            "8": 0.30017519208292165,
+            "9": 0.41158545633362437,
+            "10": 0.3106935439715421,
+            "11": 0.29498483726703045,
+            "12": 0.2959584010629139,
+            "13": 0.2406010632855921,
+            "14": 0.29300953411212605,
+            "15": 0.41655837253977857,
+            "16": 0.2605319010472158,
+            "17": 0.35580566614064285,
+            "18": 0.3469787849508672,
+            "19": 0.49976528911308077,
+            "20": 0.35082642957374144,
+            "21": 0.4529206478564043,
+            "22": 0.2807074833725993,
+            "23": 0.3478823028802354,
+            "24": 0.26557906419620847,
+            "25": 0.37455887790226067,
+            "26": 0.3101161675540627,
+            "27": 0.40809978850172934,
+            "28": 0.37854905854522564,
+            "29": 0.25081721655895106,
+            "30": 0.22049970755825699,
+            "31": 0.19441784824593925,
+            "32": 0.2631461125565693,
+            "33": 0.22824088748408636,
+            "34": 0.28383626413415186,
+            "35": 0.2543327954115941
+          }
+        },
+        "quantile_integral_nonnegative": {
+          "mean_mae": 0.2252915720582186,
+          "mean_rmse": 0.40617816089529,
+          "by_horizon": {
+            "8": {
+              "mae": 0.22893518089653753,
+              "rmse": 0.4007401005507316
+            },
+            "16": {
+              "mae": 0.22906930109365278,
+              "rmse": 0.41370902493943196
+            },
+            "32": {
+              "mae": 0.23620247879887213,
+              "rmse": 0.4287555350546125
+            },
+            "64": {
+              "mae": 0.20695932744381199,
+              "rmse": 0.3815079830363838
+            }
+          },
+          "per_family": {
+            "alternating_platoons": {
+              "mean_mae": 0.40194248516671044,
+              "mean_rmse": 0.61036586510667
+            },
+            "ew_platoon": {
+              "mean_mae": 0.24054693476838596,
+              "mean_rmse": 0.4466948931516713
+            },
+            "ns_platoon": {
+              "mean_mae": 0.2496925388185033,
+              "mean_rmse": 0.4430675754159133
+            },
+            "random_bursty": {
+              "mean_mae": 0.24201874522635658,
+              "mean_rmse": 0.38155178609646534
+            },
+            "spike_then_drop": {
+              "mean_mae": 0.12311326038083968,
+              "mean_rmse": 0.2500409691506764
+            },
+            "steady_low": {
+              "mean_mae": 0.09443546798851835,
+              "mean_rmse": 0.12327695742497746
+            }
+          },
+          "per_case_mean_mae": {
+            "0": 0.09613988770328027,
+            "1": 0.09322286538700669,
+            "2": 0.08176023084269966,
+            "3": 0.09506739590025326,
+            "4": 0.10289243765050035,
+            "5": 0.09752999044736982,
+            "6": 0.34334715927306514,
+            "7": 0.15211993730639534,
+            "8": 0.200011112972942,
+            "9": 0.3582480491443485,
+            "10": 0.21705287967148534,
+            "11": 0.1725024702420795,
+            "12": 0.2388516028852343,
+            "13": 0.1663802065870049,
+            "14": 0.2028687871863658,
+            "15": 0.3707660520224001,
+            "16": 0.255877309932844,
+            "17": 0.263411274297171,
+            "18": 0.4159804988780254,
+            "19": 0.514776623701148,
+            "20": 0.3972875586007706,
+            "21": 0.49044085735615556,
+            "22": 0.2686926074940792,
+            "23": 0.32447676497008393,
+            "24": 0.14107310200512682,
+            "25": 0.254858762759835,
+            "26": 0.23651143887998963,
+            "27": 0.3309609676255253,
+            "28": 0.2678861317631543,
+            "29": 0.22082206832450824,
+            "30": 0.11636849280455741,
+            "31": 0.10874877754134407,
+            "32": 0.14600208262542747,
+            "33": 0.12162920897302763,
+            "34": 0.13489753638658053,
+            "35": 0.11103346395410094
+          }
+        },
+        "marginal_median_nonnegative_q4": {
+          "mean_mae": 0.3092894000771605,
+          "mean_rmse": 0.48855459988538547,
+          "by_horizon": {
+            "8": {
+              "mae": 0.27220293209876545,
+              "rmse": 0.4668983489872684
+            },
+            "16": {
+              "mae": 0.29778163580246914,
+              "rmse": 0.48649166651599096
+            },
+            "32": {
+              "mae": 0.3324652777777778,
+              "rmse": 0.518598794525828
+            },
+            "64": {
+              "mae": 0.33470775462962965,
+              "rmse": 0.4822295895124544
+            }
+          },
+          "per_family": {
+            "alternating_platoons": {
+              "mean_mae": 0.38101128472222223,
+              "mean_rmse": 0.6753840689480549
+            },
+            "ew_platoon": {
+              "mean_mae": 0.32588252314814814,
+              "mean_rmse": 0.5298004120067292
+            },
+            "ns_platoon": {
+              "mean_mae": 0.3129195601851852,
+              "mean_rmse": 0.5385130805195218
+            },
+            "random_bursty": {
+              "mean_mae": 0.33662471064814814,
+              "mean_rmse": 0.4549987946969053
+            },
+            "spike_then_drop": {
+              "mean_mae": 0.24424913194444445,
+              "mean_rmse": 0.3435133405144558
+            },
+            "steady_low": {
+              "mean_mae": 0.25504918981481484,
+              "mean_rmse": 0.28702555898963106
+            }
+          },
+          "per_case_mean_mae": {
+            "0": 0.28585069444444444,
+            "1": 0.2595486111111111,
+            "2": 0.20629340277777777,
+            "3": 0.2642795138888889,
+            "4": 0.2845486111111111,
+            "5": 0.22977430555555556,
+            "6": 0.40325520833333334,
+            "7": 0.22213541666666667,
+            "8": 0.3016493055555556,
+            "9": 0.41640625,
+            "10": 0.31462673611111114,
+            "11": 0.2972222222222222,
+            "12": 0.2978732638888889,
+            "13": 0.24131944444444445,
+            "14": 0.2947048611111111,
+            "15": 0.4158854166666667,
+            "16": 0.2657552083333333,
+            "17": 0.3619791666666667,
+            "18": 0.34774305555555557,
+            "19": 0.5007378472222223,
+            "20": 0.35147569444444443,
+            "21": 0.45342881944444446,
+            "22": 0.283203125,
+            "23": 0.3494791666666667,
+            "24": 0.27200520833333336,
+            "25": 0.38059895833333335,
+            "26": 0.3153211805555556,
+            "27": 0.41206597222222224,
+            "28": 0.3851996527777778,
+            "29": 0.2545572916666667,
+            "30": 0.22317708333333333,
+            "31": 0.19644097222222223,
+            "32": 0.26666666666666666,
+            "33": 0.23328993055555555,
+            "34": 0.28901909722222224,
+            "35": 0.25690104166666666
+          },
+          "relative_mae_improvement_over_best_student_percent": -91.20152641032708,
+          "paired_interval": {
+            "percent_mae_improvement_ci95": [
+              -100.38599724361488,
+              -82.59465874142042
+            ],
+            "repetitions": 2000,
+            "seed": 2026120691,
+            "unit": "complete paired case, family-stratified"
+          }
+        },
+        "quantile_integral_nonnegative_q4": {
+          "mean_mae": 0.22536530671296295,
+          "mean_rmse": 0.4066141622414837,
+          "by_horizon": {
+            "8": {
+              "mae": 0.22845293209876544,
+              "rmse": 0.4010213739454683
+            },
+            "16": {
+              "mae": 0.2283179012345679,
+              "rmse": 0.41417658718277445
+            },
+            "32": {
+              "mae": 0.23641975308641974,
+              "rmse": 0.42903587655569503
+            },
+            "64": {
+              "mae": 0.20827064043209875,
+              "rmse": 0.38222281128199725
+            }
+          },
+          "per_family": {
+            "alternating_platoons": {
+              "mean_mae": 0.4019748263888889,
+              "mean_rmse": 0.6112576087524902
+            },
+            "ew_platoon": {
+              "mean_mae": 0.23993055555555556,
+              "mean_rmse": 0.44606671429230965
+            },
+            "ns_platoon": {
+              "mean_mae": 0.24965277777777778,
+              "mean_rmse": 0.44324186600490917
+            },
+            "random_bursty": {
+              "mean_mae": 0.24186197916666666,
+              "mean_rmse": 0.38180419813087285
+            },
+            "spike_then_drop": {
+              "mean_mae": 0.12386429398148148,
+              "mean_rmse": 0.2514679935920579
+            },
+            "steady_low": {
+              "mean_mae": 0.09490740740740741,
+              "mean_rmse": 0.12531698090492366
+            }
+          },
+          "per_case_mean_mae": {
+            "0": 0.09826388888888889,
+            "1": 0.09279513888888889,
+            "2": 0.08138020833333333,
+            "3": 0.09448784722222223,
+            "4": 0.103125,
+            "5": 0.0993923611111111,
+            "6": 0.34110243055555556,
+            "7": 0.15225694444444443,
+            "8": 0.1984375,
+            "9": 0.359375,
+            "10": 0.21714409722222222,
+            "11": 0.1712673611111111,
+            "12": 0.2396267361111111,
+            "13": 0.16571180555555556,
+            "14": 0.20520833333333333,
+            "15": 0.36961805555555555,
+            "16": 0.256640625,
+            "17": 0.2611111111111111,
+            "18": 0.41640625,
+            "19": 0.5154079861111112,
+            "20": 0.396875,
+            "21": 0.4914496527777778,
+            "22": 0.26827256944444444,
+            "23": 0.3234375,
+            "24": 0.14127604166666666,
+            "25": 0.25533854166666664,
+            "26": 0.2361545138888889,
+            "27": 0.33229166666666665,
+            "28": 0.26644965277777777,
+            "29": 0.21966145833333334,
+            "30": 0.11727430555555556,
+            "31": 0.10868055555555556,
+            "32": 0.14583333333333334,
+            "33": 0.12278645833333333,
+            "34": 0.13641493055555556,
+            "35": 0.11219618055555555
+          },
+          "relative_mae_improvement_over_best_student_percent": -39.319972274187386,
+          "paired_interval": {
+            "percent_mae_improvement_ci95": [
+              -47.49046350247121,
+              -30.717888367789936
+            ],
+            "repetitions": 2000,
+            "seed": 2026120691,
+            "unit": "complete paired case, family-stratified"
+          }
+        }
+      },
+      "point_mean_definition": "trapezoidal integral of native marginal quantiles over probability, constant extension on [0,qmin] and [qmax,1], then time-average first8/16/32/64steps",
+      "median_definition": "native stepwise q0.5 then time-average; not the median of the future-time mean",
+      "quantile_crossing_fraction": 0.07521050347222222,
+      "peak_gpu_allocated_bytes": 521090048,
+      "seconds_total": 8.001167936716229
+    },
+    "amazon/chronos-3-small": {
+      "ran": false,
+      "seconds": 2.019317538011819,
+      "error": "Traceback (most recent call last):\n  File \"/root/autodl-tmp/traffic_smart_v3_capacity_20261206/foundation_benchmark/teacher_benchmark.py\", line 217, in main\n    metadata['batch_isolation_probe']=independence_probe(pipeline,data)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/autodl-tmp/traffic_smart_v3_capacity_20261206/foundation_benchmark/teacher_benchmark.py\", line 137, in independence_probe\n    if not passed:raise RuntimeError(f'Independent-task batch probe failed: maxdifference={error}')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Independent-task batch probe failed: maxdifference=1.0\n"
+    }
+  },
+  "distillation_gate": {
+    "minimum_relative_mae_improvement_percent": 5.0,
+    "paired_case_ci95_lower_above_zero_required": true,
+    "maximum_training_labels": 16000,
+    "note": "Frozen before teacher scoring; compare Q4 output against best forecast student on same prefixes."
+  },
+  "distillation_decision": {
+    "teacher_candidate": {
+      "model_id": "amazon/chronos-2",
+      "module": "chronos.chronos2.pipeline",
+      "class": "Chronos2Pipeline",
+      "method": "quantile_integral_nonnegative_q4",
+      "mae": 0.22536530671296295,
+      "gain": -39.319972274187386,
+      "ci_lower": -47.49046350247121
+    },
+    "labels_generated": false,
+    "reason": "No teacher meets the frozen5%improvement plus positive paired95%lower-bound gate; no distillation labels generated."
+  },
+  "elapsed_seconds": 10.481821252964437,
+  "final_holdout_read": false
+}

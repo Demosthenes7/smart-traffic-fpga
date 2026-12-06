@@ -16,7 +16,17 @@ module smart_traffic_core #(
     parameter integer ALL_RED_SEC = 1,
     parameter integer PED_GREEN_SEC = 8,
     parameter integer EMERGENCY_GREEN_SEC = 15,
-    parameter integer BUS_GREEN_SEC = 30
+    parameter integer BUS_GREEN_SEC = 30,
+    parameter integer PREDICTION_FRAC_BITS = 0,
+    parameter integer PREDICTION_MODE = 0,
+    parameter integer PRESSURE_BASE_DELTA = -8,
+    parameter integer PRESSURE_OWN_QUEUE_Q4 = 8,
+    parameter integer PRESSURE_OTHER_QUEUE_Q4 = 0,
+    parameter integer PRESSURE_OWN_FORECAST = 16,
+    parameter integer PRESSURE_OTHER_FORECAST = 12,
+    parameter integer PREDICTION_OWN_HEAD = 0,
+    parameter integer PREDICTION_OTHER_EVEN_HEAD = 2,
+    parameter integer PREDICTION_OTHER_ODD_HEAD = 0
 )(
     input wire clk,
     input wire rst,
@@ -29,7 +39,13 @@ module smart_traffic_core #(
     input wire [7:0] flow_ew, flow_ns,
     input wire stats_valid,
     input wire prediction_valid,
+    input wire prediction_available,
     input wire [7:0] predicted_ew, predicted_ns,
+    input wire [31:0] forecast_ew, forecast_ns,
+    input wire adaptive_budget_valid,
+    input wire adaptive_budget_available,
+    input wire [5:0] adaptive_budget,
+    input wire [1:0] adaptive_budget_phase,
     output reg [3:0] veh_red, veh_yellow, veh_green,
     output reg [1:0] ped_green,
     output reg [2:0] phase_id,
@@ -57,7 +73,15 @@ module smart_traffic_core #(
     reg [5:0] green_budget, budget_n;
     reg [7:0] saved_queue_ew, saved_queue_ns, saved_flow_ew, saved_flow_ns;
     reg [7:0] saved_prediction_ew, saved_prediction_ns;
+    reg [31:0] saved_forecast_ew, saved_forecast_ns;
+    reg [31:0] use_forecast_ew, use_forecast_ns;
     reg prediction_seen, saved_adapt;
+    reg [1:0] prediction_age;
+    reg [5:0] saved_adaptive_budget;
+    reg [1:0] saved_adaptive_phase, adaptive_budget_age;
+    reg adaptive_budget_seen, use_adaptive_budget;
+    reg [5:0] use_budget_value;
+    reg [1:0] use_budget_phase;
     reg [7:0] use_queue_ew, use_queue_ns, use_flow_ew, use_flow_ns;
     reg [7:0] use_prediction_ew, use_prediction_ns;
     reg use_prediction, use_adapt;
@@ -85,9 +109,23 @@ module smart_traffic_core #(
         end
     endfunction
 
+    function [7:0] forecast_head;
+        input [31:0] values;
+        input integer head;
+        begin
+            case(head)
+                0: forecast_head=values[7:0];
+                1: forecast_head=values[15:8];
+                2: forecast_head=values[23:16];
+                default: forecast_head=values[31:24];
+            endcase
+        end
+    endfunction
+
     // Pure-logic demand: one second per two queued vehicles, two seconds
-    // per arrival in the last one-second window. The predictor can replace
-    // that arrival estimate if its latest accepted value is larger.
+    // per arrival in the last one-second window. Mode0 accepts a larger
+    // forecast; mode1 replaces the estimate, mode2 averages both. Board mode
+    // is frozen by a separate validation set; safety timing is shared.
     function [5:0] normal_budget;
         input [1:0] plan;
         input [1:0] phase;
@@ -96,10 +134,24 @@ module smart_traffic_core #(
         input [7:0] arrival_count;
         input have_prediction;
         input [7:0] prediction;
+        input [7:0] other_queue;
+        input [7:0] other_prediction;
+        input [31:0] own_forecasts;
+        input [31:0] other_forecasts;
         integer base;
         integer estimate;
         integer length;
+        integer pressure_term;
+        integer pressure_own, pressure_other;
         begin
+            pressure_term=0;
+            pressure_own=prediction;
+            pressure_other=other_prediction;
+            if(PREDICTION_MODE == 4) begin
+                pressure_own=forecast_head(own_forecasts,PREDICTION_OWN_HEAD);
+                if(phase[0]) pressure_other=forecast_head(other_forecasts,PREDICTION_OTHER_ODD_HEAD);
+                else pressure_other=forecast_head(other_forecasts,PREDICTION_OTHER_EVEN_HEAD);
+            end
             case(plan)
                 2'd0: case(phase)
                     2'd0: base=30;
@@ -112,10 +164,30 @@ module smart_traffic_core #(
                     else base=15;
                 end
             endcase
-            estimate=arrival_count;
-            if(have_prediction && prediction > estimate) estimate=prediction;
+            estimate=arrival_count << PREDICTION_FRAC_BITS;
+            if(have_prediction && PREDICTION_MODE != 5) begin
+                if(PREDICTION_MODE == 1) estimate=prediction;
+                else if(PREDICTION_MODE == 2) estimate=(estimate+prediction+1) >> 1;
+                else if(prediction > estimate) estimate=prediction;
+            end
             length=base;
-            if(adaptive) length=base+(queue_count >> 1)+(estimate << 1);
+            if(adaptive) begin
+                if(PREDICTION_FRAC_BITS == 0)
+                    length=base+(queue_count >> 1)+(estimate << 1);
+                else
+                    length=base+(queue_count >> 1)+
+                        (((estimate << 1)+(1 << (PREDICTION_FRAC_BITS-1))) >> PREDICTION_FRAC_BITS);
+                // Mode3 is fitted to closed-loop queue area. Opposing demand
+                // is an explicit cost of extending this ordinary vehicle green.
+                // Forecast inputs in this mode are Q4 vehicles/second.
+                if((PREDICTION_MODE == 3 || PREDICTION_MODE == 4) && have_prediction) begin
+                    pressure_term = PRESSURE_OWN_QUEUE_Q4 * queue_count
+                        - PRESSURE_OTHER_QUEUE_Q4 * other_queue
+                        + PRESSURE_OWN_FORECAST * pressure_own
+                        - PRESSURE_OTHER_FORECAST * pressure_other;
+                    length=base+PRESSURE_BASE_DELTA+((pressure_term+8) >>> 4);
+                end
+            end
             normal_budget=bounded_vehicle_time(length);
         end
     endfunction
@@ -127,17 +199,39 @@ module smart_traffic_core #(
             saved_queue_ew<=0; saved_queue_ns<=0;
             saved_flow_ew<=0; saved_flow_ns<=0;
             saved_prediction_ew<=0; saved_prediction_ns<=0;
+            saved_forecast_ew<=0; saved_forecast_ns<=0;
             prediction_seen<=0; saved_adapt<=0;
+            prediction_age<=2;
+            saved_adaptive_budget<=20; saved_adaptive_phase<=0;
+            adaptive_budget_age<=2; adaptive_budget_seen<=0;
         end else begin
+            if(stats_valid || !adaptive_budget_available) begin
+                adaptive_budget_seen<=0;
+                adaptive_budget_age<=2;
+            end else if(adaptive_budget_valid && adaptive_budget_available &&
+                        stage==GREEN && phase_id<4 && service_level==NORMAL &&
+                        adaptive_budget_phase==phase_id[1:0]) begin
+                saved_adaptive_budget<=adaptive_budget;
+                saved_adaptive_phase<=adaptive_budget_phase;
+                adaptive_budget_seen<=1;
+                adaptive_budget_age<=0;
+            end else if(sec_tick && adaptive_budget_age<2) begin
+                adaptive_budget_age<=adaptive_budget_age+1'b1;
+            end
             if(stats_valid) begin
                 saved_queue_ew<=queue_ew; saved_queue_ns<=queue_ns;
                 saved_flow_ew<=flow_ew; saved_flow_ns<=flow_ns;
                 saved_adapt<=adapt_enable;
             end
-            if(prediction_valid) begin
+            if(prediction_valid && prediction_available) begin
                 saved_prediction_ew<=predicted_ew;
                 saved_prediction_ns<=predicted_ns;
+                saved_forecast_ew<=forecast_ew;
+                saved_forecast_ns<=forecast_ns;
                 prediction_seen<=1'b1;
+                prediction_age<=0;
+            end else if(sec_tick && prediction_age < 2) begin
+                prediction_age<=prediction_age+1'b1;
             end
         end
     end
@@ -147,15 +241,30 @@ module smart_traffic_core #(
         use_flow_ew=saved_flow_ew; use_flow_ns=saved_flow_ns;
         use_prediction_ew=saved_prediction_ew;
         use_prediction_ns=saved_prediction_ns;
-        use_prediction=prediction_seen; use_adapt=saved_adapt;
+        use_forecast_ew=saved_forecast_ew;
+        use_forecast_ns=saved_forecast_ns;
+        use_prediction=prediction_seen && prediction_available && (prediction_age < 2)
+            && !(sec_tick && prediction_age >= 1) && !stats_valid;
+        use_adapt=saved_adapt;
+        use_budget_value=saved_adaptive_budget;
+        use_budget_phase=saved_adaptive_phase;
+        use_adaptive_budget=adaptive_budget_seen && adaptive_budget_available &&
+            (adaptive_budget_age<2) && !(sec_tick && adaptive_budget_age>=1) && !stats_valid;
+        if(adaptive_budget_valid && adaptive_budget_available && !stats_valid &&
+           adaptive_budget_phase==phase_id[1:0]) begin
+            use_budget_value=adaptive_budget;
+            use_budget_phase=adaptive_budget_phase;
+            use_adaptive_budget=1;
+        end
         if(stats_valid) begin
             use_queue_ew=queue_ew; use_queue_ns=queue_ns;
             use_flow_ew=flow_ew; use_flow_ns=flow_ns;
             use_adapt=adapt_enable;
         end
-        if(prediction_valid) begin
+        if(prediction_valid && prediction_available) begin
             use_prediction_ew=predicted_ew; use_prediction_ns=predicted_ns;
-            use_prediction=1'b1;
+            use_forecast_ew=forecast_ew; use_forecast_ns=forecast_ns;
+            use_prediction=prediction_available;
         end
 
         phase_n=phase_id; stage_n=stage; plan_n=active_plan;
@@ -176,13 +285,25 @@ module smart_traffic_core #(
         finish_green=1'b0;
 
         if(stage==GREEN && phase_id < 3'd4 && service_level==NORMAL &&
-           (stats_valid || prediction_valid)) begin
+           (stats_valid || prediction_valid || !use_prediction || PREDICTION_MODE==5)) begin
             if(phase_id < 3'd2)
                 budget_n=normal_budget(active_plan,phase_id[1:0],use_adapt,
-                    use_queue_ew,use_flow_ew,use_prediction,use_prediction_ew);
+                    use_queue_ew,use_flow_ew,use_prediction,use_prediction_ew,
+                    use_queue_ns,use_prediction_ns,use_forecast_ew,use_forecast_ns);
             else
                 budget_n=normal_budget(active_plan,phase_id[1:0],use_adapt,
-                    use_queue_ns,use_flow_ns,use_prediction,use_prediction_ns);
+                    use_queue_ns,use_flow_ns,use_prediction,use_prediction_ns,
+                    use_queue_ew,use_prediction_ew,use_forecast_ns,use_forecast_ew);
+            // The planner proposes only a bounded ordinary-vehicle budget.
+            // Color clearance, priority and pedestrian service stay in the FSM.
+            if(PREDICTION_MODE==5 && use_adapt) begin
+                if(use_adaptive_budget && use_budget_phase==phase_id[1:0])
+                    budget_n=bounded_vehicle_time(use_budget_value);
+                // At both queue-estimator high watermarks, retain useful
+                // service and reduce clearance losses; priority still preempts.
+                if(use_queue_ew>=224 && use_queue_ns>=224)
+                    budget_n=bounded_vehicle_time(MAX_GREEN_SEC);
+            end
         end
 
         if(sec_tick) begin
@@ -253,11 +374,13 @@ module smart_traffic_core #(
                             if(normal_next < 2'd2)
                                 budget_n=normal_budget(requested_plan,normal_next,
                                     use_adapt,use_queue_ew,use_flow_ew,
-                                    use_prediction,use_prediction_ew);
+                                    use_prediction,use_prediction_ew,
+                                    use_queue_ns,use_prediction_ns,use_forecast_ew,use_forecast_ns);
                             else
                                 budget_n=normal_budget(requested_plan,normal_next,
                                     use_adapt,use_queue_ns,use_flow_ns,
-                                    use_prediction,use_prediction_ns);
+                                    use_prediction,use_prediction_ns,
+                                    use_queue_ew,use_prediction_ew,use_forecast_ns,use_forecast_ew);
                         end
                     end else elapsed_n=elapsed+1'b1;
                 end

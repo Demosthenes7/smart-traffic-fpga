@@ -1,0 +1,1728 @@
+{
+  "city": "Xuancheng",
+  "network": "xuancheng250319",
+  "source_file": "data_2023_04_02_type_filtered.json",
+  "source_url": "https://ndownloader.figshare.com/files/57238472",
+  "source_calendar_date": "2023-04-02",
+  "role": "train",
+  "raw_source_location": "D:\\EDA-work\\traffic_public_data\\Xuancheng\\data_2023_04_02_type_filtered.json",
+  "observation_seconds": 86400,
+  "projected_observation_seconds": 86400,
+  "bin_seconds": 1,
+  "timestamp_reference": "upstream virtual-boundary scheduled generation; not realized insertion or stop-line passage",
+  "projected_timestamp_reference": "DERIVED constant-speed first-road projection: floor(generation_time+polyline_length/min(lane_speed,vehicle_speed)); no acceleration/queue/insertion delay modeled",
+  "mapping": "Only route[0], virtual origin -> immediately controlled end; no downstream route roads counted at origin time",
+  "axis_dominance_ratio": 2.0,
+  "unobserved_axes": "zeros mean no selected boundary entrance, not proof of zero total traffic",
+  "npz_array_layout": {
+    "entry_counts": "[second, entrance_column] uint32, raw counts never clipped",
+    "projected_counts": "[derived_second, entrance_column] uint32, preserves generation total if speed exists",
+    "intersection_entry_counts": "[second, target_column, board_axis(EW0 NS1)] boundary external demand only",
+    "intersection_axis_coverage": "[target_column,axis] observed boundary entrance present"
+  },
+  "entrances": [
+    {
+      "column": 0,
+      "road_id": "34180200081",
+      "start_intersection": "34180200000051",
+      "first_controlled_intersection": "34180200000013",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 394.7590573053385,
+      "heading_dy": 131.51064760010127,
+      "approach_start_point": {
+        "x": -3293.5878791725836,
+        "y": -220.76452993316877
+      },
+      "approach_end_point": {
+        "x": -2898.828821867245,
+        "y": -89.25388233306751
+      },
+      "polyline_length_m": 416.0886489160664,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180200081",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 8891,
+      "max_count_per_second": 3
+    },
+    {
+      "column": 1,
+      "road_id": "34180200328",
+      "start_intersection": "34180200008718",
+      "first_controlled_intersection": "34180200000157",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 4.069459489254541,
+      "heading_dy": 143.98588665712964,
+      "approach_start_point": {
+        "x": -1673.1597775398145,
+        "y": 1643.262493395713
+      },
+      "approach_end_point": {
+        "x": -1669.09031805056,
+        "y": 1787.2483800528425
+      },
+      "polyline_length_m": 144.04338255183563,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180200328",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 2,
+      "road_id": "34180200367",
+      "start_intersection": "34180200000165",
+      "first_controlled_intersection": "34180200000201",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -141.67222545512183,
+      "heading_dy": -295.4257755972967,
+      "approach_start_point": {
+        "x": 290.819391991582,
+        "y": 4787.2351902014425
+      },
+      "approach_end_point": {
+        "x": 149.14716653646016,
+        "y": 4491.809414604146
+      },
+      "polyline_length_m": 327.63914349886704,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180200367",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 13879,
+      "max_count_per_second": 5
+    },
+    {
+      "column": 3,
+      "road_id": "34180200559",
+      "start_intersection": "34180200007103",
+      "first_controlled_intersection": "34180200000201",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -230.70950013924877,
+      "heading_dy": 10.449423284690965,
+      "approach_start_point": {
+        "x": 379.85666667570894,
+        "y": 4481.359991319455
+      },
+      "approach_end_point": {
+        "x": 149.14716653646016,
+        "y": 4491.809414604146
+      },
+      "polyline_length_m": 230.9460194536478,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180200559",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 1508,
+      "max_count_per_second": 2
+    },
+    {
+      "column": 4,
+      "road_id": "34180200764",
+      "start_intersection": "34180200000243",
+      "first_controlled_intersection": "34180200000301",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -440.55666113339066,
+      "heading_dy": 210.22456835596347,
+      "approach_start_point": {
+        "x": 3737.984274401175,
+        "y": -1205.1873761104662
+      },
+      "approach_end_point": {
+        "x": 3297.427613267784,
+        "y": -994.9628077545027
+      },
+      "polyline_length_m": 488.1439754923258,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180200764",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 8002,
+      "max_count_per_second": 4
+    },
+    {
+      "column": 5,
+      "road_id": "34180200772",
+      "start_intersection": "34180200005292",
+      "first_controlled_intersection": "34180200000244",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 86.29090318013596,
+      "heading_dy": 231.32113807632777,
+      "approach_start_point": {
+        "x": -2519.3491811788845,
+        "y": 1992.0759651804465
+      },
+      "approach_end_point": {
+        "x": -2433.0582779987485,
+        "y": 2223.3971032567742
+      },
+      "polyline_length_m": 246.8918566752883,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180200772",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 506,
+      "max_count_per_second": 1
+    },
+    {
+      "column": 6,
+      "road_id": "34180201099",
+      "start_intersection": "34180200000468",
+      "first_controlled_intersection": "34180200000320",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 129.6177007492388,
+      "heading_dy": 34.8457685341682,
+      "approach_start_point": {
+        "x": -4332.965158924402,
+        "y": 2260.85554018444
+      },
+      "approach_end_point": {
+        "x": -4203.347458175163,
+        "y": 2295.7013087186083
+      },
+      "polyline_length_m": 134.21987905022135,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180201099",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 7,
+      "road_id": "34180201116",
+      "start_intersection": "34180200006111",
+      "first_controlled_intersection": "34180200000324",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -5.194978284922399,
+      "heading_dy": 170.31563938111094,
+      "approach_start_point": {
+        "x": -2946.047697809834,
+        "y": 2350.419916039969
+      },
+      "approach_end_point": {
+        "x": -2951.2426760947565,
+        "y": 2520.73555542108
+      },
+      "polyline_length_m": 170.39484973782936,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180201116",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 8,
+      "road_id": "34180201222",
+      "start_intersection": "34180200006084",
+      "first_controlled_intersection": "34180200000344",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 744.1490955608087,
+      "heading_dy": 318.3218591632169,
+      "approach_start_point": {
+        "x": -3694.727694673144,
+        "y": 564.8679776142374
+      },
+      "approach_end_point": {
+        "x": -2950.5785991123353,
+        "y": 883.1898367774543
+      },
+      "polyline_length_m": 809.3742536336923,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180201222",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 813,
+      "max_count_per_second": 2
+    },
+    {
+      "column": 9,
+      "road_id": "34180201492",
+      "start_intersection": "34180200012844",
+      "first_controlled_intersection": "34180200000405",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -202.4957449639105,
+      "heading_dy": 428.33374936406,
+      "approach_start_point": {
+        "x": 1754.2702119546227,
+        "y": 134.71135069433416
+      },
+      "approach_end_point": {
+        "x": 1551.7744669907122,
+        "y": 563.0451000583942
+      },
+      "polyline_length_m": 473.7872176122552,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180201492",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 36,
+      "max_count_per_second": 1
+    },
+    {
+      "column": 10,
+      "road_id": "34180201555",
+      "start_intersection": "34180200006634",
+      "first_controlled_intersection": "34180200000422",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 146.86563309227586,
+      "heading_dy": -5.00618433614477,
+      "approach_start_point": {
+        "x": 2123.8120292667877,
+        "y": 946.610154067281
+      },
+      "approach_end_point": {
+        "x": 2270.6776623590636,
+        "y": 941.6039697311362
+      },
+      "polyline_length_m": 146.95093080754015,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180201555",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 11,
+      "road_id": "34180201768",
+      "start_intersection": "34180200006247",
+      "first_controlled_intersection": "34180200000467",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -111.28167350882222,
+      "heading_dy": 42.56250931842294,
+      "approach_start_point": {
+        "x": 1255.2365827551478,
+        "y": -37.2261657137112
+      },
+      "approach_end_point": {
+        "x": 1143.9549092463255,
+        "y": 5.336343604711743
+      },
+      "polyline_length_m": 119.14351874275388,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180201768",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 12,
+      "road_id": "34180201781",
+      "start_intersection": "34180200006652",
+      "first_controlled_intersection": "34180200000472",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -223.41028227083325,
+      "heading_dy": 100.33397624242912,
+      "approach_start_point": {
+        "x": 2941.7371682461267,
+        "y": 1124.1543568730362
+      },
+      "approach_end_point": {
+        "x": 2718.3268859752934,
+        "y": 1224.4883331154654
+      },
+      "polyline_length_m": 244.90622902031242,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180201781",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 13,
+      "road_id": "34180201913",
+      "start_intersection": "34180200012814",
+      "first_controlled_intersection": "34180200000505",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -52.853163758798246,
+      "heading_dy": -175.86642578562112,
+      "approach_start_point": {
+        "x": -373.35802702702705,
+        "y": 12.92016216216218
+      },
+      "approach_end_point": {
+        "x": -426.2111907858253,
+        "y": -162.94626362345895
+      },
+      "polyline_length_m": 183.63675187152413,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180201913",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 14,
+      "road_id": "34180202367",
+      "start_intersection": "34180200007102",
+      "first_controlled_intersection": "34180200000641",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 4.142791068041333,
+      "heading_dy": -21.674717542637154,
+      "approach_start_point": {
+        "x": 4119.743318235844,
+        "y": 1926.9310833501402
+      },
+      "approach_end_point": {
+        "x": 4123.886109303885,
+        "y": 1905.256365807503
+      },
+      "polyline_length_m": 22.067081782296132,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180202367",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 15,
+      "road_id": "34180202722",
+      "start_intersection": "34180200002505",
+      "first_controlled_intersection": "34180200006523",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -159.4484310631849,
+      "heading_dy": -7.336304072882513,
+      "approach_start_point": {
+        "x": 953.6201125692565,
+        "y": 807.988503766966
+      },
+      "approach_end_point": {
+        "x": 794.1716815060716,
+        "y": 800.6521996940835
+      },
+      "polyline_length_m": 159.61711539168041,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180202722",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 16,
+      "road_id": "34180202772",
+      "start_intersection": "34180200003527",
+      "first_controlled_intersection": "34180200008874",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 37.70548179208163,
+      "heading_dy": -123.83380266627455,
+      "approach_start_point": {
+        "x": 1192.054350339229,
+        "y": 1597.072433603852
+      },
+      "approach_end_point": {
+        "x": 1229.7598321313105,
+        "y": 1473.2386309375775
+      },
+      "polyline_length_m": 129.44695454108924,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180202772",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 17,
+      "road_id": "34180202823",
+      "start_intersection": "34180200004337",
+      "first_controlled_intersection": "34180200005829",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 315.57934132927517,
+      "heading_dy": -37.74076032036396,
+      "approach_start_point": {
+        "x": 1307.4699053254442,
+        "y": -257.0713727810652
+      },
+      "approach_end_point": {
+        "x": 1623.0492466547194,
+        "y": -294.81213310142914
+      },
+      "polyline_length_m": 317.8280756374086,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180202823",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 18,
+      "road_id": "34180202849",
+      "start_intersection": "34180200004667",
+      "first_controlled_intersection": "34180200006185",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 520.9214934991999,
+      "heading_dy": -18.39617332639159,
+      "approach_start_point": {
+        "x": 256.65100000000007,
+        "y": 927.6030000000002
+      },
+      "approach_end_point": {
+        "x": 777.5724934991999,
+        "y": 909.2068266736086
+      },
+      "polyline_length_m": 521.2462197296893,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180202849",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 1452,
+      "max_count_per_second": 1
+    },
+    {
+      "column": 19,
+      "road_id": "34180202854",
+      "start_intersection": "34180200004767",
+      "first_controlled_intersection": "34180200006162",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 127.56073503291918,
+      "heading_dy": -40.69369772108536,
+      "approach_start_point": {
+        "x": 2275.7973656878116,
+        "y": 497.61733650392796
+      },
+      "approach_end_point": {
+        "x": 2403.358100720731,
+        "y": 456.9236387828426
+      },
+      "polyline_length_m": 133.89442914607645,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180202854",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 20,
+      "road_id": "34180202878",
+      "start_intersection": "34180200005083",
+      "first_controlled_intersection": "34180200006996",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -21.031694210830665,
+      "heading_dy": -192.1349618571819,
+      "approach_start_point": {
+        "x": 2767.0752708323166,
+        "y": 1884.7448784964602
+      },
+      "approach_end_point": {
+        "x": 2746.043576621486,
+        "y": 1692.6099166392783
+      },
+      "polyline_length_m": 193.28263173197595,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180202878",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 21,
+      "road_id": "34180203123",
+      "start_intersection": "34180200007110",
+      "first_controlled_intersection": "34180200005630",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 35.71671879510767,
+      "heading_dy": -6.577890075671803,
+      "approach_start_point": {
+        "x": -34.004999999999995,
+        "y": 2567.64
+      },
+      "approach_end_point": {
+        "x": 1.7117187951076716,
+        "y": 2561.062109924328
+      },
+      "polyline_length_m": 36.317387562108856,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180203123",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 22,
+      "road_id": "34180203572",
+      "start_intersection": "34180200007071",
+      "first_controlled_intersection": "34180200006048",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -4.263341207374651,
+      "heading_dy": -233.87162391650372,
+      "approach_start_point": {
+        "x": -1912.120597234861,
+        "y": 2334.462515864051
+      },
+      "approach_end_point": {
+        "x": -1916.3839384422356,
+        "y": 2100.5908919475473
+      },
+      "polyline_length_m": 233.91047978146054,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180203572",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 23,
+      "road_id": "34180203608",
+      "start_intersection": "34180200006083",
+      "first_controlled_intersection": "34180200006082",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 126.37211549287338,
+      "heading_dy": -8.702629751213237,
+      "approach_start_point": {
+        "x": -784.9474170818886,
+        "y": 277.79342664626006
+      },
+      "approach_end_point": {
+        "x": -658.5753015890152,
+        "y": 269.0907968950468
+      },
+      "polyline_length_m": 126.67141484459242,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180203608",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 24,
+      "road_id": "34180203620",
+      "start_intersection": "34180200006088",
+      "first_controlled_intersection": "34180200006087",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -1.517155162128205,
+      "heading_dy": -60.02439213230582,
+      "approach_start_point": {
+        "x": 198.03943794459465,
+        "y": 3089.7300158078083
+      },
+      "approach_end_point": {
+        "x": 196.52228278246645,
+        "y": 3029.7056236755025
+      },
+      "polyline_length_m": 60.043562607816575,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180203620",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 25,
+      "road_id": "34180203687",
+      "start_intersection": "34180200006165",
+      "first_controlled_intersection": "34180200006127",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -7.5079397101121685,
+      "heading_dy": 31.0011296299499,
+      "approach_start_point": {
+        "x": -2416.941310348196,
+        "y": 2797.4697018117895
+      },
+      "approach_end_point": {
+        "x": -2424.4492500583083,
+        "y": 2828.4708314417394
+      },
+      "polyline_length_m": 31.897322725013098,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180203687",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 26,
+      "road_id": "34180203688",
+      "start_intersection": "34180200006150",
+      "first_controlled_intersection": "34180200006127",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 9.85326890435772,
+      "heading_dy": -38.9491638557638,
+      "approach_start_point": {
+        "x": -2434.302518962666,
+        "y": 2867.419995297503
+      },
+      "approach_end_point": {
+        "x": -2424.4492500583083,
+        "y": 2828.4708314417394
+      },
+      "polyline_length_m": 40.176165486077934,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180203688",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 27,
+      "road_id": "34180203736",
+      "start_intersection": "34180200006847",
+      "first_controlled_intersection": "34180200006161",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 13.054642036895075,
+      "heading_dy": 28.23474034058063,
+      "approach_start_point": {
+        "x": 3503.8111873842277,
+        "y": -663.3129793662672
+      },
+      "approach_end_point": {
+        "x": 3516.8658294211227,
+        "y": -635.0782390256866
+      },
+      "polyline_length_m": 31.106659107198883,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180203736",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 28,
+      "road_id": "34180203940",
+      "start_intersection": "34180200006661",
+      "first_controlled_intersection": "34180200006314",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 474.79666397354345,
+      "heading_dy": -1137.722155889261,
+      "approach_start_point": {
+        "x": 1414.6149329405678,
+        "y": 2730.3249600081936
+      },
+      "approach_end_point": {
+        "x": 1889.4115969141112,
+        "y": 1592.6028041189325
+      },
+      "polyline_length_m": 1232.8193607020105,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180203940",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 29,
+      "road_id": "34180204102",
+      "start_intersection": "34180200006698",
+      "first_controlled_intersection": "34180200006439",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 11.222279140072715,
+      "heading_dy": -25.538055089015984,
+      "approach_start_point": {
+        "x": 3278.175,
+        "y": 757.5699999999999
+      },
+      "approach_end_point": {
+        "x": 3289.397279140073,
+        "y": 732.031944910984
+      },
+      "polyline_length_m": 27.895014013750313,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180204102",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 30,
+      "road_id": "34180204126",
+      "start_intersection": "34180200006843",
+      "first_controlled_intersection": "34180200006447",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 79.53915332533711,
+      "heading_dy": -375.20085109237334,
+      "approach_start_point": {
+        "x": 1032.276606781445,
+        "y": 3222.346656348176
+      },
+      "approach_end_point": {
+        "x": 1111.8157601067821,
+        "y": 2847.1458052558028
+      },
+      "polyline_length_m": 383.53898833384955,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180204126",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 31,
+      "road_id": "34180204156",
+      "start_intersection": "34180200006699",
+      "first_controlled_intersection": "34180200006469",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -26.566270990257067,
+      "heading_dy": -152.18072325441364,
+      "approach_start_point": {
+        "x": -348.15778144102717,
+        "y": 566.128590543336
+      },
+      "approach_end_point": {
+        "x": -374.72405243128424,
+        "y": 413.9478672889224
+      },
+      "polyline_length_m": 154.48216494004802,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180204156",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 32,
+      "road_id": "34180204166",
+      "start_intersection": "34180200006791",
+      "first_controlled_intersection": "34180200006472",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 0.3024717006242099,
+      "heading_dy": -60.46156210396657,
+      "approach_start_point": {
+        "x": -1522.5357149312063,
+        "y": 2222.93865523617
+      },
+      "approach_end_point": {
+        "x": -1522.233243230582,
+        "y": 2162.477093132203
+      },
+      "polyline_length_m": 60.462318688431765,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180204166",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 33,
+      "road_id": "34180204208",
+      "start_intersection": "34180200006505",
+      "first_controlled_intersection": "34180200006506",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 3.185708842753229,
+      "heading_dy": 21.991028698489572,
+      "approach_start_point": {
+        "x": 2768.412305660304,
+        "y": 2087.1118793066294
+      },
+      "approach_end_point": {
+        "x": 2771.598014503057,
+        "y": 2109.102908005119
+      },
+      "polyline_length_m": 22.220577941372003,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180204208",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 157,
+      "max_count_per_second": 2
+    },
+    {
+      "column": 34,
+      "road_id": "34180204212",
+      "start_intersection": "34180200006727",
+      "first_controlled_intersection": "34180200006506",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -5.025251487582409,
+      "heading_dy": -34.25155455338381,
+      "approach_start_point": {
+        "x": 2776.6232659906395,
+        "y": 2143.3544625585027
+      },
+      "approach_end_point": {
+        "x": 2771.598014503057,
+        "y": 2109.102908005119
+      },
+      "polyline_length_m": 34.61823423915317,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180204212",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 77,
+      "max_count_per_second": 1
+    },
+    {
+      "column": 35,
+      "road_id": "34180204283",
+      "start_intersection": "34180200006638",
+      "first_controlled_intersection": "34180200006564",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -76.74365892927563,
+      "heading_dy": 183.03076311043668,
+      "approach_start_point": {
+        "x": -2464.7825324019545,
+        "y": 496.4659566498157
+      },
+      "approach_end_point": {
+        "x": -2541.52619133123,
+        "y": 679.4967197602524
+      },
+      "polyline_length_m": 198.46876185093154,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180204283",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 597,
+      "max_count_per_second": 2
+    },
+    {
+      "column": 36,
+      "road_id": "34180204398",
+      "start_intersection": "34180200007382",
+      "first_controlled_intersection": "34180200006676",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -71.68274409322663,
+      "heading_dy": -2.878598911966094,
+      "approach_start_point": {
+        "x": 574.4575146981537,
+        "y": 317.8623518519428
+      },
+      "approach_end_point": {
+        "x": 502.774770604927,
+        "y": 314.9837529399767
+      },
+      "polyline_length_m": 71.74051946028123,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180204398",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 37,
+      "road_id": "34180204658",
+      "start_intersection": "34180200007003",
+      "first_controlled_intersection": "34180200006947",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 0.2081799271958289,
+      "heading_dy": -22.971404414855442,
+      "approach_start_point": {
+        "x": -403.24029830054224,
+        "y": -732.5974638849974
+      },
+      "approach_end_point": {
+        "x": -403.0321183733464,
+        "y": -755.5688682998529
+      },
+      "polyline_length_m": 22.97234771791789,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180204658",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 38,
+      "road_id": "34180204781",
+      "start_intersection": "34180200007156",
+      "first_controlled_intersection": "34180200007097",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 111.47401404523362,
+      "heading_dy": -46.32949568668641,
+      "approach_start_point": {
+        "x": -1133.5577154867021,
+        "y": 28.621980193302846
+      },
+      "approach_end_point": {
+        "x": -1022.0837014414685,
+        "y": -17.70751549338356
+      },
+      "polyline_length_m": 120.71817583918188,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180204781",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 39,
+      "road_id": "34180204798",
+      "start_intersection": "34180200007128",
+      "first_controlled_intersection": "34180200008734",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -4.686938563176227,
+      "heading_dy": -21.435809029594225,
+      "approach_start_point": {
+        "x": -353.84254241985474,
+        "y": -739.0777743525006
+      },
+      "approach_end_point": {
+        "x": -358.52948098303096,
+        "y": -760.5135833820948
+      },
+      "polyline_length_m": 21.942226456041823,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180204798",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 40,
+      "road_id": "34180204836",
+      "start_intersection": "34180200007214",
+      "first_controlled_intersection": "34180200007185",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 10.386900532089157,
+      "heading_dy": -63.020668383558075,
+      "approach_start_point": {
+        "x": -1144.1649669606743,
+        "y": 479.43503318551717
+      },
+      "approach_end_point": {
+        "x": -1133.7780664285851,
+        "y": 416.4143648019591
+      },
+      "polyline_length_m": 63.870903752600135,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180204836",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 41,
+      "road_id": "34180204838",
+      "start_intersection": "34180200007211",
+      "first_controlled_intersection": "34180200007196",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -34.97555463858407,
+      "heading_dy": -5.563343357882786,
+      "approach_start_point": {
+        "x": -1554.8824984587611,
+        "y": 3180.527546897706
+      },
+      "approach_end_point": {
+        "x": -1589.8580530973452,
+        "y": 3174.9642035398233
+      },
+      "polyline_length_m": 35.41525393942952,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180204838",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 42,
+      "road_id": "34180205034",
+      "start_intersection": "34180200007348",
+      "first_controlled_intersection": "34180200007341",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": 58.90962976257106,
+      "heading_dy": -22.02936672946487,
+      "approach_start_point": {
+        "x": -1150.0030734874179,
+        "y": 99.24608888780638
+      },
+      "approach_end_point": {
+        "x": -1091.0934437248468,
+        "y": 77.21672215834151
+      },
+      "polyline_length_m": 62.89385881995516,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180205034",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 43,
+      "road_id": "34180205160",
+      "start_intersection": "34180200008641",
+      "first_controlled_intersection": "34180200008617",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -64.57124980004073,
+      "heading_dy": 8.168090814042557,
+      "approach_start_point": {
+        "x": 2506.8850409836064,
+        "y": 766.8504508196719
+      },
+      "approach_end_point": {
+        "x": 2442.3137911835656,
+        "y": 775.0185416337144
+      },
+      "polyline_length_m": 65.08582033197175,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180205160",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 44,
+      "road_id": "34180205185",
+      "start_intersection": "34180200008767",
+      "first_controlled_intersection": "34180200008766",
+      "axis": "NS",
+      "axis_index": 1,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -21.051292927501436,
+      "heading_dy": -85.07801610780098,
+      "approach_start_point": {
+        "x": -1310.2177074707822,
+        "y": 2103.0100564912345
+      },
+      "approach_end_point": {
+        "x": -1331.2690003982837,
+        "y": 2017.9320403834336
+      },
+      "polyline_length_m": 87.64374340909175,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180205185",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    },
+    {
+      "column": 45,
+      "road_id": "34180205284_1",
+      "start_intersection": "34180200012810_1",
+      "first_controlled_intersection": "34180200012819",
+      "axis": "EW",
+      "axis_index": 0,
+      "board_axis_basis": "final nonzero road-point segment, local geometric x/y; no geographic CRS asserted",
+      "heading_dx": -151.28311671698103,
+      "heading_dy": 62.447481704341044,
+      "approach_start_point": {
+        "x": 283.77571388115433,
+        "y": 3729.0230645633833
+      },
+      "approach_end_point": {
+        "x": 132.4925971641733,
+        "y": 3791.4705462677243
+      },
+      "polyline_length_m": 163.6651134934312,
+      "min_lane_speed_mps": 11.111,
+      "source_is_virtual_boundary": true,
+      "endpoint_is_controlled": true,
+      "group_id": "Xuancheng/xuancheng250319/2023-04-02/data_2023_04_02_type_filtered.json/34180205284_1",
+      "leakage_family": "Xuancheng/2023-04-02",
+      "vehicles": 0,
+      "max_count_per_second": 0
+    }
+  ],
+  "target_intersections": [
+    {
+      "column": 0,
+      "id": "34180200000013",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 8891
+    },
+    {
+      "column": 1,
+      "id": "34180200000157",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 2,
+      "id": "34180200000201",
+      "axis_coverage": [
+        1,
+        1
+      ],
+      "selected_generation_events": 15387
+    },
+    {
+      "column": 3,
+      "id": "34180200000244",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 506
+    },
+    {
+      "column": 4,
+      "id": "34180200000301",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 8002
+    },
+    {
+      "column": 5,
+      "id": "34180200000320",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 6,
+      "id": "34180200000324",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 7,
+      "id": "34180200000344",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 813
+    },
+    {
+      "column": 8,
+      "id": "34180200000405",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 36
+    },
+    {
+      "column": 9,
+      "id": "34180200000422",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 10,
+      "id": "34180200000467",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 11,
+      "id": "34180200000472",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 12,
+      "id": "34180200000505",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 13,
+      "id": "34180200000641",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 14,
+      "id": "34180200005630",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 15,
+      "id": "34180200005829",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 16,
+      "id": "34180200006048",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 17,
+      "id": "34180200006082",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 18,
+      "id": "34180200006087",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 19,
+      "id": "34180200006127",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 20,
+      "id": "34180200006161",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 21,
+      "id": "34180200006162",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 22,
+      "id": "34180200006185",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 1452
+    },
+    {
+      "column": 23,
+      "id": "34180200006314",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 24,
+      "id": "34180200006439",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 25,
+      "id": "34180200006447",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 26,
+      "id": "34180200006469",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 27,
+      "id": "34180200006472",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 28,
+      "id": "34180200006506",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 234
+    },
+    {
+      "column": 29,
+      "id": "34180200006523",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 30,
+      "id": "34180200006564",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 597
+    },
+    {
+      "column": 31,
+      "id": "34180200006676",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 32,
+      "id": "34180200006947",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 33,
+      "id": "34180200006996",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 34,
+      "id": "34180200007097",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 35,
+      "id": "34180200007185",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 36,
+      "id": "34180200007196",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 37,
+      "id": "34180200007341",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 38,
+      "id": "34180200008617",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 39,
+      "id": "34180200008734",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 40,
+      "id": "34180200008766",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 41,
+      "id": "34180200008874",
+      "axis_coverage": [
+        0,
+        1
+      ],
+      "selected_generation_events": 0
+    },
+    {
+      "column": 42,
+      "id": "34180200012819",
+      "axis_coverage": [
+        1,
+        0
+      ],
+      "selected_generation_events": 0
+    }
+  ],
+  "source_records": 348951,
+  "selected_source_records": 35918,
+  "generated_events": 348951,
+  "selected_generated_events": 35918,
+  "excluded_records": {
+    "first_road_not_boundary": 307358,
+    "ambiguous_or_missing_first_road_geometry": 5675
+  },
+  "excluded_roads": {
+    "not_boundary_origin": 1678,
+    "oblique_ambiguous_board_axis": 19,
+    "first_endpoint_not_controlled": 1
+  },
+  "time_quality": {
+    "min_start_time": 0.0,
+    "max_start_time": 86377.0,
+    "fractional_start_records": 0,
+    "invalid_time_records": 0,
+    "end_minus_start_histogram": {
+      "0.0": 348951
+    },
+    "interval_histogram": {
+      "1.0": 348951
+    }
+  },
+  "raw_statistics": {
+    "shape": [
+      86400,
+      46
+    ],
+    "vehicles": 35918,
+    "mean_vehicles_per_second_per_entrance": 0.009037338969404186,
+    "max_count_per_second": 5,
+    "fraction_bins_zero": 0.9926887077294686,
+    "fraction_bins_0_to_3": 0.9999972322866345,
+    "fraction_bins_above_3": 2.7677133655394523e-06,
+    "fraction_bins_above_15": 0.0,
+    "vehicles_in_bins_above_3": 45,
+    "count_histogram": {
+      "0": 3945342,
+      "1": 23046,
+      "2": 5176,
+      "3": 825,
+      "4": 10,
+      "5": 1
+    }
+  },
+  "projected_statistics": {
+    "shape": [
+      86400,
+      46
+    ],
+    "vehicles": 35918,
+    "mean_vehicles_per_second_per_entrance": 0.009037338969404186,
+    "max_count_per_second": 5,
+    "fraction_bins_zero": 0.9926887077294686,
+    "fraction_bins_0_to_3": 0.9999972322866345,
+    "fraction_bins_above_3": 2.7677133655394523e-06,
+    "fraction_bins_above_15": 0.0,
+    "vehicles_in_bins_above_3": 45,
+    "count_histogram": {
+      "0": 3945342,
+      "1": 23046,
+      "2": 5176,
+      "3": 825,
+      "4": 10,
+      "5": 1
+    }
+  },
+  "projected_missing_speed_events": 0,
+  "scaling": "none; counts above3 and15 retained; no clipping, resampling to fake seconds, or speed-to-flow conversion",
+  "grouping": "Whole city/network/date/entrance retained; windows must be constructed inside one group and one role"
+}

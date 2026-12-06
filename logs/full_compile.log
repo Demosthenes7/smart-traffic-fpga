@@ -14,7 +14,7 @@ Info: Running Quartus Prime Shell
     Info: the sole purpose of programming logic devices manufactured by
     Info: Intel and sold by Intel or its authorized distributors.  Please
     Info: refer to the applicable agreement for further details.
-    Info: Processing started: Tue Dec 01 13:27:34 2026
+    Info: Processing started: Sun Dec 06 09:31:49 2026
 Info: Command: quartus_sh --flow compile traffic_smart
 Info: Quartus(args): compile traffic_smart
 Info: Project Name = D:/EDA-work/traffic_smart/traffic_smart
@@ -22,7 +22,7 @@ Info: Revision Name = traffic_smart
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
-    Info: Processing started: Tue Dec 01 13:27:34 2026
+    Info: Processing started: Sun Dec 06 09:31:53 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off traffic_smart -c traffic_smart
 Info (20032): Parallel compilation is enabled and will use up to 4 processors
 Info (12021): Found 4 design units, including 4 entities, in source file rtl/smart_support.v
@@ -30,21 +30,65 @@ Info (12021): Found 4 design units, including 4 entities, in source file rtl/sma
     Info (12023): Found entity 2: smart_button File: D:/EDA-work/traffic_smart/rtl/smart_support.v Line: 46
     Info (12023): Found entity 3: smart_flow_stats File: D:/EDA-work/traffic_smart/rtl/smart_support.v Line: 105
     Info (12023): Found entity 4: smart_hex7 File: D:/EDA-work/traffic_smart/rtl/smart_support.v Line: 182
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/smart_flow_predictor.v
+    Info (12023): Found entity 1: smart_flow_predictor File: D:/EDA-work/traffic_smart/rtl/smart_flow_predictor.v Line: 7
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/smart_flow_predictor_v3.v
+    Info (12023): Found entity 1: smart_flow_predictor_v3 File: D:/EDA-work/traffic_smart/rtl/smart_flow_predictor_v3.v Line: 7
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/smart_forecast_bootstrap_v4.v
+    Info (12023): Found entity 1: smart_forecast_bootstrap_v4 File: D:/EDA-work/traffic_smart/rtl/smart_forecast_bootstrap_v4.v Line: 6
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/smart_green_mpc.v
+    Info (12023): Found entity 1: smart_green_mpc File: D:/EDA-work/traffic_smart/rtl/smart_green_mpc.v Line: 6
 Info (12021): Found 1 design units, including 1 entities, in source file rtl/smart_traffic_core.v
     Info (12023): Found entity 1: smart_traffic_core File: D:/EDA-work/traffic_smart/rtl/smart_traffic_core.v Line: 12
 Info (12021): Found 1 design units, including 1 entities, in source file rtl/traffic_smart.v
     Info (12023): Found entity 1: traffic_smart File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 3
 Info (12127): Elaborating entity "traffic_smart" for the top level hierarchy
-Info (12128): Elaborating entity "smart_timebase" for hierarchy "smart_timebase:u_timebase" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 44
-Info (12128): Elaborating entity "smart_button" for hierarchy "smart_button:u_priority" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 55
-Info (12128): Elaborating entity "smart_flow_stats" for hierarchy "smart_flow_stats:u_stats" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 102
-Info (12128): Elaborating entity "smart_traffic_core" for hierarchy "smart_traffic_core:u_core" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 116
-Info (12128): Elaborating entity "smart_hex7" for hierarchy "smart_hex7:u_hex0" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 137
+Info (12128): Elaborating entity "smart_timebase" for hierarchy "smart_timebase:u_timebase" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 60
+Info (12128): Elaborating entity "smart_button" for hierarchy "smart_button:u_priority" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 71
+Info (12128): Elaborating entity "smart_flow_stats" for hierarchy "smart_flow_stats:u_stats" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 118
+Info (12128): Elaborating entity "smart_flow_predictor_v3" for hierarchy "smart_flow_predictor_v3:g_ai.g_v3.u_predictor" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 138
+Info (10264): Verilog HDL Case Statement information at smart_flow_predictor_v3.v(171): all case item expressions in this case statement are onehot File: D:/EDA-work/traffic_smart/rtl/smart_flow_predictor_v3.v Line: 171
+Warning (10030): Net "weights.data_a" at smart_flow_predictor_v3.v(51) has no driver or initial value, using a default initial value '0' File: D:/EDA-work/traffic_smart/rtl/smart_flow_predictor_v3.v Line: 51
+Warning (10030): Net "weights.waddr_a" at smart_flow_predictor_v3.v(51) has no driver or initial value, using a default initial value '0' File: D:/EDA-work/traffic_smart/rtl/smart_flow_predictor_v3.v Line: 51
+Warning (10030): Net "weights.we_a" at smart_flow_predictor_v3.v(51) has no driver or initial value, using a default initial value '0' File: D:/EDA-work/traffic_smart/rtl/smart_flow_predictor_v3.v Line: 51
+Info (12128): Elaborating entity "smart_forecast_bootstrap_v4" for hierarchy "smart_forecast_bootstrap_v4:g_bootstrap_v4.publisher" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 167
+Info (12128): Elaborating entity "smart_green_mpc" for hierarchy "smart_green_mpc:g_mpc.u_planner" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 182
+Info (10264): Verilog HDL Case Statement information at smart_green_mpc.v(140): all case item expressions in this case statement are onehot File: D:/EDA-work/traffic_smart/rtl/smart_green_mpc.v Line: 140
+Info (12128): Elaborating entity "smart_traffic_core" for hierarchy "smart_traffic_core:u_core" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 210
+Info (12128): Elaborating entity "smart_hex7" for hierarchy "smart_hex7:u_hex0" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 231
+Info (19000): Inferred 1 megafunctions from design logic
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "smart_flow_predictor_v3:g_ai.g_v3.u_predictor|weights_rtl_0" 
+        Info (286033): Parameter OPERATION_MODE set to ROM
+        Info (286033): Parameter WIDTH_A set to 1536
+        Info (286033): Parameter WIDTHAD_A set to 10
+        Info (286033): Parameter NUMWORDS_A set to 515
+        Info (286033): Parameter OUTDATA_REG_A set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_A set to NONE
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter RAM_BLOCK_TYPE set to M10K
+        Info (286033): Parameter INIT_FILE set to db/traffic_smart.ram0_smart_flow_predictor_v3_f1c26a24.hdl.mif
 Info (278001): Inferred 2 megafunctions from design logic
-    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod0" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 132
-    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div0" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 131
-Info (12130): Elaborated megafunction instantiation "lpm_divide:Mod0" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 132
-Info (12133): Instantiated megafunction "lpm_divide:Mod0" with the following parameter: File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 132
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod0" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 226
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div0" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 225
+Info (12130): Elaborated megafunction instantiation "smart_flow_predictor_v3:g_ai.g_v3.u_predictor|altsyncram:weights_rtl_0"
+Info (12133): Instantiated megafunction "smart_flow_predictor_v3:g_ai.g_v3.u_predictor|altsyncram:weights_rtl_0" with the following parameter:
+    Info (12134): Parameter "OPERATION_MODE" = "ROM"
+    Info (12134): Parameter "WIDTH_A" = "1536"
+    Info (12134): Parameter "WIDTHAD_A" = "10"
+    Info (12134): Parameter "NUMWORDS_A" = "515"
+    Info (12134): Parameter "OUTDATA_REG_A" = "UNREGISTERED"
+    Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
+    Info (12134): Parameter "OUTDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "INDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
+    Info (12134): Parameter "RAM_BLOCK_TYPE" = "M10K"
+    Info (12134): Parameter "INIT_FILE" = "db/traffic_smart.ram0_smart_flow_predictor_v3_f1c26a24.hdl.mif"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_ofh1.tdf
+    Info (12023): Found entity 1: altsyncram_ofh1 File: D:/EDA-work/traffic_smart/db/altsyncram_ofh1.tdf Line: 27
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Mod0" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 226
+Info (12133): Instantiated megafunction "lpm_divide:Mod0" with the following parameter: File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 226
     Info (12134): Parameter "LPM_WIDTHN" = "6"
     Info (12134): Parameter "LPM_WIDTHD" = "4"
     Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
@@ -55,8 +99,8 @@ Info (12021): Found 1 design units, including 1 entities, in source file db/sign
     Info (12023): Found entity 1: sign_div_unsign_9kh File: D:/EDA-work/traffic_smart/db/sign_div_unsign_9kh.tdf Line: 24
 Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_ose.tdf
     Info (12023): Found entity 1: alt_u_div_ose File: D:/EDA-work/traffic_smart/db/alt_u_div_ose.tdf Line: 22
-Info (12130): Elaborated megafunction instantiation "lpm_divide:Div0" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 131
-Info (12133): Instantiated megafunction "lpm_divide:Div0" with the following parameter: File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 131
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Div0" File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 225
+Info (12133): Instantiated megafunction "lpm_divide:Div0" with the following parameter: File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 225
     Info (12134): Parameter "LPM_WIDTHN" = "6"
     Info (12134): Parameter "LPM_WIDTHD" = "4"
     Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
@@ -64,23 +108,27 @@ Info (12133): Instantiated megafunction "lpm_divide:Div0" with the following par
 Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_3am.tdf
     Info (12023): Found entity 1: lpm_divide_3am File: D:/EDA-work/traffic_smart/db/lpm_divide_3am.tdf Line: 24
 Warning (13024): Output pins are stuck at VCC or GND
-    Warning (13410): Pin "HEX3[1]" is stuck at GND File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 13
+    Warning (13410): Pin "HEX3[1]" is stuck at GND File: D:/EDA-work/traffic_smart/rtl/traffic_smart.v Line: 29
 Info (286030): Timing-Driven Synthesis is running
+Info (17049): 7 registers lost all their fanouts during netlist optimizations.
+Info (144001): Generated suppressed messages file D:/EDA-work/traffic_smart/output_files/traffic_smart.map.smsg
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
-Info (21057): Implemented 761 device resources after synthesis - the final resource count might be different
+Info (21057): Implemented 24580 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 15 input pins
     Info (21059): Implemented 52 output pins
-    Info (21061): Implemented 694 logic cells
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 2 warnings
-    Info: Peak virtual memory: 4847 megabytes
-    Info: Processing ended: Tue Dec 01 13:27:42 2026
-    Info: Elapsed time: 00:00:08
-    Info: Total CPU time (on all processors): 00:00:16
+    Info (21061): Implemented 22849 logic cells
+    Info (21064): Implemented 1536 RAM segments
+    Info (21062): Implemented 128 DSP elements
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 5 warnings
+    Info: Peak virtual memory: 5646 megabytes
+    Info: Processing ended: Sun Dec 06 09:33:18 2026
+    Info: Elapsed time: 00:01:25
+    Info: Total CPU time (on all processors): 00:01:28
 Info: *******************************************************************
 Info: Running Quartus Prime Fitter
     Info: Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
-    Info: Processing started: Tue Dec 01 13:27:43 2026
+    Info: Processing started: Sun Dec 06 09:33:19 2026
 Info: Command: quartus_fit --read_settings_files=off --write_settings_files=off traffic_smart -c traffic_smart
 Info: qfit2_default_script.tcl version: #3
 Info: Project  = traffic_smart
@@ -90,9 +138,10 @@ Info (119006): Selected device 5CSEMA5F31C6 for design "traffic_smart"
 Info (21076): High junction temperature operating condition is not set. Assuming a default value of '85'.
 Info (21076): Low junction temperature operating condition is not set. Assuming a default value of '0'.
 Info (171003): Fitter is performing an Auto Fit compilation, which may decrease Fitter effort to reduce compilation time
+Info (176045): Design uses memory blocks. Violating setup or hold times of memory block address registers for either read or write operations could cause memory contents to be corrupted. Make sure that all memory block address registers meet the setup and hold time requirements.
 Info (184020): Starting Fitter periphery placement operations
 Info (11191): Automatically promoted 1 clock (1 global)
-    Info (11162): CLOCK_50~inputCLKENA0 with 253 fanout uses global clock CLKCTRL_G6
+    Info (11162): CLOCK_50~inputCLKENA0 with 14629 fanout uses global clock CLKCTRL_G6
 Info (184021): Fitter periphery placement operations ending: elapsed time is 00:00:00
 Info (176233): Starting register packing
 Info (332104): Reading SDC File: 'traffic_smart.sdc'
@@ -105,48 +154,48 @@ Info (332111): Found 1 clocks
     Info (332111):   20.000     CLOCK_50
 Info (176235): Finished register packing
     Extra Info (176219): No registers were packed into other blocks
-Info (11798): Fitter preparation operations ending: elapsed time is 00:00:08
+Info (11798): Fitter preparation operations ending: elapsed time is 00:00:13
 Info (170189): Fitter placement preparation operations beginning
 Info (14951): The Fitter is using Advanced Physical Optimization.
-Info (170190): Fitter placement preparation operations ending: elapsed time is 00:00:01
+Info (170190): Fitter placement preparation operations ending: elapsed time is 00:00:31
 Info (170191): Fitter placement operations beginning
 Info (170137): Fitter placement was successful
-Info (170192): Fitter placement operations ending: elapsed time is 00:00:01
+Info (170192): Fitter placement operations ending: elapsed time is 00:00:35
 Info (170193): Fitter routing operations beginning
-Info (170195): Router estimated average interconnect usage is 0% of the available device resources
-    Info (170196): Router estimated peak interconnect usage is 7% of the available device resources in the region that extends from location X78_Y0 to location X89_Y10
+Info (170195): Router estimated average interconnect usage is 18% of the available device resources
+    Info (170196): Router estimated peak interconnect usage is 57% of the available device resources in the region that extends from location X22_Y23 to location X32_Y34
 Info (170199): The Fitter performed an Auto Fit compilation.  Optimizations were skipped to reduce compilation time.
     Info (170201): Optimizations that may affect the design's routability were skipped
     Info (170200): Optimizations that may affect the design's timing were skipped
-Info (170194): Fitter routing operations ending: elapsed time is 00:00:01
-Info (11888): Total time spent on timing analysis during the Fitter is 0.73 seconds.
+Info (170194): Fitter routing operations ending: elapsed time is 00:00:27
+Info (11888): Total time spent on timing analysis during the Fitter is 29.69 seconds.
 Info (334003): Started post-fitting delay annotation
 Info (334004): Delay annotation completed successfully
 Info (334003): Started post-fitting delay annotation
 Info (334004): Delay annotation completed successfully
-Info (11801): Fitter post-fit operations ending: elapsed time is 00:00:03
+Info (11801): Fitter post-fit operations ending: elapsed time is 00:00:29
 Info (144001): Generated suppressed messages file D:/EDA-work/traffic_smart/output_files/traffic_smart.fit.smsg
 Info: Quartus Prime Fitter was successful. 0 errors, 0 warnings
-    Info: Peak virtual memory: 6606 megabytes
-    Info: Processing ended: Tue Dec 01 13:28:09 2026
-    Info: Elapsed time: 00:00:26
-    Info: Total CPU time (on all processors): 00:00:51
+    Info: Peak virtual memory: 7046 megabytes
+    Info: Processing ended: Sun Dec 06 09:36:44 2026
+    Info: Elapsed time: 00:03:25
+    Info: Total CPU time (on all processors): 00:09:00
 Info: *******************************************************************
 Info: Running Quartus Prime Assembler
     Info: Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
-    Info: Processing started: Tue Dec 01 13:28:10 2026
+    Info: Processing started: Sun Dec 06 09:36:45 2026
 Info: Command: quartus_asm --read_settings_files=off --write_settings_files=off traffic_smart -c traffic_smart
 Info (115030): Assembler is generating device programming files
 Info: Quartus Prime Assembler was successful. 0 errors, 0 warnings
-    Info: Peak virtual memory: 4839 megabytes
-    Info: Processing ended: Tue Dec 01 13:28:14 2026
-    Info: Elapsed time: 00:00:04
-    Info: Total CPU time (on all processors): 00:00:04
+    Info: Peak virtual memory: 5071 megabytes
+    Info: Processing ended: Sun Dec 06 09:37:07 2026
+    Info: Elapsed time: 00:00:22
+    Info: Total CPU time (on all processors): 00:00:17
 Info (293026): Skipped module Power Analyzer due to the assignment FLOW_ENABLE_POWER_ANALYZER
 Info: *******************************************************************
 Info: Running Quartus Prime TimeQuest Timing Analyzer
     Info: Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
-    Info: Processing started: Tue Dec 01 13:28:15 2026
+    Info: Processing started: Sun Dec 06 09:37:08 2026
 Info: Command: quartus_sta traffic_smart -c traffic_smart
 Info: qsta_default_script.tcl version: #3
 Info (20032): Parallel compilation is enabled and will use up to 4 processors
@@ -157,20 +206,20 @@ Info (332151): Clock uncertainty is not calculated until you update the timing n
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
 Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
 Info: Analyzing Slow 1100mV 85C Model
-Info (332146): Worst-case setup slack is 9.776
+Info (332146): Worst-case setup slack is 5.088
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     9.776               0.000 CLOCK_50 
-Info (332146): Worst-case hold slack is 0.305
+    Info (332119):     5.088               0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.223
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.305               0.000 CLOCK_50 
+    Info (332119):     0.223               0.000 CLOCK_50 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
-Info (332146): Worst-case minimum pulse width slack is 9.219
+Info (332146): Worst-case minimum pulse width slack is 8.956
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     9.219               0.000 CLOCK_50 
+    Info (332119):     8.956               0.000 CLOCK_50 
 Info (332114): Report Metastability: Found 14 synchronizer chains.
     Info (332114): Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
     Info (332114): Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
@@ -178,7 +227,7 @@ Info (332114): Report Metastability: Found 14 synchronizer chains.
     Info (332114): Number of Synchronizer Chains Found: 14
     Info (332114): Shortest Synchronizer Chain: 2 Registers
     Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.000
-    Info (332114): Worst Case Available Settling Time: 31.805 ns
+    Info (332114): Worst Case Available Settling Time: 32.937 ns
     Info (332114): Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
     Info (332114):   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 79.4
     Info (332114): Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
@@ -187,20 +236,20 @@ Info: Analyzing Slow 1100mV 0C Model
 Info (334003): Started post-fitting delay annotation
 Info (334004): Delay annotation completed successfully
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
-Info (332146): Worst-case setup slack is 9.931
+Info (332146): Worst-case setup slack is 5.507
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     9.931               0.000 CLOCK_50 
-Info (332146): Worst-case hold slack is 0.292
+    Info (332119):     5.507               0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.213
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.292               0.000 CLOCK_50 
+    Info (332119):     0.213               0.000 CLOCK_50 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
-Info (332146): Worst-case minimum pulse width slack is 9.283
+Info (332146): Worst-case minimum pulse width slack is 8.988
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     9.283               0.000 CLOCK_50 
+    Info (332119):     8.988               0.000 CLOCK_50 
 Info (332114): Report Metastability: Found 14 synchronizer chains.
     Info (332114): Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
     Info (332114): Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
@@ -208,7 +257,7 @@ Info (332114): Report Metastability: Found 14 synchronizer chains.
     Info (332114): Number of Synchronizer Chains Found: 14
     Info (332114): Shortest Synchronizer Chain: 2 Registers
     Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.000
-    Info (332114): Worst Case Available Settling Time: 31.733 ns
+    Info (332114): Worst Case Available Settling Time: 32.882 ns
     Info (332114): Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
     Info (332114):   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 5.2
     Info (332114): Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
@@ -217,20 +266,20 @@ Info: Analyzing Fast 1100mV 85C Model
 Info (334003): Started post-fitting delay annotation
 Info (334004): Delay annotation completed successfully
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
-Info (332146): Worst-case setup slack is 13.803
+Info (332146): Worst-case setup slack is 9.842
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    13.803               0.000 CLOCK_50 
-Info (332146): Worst-case hold slack is 0.178
+    Info (332119):     9.842               0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.130
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.178               0.000 CLOCK_50 
+    Info (332119):     0.130               0.000 CLOCK_50 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
-Info (332146): Worst-case minimum pulse width slack is 9.100
+Info (332146): Worst-case minimum pulse width slack is 8.530
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     9.100               0.000 CLOCK_50 
+    Info (332119):     8.530               0.000 CLOCK_50 
 Info (332114): Report Metastability: Found 14 synchronizer chains.
     Info (332114): Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
     Info (332114): Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
@@ -238,27 +287,27 @@ Info (332114): Report Metastability: Found 14 synchronizer chains.
     Info (332114): Number of Synchronizer Chains Found: 14
     Info (332114): Shortest Synchronizer Chain: 2 Registers
     Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.000
-    Info (332114): Worst Case Available Settling Time: 35.326 ns
+    Info (332114): Worst Case Available Settling Time: 35.729 ns
     Info (332114): Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
     Info (332114):   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 79.4
     Info (332114): Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
     Info (332114):   - Under typical conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 17.8
 Info: Analyzing Fast 1100mV 0C Model
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
-Info (332146): Worst-case setup slack is 14.416
+Info (332146): Worst-case setup slack is 11.016
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    14.416               0.000 CLOCK_50 
-Info (332146): Worst-case hold slack is 0.165
+    Info (332119):    11.016               0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.120
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.165               0.000 CLOCK_50 
+    Info (332119):     0.120               0.000 CLOCK_50 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
-Info (332146): Worst-case minimum pulse width slack is 9.064
+Info (332146): Worst-case minimum pulse width slack is 8.480
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     9.064               0.000 CLOCK_50 
+    Info (332119):     8.480               0.000 CLOCK_50 
 Info (332114): Report Metastability: Found 14 synchronizer chains.
     Info (332114): Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
     Info (332114): Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
@@ -266,7 +315,7 @@ Info (332114): Report Metastability: Found 14 synchronizer chains.
     Info (332114): Number of Synchronizer Chains Found: 14
     Info (332114): Shortest Synchronizer Chain: 2 Registers
     Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.000
-    Info (332114): Worst Case Available Settling Time: 35.640 ns
+    Info (332114): Worst Case Available Settling Time: 36.122 ns
     Info (332114): Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
     Info (332114):   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 5.2
     Info (332114): Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
@@ -274,26 +323,26 @@ Info (332114): Report Metastability: Found 14 synchronizer chains.
 Info (332101): Design is fully constrained for setup requirements
 Info (332101): Design is fully constrained for hold requirements
 Info: Quartus Prime TimeQuest Timing Analyzer was successful. 0 errors, 0 warnings
-    Info: Peak virtual memory: 5149 megabytes
-    Info: Processing ended: Tue Dec 01 13:28:19 2026
-    Info: Elapsed time: 00:00:04
-    Info: Total CPU time (on all processors): 00:00:04
+    Info: Peak virtual memory: 5610 megabytes
+    Info: Processing ended: Sun Dec 06 09:37:47 2026
+    Info: Elapsed time: 00:00:39
+    Info: Total CPU time (on all processors): 00:01:39
 Info: *******************************************************************
 Info: Running Quartus Prime EDA Netlist Writer
     Info: Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
-    Info: Processing started: Tue Dec 01 13:28:20 2026
+    Info: Processing started: Sun Dec 06 09:37:48 2026
 Info: Command: quartus_eda --read_settings_files=off --write_settings_files=off traffic_smart -c traffic_smart
 Warning (10905): Generated the EDA functional simulation netlist because it is the only supported netlist type for this device.
 Info (204019): Generated file traffic_smart.vo in folder "D:/EDA-work/traffic_smart/simulation/modelsim/" for EDA simulation tool
 Info: Quartus Prime EDA Netlist Writer was successful. 0 errors, 1 warning
-    Info: Peak virtual memory: 4756 megabytes
-    Info: Processing ended: Tue Dec 01 13:28:21 2026
-    Info: Elapsed time: 00:00:01
-    Info: Total CPU time (on all processors): 00:00:01
-Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 3 warnings
+    Info: Peak virtual memory: 5104 megabytes
+    Info: Processing ended: Sun Dec 06 09:37:56 2026
+    Info: Elapsed time: 00:00:08
+    Info: Total CPU time (on all processors): 00:00:08
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 6 warnings
 Info (23030): Evaluation of Tcl script d:/1z_2026eda/quartus/common/tcl/internal/qsh_flow.tcl was successful
-Info: Quartus Prime Shell was successful. 0 errors, 3 warnings
-    Info: Peak virtual memory: 4722 megabytes
-    Info: Processing ended: Tue Dec 01 13:28:21 2026
-    Info: Elapsed time: 00:00:47
-    Info: Total CPU time (on all processors): 00:00:01
+Info: Quartus Prime Shell was successful. 0 errors, 6 warnings
+    Info: Peak virtual memory: 4611 megabytes
+    Info: Processing ended: Sun Dec 06 09:37:57 2026
+    Info: Elapsed time: 00:06:08
+    Info: Total CPU time (on all processors): 00:00:02

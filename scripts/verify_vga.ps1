@@ -1,6 +1,7 @@
 $ErrorActionPreference='Stop'
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $vsim='D:\intelFPGA\17.1\modelsim_ase\win32aloem\vsim.exe'
+if(-not(Test-Path $vsim)){$vsim='D:\1Z_2026EDA\modelsim_ase\win32aloem\vsim.exe'}
 Push-Location $root
 try{
     & $vsim -c -l logs/vga_scene.log -do 'do scripts/run_vga.do'

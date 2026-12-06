@@ -1,0 +1,88 @@
+# set TB smart_ai_policy_boundary_tb
+# smart_ai_policy_boundary_tb
+#  do scripts/run_tb.do
+# if {![file isdirectory work]} {vlib work}
+# vmap work work
+# Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
+# vmap work work 
+# Modifying modelsim.ini
+# vlog -work work rtl/smart_support.v rtl/smart_flow_predictor.v rtl/smart_flow_predictor_v3.v rtl/smart_forecast_bootstrap_v4.v rtl/smart_green_mpc.v rtl/smart_traffic_core.v rtl/traffic_smart.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 09:37:21 on Dec 06,2026
+# vlog -work work rtl/smart_support.v rtl/smart_flow_predictor.v rtl/smart_flow_predictor_v3.v rtl/smart_forecast_bootstrap_v4.v rtl/smart_green_mpc.v rtl/smart_traffic_core.v rtl/traffic_smart.v 
+# -- Compiling module smart_timebase
+# -- Compiling module smart_button
+# -- Compiling module smart_flow_stats
+# -- Compiling module smart_hex7
+# -- Compiling module smart_flow_predictor
+# -- Compiling module smart_flow_predictor_v3
+# -- Compiling module smart_forecast_bootstrap_v4
+# -- Compiling module smart_green_mpc
+# -- Compiling module smart_traffic_core
+# -- Compiling module traffic_smart
+# 
+# Top level modules:
+# 	traffic_smart
+# End time: 09:37:21 on Dec 06,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -work work -sv tb/smart_support_tb.sv tb/smart_traffic_core_tb.sv tb/traffic_smart_board_tb.sv tb/smart_flow_predictor_tb.sv tb/smart_flow_predictor_v3_tb.sv tb/smart_green_mpc_tb.sv tb/smart_ai_comparison_tb.sv tb/smart_ai_contract_tb.sv tb/smart_ai_optimization_tb.sv tb/smart_ai_v3_comparison_tb.sv tb/smart_ai_policy_boundary_tb.sv tb/smart_mpc_integration_tb.sv
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 09:37:21 on Dec 06,2026
+# vlog -work work -sv tb/smart_support_tb.sv tb/smart_traffic_core_tb.sv tb/traffic_smart_board_tb.sv tb/smart_flow_predictor_tb.sv tb/smart_flow_predictor_v3_tb.sv tb/smart_green_mpc_tb.sv tb/smart_ai_comparison_tb.sv tb/smart_ai_contract_tb.sv tb/smart_ai_optimization_tb.sv tb/smart_ai_v3_comparison_tb.sv tb/smart_ai_policy_boundary_tb.sv tb/smart_mpc_integration_tb.sv 
+# -- Compiling module smart_support_tb
+# -- Compiling module smart_traffic_core_tb
+# -- Compiling module traffic_smart_board_tb
+# -- Compiling module smart_flow_predictor_tb
+# -- Compiling module smart_flow_predictor_v3_tb
+# -- Compiling module smart_green_mpc_tb
+# -- Compiling module smart_ai_comparison_tb
+# -- Compiling module smart_ai_contract_tb
+# -- Compiling module smart_ai_optimization_tb
+# -- Compiling module smart_ai_v3_comparison_tb
+# -- Compiling module smart_ai_policy_boundary_tb
+# -- Compiling module smart_mpc_integration_tb
+# 
+# Top level modules:
+# 	smart_support_tb
+# 	smart_traffic_core_tb
+# 	traffic_smart_board_tb
+# 	smart_flow_predictor_tb
+# 	smart_flow_predictor_v3_tb
+# 	smart_green_mpc_tb
+# 	smart_ai_comparison_tb
+# 	smart_ai_contract_tb
+# 	smart_ai_optimization_tb
+# 	smart_ai_v3_comparison_tb
+# 	smart_ai_policy_boundary_tb
+# 	smart_mpc_integration_tb
+# End time: 09:37:21 on Dec 06,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# if {![info exists SIM_OPTIONS]} {set SIM_OPTIONS {}}
+# if {$TB in {smart_ai_optimization_tb smart_ai_v3_comparison_tb smart_flow_predictor_v3_tb smart_green_mpc_tb traffic_smart_board_tb}} {
+#     vsim -wlf waves/$TB.wlf -onfinish exit {*}$SIM_OPTIONS work.$TB
+# } else {
+#     vsim -wlf waves/$TB.wlf -onfinish exit -voptargs=+acc {*}$SIM_OPTIONS work.$TB
+# }
+# vsim -wlf waves/smart_ai_policy_boundary_tb.wlf -onfinish exit -voptargs="+acc" work.smart_ai_policy_boundary_tb 
+# Start time: 09:37:21 on Dec 06,2026
+# Loading sv_std.std
+# Loading work.smart_ai_policy_boundary_tb
+# Loading work.smart_traffic_core
+# if {$TB ni {smart_ai_comparison_tb smart_flow_predictor_tb smart_flow_predictor_v3_tb smart_green_mpc_tb smart_ai_optimization_tb smart_ai_v3_comparison_tb traffic_smart_board_tb}} {log -r /*}
+# run -all
+# AI_POLICY_BOUNDARY_SCENARIO 1: Q4 units and true positive/negative bounds with exact15/45-second service
+# AI_POLICY_BOUNDARY_SCENARIO 2: signed half rounding and zero opposing-queue coefficient
+# AI_POLICY_BOUNDARY_SCENARIO 3: phase0/2 choose opposing32-second head;phase1/3 choose opposing8-second head
+# AI_POLICY_BOUNDARY_SCENARIO 4: unselected heads and scalar ports cannot leak into the selected MODE4 heads
+# AI_POLICY_BOUNDARY_SCENARIO 5: raw statistics,adapt and forecasts cannot replace valid snapshots
+# AI_POLICY_BOUNDARY_SCENARIO 6: valid without availability is rejected;availability loss restores logic immediately
+# AI_POLICY_BOUNDARY_SCENARIO 7: second following tick expires forecast before the state decision
+# AI_POLICY_BOUNDARY_SCENARIO 8: shrinking target below elapsed does not cause a mid-second transition
+# AI_POLICY_BOUNDARY_SCENARIO 9: adapt_enable0 retains fixed20/15-second timing despite extreme forecasts
+# AI_POLICY_BOUNDARY_SCENARIO 10: uninterrupted general priority retains30seconds under disagreeing predictions
+# AI_POLICY_BOUNDARY_SCENARIO 11: urgent preemption respects minimum green;urgent15 and pedestrian8 ignore prediction changes
+# SMART_AI_POLICY_BOUNDARY_PASS checks=25000 scenarios=11 modes=3,4 green_checks=18,18 yellow_checks=18,18 red_checks=35,35
+# ** Note: $finish    : tb/smart_ai_policy_boundary_tb.sv(378)
+#    Time: 15917 ns  Iteration: 0  Instance: /smart_ai_policy_boundary_tb
+# End time: 09:37:22 on Dec 06,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

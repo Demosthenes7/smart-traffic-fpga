@@ -1,0 +1,56 @@
+{
+  "scope": "3pure experts +3 rules frozen from only original mixed train/validation before new-model reuse",
+  "configs": [
+    {
+      "kind": "fixed",
+      "weights": [
+        4,
+        0,
+        0
+      ],
+      "id": 14
+    },
+    {
+      "kind": "fixed",
+      "weights": [
+        0,
+        4,
+        0
+      ],
+      "id": 4
+    },
+    {
+      "kind": "fixed",
+      "weights": [
+        0,
+        0,
+        4
+      ],
+      "id": 0
+    },
+    {
+      "kind": "fixed",
+      "weights": [
+        3,
+        0,
+        1
+      ],
+      "id": 12
+    },
+    {
+      "kind": "online_select",
+      "shift": 3,
+      "grouping": "joint",
+      "nn_margin_q4": 0,
+      "id": 33
+    },
+    {
+      "kind": "online_select",
+      "shift": 5,
+      "grouping": "head",
+      "nn_margin_q4": 0,
+      "id": 59
+    }
+  ],
+  "read_final": false
+}

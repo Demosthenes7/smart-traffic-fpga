@@ -1,0 +1,210 @@
+{
+  "Date": "2026-12-06",
+  "Version": "AI v2: queue-oriented selection",
+  "Project": "traffic_smart",
+  "SourceRoot": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart",
+  "BuildRoot": "D:/EDA-work/traffic_smart",
+  "Target": "5CSEMA5F31C6",
+  "Quartus": "Standard17.1.0.590",
+  "ModelSim": "Starter10.5b",
+  "ClockMHz": 50,
+  "Build": {
+    "Project": "traffic_smart",
+    "ExitCode": 0,
+    "SOF": "D:\\EDA-work\\traffic_smart\\output_files\\traffic_smart.sof",
+    "Bytes": 6690384,
+    "Finished": "2026-12-06T02:47:58.8794377+08:00"
+  },
+  "CompileErrors": 0,
+  "CompileWarnings": 6,
+  "CriticalWarnings": 0,
+  "ResourceALM": 675,
+  "Registers": 714,
+  "DSP": 1,
+  "BlockMemoryBits": 1932,
+  "WorstSetupSlackNs": 5.254,
+  "WorstHoldSlackNs": 0.132,
+  "PinCount": 67,
+  "Resources": {
+    "AI": {
+      "ALM": 675,
+      "CombinationalALUT": 1123,
+      "Registers": 714,
+      "IO": 67,
+      "BlockMemoryBits": 1932,
+      "M10K": 1,
+      "DSP": 1,
+      "WorstSetupSlackNs": 5.254,
+      "WorstHoldSlackNs": 0.132
+    },
+    "LogicReference": {
+      "ALM": 338,
+      "CombinationalALUT": 607,
+      "Registers": 291,
+      "IO": 67,
+      "BlockMemoryBits": 0,
+      "M10K": 0,
+      "DSP": 0,
+      "WorstSetupSlackNs": 8.172,
+      "WorstHoldSlackNs": 0.118
+    },
+    "Delta": {
+      "ALM": 337,
+      "CombinationalALUT": 516,
+      "Registers": 423,
+      "BlockMemoryBits": 1932,
+      "M10K": 1,
+      "DSP": 1
+    }
+  },
+  "Simulations": [
+    {
+      "TestBench": "smart_support_tb",
+      "ExitCode": 0,
+      "PassLine": "# SMART_SUPPORT_PASS checks=37 scenarios=5",
+      "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_support_tb.log"
+    },
+    {
+      "TestBench": "smart_traffic_core_tb",
+      "ExitCode": 0,
+      "PassLine": "# SMART_TRAFFIC_CORE_PASS checks=71041 scenarios=14 green_visits=145 yellow_checks=124 clearance_checks=176 random_seed=5eed1234",
+      "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_traffic_core_tb.log"
+    },
+    {
+      "TestBench": "traffic_smart_board_tb",
+      "ExitCode": 0,
+      "PassLine": "# TRAFFIC_SMART_BOARD_PASS checks=1176067 scenarios=5 CLK_HZ=1000 debounce_cycles=20",
+      "Log": "D:\\EDA-work\\traffic_smart\\logs\\traffic_smart_board_tb.log"
+    },
+    {
+      "TestBench": "smart_flow_predictor_tb",
+      "ExitCode": 0,
+      "PassLine": "# SMART_FLOW_PREDICTOR_PASS checks=2469292 scenarios=4 vectors=2563 latency_min=932 latency_max=932",
+      "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_flow_predictor_tb.log"
+    },
+    {
+      "TestBench": "smart_ai_contract_tb",
+      "ExitCode": 0,
+      "PassLine": "# SMART_AI_CONTRACT_PASS checks=279 scenarios=3",
+      "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_ai_contract_tb.log"
+    },
+    {
+      "TestBench": "smart_ai_optimization_tb",
+      "ExitCode": 0,
+      "PassLine": "SMART_AI_OPTIMIZATION_PASS scenarios=39 logical_seconds=70200 workers=6",
+      "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_ai_optimization_tb.log"
+    }
+  ],
+  "NativeLinkPassed": true,
+  "NativeLinkRealTbPass": true,
+  "AIModelImplemented": true,
+  "PredictionEnabledInBoard": true,
+  "HardwareDownloadPerformed": false,
+  "FinalReportCompleted": false,
+  "AI": {
+    "Architecture": "shared8-16-1 ReLU MLP",
+    "ParameterWords": 161,
+    "WeightBits": 12,
+    "WeightFractionBits": 8,
+    "OutputFractionBits": 4,
+    "HistorySeconds": 8,
+    "ForecastMeanHorizonSeconds": 8,
+    "InferenceCyclesBothDirections": 932,
+    "LatencyUsAt50MHz": 18.64,
+    "VectorWindows": 2563,
+    "ModelStage": "PTQ; fine-tuned with MAE",
+    "SelectedModel": "mae_47",
+    "ModelTestMAE": 0.22815636898580824,
+    "ModelTestScope": "36 independent0..3veh/s synthetic main cases, drain excluded",
+    "ControlPolicy": {
+      "model": "mae_47",
+      "parameters": [
+        -8,
+        8,
+        0,
+        16,
+        12
+      ],
+      "source": "mlp",
+      "area": 366376,
+      "baseline_area": 408029,
+      "improvement_percent": 10.20834303444118,
+      "family_ratios": [
+        0.8986406665931608,
+        0.915270524865022,
+        0.9345339692769067,
+        0.9188170032410871,
+        0.8467365380093386,
+        0.8725142943885038
+      ],
+      "worst_family_ratio": 0.9345339692769067,
+      "score": 1.0436945455242015,
+      "case_areas": {
+        "0": 21291,
+        "1": 10217,
+        "2": 18295,
+        "3": 19171,
+        "4": 21346,
+        "5": 19144,
+        "6": 10856,
+        "7": 21040,
+        "8": 15960,
+        "9": 15201,
+        "10": 12357,
+        "11": 15067,
+        "12": 17489,
+        "13": 9618,
+        "14": 17261,
+        "15": 12684,
+        "16": 16564,
+        "17": 13462,
+        "18": 16914,
+        "19": 12026,
+        "20": 7625,
+        "21": 11740,
+        "22": 11205,
+        "23": 19843
+      },
+      "direction_areas": [
+        188209,
+        178167
+      ],
+      "departures": 23581,
+      "versus_current_improvement_percent": 1.8782020895098677,
+      "versus_mean8_improvement_percent": 1.4434742375088099,
+      "forecast_ablation_wins": true,
+      "all_families_improve": true
+    },
+    "FinalControlSeconds": 70200,
+    "FinalControlScenarios": 39,
+    "FinalMainScenarios": 36,
+    "FinalStressScenarios": 3,
+    "FourArmRTL": true,
+    "FinalQueueAreaImprovementMainPercent": 7.215026960180001,
+    "SamePolicyMLPVsCurrentPercent": 1.9346502962689083,
+    "SamePolicyMLPVsMA8Percent": 0.41578342131149815,
+    "OutcomeFlags": {
+      "main_mlp_area_below_legacy": true,
+      "same_policy_mlp_area_below_current_flow": true,
+      "same_policy_mlp_area_below_ma8": true,
+      "all_main_families_mlp_not_worse_than_legacy": false,
+      "every_main_arm_fully_drained": true
+    },
+    "ROMInitializationAll161WordsCompared": true,
+    "FinalRTLEquivalence": "ai/optimization_v2/results/final_rtl_equivalence.json",
+    "FinalQueueAreaImprovementAll39Percent": 0.7480012458653046
+  },
+  "SourceFiles": [
+    "rtl\\smart_flow_predictor.v",
+    "rtl\\smart_support.v",
+    "rtl\\smart_traffic_core.v",
+    "rtl\\traffic_smart.v",
+    "tb\\smart_ai_comparison_tb.sv",
+    "tb\\smart_ai_contract_tb.sv",
+    "tb\\smart_ai_optimization_tb.sv",
+    "tb\\smart_flow_predictor_tb.sv",
+    "tb\\smart_support_tb.sv",
+    "tb\\smart_traffic_core_tb.sv",
+    "tb\\traffic_smart_board_tb.sv"
+  ]
+}

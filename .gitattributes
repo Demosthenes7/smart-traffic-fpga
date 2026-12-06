@@ -1,0 +1,16 @@
+* text=auto
+.gitignore text eol=lf
+*.cmd text eol=crlf
+*.v text eol=lf
+*.sv text eol=lf
+*.py text eol=lf
+*.ps1 text eol=lf
+*.do text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.hex -text
+*.mif -text
+*.sof -text
+*.pt -text
+*.npz -text
+*.png -text

@@ -1,0 +1,40 @@
+{
+  "architectures": [
+    [
+      16,
+      32
+    ],
+    [
+      128,
+      256
+    ]
+  ],
+  "seeds": [
+    101,
+    211
+  ],
+  "losses": [
+    "mae",
+    "huber"
+  ],
+  "steps": 3000,
+  "qat_steps": 500,
+  "batch_size": 4096,
+  "validation_batch": 65536,
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "huber_definition": "SmoothL1Loss(beta=0.1) on normalized target (=Huber/delta)",
+  "qat_candidates_per_architecture": 2,
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.3.2",
+    "torch": "2.8.0+cu128",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+    "gpu_reported_memory_bytes": 33796456448,
+    "matmul_precision": "FP32 training, FP64 integer-equivalent fixed validation",
+    "tf32": false
+  },
+  "forecast_selection": "mean of four physical-unit Q4 validation MAEs; not a closed-loop controller selection"
+}

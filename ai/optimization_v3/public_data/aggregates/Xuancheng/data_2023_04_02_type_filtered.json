@@ -1,0 +1,51 @@
+{
+  "city": "Xuancheng",
+  "network": "xuancheng250319",
+  "source_file": "data_2023_04_02_type_filtered.json",
+  "source_date": "2023-04-02",
+  "role": "train",
+  "aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+  "per_entry_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+  "source_metadata": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Xuancheng\\data_2023_04_02_type_filtered.json",
+  "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+  "adaptation": "sum all verified same-city entrance counts by local geometric EW/NS axis at the SAME second",
+  "not_original_single_junction_measurement": true,
+  "time_compression": false,
+  "clipping": false,
+  "duplication": false,
+  "entrances": 46,
+  "entrances_ew_ns": [
+    20,
+    26
+  ],
+  "units": "scheduled vehicles per1-second bin; unsigned32 raw counts",
+  "array": "arrivals[second,axis(EW0 NS1)]",
+  "statistics": {
+    "seconds": 86400,
+    "vehicles_ew_ns": [
+      20666,
+      15252
+    ],
+    "mean_ew_ns": [
+      0.23918981481481483,
+      0.17652777777777778
+    ],
+    "max_ew_ns": [
+      6,
+      5
+    ],
+    "seconds_either_above15": 0,
+    "bins_above3": 163,
+    "bin_histogram": {
+      "0": 146408,
+      "1": 18712,
+      "2": 6020,
+      "3": 1497,
+      "4": 141,
+      "5": 21,
+      "6": 1
+    }
+  },
+  "count_conservation_verified": true,
+  "source_url": "https://ndownloader.figshare.com/files/57238472"
+}

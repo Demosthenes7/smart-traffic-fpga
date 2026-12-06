@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "split": "train",
+    "role": "optimization_train",
+    "data": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/public_mixed",
+    "model": "/root/autodl-tmp/traffic_smart_v4_queue_20261206/training/candidates/n128_h256_asym15_s619",
+    "cases": 192,
+    "seconds": 345600,
+    "family_counts": {
+      "alternating_platoons": 16,
+      "ew_platoon": 16,
+      "ns_platoon": 16,
+      "public_xuancheng_boundary_aggregate": 96,
+      "random_bursty": 16,
+      "spike_then_drop": 16,
+      "steady_low": 16
+    }
+  },
+  "original_states": 10176,
+  "sampled_student_states": 10176,
+  "unique_merged_states": 20133,
+  "new_unique_states": 9957,
+  "rollouts": 16189,
+  "informative_merged_states": 9874,
+  "only_one_round": true,
+  "uses_validation_for_labels": false,
+  "uses_final": false
+}

@@ -1,0 +1,71 @@
+TRAIN_PREPARED v3_mae {"split": "train", "role": "optimization_train", "data": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/public_mixed", "model": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/public_training/candidates/n128_h256_mae_s101", "cases": 192, "seconds": 345600, "family_counts": {"alternating_platoons": 16, "ew_platoon": 16, "ns_platoon": 16, "public_xuancheng_boundary_aggregate": 96, "random_bursty": 16, "spike_then_drop": 16, "steady_low": 16}}
+LABELED v3_mae 24 states 1272
+LABELED v3_mae 48 states 2544
+LABELED v3_mae 72 states 3816
+LABELED v3_mae 96 states 5088
+LABELED v3_mae 120 states 6360
+LABELED v3_mae 144 states 7632
+LABELED v3_mae 168 states 8904
+LABELED v3_mae 192 states 10176
+TRAINED_TREE v3_mae three_d3_l64 {"nodes": 15, "leaves": 8, "depth": 3, "features": [4, 15, 16, 18, 20, 34]}
+TRAINED_TREE v3_mae three_d3_l128 {"nodes": 15, "leaves": 8, "depth": 3, "features": [4, 15, 16, 18, 20, 34]}
+TRAINED_TREE v3_mae three_d4_l64 {"nodes": 29, "leaves": 15, "depth": 4, "features": [2, 4, 15, 16, 18, 20, 23, 26, 34]}
+TRAINED_TREE v3_mae three_d4_l128 {"nodes": 23, "leaves": 12, "depth": 4, "features": [2, 4, 11, 14, 15, 16, 18, 20, 30, 34]}
+TRAINED_TREE v3_mae no_nn_d3_l64 {"nodes": 13, "leaves": 7, "depth": 3, "features": [5, 17, 19, 21, 23, 24]}
+TRAINED_TREE v3_mae no_nn_d3_l128 {"nodes": 9, "leaves": 5, "depth": 3, "features": [5, 17, 23, 24]}
+TRAINED_TREE v3_mae no_nn_d4_l64 {"nodes": 21, "leaves": 11, "depth": 4, "features": [2, 5, 14, 17, 19, 21, 23, 24]}
+TRAINED_TREE v3_mae no_nn_d4_l128 {"nodes": 17, "leaves": 9, "depth": 4, "features": [1, 5, 6, 14, 17, 19, 23, 24]}
+VALIDATED v3_mae three_d3_l64 690063 430664
+VALIDATED v3_mae three_d3_l128 688462 431726
+VALIDATED v3_mae three_d4_l64 695992 433492
+VALIDATED v3_mae three_d4_l128 696648 432274
+VALIDATED v3_mae no_nn_d3_l64 738681 467307
+VALIDATED v3_mae no_nn_d3_l128 730894 469275
+VALIDATED v3_mae no_nn_d4_l64 737055 468526
+VALIDATED v3_mae no_nn_d4_l128 733049 471074
+VALIDATED v3_mae current_common 733848 478585
+VALIDATED v3_mae ma8_common 720076 428896
+VALIDATED v3_mae nn_common 674867 420451
+VALIDATED v3_mae current_native 724249 462779
+VALIDATED v3_mae ma8_native 726500 423194
+VALIDATED v3_mae no_nn_d3_l64_native 721830 453679
+VALIDATED v3_mae no_nn_d3_l128_native 714207 455486
+VALIDATED v3_mae no_nn_d4_l64_native 720985 455207
+VALIDATED v3_mae no_nn_d4_l128_native 724803 456168
+MODEL_COMPLETE v3_mae {"three_expert": "three_d3_l64", "no_nn": "no_nn_d3_l64"}
+TRAIN_PREPARED v4_asym15 {"split": "train", "role": "optimization_train", "data": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/public_mixed", "model": "/root/autodl-tmp/traffic_smart_v4_queue_20261206/training/candidates/n128_h256_asym15_s619", "cases": 192, "seconds": 345600, "family_counts": {"alternating_platoons": 16, "ew_platoon": 16, "ns_platoon": 16, "public_xuancheng_boundary_aggregate": 96, "random_bursty": 16, "spike_then_drop": 16, "steady_low": 16}}
+LABELED v4_asym15 24 states 1272
+LABELED v4_asym15 48 states 2544
+LABELED v4_asym15 72 states 3816
+LABELED v4_asym15 96 states 5088
+LABELED v4_asym15 120 states 6360
+LABELED v4_asym15 144 states 7632
+LABELED v4_asym15 168 states 8904
+LABELED v4_asym15 192 states 10176
+TRAINED_TREE v4_asym15 three_d3_l64 {"nodes": 15, "leaves": 8, "depth": 3, "features": [0, 7, 18, 23, 24, 31, 33]}
+TRAINED_TREE v4_asym15 three_d3_l128 {"nodes": 13, "leaves": 7, "depth": 3, "features": [7, 18, 23, 24, 31, 33]}
+TRAINED_TREE v4_asym15 three_d4_l64 {"nodes": 25, "leaves": 13, "depth": 4, "features": [0, 4, 6, 7, 18, 23, 24, 28, 31, 33]}
+TRAINED_TREE v4_asym15 three_d4_l128 {"nodes": 19, "leaves": 10, "depth": 4, "features": [2, 6, 7, 18, 23, 24, 31, 33]}
+TRAINED_TREE v4_asym15 no_nn_d3_l64 {"nodes": 15, "leaves": 8, "depth": 3, "features": [1, 3, 11, 16, 19, 24]}
+TRAINED_TREE v4_asym15 no_nn_d3_l128 {"nodes": 15, "leaves": 8, "depth": 3, "features": [1, 3, 11, 16, 19, 24]}
+TRAINED_TREE v4_asym15 no_nn_d4_l64 {"nodes": 27, "leaves": 14, "depth": 4, "features": [1, 2, 3, 4, 6, 11, 15, 16, 19, 22, 24]}
+TRAINED_TREE v4_asym15 no_nn_d4_l128 {"nodes": 25, "leaves": 13, "depth": 4, "features": [1, 2, 3, 4, 11, 16, 18, 19, 20, 22, 24]}
+VALIDATED v4_asym15 three_d3_l64 679407 425342
+VALIDATED v4_asym15 three_d3_l128 680698 422116
+VALIDATED v4_asym15 three_d4_l64 675389 418427
+VALIDATED v4_asym15 three_d4_l128 681382 420233
+VALIDATED v4_asym15 no_nn_d3_l64 713463 455868
+VALIDATED v4_asym15 no_nn_d3_l128 714008 456945
+VALIDATED v4_asym15 no_nn_d4_l64 718145 459569
+VALIDATED v4_asym15 no_nn_d4_l128 714745 457148
+VALIDATED v4_asym15 current_common 733848 478585
+VALIDATED v4_asym15 ma8_common 720076 428896
+VALIDATED v4_asym15 nn_common 657828 412804
+VALIDATED v4_asym15 current_native 724249 462779
+VALIDATED v4_asym15 ma8_native 726500 423194
+VALIDATED v4_asym15 no_nn_d3_l64_native 699405 443974
+VALIDATED v4_asym15 no_nn_d3_l128_native 700170 444894
+VALIDATED v4_asym15 no_nn_d4_l64_native 704763 449530
+VALIDATED v4_asym15 no_nn_d4_l128_native 699570 444397
+MODEL_COMPLETE v4_asym15 {"three_expert": "three_d4_l64", "no_nn": "no_nn_d3_l64"}
+DECISION_RESEARCH_PASS {"models": ["v3_mae", "v4_asym15"], "seconds": 121.54325461387634}

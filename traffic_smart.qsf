@@ -8,6 +8,13 @@ set_global_assignment -name NUM_PARALLEL_PROCESSORS 4
 set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
 set_global_assignment -name SDC_FILE traffic_smart.sdc
 set_global_assignment -name VERILOG_FILE rtl/smart_support.v
+set_global_assignment -name VERILOG_FILE rtl/smart_flow_predictor.v
+set_global_assignment -name VERILOG_FILE rtl/smart_flow_predictor_v3.v
+set_global_assignment -name VERILOG_FILE rtl/smart_forecast_bootstrap_v4.v
+set_global_assignment -name VERILOG_FILE rtl/smart_green_mpc.v
+set_global_assignment -name HEX_FILE ai/model/weights.hex
+set_global_assignment -name HEX_FILE ai/model/weights_v3.hex
+set_global_assignment -name HEX_FILE ai/model/weights_v4.hex
 set_global_assignment -name VERILOG_FILE rtl/smart_traffic_core.v
 set_global_assignment -name VERILOG_FILE rtl/traffic_smart.v
 set_global_assignment -name EDA_SIMULATION_TOOL "ModelSim-Altera (Verilog)"
@@ -18,6 +25,6 @@ set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH traffic_smart_b
 set_global_assignment -name EDA_TEST_BENCH_NAME traffic_smart_board_tb -section_id eda_simulation
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME traffic_smart_board_tb -section_id traffic_smart_board_tb
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME dut -section_id traffic_smart_board_tb
-set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "5 ms" -section_id traffic_smart_board_tb
+set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "20 ms" -section_id traffic_smart_board_tb
 set_global_assignment -name EDA_TEST_BENCH_FILE tb/traffic_smart_board_tb.sv -section_id traffic_smart_board_tb
 source board_pins.tcl

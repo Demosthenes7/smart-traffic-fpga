@@ -1,0 +1,100 @@
+# do publication_check.do
+# publication_modelsim.ini
+# Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
+# vmap -modelsimini publication_modelsim.ini work_publication work_publication 
+# Modifying publication_modelsim.ini
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 23:24:50 on Dec 06,2026
+# vlog -modelsimini publication_modelsim.ini -work work_publication rtl/smart_support.v rtl/smart_flow_predictor.v rtl/smart_flow_predictor_v3.v rtl/smart_forecast_bootstrap_v4.v rtl/smart_green_mpc.v rtl/smart_traffic_core.v rtl/traffic_smart.v 
+# -- Compiling module smart_timebase
+# -- Compiling module smart_button
+# -- Compiling module smart_flow_stats
+# -- Compiling module smart_hex7
+# -- Compiling module smart_flow_predictor
+# -- Compiling module smart_flow_predictor_v3
+# -- Compiling module smart_forecast_bootstrap_v4
+# -- Compiling module smart_green_mpc
+# -- Compiling module smart_traffic_core
+# -- Compiling module traffic_smart
+# 
+# Top level modules:
+# 	traffic_smart
+# End time: 23:24:50 on Dec 06,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 23:24:50 on Dec 06,2026
+# vlog -modelsimini publication_modelsim.ini -work work_publication -sv tb/traffic_smart_board_tb.sv 
+# -- Compiling module traffic_smart_board_tb
+# 
+# Top level modules:
+# 	traffic_smart_board_tb
+# End time: 23:24:50 on Dec 06,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -modelsimini publication_modelsim.ini -onfinish stop work_publication.traffic_smart_board_tb 
+# Start time: 23:24:50 on Dec 06,2026
+# Loading sv_std.std
+# Loading work_publication.traffic_smart_board_tb
+# Loading work_publication.traffic_smart
+# Loading work_publication.smart_timebase
+# Loading work_publication.smart_button
+# Loading work_publication.smart_flow_stats
+# Loading work_publication.smart_traffic_core
+# Loading work_publication.smart_hex7
+# Loading work_publication.smart_flow_predictor_v3
+# Loading work_publication.smart_forecast_bootstrap_v4
+# Loading work_publication.smart_green_mpc
+# BOARD_SCENARIO reset,50MHz-parameterized timebase,20ms priority debounce and held input
+# End time: 23:24:51 on Dec 06,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
+# vmap -modelsimini publication_modelsim.ini work_publication_vga work_publication_vga 
+# Modifying publication_modelsim.ini
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 23:24:51 on Dec 06,2026
+# vlog -modelsimini publication_modelsim.ini -work work_publication_vga "+define+TRAFFIC_VGA" rtl/smart_support.v rtl/smart_traffic_core.v rtl/traffic_smart.v rtl/traffic_scene.v rtl/vga_video.v rtl/traffic_smart_vga.v 
+# -- Compiling module smart_timebase
+# -- Compiling module smart_button
+# -- Compiling module smart_flow_stats
+# -- Compiling module smart_hex7
+# -- Compiling module smart_traffic_core
+# -- Compiling module traffic_smart
+# -- Compiling module traffic_scene
+# -- Compiling module vga_640x480
+# -- Compiling module vga_colorbars
+# -- Compiling module traffic_smart_vga
+# 
+# Top level modules:
+# 	vga_colorbars
+# 	traffic_smart_vga
+# End time: 23:24:51 on Dec 06,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 23:24:51 on Dec 06,2026
+# vlog -modelsimini publication_modelsim.ini -work work_publication_vga -sv tb/traffic_vga_cdc_tb.sv 
+# -- Compiling module pixel_pll
+# -- Compiling module traffic_vga_cdc_tb
+# 
+# Top level modules:
+# 	pixel_pll
+# 	traffic_vga_cdc_tb
+# End time: 23:24:51 on Dec 06,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -modelsimini publication_modelsim.ini -onfinish exit work_publication_vga.traffic_vga_cdc_tb 
+# Start time: 23:24:51 on Dec 06,2026
+# Loading sv_std.std
+# Loading work_publication_vga.traffic_vga_cdc_tb
+# Loading work_publication_vga.traffic_smart_vga
+# Loading work_publication_vga.traffic_smart
+# Loading work_publication_vga.smart_timebase
+# Loading work_publication_vga.smart_button
+# Loading work_publication_vga.smart_flow_stats
+# Loading work_publication_vga.smart_traffic_core
+# Loading work_publication_vga.smart_hex7
+# Loading work_publication_vga.pixel_pll
+# Loading work_publication_vga.traffic_scene
+# Loading work_publication_vga.vga_640x480
+# TRAFFIC_VGA_CDC_PASS coherent_snapshots=20
+# ** Note: $finish    : tb/traffic_vga_cdc_tb.sv(31)
+#    Time: 19444180 ps  Iteration: 1  Instance: /traffic_vga_cdc_tb
+# End time: 23:24:51 on Dec 06,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0

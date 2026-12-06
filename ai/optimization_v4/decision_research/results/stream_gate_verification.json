@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "samples": 900,
+  "packet_integer_comparisons": 28800,
+  "reset_events": 2,
+  "protocol": "batch versus causal streaming; raw neural buses are caller inputs"
+}

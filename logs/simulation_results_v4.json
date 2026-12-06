@@ -1,0 +1,58 @@
+[
+  {
+    "TestBench": "smart_support_tb",
+    "ExitCode": 0,
+    "PassLine": "# SMART_SUPPORT_PASS checks=37 scenarios=5",
+    "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_support_tb.log"
+  },
+  {
+    "TestBench": "smart_traffic_core_tb",
+    "ExitCode": 0,
+    "PassLine": "# SMART_TRAFFIC_CORE_PASS checks=71041 scenarios=14 green_visits=145 yellow_checks=124 clearance_checks=176 random_seed=5eed1234",
+    "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_traffic_core_tb.log"
+  },
+  {
+    "TestBench": "smart_ai_contract_tb",
+    "ExitCode": 0,
+    "PassLine": "# SMART_AI_CONTRACT_PASS checks=279 scenarios=3",
+    "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_ai_contract_tb.log"
+  },
+  {
+    "TestBench": "smart_ai_policy_boundary_tb",
+    "ExitCode": 0,
+    "PassLine": "# SMART_AI_POLICY_BOUNDARY_PASS checks=25000 scenarios=11 modes=3,4 green_checks=18,18 yellow_checks=18,18 red_checks=35,35",
+    "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_ai_policy_boundary_tb.log"
+  },
+  {
+    "TestBench": "smart_mpc_integration_tb",
+    "ExitCode": 0,
+    "PassLine": "# SMART_MPC_INTEGRATION_PASS checks=16019 scenarios=14 vehicle_exits=19 urgent_exits=2 pedestrian_exits=1 yellow_exits=20 red_exits=41 real_mpc_latency=83",
+    "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_mpc_integration_tb.log"
+  },
+  {
+    "TestBench": "smart_green_mpc_tb",
+    "ExitCode": 0,
+    "PassLine": "# SMART_GREEN_MPC_PASS checks=407077 scenarios=5 states=2048 candidate_costs=32768 HORIZON=32 ETA=8 latency_cycles=83",
+    "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_green_mpc_tb.log"
+  },
+  {
+    "TestBench": "traffic_smart_board_tb",
+    "ExitCode": 0,
+    "PassLine": "# TRAFFIC_SMART_BOARD_PASS checks=4798968 scenarios=5 CLK_HZ=2000 debounce_cycles=40 AI_INPUTS=128",
+    "Log": "D:\\EDA-work\\traffic_smart\\logs\\traffic_smart_board_tb.log"
+  },
+  {
+    "TestBench": "smart_flow_predictor_v4_tb",
+    "ExitCode": 0,
+    "PassLine": "# SMART_FLOW_PREDICTOR_V3_PASS checks=3566392 scenarios=4 vectors=2563 paired_inferences=1282 INPUTS=128 HIDDEN=256 LANES=128 latency_cycles=1054",
+    "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_flow_predictor_v4_tb.log",
+    "Scope": "Completed separately; source and selected parameters unchanged"
+  },
+  {
+    "TestBench": "smart_forecast_bootstrap_v4_tb",
+    "ExitCode": 0,
+    "PassLine": "# SMART_FORECAST_BOOTSTRAP_V4_PASS scenarios=13 checks=112298 cycles=14916 python_frame_vectors=1024 random_seed=4a31b567",
+    "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_forecast_bootstrap_v4_tb.log",
+    "Scope": "Completed separately; source and selected parameters unchanged"
+  }
+]

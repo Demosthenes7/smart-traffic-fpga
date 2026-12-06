@@ -1,0 +1,4 @@
+FORECAST_AUDIT_DATASET {"dataset": "synthetic_main", "windows": 137184, "cases": 48, "frozen_q4_mae": 0.17766290392830067}
+FORECAST_AUDIT_DATASET {"dataset": "public_external", "windows": 193080, "cases": 60, "frozen_q4_mae": 0.11572405220633934}
+FORECAST_AUDIT_DATASET {"dataset": "mixed_validation_sensitivity", "windows": 240072, "cases": 84, "frozen_q4_mae": 0.12133869604743577}
+FROZEN_FORECAST_AUDIT_COMPLETE {"seconds": 6.463912541046739, "output": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/results/forecast_audit"}

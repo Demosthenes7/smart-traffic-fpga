@@ -1,0 +1,789 @@
+Analysis & Synthesis report for traffic_smart
+Sun Dec 06 09:39:21 2026
+Quartus Prime Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Analysis & Synthesis Default Parameter Settings
+  5. Parallel Compilation
+  6. Analysis & Synthesis Source Files Read
+  7. Analysis & Synthesis Resource Usage Summary
+  8. Analysis & Synthesis Resource Utilization by Entity
+  9. Registers Removed During Synthesis
+ 10. General Register Statistics
+ 11. Inverted Register Statistics
+ 12. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 13. Source assignments for Top-level Entity: |traffic_smart
+ 14. Source assignments for smart_button:u_priority
+ 15. Source assignments for smart_button:u_ped
+ 16. Source assignments for smart_button:u_arrival
+ 17. Parameter Settings for User Entity Instance: Top-level Entity: |traffic_smart
+ 18. Parameter Settings for User Entity Instance: smart_timebase:u_timebase
+ 19. Parameter Settings for User Entity Instance: smart_button:u_priority
+ 20. Parameter Settings for User Entity Instance: smart_button:u_ped
+ 21. Parameter Settings for User Entity Instance: smart_button:u_arrival
+ 22. Parameter Settings for User Entity Instance: smart_flow_stats:u_stats
+ 23. Parameter Settings for User Entity Instance: smart_traffic_core:u_core
+ 24. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod0
+ 25. Parameter Settings for Inferred Entity Instance: lpm_divide:Div0
+ 26. Port Connectivity Checks: "smart_hex7:u_forecast_hex5"
+ 27. Port Connectivity Checks: "smart_hex7:u_forecast_hex4"
+ 28. Port Connectivity Checks: "smart_hex7:u_hex3"
+ 29. Port Connectivity Checks: "smart_hex7:u_hex2"
+ 30. Port Connectivity Checks: "smart_traffic_core:u_core"
+ 31. Port Connectivity Checks: "smart_flow_stats:u_stats"
+ 32. Port Connectivity Checks: "smart_button:u_arrival"
+ 33. Port Connectivity Checks: "smart_button:u_ped"
+ 34. Port Connectivity Checks: "smart_button:u_priority"
+ 35. Post-Synthesis Netlist Statistics for Top Partition
+ 36. Elapsed Time Per Partition
+ 37. Analysis & Synthesis Messages
+ 38. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2017  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details.
+
+
+
++-----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                      ;
++---------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Sun Dec 06 09:39:21 2026           ;
+; Quartus Prime Version           ; 17.1.0 Build 590 10/25/2017 SJ Standard Edition ;
+; Revision Name                   ; traffic_smart                                   ;
+; Top-level Entity Name           ; traffic_smart                                   ;
+; Family                          ; Cyclone V                                       ;
+; Logic utilization (in ALMs)     ; N/A                                             ;
+; Total registers                 ; 253                                             ;
+; Total pins                      ; 67                                              ;
+; Total virtual pins              ; 0                                               ;
+; Total block memory bits         ; 0                                               ;
+; Total DSP Blocks                ; 0                                               ;
+; Total HSSI RX PCSs              ; 0                                               ;
+; Total HSSI PMA RX Deserializers ; 0                                               ;
+; Total HSSI TX PCSs              ; 0                                               ;
+; Total HSSI PMA TX Serializers   ; 0                                               ;
+; Total PLLs                      ; 0                                               ;
+; Total DLLs                      ; 0                                               ;
++---------------------------------+-------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CSEMA5F31C6       ;                    ;
+; Top-level entity name                                                           ; traffic_smart      ; traffic_smart      ;
+; Family name                                                                     ; Cyclone V          ; Cyclone V          ;
+; Maximum processors allowed for parallel compilation                             ; 4                  ;                    ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation      ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable             ; Enable             ;
+; Verilog Version                                                                 ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                                    ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto ROM Replacement                                                            ; On                 ; On                 ;
+; Auto RAM Replacement                                                            ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; Power Optimization During Synthesis                                             ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Automatic Parallel Synthesis                                                    ; On                 ; On                 ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                ; Off                ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++-------------------------------------------------+
+; Analysis & Synthesis Default Parameter Settings ;
++------+------------------------------------------+
+; Name ; Setting                                  ;
++------+------------------------------------------+
+;      ; 0                                        ;
++------+------------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 20          ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 4           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.0%      ;
+;     Processor 3            ;   0.0%      ;
+;     Processor 4            ;   0.0%      ;
++----------------------------+-------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                             ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                         ; Library ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------+---------+
+; rtl/smart_support.v              ; yes             ; User Verilog HDL File        ; D:/EDA-work/traffic_smart_logic_reference/rtl/smart_support.v        ;         ;
+; rtl/smart_traffic_core.v         ; yes             ; User Verilog HDL File        ; D:/EDA-work/traffic_smart_logic_reference/rtl/smart_traffic_core.v   ;         ;
+; rtl/traffic_smart.v              ; yes             ; User Verilog HDL File        ; D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v        ;         ;
+; lpm_divide.tdf                   ; yes             ; Megafunction                 ; d:/1z_2026eda/quartus/libraries/megafunctions/lpm_divide.tdf         ;         ;
+; abs_divider.inc                  ; yes             ; Megafunction                 ; d:/1z_2026eda/quartus/libraries/megafunctions/abs_divider.inc        ;         ;
+; sign_div_unsign.inc              ; yes             ; Megafunction                 ; d:/1z_2026eda/quartus/libraries/megafunctions/sign_div_unsign.inc    ;         ;
+; aglobal171.inc                   ; yes             ; Megafunction                 ; d:/1z_2026eda/quartus/libraries/megafunctions/aglobal171.inc         ;         ;
+; db/lpm_divide_62m.tdf            ; yes             ; Auto-Generated Megafunction  ; D:/EDA-work/traffic_smart_logic_reference/db/lpm_divide_62m.tdf      ;         ;
+; db/sign_div_unsign_9kh.tdf       ; yes             ; Auto-Generated Megafunction  ; D:/EDA-work/traffic_smart_logic_reference/db/sign_div_unsign_9kh.tdf ;         ;
+; db/alt_u_div_ose.tdf             ; yes             ; Auto-Generated Megafunction  ; D:/EDA-work/traffic_smart_logic_reference/db/alt_u_div_ose.tdf       ;         ;
+; db/lpm_divide_3am.tdf            ; yes             ; Auto-Generated Megafunction  ; D:/EDA-work/traffic_smart_logic_reference/db/lpm_divide_3am.tdf      ;         ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------+---------+
+
+
++--------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                  ;
++---------------------------------------------+----------------+
+; Resource                                    ; Usage          ;
++---------------------------------------------+----------------+
+; Estimate of Logic utilization (ALMs needed) ; 341            ;
+;                                             ;                ;
+; Combinational ALUT usage for logic          ; 605            ;
+;     -- 7 input functions                    ; 12             ;
+;     -- 6 input functions                    ; 57             ;
+;     -- 5 input functions                    ; 79             ;
+;     -- 4 input functions                    ; 109            ;
+;     -- <=3 input functions                  ; 348            ;
+;                                             ;                ;
+; Dedicated logic registers                   ; 253            ;
+;                                             ;                ;
+; I/O pins                                    ; 67             ;
+;                                             ;                ;
+; Total DSP Blocks                            ; 0              ;
+;                                             ;                ;
+; Maximum fan-out node                        ; CLOCK_50~input ;
+; Maximum fan-out                             ; 253            ;
+; Total fan-out                               ; 3001           ;
+; Average fan-out                             ; 3.03           ;
++---------------------------------------------+----------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                   ;
++----------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+----------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+; Compilation Hierarchy Node             ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                            ; Entity Name         ; Library Name ;
++----------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+----------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+; |traffic_smart                         ; 605 (18)            ; 253 (23)                  ; 0                 ; 0          ; 67   ; 0            ; |traffic_smart                                                                                                 ; traffic_smart       ; work         ;
+;    |lpm_divide:Div0|                   ; 28 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|lpm_divide:Div0                                                                                 ; lpm_divide          ; work         ;
+;       |lpm_divide_3am:auto_generated|  ; 28 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|lpm_divide:Div0|lpm_divide_3am:auto_generated                                                   ; lpm_divide_3am      ; work         ;
+;          |sign_div_unsign_9kh:divider| ; 28 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|lpm_divide:Div0|lpm_divide_3am:auto_generated|sign_div_unsign_9kh:divider                       ; sign_div_unsign_9kh ; work         ;
+;             |alt_u_div_ose:divider|    ; 28 (28)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|lpm_divide:Div0|lpm_divide_3am:auto_generated|sign_div_unsign_9kh:divider|alt_u_div_ose:divider ; alt_u_div_ose       ; work         ;
+;    |lpm_divide:Mod0|                   ; 32 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|lpm_divide:Mod0                                                                                 ; lpm_divide          ; work         ;
+;       |lpm_divide_62m:auto_generated|  ; 32 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|lpm_divide:Mod0|lpm_divide_62m:auto_generated                                                   ; lpm_divide_62m      ; work         ;
+;          |sign_div_unsign_9kh:divider| ; 32 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|lpm_divide:Mod0|lpm_divide_62m:auto_generated|sign_div_unsign_9kh:divider                       ; sign_div_unsign_9kh ; work         ;
+;             |alt_u_div_ose:divider|    ; 32 (32)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|lpm_divide:Mod0|lpm_divide_62m:auto_generated|sign_div_unsign_9kh:divider|alt_u_div_ose:divider ; alt_u_div_ose       ; work         ;
+;    |smart_button:u_arrival|            ; 30 (30)             ; 24 (24)                   ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|smart_button:u_arrival                                                                          ; smart_button        ; work         ;
+;    |smart_button:u_ped|                ; 30 (30)             ; 24 (24)                   ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|smart_button:u_ped                                                                              ; smart_button        ; work         ;
+;    |smart_button:u_priority|           ; 30 (30)             ; 24 (24)                   ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|smart_button:u_priority                                                                         ; smart_button        ; work         ;
+;    |smart_flow_stats:u_stats|          ; 88 (88)             ; 65 (65)                   ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|smart_flow_stats:u_stats                                                                        ; smart_flow_stats    ; work         ;
+;    |smart_hex7:u_hex0|                 ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|smart_hex7:u_hex0                                                                               ; smart_hex7          ; work         ;
+;    |smart_hex7:u_hex1|                 ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|smart_hex7:u_hex1                                                                               ; smart_hex7          ; work         ;
+;    |smart_hex7:u_hex2|                 ; 6 (6)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|smart_hex7:u_hex2                                                                               ; smart_hex7          ; work         ;
+;    |smart_hex7:u_hex3|                 ; 3 (3)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|smart_hex7:u_hex3                                                                               ; smart_hex7          ; work         ;
+;    |smart_hex7:u_hex4|                 ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|smart_hex7:u_hex4                                                                               ; smart_hex7          ; work         ;
+;    |smart_hex7:u_hex5|                 ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|smart_hex7:u_hex5                                                                               ; smart_hex7          ; work         ;
+;    |smart_timebase:u_timebase|         ; 34 (34)             ; 27 (27)                   ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|smart_timebase:u_timebase                                                                       ; smart_timebase      ; work         ;
+;    |smart_traffic_core:u_core|         ; 278 (278)           ; 66 (66)                   ; 0                 ; 0          ; 0    ; 0            ; |traffic_smart|smart_traffic_core:u_core                                                                       ; smart_traffic_core  ; work         ;
++----------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+----------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++----------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                           ;
++-----------------------------------------------------+----------------------------------------+
+; Register name                                       ; Reason for Removal                     ;
++-----------------------------------------------------+----------------------------------------+
+; smart_traffic_core:u_core|saved_prediction_ew[0..7] ; Lost fanout                            ;
+; smart_traffic_core:u_core|saved_prediction_ns[0..7] ; Lost fanout                            ;
+; smart_traffic_core:u_core|prediction_seen           ; Lost fanout                            ;
+; smart_traffic_core:u_core|prediction_age[0,1]       ; Lost fanout                            ;
+; smart_traffic_core:u_core|stage[2]                  ; Stuck at GND due to stuck port data_in ;
+; Total Number of Removed Registers = 20              ;                                        ;
++-----------------------------------------------------+----------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 253   ;
+; Number of registers using Synchronous Clear  ; 225   ;
+; Number of registers using Synchronous Load   ; 5     ;
+; Number of registers using Asynchronous Clear ; 2     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 49    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------+
+; Inverted Register Statistics                     ;
++----------------------------------------+---------+
+; Inverted Register                      ; Fan out ;
++----------------------------------------+---------+
+; reset_pipe[1]                          ; 154     ;
+; reset_pipe[0]                          ; 1       ;
+; Total number of inverted registers = 2 ;         ;
++----------------------------------------+---------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                         ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                               ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------+
+; 3:1                ; 33 bits   ; 66 LEs        ; 0 LEs                ; 66 LEs                 ; Yes        ; |traffic_smart|smart_flow_stats:u_stats|queue_ns[0]      ;
+; 3:1                ; 16 bits   ; 32 LEs        ; 0 LEs                ; 32 LEs                 ; Yes        ; |traffic_smart|smart_flow_stats:u_stats|window_ew[7]     ;
+; 3:1                ; 26 bits   ; 52 LEs        ; 0 LEs                ; 52 LEs                 ; Yes        ; |traffic_smart|smart_timebase:u_timebase|counter[1]      ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |traffic_smart|smart_traffic_core:u_core|normal_next[1]  ;
+; 4:1                ; 20 bits   ; 40 LEs        ; 0 LEs                ; 40 LEs                 ; Yes        ; |traffic_smart|smart_button:u_ped|counter[18]            ;
+; 4:1                ; 20 bits   ; 40 LEs        ; 0 LEs                ; 40 LEs                 ; Yes        ; |traffic_smart|smart_button:u_priority|counter[4]        ;
+; 4:1                ; 20 bits   ; 40 LEs        ; 0 LEs                ; 40 LEs                 ; Yes        ; |traffic_smart|smart_button:u_arrival|counter[19]        ;
+; 12:1               ; 6 bits    ; 48 LEs        ; 18 LEs               ; 30 LEs                 ; Yes        ; |traffic_smart|smart_traffic_core:u_core|elapsed[0]      ;
+; 9:1                ; 2 bits    ; 12 LEs        ; 10 LEs               ; 2 LEs                  ; Yes        ; |traffic_smart|smart_traffic_core:u_core|green_budget[2] ;
+; 9:1                ; 3 bits    ; 18 LEs        ; 15 LEs               ; 3 LEs                  ; Yes        ; |traffic_smart|smart_traffic_core:u_core|green_budget[1] ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |traffic_smart|priority_req[2]                           ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |traffic_smart|priority_req[0]                           ;
+; 4:1                ; 7 bits    ; 14 LEs        ; 14 LEs               ; 0 LEs                  ; No         ; |traffic_smart|smart_flow_stats:u_stats|sum_queue_ew[5]  ;
+; 4:1                ; 7 bits    ; 14 LEs        ; 14 LEs               ; 0 LEs                  ; No         ; |traffic_smart|smart_flow_stats:u_stats|sum_queue_ns[7]  ;
+; 6:1                ; 4 bits    ; 16 LEs        ; 12 LEs               ; 4 LEs                  ; No         ; |traffic_smart|smart_traffic_core:u_core|Mux53           ;
+; 5:1                ; 5 bits    ; 15 LEs        ; 15 LEs               ; 0 LEs                  ; No         ; |traffic_smart|smart_traffic_core:u_core|budget_n        ;
+; 10:1               ; 5 bits    ; 30 LEs        ; 20 LEs               ; 10 LEs                 ; No         ; |traffic_smart|smart_traffic_core:u_core|countdown[3]    ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------+
+; Source assignments for Top-level Entity: |traffic_smart                     ;
++-----------------------------+------------------------+------+---------------+
+; Assignment                  ; Value                  ; From ; To            ;
++-----------------------------+------------------------+------+---------------+
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; reset_pipe[1] ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; reset_pipe[0] ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_meta[9]    ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_meta[8]    ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_meta[7]    ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_meta[6]    ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_meta[5]    ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_meta[4]    ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_meta[3]    ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_meta[2]    ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_meta[1]    ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_meta[0]    ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_sync[9]    ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_sync[8]    ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_sync[7]    ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_sync[6]    ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_sync[5]    ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_sync[4]    ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_sync[3]    ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_sync[2]    ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_sync[1]    ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; sw_sync[0]    ;
++-----------------------------+------------------------+------+---------------+
+
+
++------------------------------------------------------------------------------+
+; Source assignments for smart_button:u_priority                               ;
++-----------------------------+------------------------+------+----------------+
+; Assignment                  ; Value                  ; From ; To             ;
++-----------------------------+------------------------+------+----------------+
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; button_sync[0] ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; button_sync[1] ;
++-----------------------------+------------------------+------+----------------+
+
+
++------------------------------------------------------------------------------+
+; Source assignments for smart_button:u_ped                                    ;
++-----------------------------+------------------------+------+----------------+
+; Assignment                  ; Value                  ; From ; To             ;
++-----------------------------+------------------------+------+----------------+
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; button_sync[0] ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; button_sync[1] ;
++-----------------------------+------------------------+------+----------------+
+
+
++------------------------------------------------------------------------------+
+; Source assignments for smart_button:u_arrival                                ;
++-----------------------------+------------------------+------+----------------+
+; Assignment                  ; Value                  ; From ; To             ;
++-----------------------------+------------------------+------+----------------+
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; button_sync[0] ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED_IF_ASYNCHRONOUS ; -    ; button_sync[1] ;
++-----------------------------+------------------------+------+----------------+
+
+
++-------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Top-level Entity: |traffic_smart ;
++------------------------+----------+-------------------------------------------+
+; Parameter Name         ; Value    ; Type                                      ;
++------------------------+----------+-------------------------------------------+
+; CLK_HZ                 ; 50000000 ; Signed Integer                            ;
+; ENABLE_AI              ; 0        ; Untyped                                   ;
+; AI_GENERATION          ; 4        ; Signed Integer                            ;
+; AI_INPUTS              ; 128      ; Signed Integer                            ;
+; AI_HIDDEN              ; 256      ; Signed Integer                            ;
+; AI_LANES               ; 128      ; Signed Integer                            ;
+; AI_MPC_ENABLE          ; 1        ; Signed Integer                            ;
+; AI_MPC_HORIZON         ; 32       ; Signed Integer                            ;
+; AI_MPC_TERMINAL_WEIGHT ; 8        ; Signed Integer                            ;
+; AI_OWN_HEAD            ; 0        ; Signed Integer                            ;
+; AI_OTHER_EVEN_HEAD     ; 2        ; Signed Integer                            ;
+; AI_OTHER_ODD_HEAD      ; 0        ; Signed Integer                            ;
+; AI_BASE_DELTA          ; -8       ; Signed Integer                            ;
+; AI_OWN_QUEUE_Q4        ; 8        ; Signed Integer                            ;
+; AI_OTHER_QUEUE_Q4      ; 0        ; Signed Integer                            ;
+; AI_OWN_FORECAST        ; 16       ; Signed Integer                            ;
+; AI_OTHER_FORECAST      ; 12       ; Signed Integer                            ;
++------------------------+----------+-------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: smart_timebase:u_timebase ;
++----------------+----------+--------------------------------------------+
+; Parameter Name ; Value    ; Type                                       ;
++----------------+----------+--------------------------------------------+
+; CLK_HZ         ; 50000000 ; Signed Integer                             ;
++----------------+----------+--------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: smart_button:u_priority ;
++----------------+----------+------------------------------------------+
+; Parameter Name ; Value    ; Type                                     ;
++----------------+----------+------------------------------------------+
+; CLK_HZ         ; 50000000 ; Signed Integer                           ;
+; DEBOUNCE_MS    ; 20       ; Signed Integer                           ;
++----------------+----------+------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: smart_button:u_ped ;
++----------------+----------+-------------------------------------+
+; Parameter Name ; Value    ; Type                                ;
++----------------+----------+-------------------------------------+
+; CLK_HZ         ; 50000000 ; Signed Integer                      ;
+; DEBOUNCE_MS    ; 20       ; Signed Integer                      ;
++----------------+----------+-------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: smart_button:u_arrival ;
++----------------+----------+-----------------------------------------+
+; Parameter Name ; Value    ; Type                                    ;
++----------------+----------+-----------------------------------------+
+; CLK_HZ         ; 50000000 ; Signed Integer                          ;
+; DEBOUNCE_MS    ; 20       ; Signed Integer                          ;
++----------------+----------+-----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: smart_flow_stats:u_stats ;
++----------------+-------+----------------------------------------------+
+; Parameter Name ; Value ; Type                                         ;
++----------------+-------+----------------------------------------------+
+; QUEUE_BITS     ; 8     ; Signed Integer                               ;
+; SERVICE_RATE   ; 2     ; Signed Integer                               ;
++----------------+-------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: smart_traffic_core:u_core ;
++----------------------------+-------+-----------------------------------+
+; Parameter Name             ; Value ; Type                              ;
++----------------------------+-------+-----------------------------------+
+; MIN_GREEN_SEC              ; 15    ; Signed Integer                    ;
+; MAX_GREEN_SEC              ; 45    ; Signed Integer                    ;
+; YELLOW_SEC                 ; 3     ; Signed Integer                    ;
+; ALL_RED_SEC                ; 1     ; Signed Integer                    ;
+; PED_GREEN_SEC              ; 8     ; Signed Integer                    ;
+; EMERGENCY_GREEN_SEC        ; 15    ; Signed Integer                    ;
+; BUS_GREEN_SEC              ; 30    ; Signed Integer                    ;
+; PREDICTION_FRAC_BITS       ; 4     ; Signed Integer                    ;
+; PREDICTION_MODE            ; 0     ; Signed Integer                    ;
+; PRESSURE_BASE_DELTA        ; -8    ; Signed Integer                    ;
+; PRESSURE_OWN_QUEUE_Q4      ; 8     ; Signed Integer                    ;
+; PRESSURE_OTHER_QUEUE_Q4    ; 0     ; Signed Integer                    ;
+; PRESSURE_OWN_FORECAST      ; 16    ; Signed Integer                    ;
+; PRESSURE_OTHER_FORECAST    ; 12    ; Signed Integer                    ;
+; PREDICTION_OWN_HEAD        ; 0     ; Signed Integer                    ;
+; PREDICTION_OTHER_EVEN_HEAD ; 2     ; Signed Integer                    ;
+; PREDICTION_OTHER_ODD_HEAD  ; 0     ; Signed Integer                    ;
++----------------------------+-------+-----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Mod0 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 6              ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_62m ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Div0 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 6              ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_3am ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "smart_hex7:u_forecast_hex5"                                                               ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port       ; Type   ; Severity ; Details                                                                             ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; value      ; Input  ; Info     ; Stuck at GND                                                                        ;
+; segments_n ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "smart_hex7:u_forecast_hex4"                                                               ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port       ; Type   ; Severity ; Details                                                                             ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; value      ; Input  ; Info     ; Stuck at GND                                                                        ;
+; segments_n ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------+
+; Port Connectivity Checks: "smart_hex7:u_hex3" ;
++-------------+-------+----------+--------------+
+; Port        ; Type  ; Severity ; Details      ;
++-------------+-------+----------+--------------+
+; value[3..2] ; Input ; Info     ; Stuck at GND ;
++-------------+-------+----------+--------------+
+
+
++-----------------------------------------------+
+; Port Connectivity Checks: "smart_hex7:u_hex2" ;
++----------+-------+----------+-----------------+
+; Port     ; Type  ; Severity ; Details         ;
++----------+-------+----------+-----------------+
+; value[3] ; Input ; Info     ; Stuck at GND    ;
++----------+-------+----------+-----------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "smart_traffic_core:u_core"                                                                               ;
++---------------------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port                      ; Type   ; Severity ; Details                                                                             ;
++---------------------------+--------+----------+-------------------------------------------------------------------------------------+
+; prediction_valid          ; Input  ; Info     ; Stuck at GND                                                                        ;
+; prediction_available      ; Input  ; Info     ; Stuck at GND                                                                        ;
+; forecast_ew[31..8]        ; Input  ; Info     ; Stuck at GND                                                                        ;
+; forecast_ns[31..8]        ; Input  ; Info     ; Stuck at GND                                                                        ;
+; adaptive_budget_valid     ; Input  ; Info     ; Stuck at GND                                                                        ;
+; adaptive_budget_available ; Input  ; Info     ; Stuck at GND                                                                        ;
+; adaptive_budget           ; Input  ; Info     ; Stuck at GND                                                                        ;
+; adaptive_budget_phase     ; Input  ; Info     ; Stuck at GND                                                                        ;
+; veh_red                   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; pending_priority          ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; pending_ped               ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; elapsed                   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------------------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; Port Connectivity Checks: "smart_flow_stats:u_stats" ;
++---------------+-------+----------+-------------------+
+; Port          ; Type  ; Severity ; Details           ;
++---------------+-------+----------+-------------------+
+; arrival_ew[3] ; Input ; Info     ; Stuck at GND      ;
+; arrival_ns[3] ; Input ; Info     ; Stuck at GND      ;
++---------------+-------+----------+-------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "smart_button:u_arrival"                                                                ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; pressed ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "smart_button:u_ped"                                                                    ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; pressed ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "smart_button:u_priority"                                                               ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; pressed ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_ff             ; 253                         ;
+;     CLR               ; 2                           ;
+;     ENA               ; 9                           ;
+;     ENA SCLR          ; 40                          ;
+;     SCLR              ; 185                         ;
+;     SLD               ; 5                           ;
+;     plain             ; 12                          ;
+; arriav_lcell_comb     ; 612                         ;
+;     arith             ; 248                         ;
+;         0 data inputs ; 26                          ;
+;         1 data inputs ; 136                         ;
+;         2 data inputs ; 4                           ;
+;         3 data inputs ; 22                          ;
+;         4 data inputs ; 36                          ;
+;         5 data inputs ; 24                          ;
+;     extend            ; 12                          ;
+;         7 data inputs ; 12                          ;
+;     normal            ; 345                         ;
+;         0 data inputs ; 1                           ;
+;         1 data inputs ; 7                           ;
+;         2 data inputs ; 69                          ;
+;         3 data inputs ; 83                          ;
+;         4 data inputs ; 73                          ;
+;         5 data inputs ; 55                          ;
+;         6 data inputs ; 57                          ;
+;     shared            ; 7                           ;
+;         0 data inputs ; 1                           ;
+;         2 data inputs ; 6                           ;
+; boundary_port         ; 67                          ;
+;                       ;                             ;
+; Max LUT depth         ; 11.70                       ;
+; Average LUT depth     ; 5.75                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:01     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
+    Info: Processing started: Sun Dec 06 09:39:08 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off traffic_smart -c traffic_smart
+Info (20032): Parallel compilation is enabled and will use up to 4 processors
+Info (12021): Found 4 design units, including 4 entities, in source file rtl/smart_support.v
+    Info (12023): Found entity 1: smart_timebase File: D:/EDA-work/traffic_smart_logic_reference/rtl/smart_support.v Line: 4
+    Info (12023): Found entity 2: smart_button File: D:/EDA-work/traffic_smart_logic_reference/rtl/smart_support.v Line: 46
+    Info (12023): Found entity 3: smart_flow_stats File: D:/EDA-work/traffic_smart_logic_reference/rtl/smart_support.v Line: 105
+    Info (12023): Found entity 4: smart_hex7 File: D:/EDA-work/traffic_smart_logic_reference/rtl/smart_support.v Line: 182
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/smart_flow_predictor.v
+    Info (12023): Found entity 1: smart_flow_predictor File: D:/EDA-work/traffic_smart_logic_reference/rtl/smart_flow_predictor.v Line: 7
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/smart_flow_predictor_v3.v
+    Info (12023): Found entity 1: smart_flow_predictor_v3 File: D:/EDA-work/traffic_smart_logic_reference/rtl/smart_flow_predictor_v3.v Line: 7
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/smart_forecast_bootstrap_v4.v
+    Info (12023): Found entity 1: smart_forecast_bootstrap_v4 File: D:/EDA-work/traffic_smart_logic_reference/rtl/smart_forecast_bootstrap_v4.v Line: 6
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/smart_green_mpc.v
+    Info (12023): Found entity 1: smart_green_mpc File: D:/EDA-work/traffic_smart_logic_reference/rtl/smart_green_mpc.v Line: 6
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/smart_traffic_core.v
+    Info (12023): Found entity 1: smart_traffic_core File: D:/EDA-work/traffic_smart_logic_reference/rtl/smart_traffic_core.v Line: 12
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/traffic_smart.v
+    Info (12023): Found entity 1: traffic_smart File: D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v Line: 3
+Info (12127): Elaborating entity "traffic_smart" for the top level hierarchy
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(120): object "predictor_busy" assigned a value but never read File: D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v Line: 120
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(121): object "predicted_ew" assigned a value but never read File: D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v Line: 121
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(121): object "predicted_ns" assigned a value but never read File: D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v Line: 121
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(125): object "control_forecast_source" assigned a value but never read File: D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v Line: 125
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(126): object "control_valid_samples" assigned a value but never read File: D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v Line: 126
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(127): object "mpc_busy" assigned a value but never read File: D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v Line: 127
+Info (12128): Elaborating entity "smart_timebase" for hierarchy "smart_timebase:u_timebase" File: D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v Line: 60
+Info (12128): Elaborating entity "smart_button" for hierarchy "smart_button:u_priority" File: D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v Line: 71
+Info (12128): Elaborating entity "smart_flow_stats" for hierarchy "smart_flow_stats:u_stats" File: D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v Line: 118
+Info (12128): Elaborating entity "smart_traffic_core" for hierarchy "smart_traffic_core:u_core" File: D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v Line: 210
+Info (12128): Elaborating entity "smart_hex7" for hierarchy "smart_hex7:u_hex0" File: D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v Line: 231
+Info (278001): Inferred 2 megafunctions from design logic
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod0" File: D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v Line: 226
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div0" File: D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v Line: 225
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Mod0" File: D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v Line: 226
+Info (12133): Instantiated megafunction "lpm_divide:Mod0" with the following parameter: File: D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v Line: 226
+    Info (12134): Parameter "LPM_WIDTHN" = "6"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_62m.tdf
+    Info (12023): Found entity 1: lpm_divide_62m File: D:/EDA-work/traffic_smart_logic_reference/db/lpm_divide_62m.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_9kh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_9kh File: D:/EDA-work/traffic_smart_logic_reference/db/sign_div_unsign_9kh.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_ose.tdf
+    Info (12023): Found entity 1: alt_u_div_ose File: D:/EDA-work/traffic_smart_logic_reference/db/alt_u_div_ose.tdf Line: 22
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Div0" File: D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v Line: 225
+Info (12133): Instantiated megafunction "lpm_divide:Div0" with the following parameter: File: D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v Line: 225
+    Info (12134): Parameter "LPM_WIDTHN" = "6"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_3am.tdf
+    Info (12023): Found entity 1: lpm_divide_3am File: D:/EDA-work/traffic_smart_logic_reference/db/lpm_divide_3am.tdf Line: 24
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "HEX3[1]" is stuck at GND File: D:/EDA-work/traffic_smart_logic_reference/rtl/traffic_smart.v Line: 29
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 19 registers lost all their fanouts during netlist optimizations.
+Info (144001): Generated suppressed messages file D:/EDA-work/traffic_smart_logic_reference/output_files/traffic_smart.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 771 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 15 input pins
+    Info (21059): Implemented 52 output pins
+    Info (21061): Implemented 704 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 8 warnings
+    Info: Peak virtual memory: 4846 megabytes
+    Info: Processing ended: Sun Dec 06 09:39:21 2026
+    Info: Elapsed time: 00:00:13
+    Info: Total CPU time (on all processors): 00:00:24
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in D:/EDA-work/traffic_smart_logic_reference/output_files/traffic_smart.map.smsg.
+
+

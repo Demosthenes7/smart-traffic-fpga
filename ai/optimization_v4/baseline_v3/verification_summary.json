@@ -1,0 +1,467 @@
+{
+  "Date": "2026-12-06",
+  "Version": "AI v3: public-demand trained multi-horizon MLP + queue MPC",
+  "Project": "traffic_smart",
+  "SourceRoot": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart",
+  "BuildRoot": "D:\\EDA-work\\traffic_smart",
+  "Target": "5CSEMA5F31C6",
+  "Quartus": "Standard17.1.0.590",
+  "ModelSim": "Starter10.5b",
+  "ClockMHz": 50,
+  "Build": {
+    "Project": "traffic_smart",
+    "ExitCode": 0,
+    "SOF": "D:\\EDA-work\\traffic_smart\\output_files\\traffic_smart.sof",
+    "Bytes": 6690384,
+    "Finished": "2026-12-06T05:47:03.9584818+08:00"
+  },
+  "CompileErrors": 0,
+  "CompileWarnings": 6,
+  "CriticalWarnings": 0,
+  "CompileWarningIDs": {
+    "10030": 3,
+    "13024": 1,
+    "13410": 1,
+    "10905": 1
+  },
+  "ResourceALM": 9458,
+  "CombinationalALUT": 14620,
+  "Registers": 13692,
+  "DSP": 87,
+  "M10K": 154,
+  "BlockMemoryBits": 791040,
+  "WorstSetupSlackNs": 5.094,
+  "WorstHoldSlackNs": 0.121,
+  "PinCount": 67,
+  "Resources": {
+    "AI": {
+      "ALM": 9458,
+      "CombinationalALUT": 14620,
+      "Registers": 13692,
+      "IO": 67,
+      "BlockMemoryBits": 791040,
+      "M10K": 154,
+      "DSP": 87,
+      "WorstSetupSlackNs": 5.094,
+      "WorstHoldSlackNs": 0.121,
+      "EvidenceFolder": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\output_files"
+    },
+    "LogicReference": {
+      "ALM": 338,
+      "CombinationalALUT": 607,
+      "Registers": 291,
+      "IO": 67,
+      "BlockMemoryBits": 0,
+      "M10K": 0,
+      "DSP": 0,
+      "WorstSetupSlackNs": 8.172,
+      "WorstHoldSlackNs": 0.118,
+      "EvidenceFolder": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\results\\logic_reference"
+    },
+    "FrozenV2Reference": {
+      "ALM": 675,
+      "CombinationalALUT": 1123,
+      "Registers": 714,
+      "IO": 67,
+      "BlockMemoryBits": 1932,
+      "M10K": 1,
+      "DSP": 1,
+      "WorstSetupSlackNs": 5.254,
+      "WorstHoldSlackNs": 0.132
+    },
+    "Delta": {
+      "ALM": 9120,
+      "CombinationalALUT": 14013,
+      "Registers": 13401,
+      "BlockMemoryBits": 791040,
+      "M10K": 154,
+      "DSP": 87
+    },
+    "DeltaVersusFrozenV2": {
+      "ALM": 8783,
+      "CombinationalALUT": 13497,
+      "Registers": 12978,
+      "BlockMemoryBits": 789108,
+      "M10K": 153,
+      "DSP": 86
+    },
+    "Scope": "Actual full traffic_smart board top with frozen V3 MLP and MPC, not structural capacity profile"
+  },
+  "Simulations": [
+    {
+      "TestBench": "smart_support_tb",
+      "ExitCode": 0,
+      "PassLine": "# SMART_SUPPORT_PASS checks=37 scenarios=5",
+      "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_support_tb.log"
+    },
+    {
+      "TestBench": "smart_traffic_core_tb",
+      "ExitCode": 0,
+      "PassLine": "# SMART_TRAFFIC_CORE_PASS checks=71041 scenarios=14 green_visits=145 yellow_checks=124 clearance_checks=176 random_seed=5eed1234",
+      "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_traffic_core_tb.log"
+    },
+    {
+      "TestBench": "smart_ai_contract_tb",
+      "ExitCode": 0,
+      "PassLine": "# SMART_AI_CONTRACT_PASS checks=279 scenarios=3",
+      "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_ai_contract_tb.log"
+    },
+    {
+      "TestBench": "smart_ai_policy_boundary_tb",
+      "ExitCode": 0,
+      "PassLine": "# SMART_AI_POLICY_BOUNDARY_PASS checks=25000 scenarios=11 modes=3,4 green_checks=18,18 yellow_checks=18,18 red_checks=35,35",
+      "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_ai_policy_boundary_tb.log"
+    },
+    {
+      "TestBench": "smart_mpc_integration_tb",
+      "ExitCode": 0,
+      "PassLine": "# SMART_MPC_INTEGRATION_PASS checks=16019 scenarios=14 vehicle_exits=19 urgent_exits=2 pedestrian_exits=1 yellow_exits=20 red_exits=41 real_mpc_latency=83",
+      "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_mpc_integration_tb.log"
+    },
+    {
+      "TestBench": "smart_green_mpc_tb",
+      "ExitCode": 0,
+      "PassLine": "# SMART_GREEN_MPC_PASS checks=407077 scenarios=5 states=2048 candidate_costs=32768 HORIZON=32 ETA=8 latency_cycles=83",
+      "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_green_mpc_tb.log"
+    },
+    {
+      "TestBench": "smart_flow_predictor_v3_tb",
+      "ExitCode": 0,
+      "PassLine": "# SMART_FLOW_PREDICTOR_V3_PASS checks=3566392 scenarios=4 vectors=2563 paired_inferences=1282 INPUTS=128 HIDDEN=256 LANES=128 latency_cycles=1054",
+      "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_flow_predictor_v3_tb.log"
+    },
+    {
+      "TestBench": "traffic_smart_board_tb",
+      "ExitCode": 0,
+      "PassLine": "# TRAFFIC_SMART_BOARD_PASS checks=4798956 scenarios=5 CLK_HZ=2000 debounce_cycles=40 AI_INPUTS=128",
+      "Log": "D:\\EDA-work\\traffic_smart\\logs\\traffic_smart_board_tb.log"
+    },
+    {
+      "TestBench": "smart_ai_v3_comparison_tb",
+      "ExitCode": 0,
+      "PassLine": "SMART_AI_V3_COMPARISON_PASS coverage_scenarios=19 logical_seconds=7600 workers=8",
+      "Log": "D:\\EDA-work\\traffic_smart\\logs\\smart_ai_v3_comparison_tb.log"
+    }
+  ],
+  "AssertionChecksAreNotIndependentTestCases": true,
+  "NativeLinkPassed": true,
+  "NativeLinkRealTbPass": true,
+  "NativeLink": {
+    "Passed": true,
+    "RealBoardTBPass": true,
+    "Log": "logs/nativelink.log",
+    "BoardTBPassLine": "TRAFFIC_SMART_BOARD_PASS checks=4798956 scenarios=5 CLK_HZ=2000 debounce_cycles=40 AI_INPUTS=128",
+    "FlowSuccessMarker": "NativeLink simulation flow was successful",
+    "OuterQuartusErrors": 0,
+    "OuterQuartusWarnings": 1,
+    "SimulatorErrors": 0,
+    "SimulatorWarnings": 0
+  },
+  "AIModelImplemented": true,
+  "PredictionEnabledInBoard": true,
+  "HardwareDownloadPerformed": false,
+  "FinalReportCompleted": false,
+  "ModelAndROMDirectComparison": {
+    "Passed": true,
+    "Method": "Direct parsed JSON equality, independent Q8 packing and every integer ROM word comparison",
+    "SelectedModel": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_training\\candidates\\n128_h256_mae_s101\\model.json",
+    "DeployedModelJSON": "ai/model/model_v3.json",
+    "ModelJSONExactlyEqual": true,
+    "IndependentModelToHEXAllWordsEqual": true,
+    "ProjectHEXToBuildHEXAllWordsEqual": true,
+    "InferredMIFAllWordsEqual": true,
+    "ROMDepth": 515,
+    "ROMWidthBits": 1536,
+    "ComparedROMWords": 515,
+    "ComparedROMBits": 791040,
+    "RawParameterWords": 34052,
+    "MIFPaths": [
+      "D:\\EDA-work\\traffic_smart\\db\\traffic_smart.ram0_smart_flow_predictor_v3_a37d9733.hdl.mif"
+    ],
+    "CompiledMIFArtifact": "ai/optimization_v3/results/compiled_weights_v3.mif",
+    "CompiledMIFArtifactBytes": 796286,
+    "IncludedMIFByteIdenticalToBuild": true,
+    "BitstreamROMDecodedClaimed": false
+  },
+  "ProjectSOFMatchesBuildBytes": true,
+  "AI": {
+    "Architecture": "shared128-256-4 ReLU MLP, neuron-parallel128 lanes, EW/NS shared weights",
+    "SelectedModel": "n128_h256_mae_s101",
+    "SelectedModelPath": "public_training/candidates/n128_h256_mae_s101/model.json",
+    "ModelStage": "PTQ",
+    "TrainingLoss": "mae",
+    "TrainingSeed": 101,
+    "SelectedCheckpointStep": 2400,
+    "HistorySeconds": 128,
+    "ForecastMeanHorizonsSeconds": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "ParameterWords": 34052,
+    "WeightBits": 12,
+    "WeightFractionBits": 8,
+    "ActivationBits": 12,
+    "OutputFractionBits": 4,
+    "ROMDepth": 515,
+    "ROMWidthBits": 1536,
+    "ROMInitializationAll515WordsCompared": true,
+    "InferenceCyclesBothDirections": 1054,
+    "LatencyUsAt50MHz": 21.08,
+    "VectorWindows": 2563,
+    "ControlPolicy": {
+      "type": "mpc",
+      "horizon": 32,
+      "terminal_weight": 8,
+      "candidates": [
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35,
+        37,
+        39,
+        41,
+        43,
+        45
+      ],
+      "parallel_lanes": 8,
+      "future_green_reference": 15,
+      "high_queue_guard": {
+        "both_directions_at_least": 224,
+        "budget": 45,
+        "applies_to": "ordinary adaptive vehicle green only; hard priority/pedestrian rules unchanged"
+      }
+    },
+    "MPCInferenceCycles": 83,
+    "MPCVectors": 2048,
+    "MPCCandidateCostsCompared": 32768,
+    "TrainingCandidateSnapshots": 72,
+    "TrainingStages": [
+      {
+        "Stage": "synthetic",
+        "CandidateSnapshots": 60,
+        "PTQ": 48,
+        "QAT": 12,
+        "FinalHoldoutUsedForSelection": false,
+        "Evidence": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\model_training\\training_results.json"
+      },
+      {
+        "Stage": "public_mixed",
+        "CandidateSnapshots": 12,
+        "PTQ": 8,
+        "QAT": 4,
+        "FinalHoldoutUsedForSelection": false,
+        "Evidence": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_training\\training_results.json"
+      }
+    ],
+    "CandidateCountDefinition": "60synthetic=48PTQ+12QAT;12public=8PTQ+4QAT;teachers and earlierV2 are not added to72",
+    "FoundationTeachers": {
+      "amazon/chronos-2": {
+        "ran": true,
+        "quantile_mean_q4_mae": 0.22536530671296295
+      },
+      "amazon/chronos-3-small": {
+        "ran": true,
+        "quantile_mean_q4_mae": 0.25021339699074074
+      },
+      "distillation_labels_generated": false,
+      "comparison_protocol": "3240syntheticvalidation tasks, not these final audits"
+    },
+    "SelectedModelValidationQ4MAE": 0.12133869604743577,
+    "ForecastAudit": "ai/optimization_v3/results/forecast_audit/audit.json",
+    "ForecastArithmeticAuditPassed": true,
+    "ModelOrPrecisionSelectedUsingFinalAudit": false,
+    "FrozenSelection": "ai/optimization_v3/FINAL_SELECTION.json",
+    "FrozenBeforeFinal": true,
+    "DataKind": "synthetic plus same-second aggregated scheduled boundary demand derived from public real-traffic simulation benchmarks",
+    "HardwareDownloadOrBoardMeasurementClaimed": false
+  },
+  "ActualRTLCoverage": {
+    "EvidenceKind": "actual ModelSim RTL",
+    "Scope": "predeclared coverage prefixes; full heldout performance separately labelled event-equivalent reference",
+    "Scenarios": 19,
+    "LogicalSecondsPerArm": 7600,
+    "TraceRows": 38000,
+    "MetricsRows": 95,
+    "Arms": 5,
+    "Passed": true,
+    "RunsEvidence": "logs/ai_v3_rtl_runs.json",
+    "Trace": "logs/ai_v3_rtl_trace.csv",
+    "Metrics": "logs/ai_v3_rtl_metrics.csv",
+    "IndependentCrosscheck": {
+      "Status": "passed",
+      "Evidence": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\results\\rtl_coverage_verification.json",
+      "TraceFieldComparisons": 1102000,
+      "TraceMismatches": 0,
+      "MetricsFunctionalComparisons": 2375,
+      "MetricsMismatches": 0,
+      "Scope": "Per-second public controller state, countdown, queues, departures, numerical forecast buses and adaptive planner handshake. No claim of cycle-level or board measurements."
+    }
+  },
+  "FullReferencePerformance": {
+    "EvidenceKind": "full independently checked reference performance, not full ModelSim or board validation",
+    "Scenarios": 111,
+    "LogicalSecondsPerArm": 210600,
+    "TraceRows": 1053000,
+    "MetricsRows": 555,
+    "Arms": 5,
+    "Datasets": [
+      {
+        "Dataset": "synthetic",
+        "EvidenceKind": "independently checked event model plus C++ MPC; not actual RTL",
+        "Scenarios": 51,
+        "LogicalSecondsPerArm": 91800,
+        "TraceRows": 459000,
+        "MetricsRows": 255,
+        "Role": "final_holdout",
+        "Metadata": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\results\\final_reference\\synthetic_metadata.json",
+        "Trace": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\results\\final_reference\\synthetic_trace.csv",
+        "Metrics": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\results\\final_reference\\synthetic_metrics.csv"
+      },
+      {
+        "Dataset": "public",
+        "EvidenceKind": "independently checked event model plus C++ MPC; not actual RTL",
+        "Scenarios": 60,
+        "LogicalSecondsPerArm": 118800,
+        "TraceRows": 594000,
+        "MetricsRows": 300,
+        "Role": "frozen_external_public_test",
+        "Metadata": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\results\\final_reference\\public_metadata.json",
+        "Trace": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\results\\final_reference\\public_trace.csv",
+        "Metrics": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\results\\final_reference\\public_metrics.csv"
+      }
+    ],
+    "FullFinalRTLRunClaimed": false
+  },
+  "FinalReferenceComparisons": {
+    "source": "Independently checked event-model reference with existing C++ MPC; this performance table is NOT an actual final RTL run.",
+    "synthetic_main": {
+      "mlp_vs_legacy": {
+        "total_area_improvement_percent": 10.640978324130197,
+        "macro_case_improvement_percent": 9.68882918717897,
+        "wins": 41,
+        "ties": 0,
+        "losses": 7
+      },
+      "mlp_vs_current": {
+        "total_area_improvement_percent": -1.4384714314920806,
+        "macro_case_improvement_percent": -1.4423275108380784,
+        "wins": 20,
+        "ties": 0,
+        "losses": 28
+      },
+      "mlp_vs_ma8": {
+        "total_area_improvement_percent": 1.9768862071482445,
+        "macro_case_improvement_percent": 1.5959170548328043,
+        "wins": 27,
+        "ties": 0,
+        "losses": 21
+      },
+      "mlp_vs_v2": {
+        "total_area_improvement_percent": 1.269115892718684,
+        "macro_case_improvement_percent": 0.9155979928908063,
+        "wins": 19,
+        "ties": 0,
+        "losses": 29
+      }
+    },
+    "synthetic_all": {
+      "mlp_vs_legacy": 1.46892649588473,
+      "mlp_vs_current": -0.19821295000808065,
+      "mlp_vs_ma8": 0.2278721228409534,
+      "mlp_vs_v2": 0.1599209826589895
+    },
+    "public_all": {
+      "mlp_vs_legacy": {
+        "total_area_improvement_percent": 11.73477310919946,
+        "wins": 53,
+        "ties": 0,
+        "losses": 7
+      },
+      "mlp_vs_current": {
+        "total_area_improvement_percent": 3.979832592504667,
+        "wins": 49,
+        "ties": 1,
+        "losses": 10
+      },
+      "mlp_vs_ma8": {
+        "total_area_improvement_percent": 0.10318036550764334,
+        "wins": 34,
+        "ties": 0,
+        "losses": 26
+      },
+      "mlp_vs_v2": {
+        "total_area_improvement_percent": 8.5412430000481,
+        "wins": 51,
+        "ties": 0,
+        "losses": 9
+      }
+    },
+    "public_groups": {
+      "Xday4": {
+        "mlp_vs_legacy": 19.505938088013234,
+        "mlp_vs_current": 10.924847875041925,
+        "mlp_vs_ma8": -0.01300089885524844,
+        "mlp_vs_v2": 12.884708877664384
+      },
+      "Jinan": {
+        "mlp_vs_legacy": 3.202648012729918,
+        "mlp_vs_current": 6.75214468881476,
+        "mlp_vs_ma8": -1.3112453882127608,
+        "mlp_vs_v2": 14.812736306460685
+      },
+      "Hangzhou": {
+        "mlp_vs_legacy": 12.22477579596204,
+        "mlp_vs_current": 1.9276305450524567,
+        "mlp_vs_ma8": 0.47329783215297094,
+        "mlp_vs_v2": 5.9894005118246
+      }
+    },
+    "synthetic_main_areas": {
+      "0": 1127152,
+      "1": 1007212,
+      "2": 992929,
+      "3": 1027525,
+      "4": 1020159
+    },
+    "public_areas": {
+      "0": 4179169,
+      "1": 3688753,
+      "2": 3841644,
+      "3": 3692563,
+      "4": 4033242
+    },
+    "public_bootstrap_performed": false,
+    "model_or_policy_changed": false
+  },
+  "FullFinalRTLRunClaimed": false,
+  "EvidenceSeparation": "111-case full performance is checked event-reference output; actual ModelSim coverage is19 predeclared400s cases, separately crosschecked.",
+  "SourceFiles": [
+    "rtl\\smart_flow_predictor.v",
+    "rtl\\smart_flow_predictor_v3.v",
+    "rtl\\smart_green_mpc.v",
+    "rtl\\smart_support.v",
+    "rtl\\smart_traffic_core.v",
+    "rtl\\traffic_smart.v",
+    "tb\\smart_ai_comparison_tb.sv",
+    "tb\\smart_ai_contract_tb.sv",
+    "tb\\smart_ai_optimization_tb.sv",
+    "tb\\smart_ai_policy_boundary_tb.sv",
+    "tb\\smart_ai_v3_comparison_tb.sv",
+    "tb\\smart_flow_predictor_tb.sv",
+    "tb\\smart_flow_predictor_v3_tb.sv",
+    "tb\\smart_green_mpc_tb.sv",
+    "tb\\smart_mpc_integration_tb.sv",
+    "tb\\smart_support_tb.sv",
+    "tb\\smart_traffic_core_tb.sv",
+    "tb\\traffic_smart_board_tb.sv"
+  ]
+}

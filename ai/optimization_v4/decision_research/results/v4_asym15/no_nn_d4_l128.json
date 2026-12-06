@@ -1,0 +1,419 @@
+{
+  "name": "no_nn_d4_l128",
+  "features": [
+    "phase",
+    "phase_odd",
+    "elapsed",
+    "own_queue",
+    "other_queue",
+    "queue_difference",
+    "queue_total",
+    "current_own_q4",
+    "current_other_q4",
+    "ma8_own_q4",
+    "ma8_other_q4",
+    "ma16_own_q4",
+    "ma16_other_q4",
+    "ma32_own_q4",
+    "ma32_other_q4",
+    "ma64_own_q4",
+    "ma64_other_q4",
+    "ma128_own_q4",
+    "ma128_other_q4",
+    "current_minus_ma8_own",
+    "current_minus_ma8_other",
+    "ma8_minus_ma32_own",
+    "ma8_minus_ma32_other",
+    "ma32_minus_ma128_own",
+    "ma32_minus_ma128_other"
+  ],
+  "expert_map": [
+    "current",
+    "ma8",
+    "nn"
+  ],
+  "equal_cost_preference": [
+    1,
+    0,
+    2
+  ],
+  "tree": {
+    "expert": 0,
+    "ties": [
+      0
+    ],
+    "samples": 10176,
+    "sum_regret": [
+      95318,
+      109300,
+      38832
+    ],
+    "objective": 95318.0,
+    "feature": 1,
+    "threshold": 0,
+    "gain": 6407.0,
+    "left": {
+      "expert": 0,
+      "ties": [
+        0
+      ],
+      "samples": 4773,
+      "sum_regret": [
+        19300,
+        39689,
+        -12648
+      ],
+      "objective": 19300.0,
+      "feature": 19,
+      "threshold": 0,
+      "gain": 1614.0,
+      "left": {
+        "expert": 0,
+        "ties": [
+          0
+        ],
+        "samples": 3792,
+        "sum_regret": [
+          16330,
+          38333,
+          -1012
+        ],
+        "objective": 16330.0,
+        "feature": 16,
+        "threshold": 10,
+        "gain": 438.0,
+        "left": {
+          "expert": 0,
+          "ties": [
+            0
+          ],
+          "samples": 3625,
+          "sum_regret": [
+            15250,
+            37691,
+            -443
+          ],
+          "objective": 15250.0,
+          "feature": 22,
+          "threshold": 3,
+          "gain": 104.0,
+          "left": {
+            "expert": 0,
+            "ties": [
+              0
+            ],
+            "samples": 3480,
+            "sum_regret": [
+              14958,
+              37503,
+              -270
+            ],
+            "objective": 14958.0
+          },
+          "right": {
+            "expert": 1,
+            "ties": [
+              1
+            ],
+            "samples": 145,
+            "sum_regret": [
+              292,
+              188,
+              -173
+            ],
+            "objective": 188.0
+          }
+        },
+        "right": {
+          "expert": 1,
+          "ties": [
+            1
+          ],
+          "samples": 167,
+          "sum_regret": [
+            1080,
+            642,
+            -569
+          ],
+          "objective": 642.0
+        }
+      },
+      "right": {
+        "expert": 1,
+        "ties": [
+          1
+        ],
+        "samples": 981,
+        "sum_regret": [
+          2970,
+          1356,
+          -11636
+        ],
+        "objective": 1356.0,
+        "feature": 16,
+        "threshold": 3,
+        "gain": 89.0,
+        "left": {
+          "expert": 0,
+          "ties": [
+            0
+          ],
+          "samples": 315,
+          "sum_regret": [
+            466,
+            555,
+            -5632
+          ],
+          "objective": 466.0,
+          "feature": 2,
+          "threshold": 16,
+          "gain": 184.0,
+          "left": {
+            "expert": 1,
+            "ties": [
+              1
+            ],
+            "samples": 133,
+            "sum_regret": [
+              268,
+              84,
+              -1500
+            ],
+            "objective": 84.0
+          },
+          "right": {
+            "expert": 0,
+            "ties": [
+              0
+            ],
+            "samples": 182,
+            "sum_regret": [
+              198,
+              471,
+              -4132
+            ],
+            "objective": 198.0
+          }
+        },
+        "right": {
+          "expert": 1,
+          "ties": [
+            1
+          ],
+          "samples": 666,
+          "sum_regret": [
+            2504,
+            801,
+            -6004
+          ],
+          "objective": 801.0,
+          "feature": 18,
+          "threshold": 4,
+          "gain": 77.0,
+          "left": {
+            "expert": 0,
+            "ties": [
+              0
+            ],
+            "samples": 155,
+            "sum_regret": [
+              177,
+              254,
+              -603
+            ],
+            "objective": 177.0
+          },
+          "right": {
+            "expert": 1,
+            "ties": [
+              1
+            ],
+            "samples": 511,
+            "sum_regret": [
+              2327,
+              547,
+              -5401
+            ],
+            "objective": 547.0
+          }
+        }
+      }
+    },
+    "right": {
+      "expert": 1,
+      "ties": [
+        1
+      ],
+      "samples": 5403,
+      "sum_regret": [
+        76018,
+        69611,
+        51480
+      ],
+      "objective": 69611.0,
+      "feature": 24,
+      "threshold": -2,
+      "gain": 10812.0,
+      "left": {
+        "expert": 1,
+        "ties": [
+          1
+        ],
+        "samples": 1789,
+        "sum_regret": [
+          47147,
+          29928,
+          21730
+        ],
+        "objective": 29928.0,
+        "feature": 11,
+        "threshold": 16,
+        "gain": 1725.0,
+        "left": {
+          "expert": 1,
+          "ties": [
+            1
+          ],
+          "samples": 1603,
+          "sum_regret": [
+            46339,
+            27395,
+            20270
+          ],
+          "objective": 27395.0,
+          "feature": 4,
+          "threshold": 10,
+          "gain": 809.0,
+          "left": {
+            "expert": 1,
+            "ties": [
+              1
+            ],
+            "samples": 1429,
+            "sum_regret": [
+              43949,
+              24196,
+              18435
+            ],
+            "objective": 24196.0
+          },
+          "right": {
+            "expert": 0,
+            "ties": [
+              0
+            ],
+            "samples": 174,
+            "sum_regret": [
+              2390,
+              3199,
+              1835
+            ],
+            "objective": 2390.0
+          }
+        },
+        "right": {
+          "expert": 0,
+          "ties": [
+            0
+          ],
+          "samples": 186,
+          "sum_regret": [
+            808,
+            2533,
+            1460
+          ],
+          "objective": 808.0
+        }
+      },
+      "right": {
+        "expert": 0,
+        "ties": [
+          0
+        ],
+        "samples": 3614,
+        "sum_regret": [
+          28871,
+          39683,
+          29750
+        ],
+        "objective": 28871.0,
+        "feature": 3,
+        "threshold": 2,
+        "gain": 3003.0,
+        "left": {
+          "expert": 0,
+          "ties": [
+            0
+          ],
+          "samples": 3435,
+          "sum_regret": [
+            25868,
+            39683,
+            29553
+          ],
+          "objective": 25868.0,
+          "feature": 20,
+          "threshold": -10,
+          "gain": 580.0,
+          "left": {
+            "expert": 1,
+            "ties": [
+              1
+            ],
+            "samples": 142,
+            "sum_regret": [
+              1106,
+              526,
+              764
+            ],
+            "objective": 526.0
+          },
+          "right": {
+            "expert": 0,
+            "ties": [
+              0
+            ],
+            "samples": 3293,
+            "sum_regret": [
+              24762,
+              39157,
+              28789
+            ],
+            "objective": 24762.0
+          }
+        },
+        "right": {
+          "expert": 1,
+          "ties": [
+            1
+          ],
+          "samples": 179,
+          "sum_regret": [
+            3003,
+            0,
+            197
+          ],
+          "objective": 0.0
+        }
+      }
+    }
+  },
+  "size": {
+    "nodes": 25,
+    "leaves": 13,
+    "depth": 4,
+    "features": [
+      1,
+      2,
+      3,
+      4,
+      11,
+      16,
+      18,
+      19,
+      20,
+      22,
+      24
+    ]
+  }
+}

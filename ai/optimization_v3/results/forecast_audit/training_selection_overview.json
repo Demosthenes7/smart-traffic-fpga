@@ -1,0 +1,105 @@
+{
+  "training_stages": [
+    {
+      "stage": "synthetic",
+      "ptq_candidates": 48,
+      "qat_candidates": 12,
+      "total_candidates": 60,
+      "training_cases": 96,
+      "validation_cases": 36,
+      "train_windows": 274368,
+      "validation_windows": 102888,
+      "wall_seconds": 603.4652647790499,
+      "final_holdout_used_for_selection": false
+    },
+    {
+      "stage": "public_mixed",
+      "ptq_candidates": 8,
+      "qat_candidates": 4,
+      "total_candidates": 12,
+      "training_cases": 192,
+      "validation_cases": 84,
+      "train_windows": 548736,
+      "validation_windows": 240072,
+      "wall_seconds": 110.73985743103549,
+      "final_holdout_used_for_selection": false
+    }
+  ],
+  "v3_candidate_total": 72,
+  "candidate_count_definition": "60synthetic=48PTQ+12QAT;12public=8PTQ+4QAT;teachers and earlierV2 are not added to72",
+  "public_source_roles": [
+    {
+      "city": "Jinan",
+      "source_file": "anon_3_4_jinan_real.json",
+      "source_date": "not provided by the benchmark filename; variants are not asserted independent days",
+      "role": "external_city_holdout"
+    },
+    {
+      "city": "Jinan",
+      "source_file": "anon_3_4_jinan_real_2000.json",
+      "source_date": "not provided by the benchmark filename; variants are not asserted independent days",
+      "role": "external_city_holdout"
+    },
+    {
+      "city": "Jinan",
+      "source_file": "anon_3_4_jinan_real_2500.json",
+      "source_date": "not provided by the benchmark filename; variants are not asserted independent days",
+      "role": "external_city_holdout"
+    },
+    {
+      "city": "Hangzhou",
+      "source_file": "anon_4_4_hangzhou_real.json",
+      "source_date": "not provided by the benchmark filename; variants are not asserted independent days",
+      "role": "external_city_holdout"
+    },
+    {
+      "city": "Hangzhou",
+      "source_file": "anon_4_4_hangzhou_real_5734.json",
+      "source_date": "not provided by the benchmark filename; variants are not asserted independent days",
+      "role": "external_city_holdout"
+    },
+    {
+      "city": "Hangzhou",
+      "source_file": "anon_4_4_hangzhou_real_5816.json",
+      "source_date": "not provided by the benchmark filename; variants are not asserted independent days",
+      "role": "external_city_holdout"
+    },
+    {
+      "city": "Xuancheng",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_date": "2023-04-01",
+      "role": "train"
+    },
+    {
+      "city": "Xuancheng",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_date": "2023-04-02",
+      "role": "train"
+    },
+    {
+      "city": "Xuancheng",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_date": "2023-04-03",
+      "role": "validation"
+    },
+    {
+      "city": "Xuancheng",
+      "source_file": "data_2023_04_04_type_filtered.json",
+      "source_date": "2023-04-04",
+      "role": "temporal_holdout"
+    }
+  ],
+  "foundation_teachers": {
+    "amazon/chronos-2": {
+      "ran": true,
+      "quantile_mean_q4_mae": 0.22536530671296295
+    },
+    "amazon/chronos-3-small": {
+      "ran": true,
+      "quantile_mean_q4_mae": 0.25021339699074074
+    },
+    "distillation_labels_generated": false,
+    "comparison_protocol": "3240syntheticvalidation tasks, not these final audits"
+  },
+  "selection_basis": "Frozen FINAL_SELECTION: bounded27 mixed queue-MPC validation; final audits do not select precision/model/controller"
+}

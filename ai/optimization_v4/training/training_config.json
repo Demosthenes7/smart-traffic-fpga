@@ -1,0 +1,23 @@
+{
+  "version": "V4 queue-oriented mean prediction candidates",
+  "losses": "mse,asym15,segment",
+  "seeds": "307,619",
+  "architectures": "128:256,32:64",
+  "steps": 2400,
+  "batch": 4096,
+  "optimizer": "AdamW lr=.001 wd=.0001 cosine to .0001",
+  "input_target_divisor": 4,
+  "checkpoint_selection": "fixed predeclared final training step; every candidate selected by later queue validation, not minimum MAE",
+  "data_roles": [
+    "optimization_train",
+    "policy_validation"
+  ],
+  "new_final_read": false,
+  "old_final_used_for_training": false,
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.3.2",
+    "torch": "2.8.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER"
+  }
+}

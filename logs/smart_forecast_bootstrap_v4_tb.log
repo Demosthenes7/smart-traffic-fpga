@@ -1,0 +1,57 @@
+# do scripts/run_bootstrap_v4.do
+# set private_ini bootstrap_v4_modelsim.ini
+# bootstrap_v4_modelsim.ini
+# if {![file exists $private_ini]} {file copy D:/1Z_2026EDA/modelsim_ase/modelsim.ini $private_ini}
+# The vendor template is read-only. Keep the private copy writable so vmap
+# updates this file instead of falling back to the shared modelsim.ini.
+# file attributes $private_ini -readonly 0
+# if {![file isdirectory work_bootstrap_v4]} {vlib work_bootstrap_v4}
+# vmap -modelsimini $private_ini work_bootstrap_v4 work_bootstrap_v4
+# Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
+# vmap -modelsimini bootstrap_v4_modelsim.ini work_bootstrap_v4 work_bootstrap_v4 
+# Modifying bootstrap_v4_modelsim.ini
+# vlog -modelsimini $private_ini -work work_bootstrap_v4 rtl/smart_forecast_bootstrap_v4.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 09:19:52 on Dec 06,2026
+# vlog -modelsimini bootstrap_v4_modelsim.ini -work work_bootstrap_v4 rtl/smart_forecast_bootstrap_v4.v 
+# -- Compiling module smart_forecast_bootstrap_v4
+# 
+# Top level modules:
+# 	smart_forecast_bootstrap_v4
+# End time: 09:19:52 on Dec 06,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog -modelsimini $private_ini -work work_bootstrap_v4 -sv tb/smart_forecast_bootstrap_v4_tb.sv
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 09:19:52 on Dec 06,2026
+# vlog -modelsimini bootstrap_v4_modelsim.ini -work work_bootstrap_v4 -sv tb/smart_forecast_bootstrap_v4_tb.sv 
+# -- Compiling module smart_forecast_bootstrap_v4_tb
+# 
+# Top level modules:
+# 	smart_forecast_bootstrap_v4_tb
+# End time: 09:19:52 on Dec 06,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -modelsimini $private_ini -wlf waves/smart_forecast_bootstrap_v4_tb.wlf -onfinish exit work_bootstrap_v4.smart_forecast_bootstrap_v4_tb
+# vsim -modelsimini bootstrap_v4_modelsim.ini -wlf waves/smart_forecast_bootstrap_v4_tb.wlf -onfinish exit work_bootstrap_v4.smart_forecast_bootstrap_v4_tb 
+# Start time: 09:19:53 on Dec 06,2026
+# Loading sv_std.std
+# Loading work_bootstrap_v4.smart_forecast_bootstrap_v4_tb
+# Loading work_bootstrap_v4.smart_forecast_bootstrap_v4
+# run -all
+# BOOTSTRAP_SCENARIO 1 reset wins over statistics/neural inputs
+# BOOTSTRAP_SCENARIO 2 valid samples1..7 remain unavailable
+# BOOTSTRAP_SCENARIO 3 sample8..127 MA8 from accepted history
+# BOOTSTRAP_SCENARIO 4 sample128 waits for actual neural valid
+# BOOTSTRAP_SCENARIO 5 four horizons and both directions pass atomically
+# BOOTSTRAP_SCENARIO 6 neural ready revocation needs a fresh valid pulse to restore
+# BOOTSTRAP_SCENARIO 7 premature neural pulse ignored while MA8 is qualified
+# BOOTSTRAP_SCENARIO 8 either direction outside0..15 flushes BOTH histories
+# BOOTSTRAP_SCENARIO 9 busy statistics reentry drops that row and clears history
+# BOOTSTRAP_SCENARIO 10 statistics priority over neural valid at warm and full boundaries
+# BOOTSTRAP_SCENARIO 11 maximum15 and rolling window arithmetic
+# BOOTSTRAP_SCENARIO 12 fixed-seed long per-clock randomized protocol
+# BOOTSTRAP_SCENARIO 13 Python stream API end-of-frame vectors with OOD and overrun
+# SMART_FORECAST_BOOTSTRAP_V4_PASS scenarios=13 checks=112298 cycles=14916 python_frame_vectors=1024 random_seed=4a31b567
+# ** Note: $finish    : tb/smart_forecast_bootstrap_v4_tb.sv(178)
+#    Time: 149287 ns  Iteration: 0  Instance: /smart_forecast_bootstrap_v4_tb
+# End time: 09:19:53 on Dec 06,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0

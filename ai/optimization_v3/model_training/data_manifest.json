@@ -1,0 +1,18 @@
+{
+  "train_cases": 96,
+  "validation_cases": 36,
+  "train_windows": 274368,
+  "validation_windows": 102888,
+  "common_history_anchor": 128,
+  "label_horizons": [
+    8,
+    16,
+    32,
+    64
+  ],
+  "excluded_each_case_drain_seconds": 180,
+  "normalization_input_and_target_divisor": 4,
+  "no_window_crosses_trajectory_or_split": true,
+  "cache_scope": "complete original train/validation trajectories, including drain and cold start",
+  "final_holdout_read": false
+}

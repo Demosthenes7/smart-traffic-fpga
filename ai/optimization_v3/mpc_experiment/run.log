@@ -1,0 +1,4 @@
+KERNEL_CHECK {"passed": true, "candidate_costs_compared": 3456, "states": 216, "tie_break": "shortest absolute green budget", "seed": 2026120691}
+QUICK_COMPLETE {"horizon": 32, "terminal_eta": 0, "queue_area": 17428, "improvement_vs_affine_percent": -5.127277114247798, "cases_worse_than_affine": 3}
+FULL_COMPLETE {"horizon": 32, "terminal_eta": 8, "queue_area": 688882, "improvement_vs_affine_percent": 3.837660216590775, "improvement_vs_v2_percent": 4.82386636031926, "maximum_queue": 88, "worst_case_area_ratio_vs_affine": 1.5052060737527115, "cases_worse_than_affine": 15}
+RTL_DISCUSSION_GATE []

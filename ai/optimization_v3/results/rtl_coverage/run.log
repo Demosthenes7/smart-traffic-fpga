@@ -1,0 +1,20 @@
+FINAL_REFERENCE_CASE {"prefix": "event_reference", "case": 0, "seconds": 400, "areas": [5615, 5086, 4547, 4884, 4414]}
+FINAL_REFERENCE_CASE {"prefix": "event_reference", "case": 8, "seconds": 400, "areas": [5993, 5713, 5408, 5878, 5690]}
+FINAL_REFERENCE_CASE {"prefix": "event_reference", "case": 16, "seconds": 400, "areas": [10734, 8806, 8539, 9136, 7262]}
+FINAL_REFERENCE_CASE {"prefix": "event_reference", "case": 24, "seconds": 400, "areas": [7467, 5929, 6289, 6783, 6861]}
+FINAL_REFERENCE_CASE {"prefix": "event_reference", "case": 32, "seconds": 400, "areas": [4209, 4229, 4094, 3993, 5535]}
+FINAL_REFERENCE_CASE {"prefix": "event_reference", "case": 40, "seconds": 400, "areas": [13972, 11253, 10589, 11036, 9035]}
+FINAL_REFERENCE_CASE {"prefix": "event_reference", "case": 48, "seconds": 400, "areas": [333184, 333184, 333184, 333184, 333696]}
+FINAL_REFERENCE_CASE {"prefix": "event_reference", "case": 49, "seconds": 400, "areas": [3560, 3620, 3620, 3728, 3659]}
+FINAL_REFERENCE_CASE {"prefix": "event_reference", "case": 50, "seconds": 400, "areas": [8579, 7496, 7640, 7496, 7276]}
+FINAL_REFERENCE_CASE {"prefix": "event_reference", "case": 100, "seconds": 400, "areas": [349, 387, 382, 387, 382]}
+FINAL_REFERENCE_CASE {"prefix": "event_reference", "case": 116, "seconds": 400, "areas": [3208, 3165, 3357, 3022, 3695]}
+FINAL_REFERENCE_CASE {"prefix": "event_reference", "case": 124, "seconds": 400, "areas": [3001, 2839, 2626, 2569, 2370]}
+FINAL_REFERENCE_CASE {"prefix": "event_reference", "case": 136, "seconds": 400, "areas": [4206, 3688, 4229, 4132, 4405]}
+FINAL_REFERENCE_CASE {"prefix": "event_reference", "case": 148, "seconds": 400, "areas": [19394, 19834, 20934, 19738, 21354]}
+FINAL_REFERENCE_CASE {"prefix": "event_reference", "case": 150, "seconds": 400, "areas": [15831, 15797, 17855, 15959, 17151]}
+FINAL_REFERENCE_CASE {"prefix": "event_reference", "case": 152, "seconds": 400, "areas": [21764, 21872, 23554, 22026, 24476]}
+FINAL_REFERENCE_CASE {"prefix": "event_reference", "case": 154, "seconds": 400, "areas": [5483, 5237, 5337, 5031, 5175]}
+FINAL_REFERENCE_CASE {"prefix": "event_reference", "case": 156, "seconds": 400, "areas": [51403, 49341, 49414, 49341, 49486]}
+FINAL_REFERENCE_CASE {"prefix": "event_reference", "case": 158, "seconds": 400, "areas": [4579, 4306, 4675, 4279, 4464]}
+{"passed": true, "rows": 38000, "trace_mismatches": 0, "metric_mismatches": 0, "output": "results/rtl_coverage_verification.json"}

@@ -1,0 +1,249 @@
+{
+  "source": "independent event-equivalent reference model plus existing C++ MPC; NOT a ModelSim RTL run",
+  "input": "rtl_coverage_inputs/input.txt",
+  "manifest": null,
+  "role": "explicit precheck input",
+  "case_count": 19,
+  "logical_seconds_per_side": 7600,
+  "sides": {
+    "0": "legacy_logic",
+    "1": "frozen_v3_mlp_mpc",
+    "2": "same_mpc_current_flow",
+    "3": "same_mpc_ma8",
+    "4": "frozen_v2_mlp_affine"
+  },
+  "metrics": "results/rtl_coverage/event_reference_metrics.csv",
+  "trace": "results/rtl_coverage/event_reference_trace.csv",
+  "case_notes": [
+    {
+      "case": 0,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 8,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 16,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 24,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 32,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 40,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 48,
+      "high_water_guard_seconds_by_side": [
+        0,
+        242,
+        242,
+        242,
+        0
+      ]
+    },
+    {
+      "case": 49,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 50,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 100,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 116,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 124,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 136,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 148,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 150,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 152,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 154,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 156,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": 158,
+      "high_water_guard_seconds_by_side": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "totals": {
+    "0": {
+      "arrivals": 9422,
+      "departures": 7150,
+      "queue_area": 522531,
+      "overflow": 1156,
+      "safety_errors": 0
+    },
+    "1": {
+      "arrivals": 9422,
+      "departures": 7257,
+      "queue_area": 511782,
+      "overflow": 1156,
+      "safety_errors": 0
+    },
+    "2": {
+      "arrivals": 9422,
+      "departures": 7166,
+      "queue_area": 516273,
+      "overflow": 1156,
+      "safety_errors": 0
+    },
+    "3": {
+      "arrivals": 9422,
+      "departures": 7227,
+      "queue_area": 512602,
+      "overflow": 1156,
+      "safety_errors": 0
+    },
+    "4": {
+      "arrivals": 9422,
+      "departures": 7156,
+      "queue_area": 516386,
+      "overflow": 1156,
+      "safety_errors": 0
+    }
+  },
+  "seconds": 1.4246126161888242,
+  "policy_or_model_changed": false,
+  "safety_check_scope": "per-second phase/green/pedestrian state, completed transition durations and directional conservation; counts are not RTL per-clock monitor counts"
+}

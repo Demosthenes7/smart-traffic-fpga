@@ -1,0 +1,26 @@
+{
+  "splits": [
+    {
+      "split": "train",
+      "cases": 192,
+      "synthetic_cases": 96,
+      "public_cases": 96,
+      "rows": 345600,
+      "observed_maximum_input": 6,
+      "directory": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\mixed_v3_data"
+    },
+    {
+      "split": "validation",
+      "cases": 84,
+      "synthetic_cases": 36,
+      "public_cases": 48,
+      "rows": 151200,
+      "observed_maximum_input": 6,
+      "directory": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\mixed_v3_data"
+    }
+  ],
+  "all_seeds_unique_across_roles": true,
+  "all_paired_groups_unique_across_roles": true,
+  "model_training_executed": false,
+  "source_synthetic_values_unchanged": true
+}

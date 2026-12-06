@@ -1,0 +1,25 @@
+{
+  "evidence_kind": "event_model_reference",
+  "actual_full_rtl_run": false,
+  "role": "actual_RTL_reference_check_not_performance_selection",
+  "input": "/root/autodl-tmp/traffic_smart_v4_queue_20261206/rtl_inputs/coverage_input.txt",
+  "manifest": null,
+  "case_count": 19,
+  "logical_seconds_per_arm": 7600,
+  "arms": {
+    "0": "legacy_logic",
+    "1": "v4_nn_warm8",
+    "2": "new_nn_shared128",
+    "3": "current_natural1",
+    "4": "ma8_natural8",
+    "5": "frozen_v3_nn_mpc128",
+    "6": "current_shared128",
+    "7": "ma8_shared128"
+  },
+  "trace_rows": 60800,
+  "metric_rows": 152,
+  "trace": "/root/autodl-tmp/traffic_smart_v4_queue_20261206/results/coverage_reference/coverage_trace.csv",
+  "metrics": "/root/autodl-tmp/traffic_smart_v4_queue_20261206/results/coverage_reference/coverage_metrics.csv",
+  "seconds": 2.5964016914367676,
+  "model_or_control_tuned": false
+}

@@ -1,0 +1,4697 @@
+{
+  "version": "mixed_v3_synthetic_plus_public_boundary_v1",
+  "dataset_role": "policy_validation",
+  "split": "validation",
+  "seed_base": null,
+  "public_case_identity_seed_base": 930010000,
+  "maximum_input": 15,
+  "observed_maximum_input": 6,
+  "seconds_per_case": 1800,
+  "drain_seconds": 180,
+  "main_families": [
+    "steady_low",
+    "ew_platoon",
+    "ns_platoon",
+    "alternating_platoons",
+    "random_bursty",
+    "spike_then_drop",
+    "public_xuancheng_boundary_aggregate"
+  ],
+  "case_counts_by_family": {
+    "steady_low": 6,
+    "ew_platoon": 6,
+    "ns_platoon": 6,
+    "alternating_platoons": 6,
+    "random_bursty": 6,
+    "spike_then_drop": 6,
+    "public_xuancheng_boundary_aggregate": 48
+  },
+  "main_cases": 84,
+  "case_count": 84,
+  "stress_cases": 0,
+  "rows": 151200,
+  "synthetic_cases": 36,
+  "public_cases": 48,
+  "cases": [
+    "steady_low/replica0",
+    "steady_low/replica1",
+    "steady_low/replica2",
+    "steady_low/replica3",
+    "steady_low/replica4",
+    "steady_low/replica5",
+    "ew_platoon/replica0",
+    "ew_platoon/replica1",
+    "ew_platoon/replica2",
+    "ew_platoon/replica3",
+    "ew_platoon/replica4",
+    "ew_platoon/replica5",
+    "ns_platoon/replica0",
+    "ns_platoon/replica1",
+    "ns_platoon/replica2",
+    "ns_platoon/replica3",
+    "ns_platoon/replica4",
+    "ns_platoon/replica5",
+    "alternating_platoons/replica0",
+    "alternating_platoons/replica1",
+    "alternating_platoons/replica2",
+    "alternating_platoons/replica3",
+    "alternating_platoons/replica4",
+    "alternating_platoons/replica5",
+    "random_bursty/replica0",
+    "random_bursty/replica1",
+    "random_bursty/replica2",
+    "random_bursty/replica3",
+    "random_bursty/replica4",
+    "random_bursty/replica5",
+    "spike_then_drop/replica0",
+    "spike_then_drop/replica1",
+    "spike_then_drop/replica2",
+    "spike_then_drop/replica3",
+    "spike_then_drop/replica4",
+    "spike_then_drop/replica5",
+    "public_xuancheng_boundary_aggregate/2023-04-03/0",
+    "public_xuancheng_boundary_aggregate/2023-04-03/1800",
+    "public_xuancheng_boundary_aggregate/2023-04-03/3600",
+    "public_xuancheng_boundary_aggregate/2023-04-03/5400",
+    "public_xuancheng_boundary_aggregate/2023-04-03/7200",
+    "public_xuancheng_boundary_aggregate/2023-04-03/9000",
+    "public_xuancheng_boundary_aggregate/2023-04-03/10800",
+    "public_xuancheng_boundary_aggregate/2023-04-03/12600",
+    "public_xuancheng_boundary_aggregate/2023-04-03/14400",
+    "public_xuancheng_boundary_aggregate/2023-04-03/16200",
+    "public_xuancheng_boundary_aggregate/2023-04-03/18000",
+    "public_xuancheng_boundary_aggregate/2023-04-03/19800",
+    "public_xuancheng_boundary_aggregate/2023-04-03/21600",
+    "public_xuancheng_boundary_aggregate/2023-04-03/23400",
+    "public_xuancheng_boundary_aggregate/2023-04-03/25200",
+    "public_xuancheng_boundary_aggregate/2023-04-03/27000",
+    "public_xuancheng_boundary_aggregate/2023-04-03/28800",
+    "public_xuancheng_boundary_aggregate/2023-04-03/30600",
+    "public_xuancheng_boundary_aggregate/2023-04-03/32400",
+    "public_xuancheng_boundary_aggregate/2023-04-03/34200",
+    "public_xuancheng_boundary_aggregate/2023-04-03/36000",
+    "public_xuancheng_boundary_aggregate/2023-04-03/37800",
+    "public_xuancheng_boundary_aggregate/2023-04-03/39600",
+    "public_xuancheng_boundary_aggregate/2023-04-03/41400",
+    "public_xuancheng_boundary_aggregate/2023-04-03/43200",
+    "public_xuancheng_boundary_aggregate/2023-04-03/45000",
+    "public_xuancheng_boundary_aggregate/2023-04-03/46800",
+    "public_xuancheng_boundary_aggregate/2023-04-03/48600",
+    "public_xuancheng_boundary_aggregate/2023-04-03/50400",
+    "public_xuancheng_boundary_aggregate/2023-04-03/52200",
+    "public_xuancheng_boundary_aggregate/2023-04-03/54000",
+    "public_xuancheng_boundary_aggregate/2023-04-03/55800",
+    "public_xuancheng_boundary_aggregate/2023-04-03/57600",
+    "public_xuancheng_boundary_aggregate/2023-04-03/59400",
+    "public_xuancheng_boundary_aggregate/2023-04-03/61200",
+    "public_xuancheng_boundary_aggregate/2023-04-03/63000",
+    "public_xuancheng_boundary_aggregate/2023-04-03/64800",
+    "public_xuancheng_boundary_aggregate/2023-04-03/66600",
+    "public_xuancheng_boundary_aggregate/2023-04-03/68400",
+    "public_xuancheng_boundary_aggregate/2023-04-03/70200",
+    "public_xuancheng_boundary_aggregate/2023-04-03/72000",
+    "public_xuancheng_boundary_aggregate/2023-04-03/73800",
+    "public_xuancheng_boundary_aggregate/2023-04-03/75600",
+    "public_xuancheng_boundary_aggregate/2023-04-03/77400",
+    "public_xuancheng_boundary_aggregate/2023-04-03/79200",
+    "public_xuancheng_boundary_aggregate/2023-04-03/81000",
+    "public_xuancheng_boundary_aggregate/2023-04-03/82800",
+    "public_xuancheng_boundary_aggregate/2023-04-03/84600"
+  ],
+  "case_details": [
+    {
+      "id": 0,
+      "name": "steady_low/replica0",
+      "family": "steady_low",
+      "replica": 0,
+      "seed": 710010000,
+      "paired_group": "validation/steady_low/710010000",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "p_ew": 0.31864918794778574,
+        "p_ns": 0.26978697002223495,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710720010000
+      },
+      "arrivals_ew": 495,
+      "arrivals_ns": 430,
+      "mean_ew": 0.275,
+      "mean_ns": 0.2388888888888889,
+      "active_mean_ew": 0.3055555555555556,
+      "active_mean_ns": 0.2654320987654321,
+      "max_ew": 1,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 0,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 1,
+      "name": "steady_low/replica1",
+      "family": "steady_low",
+      "replica": 1,
+      "seed": 710010100,
+      "paired_group": "validation/steady_low/710010100",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "p_ew": 0.21501342105052512,
+        "p_ns": 0.6566052261202688,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710720110100
+      },
+      "arrivals_ew": 344,
+      "arrivals_ns": 1021,
+      "mean_ew": 0.19111111111111112,
+      "mean_ns": 0.5672222222222222,
+      "active_mean_ew": 0.2123456790123457,
+      "active_mean_ns": 0.6302469135802469,
+      "max_ew": 1,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 1,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 2,
+      "name": "steady_low/replica2",
+      "family": "steady_low",
+      "replica": 2,
+      "seed": 710010200,
+      "paired_group": "validation/steady_low/710010200",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "p_ew": 0.16799971237030492,
+        "p_ns": 0.44806403622880675,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710720210200
+      },
+      "arrivals_ew": 271,
+      "arrivals_ns": 706,
+      "mean_ew": 0.15055555555555555,
+      "mean_ns": 0.39222222222222225,
+      "active_mean_ew": 0.16728395061728396,
+      "active_mean_ns": 0.43580246913580245,
+      "max_ew": 1,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 2,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 3,
+      "name": "steady_low/replica3",
+      "family": "steady_low",
+      "replica": 3,
+      "seed": 710010300,
+      "paired_group": "validation/steady_low/710010300",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "p_ew": 0.3147480227521863,
+        "p_ns": 0.4239893175806173,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710720310300
+      },
+      "arrivals_ew": 512,
+      "arrivals_ns": 708,
+      "mean_ew": 0.28444444444444444,
+      "mean_ns": 0.3933333333333333,
+      "active_mean_ew": 0.3160493827160494,
+      "active_mean_ns": 0.43703703703703706,
+      "max_ew": 1,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 3,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 4,
+      "name": "steady_low/replica4",
+      "family": "steady_low",
+      "replica": 4,
+      "seed": 710010400,
+      "paired_group": "validation/steady_low/710010400",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "p_ew": 0.32499593676237903,
+        "p_ns": 0.23617265522712616,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710720410400
+      },
+      "arrivals_ew": 567,
+      "arrivals_ns": 395,
+      "mean_ew": 0.315,
+      "mean_ns": 0.21944444444444444,
+      "active_mean_ew": 0.35,
+      "active_mean_ns": 0.24382716049382716,
+      "max_ew": 1,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 4,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 5,
+      "name": "steady_low/replica5",
+      "family": "steady_low",
+      "replica": 5,
+      "seed": 710010500,
+      "paired_group": "validation/steady_low/710010500",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "p_ew": 0.35230310893831496,
+        "p_ns": 0.15723789362388046,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710720510500
+      },
+      "arrivals_ew": 561,
+      "arrivals_ns": 265,
+      "mean_ew": 0.31166666666666665,
+      "mean_ns": 0.14722222222222223,
+      "active_mean_ew": 0.34629629629629627,
+      "active_mean_ns": 0.16358024691358025,
+      "max_ew": 1,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 5,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 6,
+      "name": "ew_platoon/replica0",
+      "family": "ew_platoon",
+      "replica": 0,
+      "seed": 710020000,
+      "paired_group": "validation/ew_platoon/710020000",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "period": 175,
+        "phase": 7,
+        "width_ew": 50,
+        "width_ns": 26,
+        "amplitude_ew": 2,
+        "amplitude_ns": 3,
+        "background_probability": 0.06436713134530904,
+        "p_other": 0.21525258743887865,
+        "period_jitter_fraction": 0.125,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710730020000
+      },
+      "arrivals_ew": 1026,
+      "arrivals_ns": 328,
+      "mean_ew": 0.57,
+      "mean_ns": 0.18222222222222223,
+      "active_mean_ew": 0.6333333333333333,
+      "active_mean_ns": 0.20246913580246914,
+      "max_ew": 2,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 6,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 7,
+      "name": "ew_platoon/replica1",
+      "family": "ew_platoon",
+      "replica": 1,
+      "seed": 710020100,
+      "paired_group": "validation/ew_platoon/710020100",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "period": 73,
+        "phase": 37,
+        "width_ew": 5,
+        "width_ns": 8,
+        "amplitude_ew": 3,
+        "amplitude_ns": 3,
+        "background_probability": 0.045590417590265706,
+        "p_other": 0.4246561594394924,
+        "period_jitter_fraction": 0.125,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710730120100
+      },
+      "arrivals_ew": 379,
+      "arrivals_ns": 685,
+      "mean_ew": 0.21055555555555555,
+      "mean_ns": 0.38055555555555554,
+      "active_mean_ew": 0.2339506172839506,
+      "active_mean_ns": 0.4228395061728395,
+      "max_ew": 3,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 7,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 8,
+      "name": "ew_platoon/replica2",
+      "family": "ew_platoon",
+      "replica": 2,
+      "seed": 710020200,
+      "paired_group": "validation/ew_platoon/710020200",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "period": 67,
+        "phase": 64,
+        "width_ew": 11,
+        "width_ns": 14,
+        "amplitude_ew": 3,
+        "amplitude_ns": 2,
+        "background_probability": 0.06315339422773994,
+        "p_other": 0.4004841593097608,
+        "period_jitter_fraction": 0.125,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710730220200
+      },
+      "arrivals_ew": 920,
+      "arrivals_ns": 648,
+      "mean_ew": 0.5111111111111111,
+      "mean_ns": 0.36,
+      "active_mean_ew": 0.5679012345679012,
+      "active_mean_ns": 0.4,
+      "max_ew": 3,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 8,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 9,
+      "name": "ew_platoon/replica3",
+      "family": "ew_platoon",
+      "replica": 3,
+      "seed": 710020300,
+      "paired_group": "validation/ew_platoon/710020300",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "period": 192,
+        "phase": 186,
+        "width_ew": 28,
+        "width_ns": 37,
+        "amplitude_ew": 3,
+        "amplitude_ns": 2,
+        "background_probability": 0.058648142205300825,
+        "p_other": 0.2460650385101455,
+        "period_jitter_fraction": 0.125,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710730320300
+      },
+      "arrivals_ew": 803,
+      "arrivals_ns": 383,
+      "mean_ew": 0.4461111111111111,
+      "mean_ns": 0.2127777777777778,
+      "active_mean_ew": 0.495679012345679,
+      "active_mean_ns": 0.23641975308641974,
+      "max_ew": 3,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 9,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 10,
+      "name": "ew_platoon/replica4",
+      "family": "ew_platoon",
+      "replica": 4,
+      "seed": 710020400,
+      "paired_group": "validation/ew_platoon/710020400",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "period": 134,
+        "phase": 14,
+        "width_ew": 16,
+        "width_ns": 25,
+        "amplitude_ew": 2,
+        "amplitude_ns": 3,
+        "background_probability": 0.07045984975175487,
+        "p_other": 0.3253712461673106,
+        "period_jitter_fraction": 0.125,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710730420400
+      },
+      "arrivals_ew": 506,
+      "arrivals_ns": 533,
+      "mean_ew": 0.2811111111111111,
+      "mean_ns": 0.2961111111111111,
+      "active_mean_ew": 0.31234567901234567,
+      "active_mean_ns": 0.32901234567901233,
+      "max_ew": 2,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 10,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 11,
+      "name": "ew_platoon/replica5",
+      "family": "ew_platoon",
+      "replica": 5,
+      "seed": 710020500,
+      "paired_group": "validation/ew_platoon/710020500",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "period": 100,
+        "phase": 1,
+        "width_ew": 15,
+        "width_ns": 26,
+        "amplitude_ew": 2,
+        "amplitude_ns": 2,
+        "background_probability": 0.07143201419428172,
+        "p_other": 0.4159385931028097,
+        "period_jitter_fraction": 0.125,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710730520500
+      },
+      "arrivals_ew": 596,
+      "arrivals_ns": 672,
+      "mean_ew": 0.33111111111111113,
+      "mean_ns": 0.37333333333333335,
+      "active_mean_ew": 0.36790123456790125,
+      "active_mean_ns": 0.4148148148148148,
+      "max_ew": 2,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 11,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 12,
+      "name": "ns_platoon/replica0",
+      "family": "ns_platoon",
+      "replica": 0,
+      "seed": 710030000,
+      "paired_group": "validation/ns_platoon/710030000",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "period": 170,
+        "phase": 29,
+        "width_ew": 12,
+        "width_ns": 25,
+        "amplitude_ew": 3,
+        "amplitude_ns": 2,
+        "background_probability": 0.041834575458454,
+        "p_other": 0.5001122147631993,
+        "period_jitter_fraction": 0.125,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710740030000
+      },
+      "arrivals_ew": 798,
+      "arrivals_ns": 475,
+      "mean_ew": 0.44333333333333336,
+      "mean_ns": 0.2638888888888889,
+      "active_mean_ew": 0.4925925925925926,
+      "active_mean_ns": 0.2932098765432099,
+      "max_ew": 1,
+      "max_ns": 2,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 12,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 13,
+      "name": "ns_platoon/replica1",
+      "family": "ns_platoon",
+      "replica": 1,
+      "seed": 710030100,
+      "paired_group": "validation/ns_platoon/710030100",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "period": 80,
+        "phase": 58,
+        "width_ew": 7,
+        "width_ns": 13,
+        "amplitude_ew": 3,
+        "amplitude_ns": 2,
+        "background_probability": 0.07427741812233749,
+        "p_other": 0.566911199366929,
+        "period_jitter_fraction": 0.125,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710740130100
+      },
+      "arrivals_ew": 929,
+      "arrivals_ns": 638,
+      "mean_ew": 0.5161111111111111,
+      "mean_ns": 0.35444444444444445,
+      "active_mean_ew": 0.5734567901234567,
+      "active_mean_ns": 0.39382716049382716,
+      "max_ew": 1,
+      "max_ns": 2,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 13,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 14,
+      "name": "ns_platoon/replica2",
+      "family": "ns_platoon",
+      "replica": 2,
+      "seed": 710030200,
+      "paired_group": "validation/ns_platoon/710030200",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "period": 96,
+        "phase": 51,
+        "width_ew": 18,
+        "width_ns": 12,
+        "amplitude_ew": 2,
+        "amplitude_ns": 3,
+        "background_probability": 0.08236763801729632,
+        "p_other": 0.47011223838203176,
+        "period_jitter_fraction": 0.125,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710740230200
+      },
+      "arrivals_ew": 778,
+      "arrivals_ns": 677,
+      "mean_ew": 0.43222222222222223,
+      "mean_ns": 0.3761111111111111,
+      "active_mean_ew": 0.4802469135802469,
+      "active_mean_ns": 0.41790123456790124,
+      "max_ew": 1,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 14,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 15,
+      "name": "ns_platoon/replica3",
+      "family": "ns_platoon",
+      "replica": 3,
+      "seed": 710030300,
+      "paired_group": "validation/ns_platoon/710030300",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "period": 138,
+        "phase": 102,
+        "width_ew": 13,
+        "width_ns": 25,
+        "amplitude_ew": 2,
+        "amplitude_ns": 3,
+        "background_probability": 0.045337624916034366,
+        "p_other": 0.5123025045276589,
+        "period_jitter_fraction": 0.125,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710740330300
+      },
+      "arrivals_ew": 835,
+      "arrivals_ns": 944,
+      "mean_ew": 0.4638888888888889,
+      "mean_ns": 0.5244444444444445,
+      "active_mean_ew": 0.5154320987654321,
+      "active_mean_ns": 0.582716049382716,
+      "max_ew": 1,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 15,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 16,
+      "name": "ns_platoon/replica4",
+      "family": "ns_platoon",
+      "replica": 4,
+      "seed": 710030400,
+      "paired_group": "validation/ns_platoon/710030400",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "period": 155,
+        "phase": 116,
+        "width_ew": 15,
+        "width_ns": 11,
+        "amplitude_ew": 3,
+        "amplitude_ns": 3,
+        "background_probability": 0.05188340578670035,
+        "p_other": 0.26747339108422563,
+        "period_jitter_fraction": 0.125,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710740430400
+      },
+      "arrivals_ew": 422,
+      "arrivals_ns": 447,
+      "mean_ew": 0.23444444444444446,
+      "mean_ns": 0.24833333333333332,
+      "active_mean_ew": 0.26049382716049385,
+      "active_mean_ns": 0.2759259259259259,
+      "max_ew": 1,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 16,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 17,
+      "name": "ns_platoon/replica5",
+      "family": "ns_platoon",
+      "replica": 5,
+      "seed": 710030500,
+      "paired_group": "validation/ns_platoon/710030500",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "period": 134,
+        "phase": 38,
+        "width_ew": 19,
+        "width_ns": 20,
+        "amplitude_ew": 3,
+        "amplitude_ns": 3,
+        "background_probability": 0.07820451994385705,
+        "p_other": 0.2866996364269299,
+        "period_jitter_fraction": 0.125,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710740530500
+      },
+      "arrivals_ew": 462,
+      "arrivals_ns": 815,
+      "mean_ew": 0.25666666666666665,
+      "mean_ns": 0.4527777777777778,
+      "active_mean_ew": 0.2851851851851852,
+      "active_mean_ns": 0.5030864197530864,
+      "max_ew": 1,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 17,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 18,
+      "name": "alternating_platoons/replica0",
+      "family": "alternating_platoons",
+      "replica": 0,
+      "seed": 710040000,
+      "paired_group": "validation/alternating_platoons/710040000",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "alternating": {
+          "construction": "joint platoons with offset drift, period jitter and optional rate/period regime change",
+          "initial_period": 195,
+          "second_period": 55,
+          "initial_target_ew": 0.4906496134567149,
+          "initial_target_ns": 0.27464556057702316,
+          "second_target_ew": 0.5230454693703618,
+          "second_target_ns": 0.3086416576010216,
+          "background_ew": 0.068058460385221,
+          "background_ns": 0.030448541792003802,
+          "offset_drift_per_cycle": 0.03476702035599851,
+          "regime_change_enabled": true,
+          "regime_change_at": 876,
+          "direction_swap": true,
+          "generated_cycles": 17
+        },
+        "period": 195,
+        "phase": 58,
+        "period_jitter_fraction": 0.125,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710750040000
+      },
+      "arrivals_ew": 537,
+      "arrivals_ns": 866,
+      "mean_ew": 0.29833333333333334,
+      "mean_ns": 0.4811111111111111,
+      "active_mean_ew": 0.3314814814814815,
+      "active_mean_ns": 0.5345679012345679,
+      "max_ew": 3,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 18,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 19,
+      "name": "alternating_platoons/replica1",
+      "family": "alternating_platoons",
+      "replica": 1,
+      "seed": 710040100,
+      "paired_group": "validation/alternating_platoons/710040100",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "alternating": {
+          "construction": "joint platoons with offset drift, period jitter and optional rate/period regime change",
+          "initial_period": 128,
+          "second_period": 156,
+          "initial_target_ew": 0.50695684503071,
+          "initial_target_ns": 0.27315629009878506,
+          "second_target_ew": 0.2451939990667362,
+          "second_target_ns": 0.24817128625601093,
+          "background_ew": 0.04413177910551677,
+          "background_ns": 0.04639419560877783,
+          "offset_drift_per_cycle": 0.02445862240885206,
+          "regime_change_enabled": false,
+          "regime_change_at": 967,
+          "direction_swap": false,
+          "generated_cycles": 13
+        },
+        "period": 128,
+        "phase": 28,
+        "period_jitter_fraction": 0.125,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710750140100
+      },
+      "arrivals_ew": 863,
+      "arrivals_ns": 507,
+      "mean_ew": 0.47944444444444445,
+      "mean_ns": 0.2816666666666667,
+      "active_mean_ew": 0.532716049382716,
+      "active_mean_ns": 0.31296296296296294,
+      "max_ew": 3,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 19,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 20,
+      "name": "alternating_platoons/replica2",
+      "family": "alternating_platoons",
+      "replica": 2,
+      "seed": 710040200,
+      "paired_group": "validation/alternating_platoons/710040200",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "alternating": {
+          "construction": "joint platoons with offset drift, period jitter and optional rate/period regime change",
+          "initial_period": 140,
+          "second_period": 73,
+          "initial_target_ew": 0.3325395879640923,
+          "initial_target_ns": 0.5400633587229207,
+          "second_target_ew": 0.2701268298320668,
+          "second_target_ns": 0.27879838698110443,
+          "background_ew": 0.025114970015411225,
+          "background_ns": 0.04859856177585971,
+          "offset_drift_per_cycle": 0.055510857198413685,
+          "regime_change_enabled": true,
+          "regime_change_at": 636,
+          "direction_swap": true,
+          "generated_cycles": 18
+        },
+        "period": 140,
+        "phase": 57,
+        "period_jitter_fraction": 0.125,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710750240200
+      },
+      "arrivals_ew": 755,
+      "arrivals_ns": 532,
+      "mean_ew": 0.41944444444444445,
+      "mean_ns": 0.29555555555555557,
+      "active_mean_ew": 0.4660493827160494,
+      "active_mean_ns": 0.32839506172839505,
+      "max_ew": 3,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 20,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 21,
+      "name": "alternating_platoons/replica3",
+      "family": "alternating_platoons",
+      "replica": 3,
+      "seed": 710040300,
+      "paired_group": "validation/alternating_platoons/710040300",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "alternating": {
+          "construction": "joint platoons with offset drift, period jitter and optional rate/period regime change",
+          "initial_period": 135,
+          "second_period": 138,
+          "initial_target_ew": 0.5150813832969434,
+          "initial_target_ns": 0.36475931481244805,
+          "second_target_ew": 0.2977957986051112,
+          "second_target_ns": 0.44489131806997106,
+          "background_ew": 0.03071398415580266,
+          "background_ns": 0.039816677434456146,
+          "offset_drift_per_cycle": 0.02685700306427206,
+          "regime_change_enabled": true,
+          "regime_change_at": 804,
+          "direction_swap": false,
+          "generated_cycles": 13
+        },
+        "period": 135,
+        "phase": 133,
+        "period_jitter_fraction": 0.125,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710750340300
+      },
+      "arrivals_ew": 721,
+      "arrivals_ns": 716,
+      "mean_ew": 0.40055555555555555,
+      "mean_ns": 0.3977777777777778,
+      "active_mean_ew": 0.44506172839506175,
+      "active_mean_ns": 0.4419753086419753,
+      "max_ew": 3,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 21,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 22,
+      "name": "alternating_platoons/replica4",
+      "family": "alternating_platoons",
+      "replica": 4,
+      "seed": 710040400,
+      "paired_group": "validation/alternating_platoons/710040400",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "alternating": {
+          "construction": "joint platoons with offset drift, period jitter and optional rate/period regime change",
+          "initial_period": 86,
+          "second_period": 110,
+          "initial_target_ew": 0.22414587632147762,
+          "initial_target_ns": 0.26132818793236307,
+          "second_target_ew": 0.18001971999270214,
+          "second_target_ns": 0.2589309742539757,
+          "background_ew": 0.040972408689661066,
+          "background_ns": 0.07875244620305927,
+          "offset_drift_per_cycle": 0.05172927698837876,
+          "regime_change_enabled": true,
+          "regime_change_at": 596,
+          "direction_swap": true,
+          "generated_cycles": 18
+        },
+        "period": 86,
+        "phase": 48,
+        "period_jitter_fraction": 0.125,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710750440400
+      },
+      "arrivals_ew": 515,
+      "arrivals_ns": 378,
+      "mean_ew": 0.2861111111111111,
+      "mean_ns": 0.21,
+      "active_mean_ew": 0.31790123456790126,
+      "active_mean_ns": 0.23333333333333334,
+      "max_ew": 3,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 22,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 23,
+      "name": "alternating_platoons/replica5",
+      "family": "alternating_platoons",
+      "replica": 5,
+      "seed": 710040500,
+      "paired_group": "validation/alternating_platoons/710040500",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "alternating": {
+          "construction": "joint platoons with offset drift, period jitter and optional rate/period regime change",
+          "initial_period": 68,
+          "second_period": 102,
+          "initial_target_ew": 0.2992937168708259,
+          "initial_target_ns": 0.5653805370250206,
+          "second_target_ew": 0.5619338035693411,
+          "second_target_ns": 0.36259757748876875,
+          "background_ew": 0.08074710582280634,
+          "background_ns": 0.06445049209547295,
+          "offset_drift_per_cycle": 0.05868663171284633,
+          "regime_change_enabled": true,
+          "regime_change_at": 738,
+          "direction_swap": true,
+          "generated_cycles": 20
+        },
+        "period": 68,
+        "phase": 22,
+        "period_jitter_fraction": 0.125,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710750540500
+      },
+      "arrivals_ew": 883,
+      "arrivals_ns": 837,
+      "mean_ew": 0.4905555555555556,
+      "mean_ns": 0.465,
+      "active_mean_ew": 0.5450617283950617,
+      "active_mean_ns": 0.5166666666666667,
+      "max_ew": 3,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 23,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 24,
+      "name": "random_bursty/replica0",
+      "family": "random_bursty",
+      "replica": 0,
+      "seed": 710050000,
+      "paired_group": "validation/random_bursty/710050000",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "baseline_ew": 0.2693807051623819,
+        "baseline_ns": 0.1847237835829096,
+        "burst_start_p_ew": 0.012213255326596497,
+        "burst_start_p_ns": 0.018660445774202818,
+        "max_burst_duration": 5,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710760050000
+      },
+      "arrivals_ew": 493,
+      "arrivals_ns": 434,
+      "mean_ew": 0.2738888888888889,
+      "mean_ns": 0.2411111111111111,
+      "active_mean_ew": 0.304320987654321,
+      "active_mean_ns": 0.2679012345679012,
+      "max_ew": 3,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 24,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 25,
+      "name": "random_bursty/replica1",
+      "family": "random_bursty",
+      "replica": 1,
+      "seed": 710050100,
+      "paired_group": "validation/random_bursty/710050100",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "baseline_ew": 0.22715601897720575,
+        "baseline_ns": 0.25812103564471633,
+        "burst_start_p_ew": 0.02520981014444349,
+        "burst_start_p_ns": 0.03663941403084116,
+        "max_burst_duration": 5,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710760150100
+      },
+      "arrivals_ew": 656,
+      "arrivals_ns": 750,
+      "mean_ew": 0.36444444444444446,
+      "mean_ns": 0.4166666666666667,
+      "active_mean_ew": 0.4049382716049383,
+      "active_mean_ns": 0.46296296296296297,
+      "max_ew": 3,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 25,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 26,
+      "name": "random_bursty/replica2",
+      "family": "random_bursty",
+      "replica": 2,
+      "seed": 710050200,
+      "paired_group": "validation/random_bursty/710050200",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "baseline_ew": 0.22507481094297305,
+        "baseline_ns": 0.1778179886848662,
+        "burst_start_p_ew": 0.018890491810322926,
+        "burst_start_p_ns": 0.01350086061477639,
+        "max_burst_duration": 7,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710760250200
+      },
+      "arrivals_ew": 528,
+      "arrivals_ns": 476,
+      "mean_ew": 0.29333333333333333,
+      "mean_ns": 0.2644444444444444,
+      "active_mean_ew": 0.32592592592592595,
+      "active_mean_ns": 0.2938271604938272,
+      "max_ew": 3,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 26,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 27,
+      "name": "random_bursty/replica3",
+      "family": "random_bursty",
+      "replica": 3,
+      "seed": 710050300,
+      "paired_group": "validation/random_bursty/710050300",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "baseline_ew": 0.22006261739154642,
+        "baseline_ns": 0.11233625525477281,
+        "burst_start_p_ew": 0.0303205741930762,
+        "burst_start_p_ns": 0.029263828871508146,
+        "max_burst_duration": 9,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710760350300
+      },
+      "arrivals_ew": 717,
+      "arrivals_ns": 634,
+      "mean_ew": 0.3983333333333333,
+      "mean_ns": 0.3522222222222222,
+      "active_mean_ew": 0.4425925925925926,
+      "active_mean_ns": 0.391358024691358,
+      "max_ew": 3,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 27,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 28,
+      "name": "random_bursty/replica4",
+      "family": "random_bursty",
+      "replica": 4,
+      "seed": 710050400,
+      "paired_group": "validation/random_bursty/710050400",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "baseline_ew": 0.2250945591747992,
+        "baseline_ns": 0.19958950531857467,
+        "burst_start_p_ew": 0.020060337240171644,
+        "burst_start_p_ns": 0.029217013317640858,
+        "max_burst_duration": 5,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710760450400
+      },
+      "arrivals_ew": 521,
+      "arrivals_ns": 664,
+      "mean_ew": 0.28944444444444445,
+      "mean_ns": 0.3688888888888889,
+      "active_mean_ew": 0.3216049382716049,
+      "active_mean_ns": 0.40987654320987654,
+      "max_ew": 3,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 28,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 29,
+      "name": "random_bursty/replica5",
+      "family": "random_bursty",
+      "replica": 5,
+      "seed": 710050500,
+      "paired_group": "validation/random_bursty/710050500",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "baseline_ew": 0.14436677635420359,
+        "baseline_ns": 0.12336023135871024,
+        "burst_start_p_ew": 0.01628201382199857,
+        "burst_start_p_ns": 0.01393978504785761,
+        "max_burst_duration": 8,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710760550500
+      },
+      "arrivals_ew": 430,
+      "arrivals_ns": 454,
+      "mean_ew": 0.2388888888888889,
+      "mean_ns": 0.25222222222222224,
+      "active_mean_ew": 0.2654320987654321,
+      "active_mean_ns": 0.2802469135802469,
+      "max_ew": 3,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 29,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 30,
+      "name": "spike_then_drop/replica0",
+      "family": "spike_then_drop",
+      "replica": 0,
+      "seed": 710060000,
+      "paired_group": "validation/spike_then_drop/710060000",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "p_before": 0.15875001480755238,
+        "p_after": 0.1718529574793975,
+        "p_other": 0.5890432885619752,
+        "spike_start": 433,
+        "spike_duration": 35,
+        "swap_directions": false,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710770060000
+      },
+      "arrivals_ew": 364,
+      "arrivals_ns": 917,
+      "mean_ew": 0.20222222222222222,
+      "mean_ns": 0.5094444444444445,
+      "active_mean_ew": 0.22469135802469137,
+      "active_mean_ns": 0.5660493827160494,
+      "max_ew": 3,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 30,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 31,
+      "name": "spike_then_drop/replica1",
+      "family": "spike_then_drop",
+      "replica": 1,
+      "seed": 710060100,
+      "paired_group": "validation/spike_then_drop/710060100",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "p_before": 0.1704149245638383,
+        "p_after": 0.15864886865119165,
+        "p_other": 0.547109471000154,
+        "spike_start": 246,
+        "spike_duration": 33,
+        "swap_directions": true,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710770160100
+      },
+      "arrivals_ew": 860,
+      "arrivals_ns": 344,
+      "mean_ew": 0.4777777777777778,
+      "mean_ns": 0.19111111111111112,
+      "active_mean_ew": 0.5308641975308642,
+      "active_mean_ns": 0.2123456790123457,
+      "max_ew": 1,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 31,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 32,
+      "name": "spike_then_drop/replica2",
+      "family": "spike_then_drop",
+      "replica": 2,
+      "seed": 710060200,
+      "paired_group": "validation/spike_then_drop/710060200",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "p_before": 0.14796825137061828,
+        "p_after": 0.08945192880599015,
+        "p_other": 0.37463423963189735,
+        "spike_start": 356,
+        "spike_duration": 55,
+        "swap_directions": true,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710770260200
+      },
+      "arrivals_ew": 582,
+      "arrivals_ns": 353,
+      "mean_ew": 0.3233333333333333,
+      "mean_ns": 0.19611111111111112,
+      "active_mean_ew": 0.3592592592592593,
+      "active_mean_ns": 0.21790123456790123,
+      "max_ew": 1,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 32,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 33,
+      "name": "spike_then_drop/replica3",
+      "family": "spike_then_drop",
+      "replica": 3,
+      "seed": 710060300,
+      "paired_group": "validation/spike_then_drop/710060300",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "p_before": 0.18330184403883848,
+        "p_after": 0.10188624827970708,
+        "p_other": 0.2800922484699554,
+        "spike_start": 375,
+        "spike_duration": 56,
+        "swap_directions": true,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710770360300
+      },
+      "arrivals_ew": 461,
+      "arrivals_ns": 385,
+      "mean_ew": 0.2561111111111111,
+      "mean_ns": 0.21388888888888888,
+      "active_mean_ew": 0.2845679012345679,
+      "active_mean_ns": 0.23765432098765432,
+      "max_ew": 1,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 33,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 34,
+      "name": "spike_then_drop/replica4",
+      "family": "spike_then_drop",
+      "replica": 4,
+      "seed": 710060400,
+      "paired_group": "validation/spike_then_drop/710060400",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "p_before": 0.30465916232363044,
+        "p_after": 0.2139830348471566,
+        "p_other": 0.38370804482277976,
+        "spike_start": 450,
+        "spike_duration": 44,
+        "swap_directions": false,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710770460400
+      },
+      "arrivals_ew": 514,
+      "arrivals_ns": 636,
+      "mean_ew": 0.28555555555555556,
+      "mean_ns": 0.35333333333333333,
+      "active_mean_ew": 0.3172839506172839,
+      "active_mean_ns": 0.3925925925925926,
+      "max_ew": 3,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 34,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 35,
+      "name": "spike_then_drop/replica5",
+      "family": "spike_then_drop",
+      "replica": 5,
+      "seed": 710060500,
+      "paired_group": "validation/spike_then_drop/710060500",
+      "stratum": "in_distribution",
+      "stress": false,
+      "parameters": {
+        "parameter_extrapolation": false,
+        "p_before": 0.22104444170141324,
+        "p_after": 0.18208299187704943,
+        "p_other": 0.614354511652966,
+        "spike_start": 368,
+        "spike_duration": 40,
+        "swap_directions": false,
+        "input_acceptance_attempt": 0,
+        "realized_generator_seed": 710770560500
+      },
+      "arrivals_ew": 453,
+      "arrivals_ns": 974,
+      "mean_ew": 0.25166666666666665,
+      "mean_ns": 0.5411111111111111,
+      "active_mean_ew": 0.2796296296296296,
+      "active_mean_ns": 0.6012345679012345,
+      "max_ew": 3,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "source_kind": "original_v3_synthetic",
+      "source_case_id": 35,
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\data\\validation_manifest.json",
+      "source_values_changed": false
+    },
+    {
+      "id": 36,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/0",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010000,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        0,
+        1800
+      ],
+      "retained_real_demand_interval_seconds": [
+        0,
+        1620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        10,
+        5
+      ],
+      "evaluation_vehicles_ew_ns": [
+        67,
+        36
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 0,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/0",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 0,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        0,
+        1800
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 67,
+      "arrivals_ns": 36,
+      "mean_ew": 0.03722222222222222,
+      "mean_ns": 0.02,
+      "active_mean_ew": 0.04135802469135803,
+      "active_mean_ns": 0.022222222222222223,
+      "max_ew": 2,
+      "max_ns": 2,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 37,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/1800",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010001,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        1800,
+        3600
+      ],
+      "retained_real_demand_interval_seconds": [
+        1800,
+        3420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        5,
+        4
+      ],
+      "evaluation_vehicles_ew_ns": [
+        44,
+        25
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 1,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/1800",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 1,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        1800,
+        3600
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 44,
+      "arrivals_ns": 25,
+      "mean_ew": 0.024444444444444446,
+      "mean_ns": 0.013888888888888888,
+      "active_mean_ew": 0.027160493827160494,
+      "active_mean_ns": 0.015432098765432098,
+      "max_ew": 2,
+      "max_ns": 2,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 38,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/3600",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010002,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        3600,
+        5400
+      ],
+      "retained_real_demand_interval_seconds": [
+        3600,
+        5220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        5,
+        2
+      ],
+      "evaluation_vehicles_ew_ns": [
+        44,
+        20
+      ],
+      "max_input_ew_ns": [
+        2,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 2,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/3600",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 2,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        3600,
+        5400
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 44,
+      "arrivals_ns": 20,
+      "mean_ew": 0.024444444444444446,
+      "mean_ns": 0.011111111111111112,
+      "active_mean_ew": 0.027160493827160494,
+      "active_mean_ns": 0.012345679012345678,
+      "max_ew": 2,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 39,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/5400",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010003,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        5400,
+        7200
+      ],
+      "retained_real_demand_interval_seconds": [
+        5400,
+        7020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        1,
+        4
+      ],
+      "evaluation_vehicles_ew_ns": [
+        22,
+        18
+      ],
+      "max_input_ew_ns": [
+        1,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 3,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/5400",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 3,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        5400,
+        7200
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 22,
+      "arrivals_ns": 18,
+      "mean_ew": 0.012222222222222223,
+      "mean_ns": 0.01,
+      "active_mean_ew": 0.013580246913580247,
+      "active_mean_ns": 0.011111111111111112,
+      "max_ew": 1,
+      "max_ns": 2,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 40,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/7200",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010004,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        7200,
+        9000
+      ],
+      "retained_real_demand_interval_seconds": [
+        7200,
+        8820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        2,
+        2
+      ],
+      "evaluation_vehicles_ew_ns": [
+        27,
+        14
+      ],
+      "max_input_ew_ns": [
+        1,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 4,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/7200",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 4,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        7200,
+        9000
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 27,
+      "arrivals_ns": 14,
+      "mean_ew": 0.015,
+      "mean_ns": 0.0077777777777777776,
+      "active_mean_ew": 0.016666666666666666,
+      "active_mean_ns": 0.008641975308641974,
+      "max_ew": 1,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 41,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/9000",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010005,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        9000,
+        10800
+      ],
+      "retained_real_demand_interval_seconds": [
+        9000,
+        10620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        4,
+        0
+      ],
+      "evaluation_vehicles_ew_ns": [
+        28,
+        16
+      ],
+      "max_input_ew_ns": [
+        2,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 5,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/9000",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 5,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        9000,
+        10800
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 28,
+      "arrivals_ns": 16,
+      "mean_ew": 0.015555555555555555,
+      "mean_ns": 0.008888888888888889,
+      "active_mean_ew": 0.01728395061728395,
+      "active_mean_ns": 0.009876543209876543,
+      "max_ew": 2,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 42,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/10800",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010006,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        10800,
+        12600
+      ],
+      "retained_real_demand_interval_seconds": [
+        10800,
+        12420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        11,
+        0
+      ],
+      "evaluation_vehicles_ew_ns": [
+        18,
+        17
+      ],
+      "max_input_ew_ns": [
+        1,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 6,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/10800",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 6,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        10800,
+        12600
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 18,
+      "arrivals_ns": 17,
+      "mean_ew": 0.01,
+      "mean_ns": 0.009444444444444445,
+      "active_mean_ew": 0.011111111111111112,
+      "active_mean_ns": 0.010493827160493827,
+      "max_ew": 1,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 43,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/12600",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010007,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        12600,
+        14400
+      ],
+      "retained_real_demand_interval_seconds": [
+        12600,
+        14220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        6,
+        2
+      ],
+      "evaluation_vehicles_ew_ns": [
+        27,
+        8
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 7,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/12600",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 7,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        12600,
+        14400
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 27,
+      "arrivals_ns": 8,
+      "mean_ew": 0.015,
+      "mean_ns": 0.0044444444444444444,
+      "active_mean_ew": 0.016666666666666666,
+      "active_mean_ns": 0.0049382716049382715,
+      "max_ew": 2,
+      "max_ns": 2,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 44,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/14400",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010008,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        14400,
+        16200
+      ],
+      "retained_real_demand_interval_seconds": [
+        14400,
+        16020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        9,
+        1
+      ],
+      "evaluation_vehicles_ew_ns": [
+        37,
+        17
+      ],
+      "max_input_ew_ns": [
+        1,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 8,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/14400",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 8,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        14400,
+        16200
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 37,
+      "arrivals_ns": 17,
+      "mean_ew": 0.020555555555555556,
+      "mean_ns": 0.009444444444444445,
+      "active_mean_ew": 0.022839506172839506,
+      "active_mean_ns": 0.010493827160493827,
+      "max_ew": 1,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 45,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/16200",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010009,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        16200,
+        18000
+      ],
+      "retained_real_demand_interval_seconds": [
+        16200,
+        17820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        5,
+        0
+      ],
+      "evaluation_vehicles_ew_ns": [
+        23,
+        19
+      ],
+      "max_input_ew_ns": [
+        1,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 9,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/16200",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 9,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        16200,
+        18000
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 23,
+      "arrivals_ns": 19,
+      "mean_ew": 0.012777777777777779,
+      "mean_ns": 0.010555555555555556,
+      "active_mean_ew": 0.014197530864197531,
+      "active_mean_ns": 0.011728395061728396,
+      "max_ew": 1,
+      "max_ns": 2,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 46,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/18000",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010010,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        18000,
+        19800
+      ],
+      "retained_real_demand_interval_seconds": [
+        18000,
+        19620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        9,
+        4
+      ],
+      "evaluation_vehicles_ew_ns": [
+        46,
+        27
+      ],
+      "max_input_ew_ns": [
+        2,
+        1
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 10,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/18000",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 10,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        18000,
+        19800
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 46,
+      "arrivals_ns": 27,
+      "mean_ew": 0.025555555555555557,
+      "mean_ns": 0.015,
+      "active_mean_ew": 0.028395061728395062,
+      "active_mean_ns": 0.016666666666666666,
+      "max_ew": 2,
+      "max_ns": 1,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 47,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/19800",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010011,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        19800,
+        21600
+      ],
+      "retained_real_demand_interval_seconds": [
+        19800,
+        21420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        11,
+        3
+      ],
+      "evaluation_vehicles_ew_ns": [
+        123,
+        42
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 11,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/19800",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 11,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        19800,
+        21600
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 123,
+      "arrivals_ns": 42,
+      "mean_ew": 0.06833333333333333,
+      "mean_ns": 0.023333333333333334,
+      "active_mean_ew": 0.07592592592592592,
+      "active_mean_ns": 0.025925925925925925,
+      "max_ew": 2,
+      "max_ns": 2,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 48,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/21600",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010012,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        21600,
+        23400
+      ],
+      "retained_real_demand_interval_seconds": [
+        21600,
+        23220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        28,
+        35
+      ],
+      "evaluation_vehicles_ew_ns": [
+        167,
+        97
+      ],
+      "max_input_ew_ns": [
+        3,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 12,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/21600",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 12,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        21600,
+        23400
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 167,
+      "arrivals_ns": 97,
+      "mean_ew": 0.09277777777777778,
+      "mean_ns": 0.05388888888888889,
+      "active_mean_ew": 0.10308641975308643,
+      "active_mean_ns": 0.059876543209876544,
+      "max_ew": 3,
+      "max_ns": 2,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 49,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/23400",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010013,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        23400,
+        25200
+      ],
+      "retained_real_demand_interval_seconds": [
+        23400,
+        25020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        40,
+        29
+      ],
+      "evaluation_vehicles_ew_ns": [
+        377,
+        199
+      ],
+      "max_input_ew_ns": [
+        3,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 13,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/23400",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 13,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        23400,
+        25200
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 377,
+      "arrivals_ns": 199,
+      "mean_ew": 0.20944444444444443,
+      "mean_ns": 0.11055555555555556,
+      "active_mean_ew": 0.23271604938271606,
+      "active_mean_ns": 0.12283950617283951,
+      "max_ew": 3,
+      "max_ns": 4,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 50,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/25200",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010014,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        25200,
+        27000
+      ],
+      "retained_real_demand_interval_seconds": [
+        25200,
+        26820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        87,
+        45
+      ],
+      "evaluation_vehicles_ew_ns": [
+        591,
+        285
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 14,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/25200",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 14,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        25200,
+        27000
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 591,
+      "arrivals_ns": 285,
+      "mean_ew": 0.3283333333333333,
+      "mean_ns": 0.15833333333333333,
+      "active_mean_ew": 0.3648148148148148,
+      "active_mean_ns": 0.17592592592592593,
+      "max_ew": 4,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 51,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/27000",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010015,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        27000,
+        28800
+      ],
+      "retained_real_demand_interval_seconds": [
+        27000,
+        28620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        71,
+        41
+      ],
+      "evaluation_vehicles_ew_ns": [
+        813,
+        462
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 15,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/27000",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 15,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        27000,
+        28800
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 813,
+      "arrivals_ns": 462,
+      "mean_ew": 0.45166666666666666,
+      "mean_ns": 0.25666666666666665,
+      "active_mean_ew": 0.5018518518518519,
+      "active_mean_ns": 0.2851851851851852,
+      "max_ew": 4,
+      "max_ns": 4,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 52,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/28800",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010016,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        28800,
+        30600
+      ],
+      "retained_real_demand_interval_seconds": [
+        28800,
+        30420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        51,
+        37
+      ],
+      "evaluation_vehicles_ew_ns": [
+        679,
+        401
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 16,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/28800",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 16,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        28800,
+        30600
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 679,
+      "arrivals_ns": 401,
+      "mean_ew": 0.37722222222222224,
+      "mean_ns": 0.22277777777777777,
+      "active_mean_ew": 0.4191358024691358,
+      "active_mean_ns": 0.24753086419753087,
+      "max_ew": 4,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 53,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/30600",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010017,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        30600,
+        32400
+      ],
+      "retained_real_demand_interval_seconds": [
+        30600,
+        32220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        53,
+        22
+      ],
+      "evaluation_vehicles_ew_ns": [
+        623,
+        386
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 17,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/30600",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 17,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        30600,
+        32400
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 623,
+      "arrivals_ns": 386,
+      "mean_ew": 0.3461111111111111,
+      "mean_ns": 0.21444444444444444,
+      "active_mean_ew": 0.3845679012345679,
+      "active_mean_ns": 0.2382716049382716,
+      "max_ew": 4,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 54,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/32400",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010018,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        32400,
+        34200
+      ],
+      "retained_real_demand_interval_seconds": [
+        32400,
+        34020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        61,
+        43
+      ],
+      "evaluation_vehicles_ew_ns": [
+        588,
+        373
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 18,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/32400",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 18,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        32400,
+        34200
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 588,
+      "arrivals_ns": 373,
+      "mean_ew": 0.32666666666666666,
+      "mean_ns": 0.20722222222222222,
+      "active_mean_ew": 0.362962962962963,
+      "active_mean_ns": 0.2302469135802469,
+      "max_ew": 4,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 55,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/34200",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010019,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        34200,
+        36000
+      ],
+      "retained_real_demand_interval_seconds": [
+        34200,
+        35820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        56,
+        37
+      ],
+      "evaluation_vehicles_ew_ns": [
+        538,
+        406
+      ],
+      "max_input_ew_ns": [
+        5,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 19,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/34200",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 19,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        34200,
+        36000
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 538,
+      "arrivals_ns": 406,
+      "mean_ew": 0.29888888888888887,
+      "mean_ns": 0.22555555555555556,
+      "active_mean_ew": 0.33209876543209876,
+      "active_mean_ns": 0.2506172839506173,
+      "max_ew": 5,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 56,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/36000",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010020,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        36000,
+        37800
+      ],
+      "retained_real_demand_interval_seconds": [
+        36000,
+        37620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        57,
+        47
+      ],
+      "evaluation_vehicles_ew_ns": [
+        534,
+        438
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 20,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/36000",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 20,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        36000,
+        37800
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 534,
+      "arrivals_ns": 438,
+      "mean_ew": 0.2966666666666667,
+      "mean_ns": 0.24333333333333335,
+      "active_mean_ew": 0.3296296296296296,
+      "active_mean_ns": 0.27037037037037037,
+      "max_ew": 4,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 57,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/37800",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010021,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        37800,
+        39600
+      ],
+      "retained_real_demand_interval_seconds": [
+        37800,
+        39420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        75,
+        53
+      ],
+      "evaluation_vehicles_ew_ns": [
+        571,
+        437
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 21,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/37800",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 21,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        37800,
+        39600
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 571,
+      "arrivals_ns": 437,
+      "mean_ew": 0.31722222222222224,
+      "mean_ns": 0.2427777777777778,
+      "active_mean_ew": 0.35246913580246914,
+      "active_mean_ns": 0.2697530864197531,
+      "max_ew": 4,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 58,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/39600",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010022,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        39600,
+        41400
+      ],
+      "retained_real_demand_interval_seconds": [
+        39600,
+        41220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        81,
+        27
+      ],
+      "evaluation_vehicles_ew_ns": [
+        679,
+        415
+      ],
+      "max_input_ew_ns": [
+        5,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 22,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/39600",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 22,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        39600,
+        41400
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 679,
+      "arrivals_ns": 415,
+      "mean_ew": 0.37722222222222224,
+      "mean_ns": 0.23055555555555557,
+      "active_mean_ew": 0.4191358024691358,
+      "active_mean_ns": 0.25617283950617287,
+      "max_ew": 5,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 59,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/41400",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010023,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        41400,
+        43200
+      ],
+      "retained_real_demand_interval_seconds": [
+        41400,
+        43020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        41,
+        39
+      ],
+      "evaluation_vehicles_ew_ns": [
+        626,
+        372
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 23,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/41400",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 23,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        41400,
+        43200
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 626,
+      "arrivals_ns": 372,
+      "mean_ew": 0.3477777777777778,
+      "mean_ns": 0.20666666666666667,
+      "active_mean_ew": 0.38641975308641974,
+      "active_mean_ns": 0.22962962962962963,
+      "max_ew": 4,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 60,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/43200",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010024,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        43200,
+        45000
+      ],
+      "retained_real_demand_interval_seconds": [
+        43200,
+        44820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        55,
+        40
+      ],
+      "evaluation_vehicles_ew_ns": [
+        557,
+        336
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 24,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/43200",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 24,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        43200,
+        45000
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 557,
+      "arrivals_ns": 336,
+      "mean_ew": 0.30944444444444447,
+      "mean_ns": 0.18666666666666668,
+      "active_mean_ew": 0.34382716049382717,
+      "active_mean_ns": 0.2074074074074074,
+      "max_ew": 4,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 61,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/45000",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010025,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        45000,
+        46800
+      ],
+      "retained_real_demand_interval_seconds": [
+        45000,
+        46620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        44,
+        31
+      ],
+      "evaluation_vehicles_ew_ns": [
+        465,
+        330
+      ],
+      "max_input_ew_ns": [
+        3,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 25,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/45000",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 25,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        45000,
+        46800
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 465,
+      "arrivals_ns": 330,
+      "mean_ew": 0.25833333333333336,
+      "mean_ns": 0.18333333333333332,
+      "active_mean_ew": 0.28703703703703703,
+      "active_mean_ns": 0.2037037037037037,
+      "max_ew": 3,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 62,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/46800",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010026,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        46800,
+        48600
+      ],
+      "retained_real_demand_interval_seconds": [
+        46800,
+        48420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        60,
+        29
+      ],
+      "evaluation_vehicles_ew_ns": [
+        525,
+        309
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 26,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/46800",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 26,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        46800,
+        48600
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 525,
+      "arrivals_ns": 309,
+      "mean_ew": 0.2916666666666667,
+      "mean_ns": 0.17166666666666666,
+      "active_mean_ew": 0.32407407407407407,
+      "active_mean_ns": 0.19074074074074074,
+      "max_ew": 4,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 63,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/48600",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010027,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        48600,
+        50400
+      ],
+      "retained_real_demand_interval_seconds": [
+        48600,
+        50220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        62,
+        36
+      ],
+      "evaluation_vehicles_ew_ns": [
+        678,
+        323
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 27,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/48600",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 27,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        48600,
+        50400
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 678,
+      "arrivals_ns": 323,
+      "mean_ew": 0.37666666666666665,
+      "mean_ns": 0.17944444444444443,
+      "active_mean_ew": 0.4185185185185185,
+      "active_mean_ns": 0.1993827160493827,
+      "max_ew": 4,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 64,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/50400",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010028,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        50400,
+        52200
+      ],
+      "retained_real_demand_interval_seconds": [
+        50400,
+        52020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        61,
+        33
+      ],
+      "evaluation_vehicles_ew_ns": [
+        534,
+        394
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 28,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/50400",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 28,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        50400,
+        52200
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 534,
+      "arrivals_ns": 394,
+      "mean_ew": 0.2966666666666667,
+      "mean_ns": 0.21888888888888888,
+      "active_mean_ew": 0.3296296296296296,
+      "active_mean_ns": 0.24320987654320989,
+      "max_ew": 4,
+      "max_ns": 4,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 65,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/52200",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010029,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        52200,
+        54000
+      ],
+      "retained_real_demand_interval_seconds": [
+        52200,
+        53820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        41,
+        36
+      ],
+      "evaluation_vehicles_ew_ns": [
+        482,
+        285
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 29,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/52200",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 29,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        52200,
+        54000
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 482,
+      "arrivals_ns": 285,
+      "mean_ew": 0.2677777777777778,
+      "mean_ns": 0.15833333333333333,
+      "active_mean_ew": 0.2975308641975309,
+      "active_mean_ns": 0.17592592592592593,
+      "max_ew": 4,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 66,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/54000",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010030,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        54000,
+        55800
+      ],
+      "retained_real_demand_interval_seconds": [
+        54000,
+        55620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        55,
+        50
+      ],
+      "evaluation_vehicles_ew_ns": [
+        490,
+        316
+      ],
+      "max_input_ew_ns": [
+        3,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 30,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/54000",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 30,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        54000,
+        55800
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 490,
+      "arrivals_ns": 316,
+      "mean_ew": 0.2722222222222222,
+      "mean_ns": 0.17555555555555555,
+      "active_mean_ew": 0.30246913580246915,
+      "active_mean_ns": 0.19506172839506172,
+      "max_ew": 3,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 67,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/55800",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010031,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        55800,
+        57600
+      ],
+      "retained_real_demand_interval_seconds": [
+        55800,
+        57420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        61,
+        48
+      ],
+      "evaluation_vehicles_ew_ns": [
+        538,
+        342
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 31,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/55800",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 31,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        55800,
+        57600
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 538,
+      "arrivals_ns": 342,
+      "mean_ew": 0.29888888888888887,
+      "mean_ns": 0.19,
+      "active_mean_ew": 0.33209876543209876,
+      "active_mean_ns": 0.2111111111111111,
+      "max_ew": 4,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 68,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/57600",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010032,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        57600,
+        59400
+      ],
+      "retained_real_demand_interval_seconds": [
+        57600,
+        59220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        58,
+        34
+      ],
+      "evaluation_vehicles_ew_ns": [
+        592,
+        439
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 32,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/57600",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 32,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        57600,
+        59400
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 592,
+      "arrivals_ns": 439,
+      "mean_ew": 0.3288888888888889,
+      "mean_ns": 0.24388888888888888,
+      "active_mean_ew": 0.3654320987654321,
+      "active_mean_ns": 0.27098765432098765,
+      "max_ew": 4,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 69,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/59400",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010033,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        59400,
+        61200
+      ],
+      "retained_real_demand_interval_seconds": [
+        59400,
+        61020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        110,
+        121
+      ],
+      "evaluation_vehicles_ew_ns": [
+        933,
+        630
+      ],
+      "max_input_ew_ns": [
+        5,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 33,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/59400",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 33,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        59400,
+        61200
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 933,
+      "arrivals_ns": 630,
+      "mean_ew": 0.5183333333333333,
+      "mean_ns": 0.35,
+      "active_mean_ew": 0.575925925925926,
+      "active_mean_ns": 0.3888888888888889,
+      "max_ew": 5,
+      "max_ns": 4,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 70,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/61200",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010034,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        61200,
+        63000
+      ],
+      "retained_real_demand_interval_seconds": [
+        61200,
+        62820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        100,
+        79
+      ],
+      "evaluation_vehicles_ew_ns": [
+        1371,
+        1023
+      ],
+      "max_input_ew_ns": [
+        6,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 34,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/61200",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 34,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        61200,
+        63000
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 1371,
+      "arrivals_ns": 1023,
+      "mean_ew": 0.7616666666666667,
+      "mean_ns": 0.5683333333333334,
+      "active_mean_ew": 0.8462962962962963,
+      "active_mean_ns": 0.6314814814814815,
+      "max_ew": 6,
+      "max_ns": 4,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 71,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/63000",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010035,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        63000,
+        64800
+      ],
+      "retained_real_demand_interval_seconds": [
+        63000,
+        64620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        75,
+        34
+      ],
+      "evaluation_vehicles_ew_ns": [
+        958,
+        540
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 35,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/63000",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 35,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        63000,
+        64800
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 958,
+      "arrivals_ns": 540,
+      "mean_ew": 0.5322222222222223,
+      "mean_ns": 0.3,
+      "active_mean_ew": 0.591358024691358,
+      "active_mean_ns": 0.3333333333333333,
+      "max_ew": 4,
+      "max_ns": 4,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 72,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/64800",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010036,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        64800,
+        66600
+      ],
+      "retained_real_demand_interval_seconds": [
+        64800,
+        66420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        65,
+        25
+      ],
+      "evaluation_vehicles_ew_ns": [
+        566,
+        336
+      ],
+      "max_input_ew_ns": [
+        4,
+        4
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 36,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/64800",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 36,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        64800,
+        66600
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 566,
+      "arrivals_ns": 336,
+      "mean_ew": 0.31444444444444447,
+      "mean_ns": 0.18666666666666668,
+      "active_mean_ew": 0.3493827160493827,
+      "active_mean_ns": 0.2074074074074074,
+      "max_ew": 4,
+      "max_ns": 4,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 73,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/66600",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010037,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        66600,
+        68400
+      ],
+      "retained_real_demand_interval_seconds": [
+        66600,
+        68220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        41,
+        30
+      ],
+      "evaluation_vehicles_ew_ns": [
+        449,
+        274
+      ],
+      "max_input_ew_ns": [
+        3,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 37,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/66600",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 37,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        66600,
+        68400
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 449,
+      "arrivals_ns": 274,
+      "mean_ew": 0.24944444444444444,
+      "mean_ns": 0.15222222222222223,
+      "active_mean_ew": 0.2771604938271605,
+      "active_mean_ns": 0.16913580246913582,
+      "max_ew": 3,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 74,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/68400",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010038,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        68400,
+        70200
+      ],
+      "retained_real_demand_interval_seconds": [
+        68400,
+        70020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        24,
+        15
+      ],
+      "evaluation_vehicles_ew_ns": [
+        340,
+        181
+      ],
+      "max_input_ew_ns": [
+        3,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 38,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/68400",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 38,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        68400,
+        70200
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 340,
+      "arrivals_ns": 181,
+      "mean_ew": 0.18888888888888888,
+      "mean_ns": 0.10055555555555555,
+      "active_mean_ew": 0.20987654320987653,
+      "active_mean_ns": 0.1117283950617284,
+      "max_ew": 3,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 75,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/70200",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010039,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        70200,
+        72000
+      ],
+      "retained_real_demand_interval_seconds": [
+        70200,
+        71820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        28,
+        13
+      ],
+      "evaluation_vehicles_ew_ns": [
+        355,
+        207
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 39,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/70200",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 39,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        70200,
+        72000
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 355,
+      "arrivals_ns": 207,
+      "mean_ew": 0.19722222222222222,
+      "mean_ns": 0.115,
+      "active_mean_ew": 0.2191358024691358,
+      "active_mean_ns": 0.12777777777777777,
+      "max_ew": 4,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 76,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/72000",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010040,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        72000,
+        73800
+      ],
+      "retained_real_demand_interval_seconds": [
+        72000,
+        73620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        16,
+        31
+      ],
+      "evaluation_vehicles_ew_ns": [
+        357,
+        303
+      ],
+      "max_input_ew_ns": [
+        4,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 40,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/72000",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 40,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        72000,
+        73800
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 357,
+      "arrivals_ns": 303,
+      "mean_ew": 0.19833333333333333,
+      "mean_ns": 0.16833333333333333,
+      "active_mean_ew": 0.22037037037037038,
+      "active_mean_ns": 0.18703703703703703,
+      "max_ew": 4,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 77,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/73800",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010041,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        73800,
+        75600
+      ],
+      "retained_real_demand_interval_seconds": [
+        73800,
+        75420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        19,
+        10
+      ],
+      "evaluation_vehicles_ew_ns": [
+        288,
+        178
+      ],
+      "max_input_ew_ns": [
+        3,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 41,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/73800",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 41,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        73800,
+        75600
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 288,
+      "arrivals_ns": 178,
+      "mean_ew": 0.16,
+      "mean_ns": 0.09888888888888889,
+      "active_mean_ew": 0.17777777777777778,
+      "active_mean_ns": 0.10987654320987654,
+      "max_ew": 3,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 78,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/75600",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010042,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        75600,
+        77400
+      ],
+      "retained_real_demand_interval_seconds": [
+        75600,
+        77220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        12,
+        8
+      ],
+      "evaluation_vehicles_ew_ns": [
+        188,
+        142
+      ],
+      "max_input_ew_ns": [
+        2,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 42,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/75600",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 42,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        75600,
+        77400
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 188,
+      "arrivals_ns": 142,
+      "mean_ew": 0.10444444444444445,
+      "mean_ns": 0.07888888888888888,
+      "active_mean_ew": 0.11604938271604938,
+      "active_mean_ns": 0.08765432098765433,
+      "max_ew": 2,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 79,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/77400",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010043,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        77400,
+        79200
+      ],
+      "retained_real_demand_interval_seconds": [
+        77400,
+        79020
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        5,
+        6
+      ],
+      "evaluation_vehicles_ew_ns": [
+        135,
+        115
+      ],
+      "max_input_ew_ns": [
+        2,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 43,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/77400",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 43,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        77400,
+        79200
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 135,
+      "arrivals_ns": 115,
+      "mean_ew": 0.075,
+      "mean_ns": 0.06388888888888888,
+      "active_mean_ew": 0.08333333333333333,
+      "active_mean_ns": 0.07098765432098765,
+      "max_ew": 2,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 80,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/79200",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010044,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        79200,
+        81000
+      ],
+      "retained_real_demand_interval_seconds": [
+        79200,
+        80820
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        6,
+        10
+      ],
+      "evaluation_vehicles_ew_ns": [
+        106,
+        93
+      ],
+      "max_input_ew_ns": [
+        3,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 44,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/79200",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 44,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        79200,
+        81000
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 106,
+      "arrivals_ns": 93,
+      "mean_ew": 0.058888888888888886,
+      "mean_ns": 0.051666666666666666,
+      "active_mean_ew": 0.0654320987654321,
+      "active_mean_ns": 0.05740740740740741,
+      "max_ew": 3,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 81,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/81000",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010045,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        81000,
+        82800
+      ],
+      "retained_real_demand_interval_seconds": [
+        81000,
+        82620
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        9,
+        6
+      ],
+      "evaluation_vehicles_ew_ns": [
+        80,
+        51
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 45,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/81000",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 45,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        81000,
+        82800
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 80,
+      "arrivals_ns": 51,
+      "mean_ew": 0.044444444444444446,
+      "mean_ns": 0.028333333333333332,
+      "active_mean_ew": 0.04938271604938271,
+      "active_mean_ns": 0.03148148148148148,
+      "max_ew": 2,
+      "max_ns": 2,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 82,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/82800",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010046,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        82800,
+        84600
+      ],
+      "retained_real_demand_interval_seconds": [
+        82800,
+        84420
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        7,
+        8
+      ],
+      "evaluation_vehicles_ew_ns": [
+        57,
+        61
+      ],
+      "max_input_ew_ns": [
+        2,
+        3
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 46,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/82800",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 46,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        82800,
+        84600
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 57,
+      "arrivals_ns": 61,
+      "mean_ew": 0.03166666666666667,
+      "mean_ns": 0.03388888888888889,
+      "active_mean_ew": 0.03518518518518519,
+      "active_mean_ns": 0.037654320987654324,
+      "max_ew": 2,
+      "max_ns": 3,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    },
+    {
+      "id": 83,
+      "name": "public_xuancheng_boundary_aggregate/2023-04-03/84600",
+      "family": "public_xuancheng_boundary_aggregate",
+      "seed": 930010047,
+      "seed_usage": "unique case identity only; public counts are imported exactly, no RNG generates these observations",
+      "data_origin": "public real-traffic-derived CityFlow scheduled boundary generation demand",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_url": "https://ndownloader.figshare.com/files/57238481",
+      "source_date": "2023-04-03",
+      "source_aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\aggregates\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "source_interval_seconds": [
+        84600,
+        86400
+      ],
+      "retained_real_demand_interval_seconds": [
+        84600,
+        86220
+      ],
+      "artificial_drain_interval_in_case": [
+        1620,
+        1800
+      ],
+      "original_tail_vehicles_ew_ns": [
+        5,
+        3
+      ],
+      "evaluation_vehicles_ew_ns": [
+        69,
+        51
+      ],
+      "max_input_ew_ns": [
+        2,
+        2
+      ],
+      "protocol_anomaly_seconds_above15": 0,
+      "no_clipping": true,
+      "priority_and_pedestrian_requests": "zero: public file has vehicle demand only",
+      "replica": 47,
+      "paired_group": "mixed_public/validation/Xuancheng/2023-04-03/84600",
+      "source_kind": "public_city_boundary_aggregate",
+      "source_case_id": 47,
+      "stratum": "public_real_traffic_derived_simulation_demand",
+      "stress": false,
+      "day": "2023-04-03",
+      "timebucket": [
+        84600,
+        86400
+      ],
+      "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\adapted_v3\\validation_manifest.json",
+      "arrivals_ew": 69,
+      "arrivals_ns": 51,
+      "mean_ew": 0.03833333333333333,
+      "mean_ns": 0.028333333333333332,
+      "active_mean_ew": 0.04259259259259259,
+      "active_mean_ns": 0.03148148148148148,
+      "max_ew": 2,
+      "max_ns": 2,
+      "priority_event_seconds": 0,
+      "pedestrian_event_seconds": 0,
+      "full_24h_source_unchanged": true,
+      "generation_notes": "Same-second sum of verified public boundary entrances; no time compression/clipping/duplication. First1620s exact source, last180s artificial evaluation drain. Full-day NPZ retained for raw audit."
+    }
+  ],
+  "trace_file": "validation_traces.txt",
+  "trace_columns": [
+    "case_id",
+    "ew",
+    "ns",
+    "priority_request",
+    "pedestrian_request"
+  ],
+  "frozen_before_policy_evaluation": true,
+  "construction_uses_model_or_scores": false,
+  "synthetic_values_changed": false,
+  "synthetic_verification": [
+    {
+      "id": 0,
+      "source_case_id": 0,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 1,
+      "source_case_id": 1,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 2,
+      "source_case_id": 2,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 3,
+      "source_case_id": 3,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 4,
+      "source_case_id": 4,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 5,
+      "source_case_id": 5,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 6,
+      "source_case_id": 6,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 7,
+      "source_case_id": 7,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 8,
+      "source_case_id": 8,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 9,
+      "source_case_id": 9,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 10,
+      "source_case_id": 10,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 11,
+      "source_case_id": 11,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 12,
+      "source_case_id": 12,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 13,
+      "source_case_id": 13,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 14,
+      "source_case_id": 14,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 15,
+      "source_case_id": 15,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 16,
+      "source_case_id": 16,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 17,
+      "source_case_id": 17,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 18,
+      "source_case_id": 18,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 19,
+      "source_case_id": 19,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 20,
+      "source_case_id": 20,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 21,
+      "source_case_id": 21,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 22,
+      "source_case_id": 22,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 23,
+      "source_case_id": 23,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 24,
+      "source_case_id": 24,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 25,
+      "source_case_id": 25,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 26,
+      "source_case_id": 26,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 27,
+      "source_case_id": 27,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 28,
+      "source_case_id": 28,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 29,
+      "source_case_id": 29,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 30,
+      "source_case_id": 30,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 31,
+      "source_case_id": 31,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 32,
+      "source_case_id": 32,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 33,
+      "source_case_id": 33,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 34,
+      "source_case_id": 34,
+      "all_four_non_id_columns_identical": true
+    },
+    {
+      "id": 35,
+      "source_case_id": 35,
+      "all_four_non_id_columns_identical": true
+    }
+  ],
+  "public_dates": [
+    "2023-04-03"
+  ],
+  "excluded_holdouts": [
+    "Xuancheng2023-04-04",
+    "Jinan all source variants",
+    "Hangzhou all source variants",
+    "all existing synthetic final_holdout"
+  ],
+  "no_temporal_or_city_holdout_file_read": true,
+  "public_raw_audit": "Full continuous aggregate NPZ and per-entry counts remain separate, unchanged.",
+  "generation_notes": "Imported public observations first1620s; fixed180s artificial drain applies only to evaluation fragments. Training reader excludes drain and constructs windows within cases.",
+  "source_evaluation_edits": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\evaluation_edits.json"
+}

@@ -1,0 +1,78 @@
+{
+  "protocol_id": "EDA_traffic_AI_V4_fresh_holdout_20261206_v1",
+  "baseline_V3_selection": {
+    "version": "V3 public-demand trained multi-horizon MLP + constrained queue MPC",
+    "frozen_before_final_holdout": true,
+    "selected_model": "public_training/candidates/n128_h256_mae_s101/model.json",
+    "architecture": {
+      "inputs": 128,
+      "hidden": 256,
+      "outputs": 4,
+      "lanes": 128,
+      "horizons": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "weight_bits": 12,
+      "fraction_bits": 8,
+      "prediction_frac_bits": 4,
+      "forecast_cycles": 1054,
+      "tb_clocks_per_second": 2000
+    },
+    "control": {
+      "type": "mpc",
+      "horizon": 32,
+      "terminal_weight": 8,
+      "candidates": [
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35,
+        37,
+        39,
+        41,
+        43,
+        45
+      ],
+      "parallel_lanes": 8,
+      "future_green_reference": 15,
+      "high_queue_guard": {
+        "both_directions_at_least": 224,
+        "budget": 45,
+        "applies_to": "ordinary adaptive vehicle green only; hard priority/pedestrian rules unchanged"
+      }
+    },
+    "basis": "bounded27 mixed validation, training days1/2, validation day3 + synthetic validation, no final scores used",
+    "validation": {
+      "v2_area": 1200656,
+      "selected_area": 1095318,
+      "selected_vs_v2_percent": 8.773372738902067,
+      "current_same_control_area": 1212433,
+      "ma8_same_control_area": 1148972,
+      "selected_peak": 103,
+      "v2_peak": 115,
+      "synthetic_area": 674867,
+      "public_area": 420451
+    },
+    "deployment_admission": "requires actual integer RTL tests, all mandatory safety regression, full-device fit50MHz, and untouched final comparison"
+  },
+  "v3_file": "../optimization_v3/FINAL_SELECTION.json",
+  "treatment_changes_allowed_only_in_v4": true,
+  "references": [
+    "legacy_logic",
+    "same_V4_controller_current_flow",
+    "same_V4_controller_MA8",
+    "frozen_V3_model_and_MPC",
+    "frozen_V2_model_and_affine"
+  ],
+  "same_controller_fairness": "Hold safety, model admission/cold-start qualification and controller parameters fixed for point-prediction attribution; also disclose whether a practical non-AI baseline calls any neural gating code."
+}

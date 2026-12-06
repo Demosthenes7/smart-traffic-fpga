@@ -1,0 +1,56 @@
+{
+  "city": "Xuancheng",
+  "source_file": "data_2023_04_05_type_filtered.json",
+  "source_date": "2023-04-05",
+  "role": "fresh_public_final_holdout",
+  "source_url": "https://ndownloader.figshare.com/files/57238415",
+  "raw_source": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v4\\quarantine\\raw\\data_2023_04_05_type_filtered.json",
+  "aggregate_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v4\\quarantine\\fresh_public_data\\aggregates\\data_2023_04_05_type_filtered.npz",
+  "per_entry_npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v4\\quarantine\\fresh_public_data\\traces\\Xuancheng\\data_2023_04_05_type_filtered.npz",
+  "source_metadata": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v4\\quarantine\\fresh_public_data\\traces\\Xuancheng\\data_2023_04_05_type_filtered.json",
+  "original_seconds": 86400,
+  "selected_generated_events": 25378,
+  "source_records": 264347,
+  "excluded_records": {
+    "first_road_not_boundary": 234442,
+    "ambiguous_or_missing_first_road_geometry": 4527
+  },
+  "entrances": 46,
+  "entrances_ew_ns": [
+    20,
+    26
+  ],
+  "statistics": {
+    "seconds": 86400,
+    "vehicles_ew_ns": [
+      15673,
+      9705
+    ],
+    "mean_ew_ns": [
+      0.18140046296296297,
+      0.11232638888888889
+    ],
+    "max_ew_ns": [
+      5,
+      4
+    ],
+    "seconds_either_above15": 0,
+    "bins_above3": 55,
+    "bin_histogram": {
+      "0": 152772,
+      "1": 15473,
+      "2": 3818,
+      "3": 682,
+      "4": 52,
+      "5": 3
+    }
+  },
+  "same_second_axis_aggregation": true,
+  "count_conservation_verified": true,
+  "projected_constant_speed_counts_used": false,
+  "time_compression": false,
+  "clipping": false,
+  "duplication": false,
+  "cluster_identity": "Xuancheng/2023-04-05",
+  "not_original_single_junction_measurement": true
+}

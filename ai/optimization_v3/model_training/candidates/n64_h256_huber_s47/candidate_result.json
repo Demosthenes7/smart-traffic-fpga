@@ -1,0 +1,61 @@
+{
+  "name": "n64_h256_huber_s47",
+  "inputs": 64,
+  "hidden": 256,
+  "outputs": 4,
+  "horizons": [
+    8,
+    16,
+    32,
+    64
+  ],
+  "loss": "huber",
+  "seed": 47,
+  "stage": "PTQ",
+  "steps": 3000,
+  "best_step": 1800,
+  "validation_q4": {
+    "mean_mae": 0.18344944107913458,
+    "samples": 102888,
+    "by_horizon": {
+      "8": {
+        "mae": 0.20096670651582302,
+        "rmse": 0.3799671298182794
+      },
+      "16": {
+        "mae": 0.2014040753051862,
+        "rmse": 0.3841714540541007
+      },
+      "32": {
+        "mae": 0.18764670078143222,
+        "rmse": 0.327048077860604
+      },
+      "64": {
+        "mae": 0.14378028171409687,
+        "rmse": 0.2233193539157797
+      }
+    }
+  },
+  "training_and_validation_seconds": 11.146474674344063,
+  "source_candidate": null,
+  "directory": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/model_training/candidates/n64_h256_huber_s47",
+  "cache": {
+    "train": {
+      "cases": 96,
+      "q4_output_values": 1334016,
+      "includes_drain": true,
+      "includes_cold_start": true,
+      "cold_invalid_frames": 63,
+      "bytes": 378330
+    },
+    "validation": {
+      "cases": 36,
+      "q4_output_values": 500256,
+      "includes_drain": true,
+      "includes_cold_start": true,
+      "cold_invalid_frames": 63,
+      "bytes": 141700
+    }
+  },
+  "export_seconds": 0.2956801108084619
+}

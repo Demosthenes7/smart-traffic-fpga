@@ -1,0 +1,1322 @@
+{
+  "source": "independent checked event model, not actual RTL",
+  "frozen_selection": {
+    "version": "V3 public-demand trained multi-horizon MLP + constrained queue MPC",
+    "frozen_before_final_holdout": true,
+    "selected_model": "public_training/candidates/n128_h256_mae_s101/model.json",
+    "architecture": {
+      "inputs": 128,
+      "hidden": 256,
+      "outputs": 4,
+      "lanes": 128,
+      "horizons": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "weight_bits": 12,
+      "fraction_bits": 8,
+      "prediction_frac_bits": 4,
+      "forecast_cycles": 1054,
+      "tb_clocks_per_second": 2000
+    },
+    "control": {
+      "type": "mpc",
+      "horizon": 32,
+      "terminal_weight": 8,
+      "candidates": [
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35,
+        37,
+        39,
+        41,
+        43,
+        45
+      ],
+      "parallel_lanes": 8,
+      "future_green_reference": 15,
+      "high_queue_guard": {
+        "both_directions_at_least": 224,
+        "budget": 45,
+        "applies_to": "ordinary adaptive vehicle green only; hard priority/pedestrian rules unchanged"
+      }
+    },
+    "basis": "bounded27 mixed validation, training days1/2, validation day3 + synthetic validation, no final scores used",
+    "validation": {
+      "v2_area": 1200656,
+      "selected_area": 1095318,
+      "selected_vs_v2_percent": 8.773372738902067,
+      "current_same_control_area": 1212433,
+      "ma8_same_control_area": 1148972,
+      "selected_peak": 103,
+      "v2_peak": 115,
+      "synthetic_area": 674867,
+      "public_area": 420451
+    },
+    "deployment_admission": "requires actual integer RTL tests, all mandatory safety regression, full-device fit50MHz, and untouched final comparison"
+  },
+  "kernel": {
+    "kernel": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/mpc_experiment/libmpc.so",
+    "bytes": 15520,
+    "python_reference_check": {
+      "passed": true,
+      "candidate_costs_compared": 3456,
+      "states": 216,
+      "tie_break": "shortest absolute green budget",
+      "seed": 2026120691
+    },
+    "configuration": {
+      "horizon": 32,
+      "terminal_weight": 8
+    },
+    "rebuilt_by_this_script": false
+  },
+  "arithmetic_audit": {
+    "passed": true,
+    "vectors": 67,
+    "q8_and_q4_values": 268,
+    "mode": "GPU FP64 versus CPU int64"
+  },
+  "datasets": [
+    {
+      "source": "independent event-equivalent reference model plus existing C++ MPC; NOT a ModelSim RTL run",
+      "input": "final_inputs/synthetic.txt",
+      "manifest": "final_inputs/synthetic_manifest.json",
+      "role": "final_holdout",
+      "case_count": 51,
+      "logical_seconds_per_side": 91800,
+      "sides": {
+        "0": "legacy_logic",
+        "1": "frozen_v3_mlp_mpc",
+        "2": "same_mpc_current_flow",
+        "3": "same_mpc_ma8",
+        "4": "frozen_v2_mlp_affine"
+      },
+      "metrics": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/results/final_reference/synthetic_metrics.csv",
+      "trace": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/results/final_reference/synthetic_trace.csv",
+      "case_notes": [
+        {
+          "case": 0,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 1,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 2,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 3,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 4,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 5,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 6,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 7,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 8,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 9,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 10,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 11,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 12,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 13,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 14,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 15,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 16,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 17,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 18,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 19,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 20,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 21,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 22,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 23,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 24,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 25,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 26,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 27,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 28,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 29,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 30,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 31,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 32,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 33,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 34,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 35,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 36,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 37,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 38,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 39,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 40,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 41,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 42,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 43,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 44,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 45,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 46,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 47,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 48,
+          "high_water_guard_seconds_by_side": [
+            0,
+            1377,
+            1377,
+            1377,
+            0
+          ]
+        },
+        {
+          "case": 49,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 50,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "totals": {
+        "0": {
+          "arrivals": 71946,
+          "departures": 65536,
+          "queue_area": 7821358,
+          "overflow": 6236,
+          "safety_errors": 0
+        },
+        "1": {
+          "arrivals": 71946,
+          "departures": 65528,
+          "queue_area": 7706468,
+          "overflow": 6236,
+          "safety_errors": 0
+        },
+        "2": {
+          "arrivals": 71946,
+          "departures": 65528,
+          "queue_area": 7691223,
+          "overflow": 6236,
+          "safety_errors": 0
+        },
+        "3": {
+          "arrivals": 71946,
+          "departures": 65528,
+          "queue_area": 7724069,
+          "overflow": 6236,
+          "safety_errors": 0
+        },
+        "4": {
+          "arrivals": 71946,
+          "departures": 65536,
+          "queue_area": 7718812,
+          "overflow": 6236,
+          "safety_errors": 0
+        }
+      },
+      "seconds": 17.831047272775322,
+      "policy_or_model_changed": false,
+      "safety_check_scope": "per-second phase/green/pedestrian state, completed transition durations and directional conservation; counts are not RTL per-clock monitor counts"
+    },
+    {
+      "source": "independent event-equivalent reference model plus existing C++ MPC; NOT a ModelSim RTL run",
+      "input": "final_inputs/public.txt",
+      "manifest": "final_inputs/public_manifest.json",
+      "role": "frozen_external_public_test",
+      "case_count": 60,
+      "logical_seconds_per_side": 118800,
+      "sides": {
+        "0": "legacy_logic",
+        "1": "frozen_v3_mlp_mpc",
+        "2": "same_mpc_current_flow",
+        "3": "same_mpc_ma8",
+        "4": "frozen_v2_mlp_affine"
+      },
+      "metrics": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/results/final_reference/public_metrics.csv",
+      "trace": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/results/final_reference/public_trace.csv",
+      "case_notes": [
+        {
+          "case": 100,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 101,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 102,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 103,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 104,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 105,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 106,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 107,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 108,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 109,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 110,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 111,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 112,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 113,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 114,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 115,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 116,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 117,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 118,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 119,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 120,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 121,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 122,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 123,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 124,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 125,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 126,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 127,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 128,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 129,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 130,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 131,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 132,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 133,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 134,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 135,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 136,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 137,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 138,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 139,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 140,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 141,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 142,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 143,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 144,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 145,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 146,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 147,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 148,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 149,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 150,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 151,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 152,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 153,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 154,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 155,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 156,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 157,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 158,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": 159,
+          "high_water_guard_seconds_by_side": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "totals": {
+        "0": {
+          "arrivals": 64672,
+          "departures": 62168,
+          "queue_area": 4179169,
+          "overflow": 2448,
+          "safety_errors": 0
+        },
+        "1": {
+          "arrivals": 64672,
+          "departures": 62458,
+          "queue_area": 3688753,
+          "overflow": 2187,
+          "safety_errors": 0
+        },
+        "2": {
+          "arrivals": 64672,
+          "departures": 62462,
+          "queue_area": 3841644,
+          "overflow": 2188,
+          "safety_errors": 0
+        },
+        "3": {
+          "arrivals": 64672,
+          "departures": 62460,
+          "queue_area": 3692563,
+          "overflow": 2188,
+          "safety_errors": 0
+        },
+        "4": {
+          "arrivals": 64672,
+          "departures": 62406,
+          "queue_area": 4033242,
+          "overflow": 2185,
+          "safety_errors": 0
+        }
+      },
+      "seconds": 23.166010200046003,
+      "policy_or_model_changed": false,
+      "safety_check_scope": "per-second phase/green/pedestrian state, completed transition durations and directional conservation; counts are not RTL per-clock monitor counts"
+    }
+  ],
+  "no_search_or_tuning": true,
+  "elapsed_seconds": 42.71398179885
+}

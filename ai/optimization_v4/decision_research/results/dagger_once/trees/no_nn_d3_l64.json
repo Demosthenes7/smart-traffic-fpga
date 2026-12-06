@@ -1,0 +1,270 @@
+{
+  "name": "no_nn_d3_l64",
+  "features": [
+    "phase",
+    "phase_odd",
+    "elapsed",
+    "own_queue",
+    "other_queue",
+    "queue_difference",
+    "queue_total",
+    "current_own_q4",
+    "current_other_q4",
+    "ma8_own_q4",
+    "ma8_other_q4",
+    "ma16_own_q4",
+    "ma16_other_q4",
+    "ma32_own_q4",
+    "ma32_other_q4",
+    "ma64_own_q4",
+    "ma64_other_q4",
+    "ma128_own_q4",
+    "ma128_other_q4",
+    "current_minus_ma8_own",
+    "current_minus_ma8_other",
+    "ma8_minus_ma32_own",
+    "ma8_minus_ma32_other",
+    "ma32_minus_ma128_own",
+    "ma32_minus_ma128_other"
+  ],
+  "expert_map": [
+    "current",
+    "ma8",
+    "nn"
+  ],
+  "equal_cost_preference": [
+    1,
+    0,
+    2
+  ],
+  "tree": {
+    "expert": 0,
+    "ties": [
+      0
+    ],
+    "samples": 20133,
+    "sum_regret": [
+      208029,
+      214252,
+      125953
+    ],
+    "objective": 208029.0,
+    "feature": 1,
+    "threshold": 0,
+    "gain": 22061.0,
+    "left": {
+      "expert": 0,
+      "ties": [
+        0
+      ],
+      "samples": 8261,
+      "sum_regret": [
+        31775,
+        60059,
+        -9119
+      ],
+      "objective": 31775.0,
+      "feature": 16,
+      "threshold": 10,
+      "gain": 2167.0,
+      "left": {
+        "expert": 0,
+        "ties": [
+          0
+        ],
+        "samples": 7680,
+        "sum_regret": [
+          27864,
+          58315,
+          -7355
+        ],
+        "objective": 27864.0,
+        "feature": 19,
+        "threshold": 0,
+        "gain": 2110.0,
+        "left": {
+          "expert": 0,
+          "ties": [
+            0
+          ],
+          "samples": 6189,
+          "sum_regret": [
+            23751,
+            56312,
+            8823
+          ],
+          "objective": 23751.0
+        },
+        "right": {
+          "expert": 1,
+          "ties": [
+            1
+          ],
+          "samples": 1491,
+          "sum_regret": [
+            4113,
+            2003,
+            -16178
+          ],
+          "objective": 2003.0
+        }
+      },
+      "right": {
+        "expert": 1,
+        "ties": [
+          1
+        ],
+        "samples": 581,
+        "sum_regret": [
+          3911,
+          1744,
+          -1764
+        ],
+        "objective": 1744.0,
+        "feature": 9,
+        "threshold": 20,
+        "gain": 505.0,
+        "left": {
+          "expert": 1,
+          "ties": [
+            1
+          ],
+          "samples": 508,
+          "sum_regret": [
+            3892,
+            1220,
+            -208
+          ],
+          "objective": 1220.0
+        },
+        "right": {
+          "expert": 0,
+          "ties": [
+            0
+          ],
+          "samples": 73,
+          "sum_regret": [
+            19,
+            524,
+            -1556
+          ],
+          "objective": 19.0
+        }
+      }
+    },
+    "right": {
+      "expert": 1,
+      "ties": [
+        1
+      ],
+      "samples": 11872,
+      "sum_regret": [
+        176254,
+        154193,
+        135072
+      ],
+      "objective": 154193.0,
+      "feature": 24,
+      "threshold": -1,
+      "gain": 18178.0,
+      "left": {
+        "expert": 1,
+        "ties": [
+          1
+        ],
+        "samples": 6768,
+        "sum_regret": [
+          142661,
+          102422,
+          91631
+        ],
+        "objective": 102422.0,
+        "feature": 10,
+        "threshold": 2,
+        "gain": 3141.0,
+        "left": {
+          "expert": 1,
+          "ties": [
+            1
+          ],
+          "samples": 5342,
+          "sum_regret": [
+            122181,
+            78801,
+            71134
+          ],
+          "objective": 78801.0
+        },
+        "right": {
+          "expert": 0,
+          "ties": [
+            0
+          ],
+          "samples": 1426,
+          "sum_regret": [
+            20480,
+            23621,
+            20497
+          ],
+          "objective": 20480.0
+        }
+      },
+      "right": {
+        "expert": 0,
+        "ties": [
+          0
+        ],
+        "samples": 5104,
+        "sum_regret": [
+          33593,
+          51771,
+          43441
+        ],
+        "objective": 33593.0,
+        "feature": 3,
+        "threshold": 3,
+        "gain": 3795.0,
+        "left": {
+          "expert": 0,
+          "ties": [
+            0
+          ],
+          "samples": 4852,
+          "sum_regret": [
+            29721,
+            51694,
+            43297
+          ],
+          "objective": 29721.0
+        },
+        "right": {
+          "expert": 1,
+          "ties": [
+            1
+          ],
+          "samples": 252,
+          "sum_regret": [
+            3872,
+            77,
+            144
+          ],
+          "objective": 77.0
+        }
+      }
+    }
+  },
+  "size": {
+    "nodes": 15,
+    "leaves": 8,
+    "depth": 3,
+    "features": [
+      1,
+      3,
+      9,
+      10,
+      16,
+      19,
+      24
+    ]
+  }
+}

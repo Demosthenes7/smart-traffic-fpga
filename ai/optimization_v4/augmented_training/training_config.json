@@ -1,0 +1,26 @@
+{
+  "version": "V4 queue-oriented mean prediction candidates",
+  "losses": "mse,asym15,segment",
+  "seeds": "307,619",
+  "architectures": "128:256,256:256",
+  "steps": 3000,
+  "batch": 4096,
+  "optimizer": "AdamW lr=.001 wd=.0001 cosine to .0001",
+  "input_target_divisor": 4,
+  "checkpoint_selection": "fixed predeclared final training step; every candidate selected by later queue validation, not minimum MAE",
+  "data_roles": [
+    "optimization_train",
+    "policy_validation"
+  ],
+  "new_final_read": false,
+  "old_final_used_for_training": false,
+  "data": "/root/autodl-tmp/traffic_smart_v4_queue_20261206/augmented_data",
+  "public_sampling_fraction": 0.5,
+  "common_history_anchor": 256,
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.3.2",
+    "torch": "2.8.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER"
+  }
+}

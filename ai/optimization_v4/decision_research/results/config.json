@@ -1,0 +1,81 @@
+{
+  "role": "training_and_grouped_policy_validation_only",
+  "models": [
+    "v3_mae",
+    "v4_asym15"
+  ],
+  "target_states_per_model": 10000,
+  "history": 128,
+  "forecast_q4": true,
+  "mpc_horizon": 32,
+  "terminal_weight": 8,
+  "teacher_rollout_seconds": 64,
+  "teacher_followup": "MA8 MPC replanned EVERY subsequent second; only first hold/end action forced",
+  "training_actors": [
+    "current",
+    "ma8",
+    "nn"
+  ],
+  "tree_depths": [
+    3,
+    4
+  ],
+  "min_leaf": [
+    64,
+    128
+  ],
+  "max_thresholds_per_feature": 64,
+  "tree_objective": "sum of leaf minimum aggregate rollout regret; no hard per-row argmin labels",
+  "equal_leaf_cost_preference": [
+    "ma8",
+    "current",
+    "nn"
+  ],
+  "features": [
+    "phase",
+    "phase_odd",
+    "elapsed",
+    "own_queue",
+    "other_queue",
+    "queue_difference",
+    "queue_total",
+    "current_own_q4",
+    "current_other_q4",
+    "ma8_own_q4",
+    "ma8_other_q4",
+    "ma16_own_q4",
+    "ma16_other_q4",
+    "ma32_own_q4",
+    "ma32_other_q4",
+    "ma64_own_q4",
+    "ma64_other_q4",
+    "ma128_own_q4",
+    "ma128_other_q4",
+    "current_minus_ma8_own",
+    "current_minus_ma8_other",
+    "ma8_minus_ma32_own",
+    "ma8_minus_ma32_other",
+    "ma32_minus_ma128_own",
+    "ma32_minus_ma128_other",
+    "nn8_own_q4",
+    "nn8_other_q4",
+    "nn16_own_q4",
+    "nn16_other_q4",
+    "nn32_own_q4",
+    "nn32_other_q4",
+    "nn64_own_q4",
+    "nn64_other_q4",
+    "nn8_minus_ma8_own",
+    "nn8_minus_ma8_other",
+    "nn32_minus_ma32_own",
+    "nn32_minus_ma32_other"
+  ],
+  "common_feature_count": 25,
+  "no_nn_ablation": "same sampled states, costs restricted to current/MA8, common causal features only, same depth/leaf budgets",
+  "selection": "minimize worst synthetic/public area ratio to better SAME-MPC current/MA8 common128, then mean ratio, then total",
+  "native_simple_comparators": "current after1, MA8 and no-NN gate after8 valid seconds; reported separately",
+  "uses_final": false,
+  "changes_active_rtl": false,
+  "seed": 6174000,
+  "workers": 8
+}

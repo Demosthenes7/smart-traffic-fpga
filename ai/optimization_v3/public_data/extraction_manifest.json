@@ -1,0 +1,496 @@
+{
+  "source_manifest": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\source_manifest.json",
+  "split_plan": {
+    "date_fixed_before_model_evaluation": "2026-12-06",
+    "Xuancheng": {
+      "2023-04-01": "train",
+      "2023-04-02": "train",
+      "2023-04-03": "validation",
+      "2023-04-04": "temporal_holdout"
+    },
+    "Jinan": "external_city_holdout",
+    "Hangzhou": "external_city_holdout",
+    "split_rule": "Entire calendar date/network/entrance stays in a single role. No random split of overlapping windows.",
+    "scores_used_for_date_selection": false
+  },
+  "files": [
+    {
+      "city": "Jinan",
+      "network": "3_4",
+      "source_file": "anon_3_4_jinan_real.json",
+      "source_calendar_date": "not provided by the benchmark filename; variants are not asserted independent days",
+      "role": "external_city_holdout",
+      "source_records": 6295,
+      "selected_source_records": 6295,
+      "selected_generated_events": 6295,
+      "observation_seconds": 3600,
+      "raw_statistics": {
+        "shape": [
+          3600,
+          14
+        ],
+        "vehicles": 6295,
+        "mean_vehicles_per_second_per_entrance": 0.12490079365079365,
+        "max_count_per_second": 1,
+        "fraction_bins_zero": 0.8750992063492063,
+        "fraction_bins_0_to_3": 1.0,
+        "fraction_bins_above_3": 0.0,
+        "fraction_bins_above_15": 0.0,
+        "vehicles_in_bins_above_3": 0,
+        "count_histogram": {
+          "0": 44105,
+          "1": 6295
+        }
+      },
+      "time_quality": {
+        "min_start_time": 0.0,
+        "max_start_time": 3597.0,
+        "fractional_start_records": 0,
+        "invalid_time_records": 0,
+        "end_minus_start_histogram": {
+          "0.0": 6295
+        },
+        "interval_histogram": {
+          "1.0": 6295
+        }
+      },
+      "npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Jinan\\anon_3_4_jinan_real.npz",
+      "metadata": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Jinan\\anon_3_4_jinan_real.json",
+      "entrances": 14,
+      "target_intersections": 10,
+      "complete_boundary_axis_pairs": 4
+    },
+    {
+      "city": "Jinan",
+      "network": "3_4",
+      "source_file": "anon_3_4_jinan_real_2000.json",
+      "source_calendar_date": "not provided by the benchmark filename; variants are not asserted independent days",
+      "role": "external_city_holdout",
+      "source_records": 4365,
+      "selected_source_records": 4365,
+      "selected_generated_events": 4365,
+      "observation_seconds": 3600,
+      "raw_statistics": {
+        "shape": [
+          3600,
+          14
+        ],
+        "vehicles": 4365,
+        "mean_vehicles_per_second_per_entrance": 0.08660714285714285,
+        "max_count_per_second": 1,
+        "fraction_bins_zero": 0.9133928571428571,
+        "fraction_bins_0_to_3": 1.0,
+        "fraction_bins_above_3": 0.0,
+        "fraction_bins_above_15": 0.0,
+        "vehicles_in_bins_above_3": 0,
+        "count_histogram": {
+          "0": 46035,
+          "1": 4365
+        }
+      },
+      "time_quality": {
+        "min_start_time": 0.0,
+        "max_start_time": 3597.0,
+        "fractional_start_records": 0,
+        "invalid_time_records": 0,
+        "end_minus_start_histogram": {
+          "0.0": 4365
+        },
+        "interval_histogram": {
+          "1.0": 4365
+        }
+      },
+      "npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Jinan\\anon_3_4_jinan_real_2000.npz",
+      "metadata": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Jinan\\anon_3_4_jinan_real_2000.json",
+      "entrances": 14,
+      "target_intersections": 10,
+      "complete_boundary_axis_pairs": 4
+    },
+    {
+      "city": "Jinan",
+      "network": "3_4",
+      "source_file": "anon_3_4_jinan_real_2500.json",
+      "source_calendar_date": "not provided by the benchmark filename; variants are not asserted independent days",
+      "role": "external_city_holdout",
+      "source_records": 5494,
+      "selected_source_records": 5494,
+      "selected_generated_events": 5494,
+      "observation_seconds": 3600,
+      "raw_statistics": {
+        "shape": [
+          3600,
+          14
+        ],
+        "vehicles": 5494,
+        "mean_vehicles_per_second_per_entrance": 0.10900793650793651,
+        "max_count_per_second": 1,
+        "fraction_bins_zero": 0.8909920634920635,
+        "fraction_bins_0_to_3": 1.0,
+        "fraction_bins_above_3": 0.0,
+        "fraction_bins_above_15": 0.0,
+        "vehicles_in_bins_above_3": 0,
+        "count_histogram": {
+          "0": 44906,
+          "1": 5494
+        }
+      },
+      "time_quality": {
+        "min_start_time": 0.0,
+        "max_start_time": 3599.0,
+        "fractional_start_records": 0,
+        "invalid_time_records": 0,
+        "end_minus_start_histogram": {
+          "0.0": 5494
+        },
+        "interval_histogram": {
+          "1.0": 5494
+        }
+      },
+      "npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Jinan\\anon_3_4_jinan_real_2500.npz",
+      "metadata": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Jinan\\anon_3_4_jinan_real_2500.json",
+      "entrances": 14,
+      "target_intersections": 10,
+      "complete_boundary_axis_pairs": 4
+    },
+    {
+      "city": "Hangzhou",
+      "network": "4_4",
+      "source_file": "anon_4_4_hangzhou_real.json",
+      "source_calendar_date": "not provided by the benchmark filename; variants are not asserted independent days",
+      "role": "external_city_holdout",
+      "source_records": 2983,
+      "selected_source_records": 2983,
+      "selected_generated_events": 2983,
+      "observation_seconds": 3600,
+      "raw_statistics": {
+        "shape": [
+          3600,
+          16
+        ],
+        "vehicles": 2983,
+        "mean_vehicles_per_second_per_entrance": 0.05178819444444444,
+        "max_count_per_second": 1,
+        "fraction_bins_zero": 0.9482118055555555,
+        "fraction_bins_0_to_3": 1.0,
+        "fraction_bins_above_3": 0.0,
+        "fraction_bins_above_15": 0.0,
+        "vehicles_in_bins_above_3": 0,
+        "count_histogram": {
+          "0": 54617,
+          "1": 2983
+        }
+      },
+      "time_quality": {
+        "min_start_time": 0.0,
+        "max_start_time": 3599.0,
+        "fractional_start_records": 0,
+        "invalid_time_records": 0,
+        "end_minus_start_histogram": {
+          "0.0": 2983
+        },
+        "interval_histogram": {
+          "1.0": 2983
+        }
+      },
+      "npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Hangzhou\\anon_4_4_hangzhou_real.npz",
+      "metadata": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Hangzhou\\anon_4_4_hangzhou_real.json",
+      "entrances": 16,
+      "target_intersections": 12,
+      "complete_boundary_axis_pairs": 4
+    },
+    {
+      "city": "Hangzhou",
+      "network": "4_4",
+      "source_file": "anon_4_4_hangzhou_real_5734.json",
+      "source_calendar_date": "not provided by the benchmark filename; variants are not asserted independent days",
+      "role": "external_city_holdout",
+      "source_records": 6538,
+      "selected_source_records": 6538,
+      "selected_generated_events": 6538,
+      "observation_seconds": 3600,
+      "raw_statistics": {
+        "shape": [
+          3600,
+          16
+        ],
+        "vehicles": 6538,
+        "mean_vehicles_per_second_per_entrance": 0.11350694444444444,
+        "max_count_per_second": 1,
+        "fraction_bins_zero": 0.8864930555555556,
+        "fraction_bins_0_to_3": 1.0,
+        "fraction_bins_above_3": 0.0,
+        "fraction_bins_above_15": 0.0,
+        "vehicles_in_bins_above_3": 0,
+        "count_histogram": {
+          "0": 51062,
+          "1": 6538
+        }
+      },
+      "time_quality": {
+        "min_start_time": 0.0,
+        "max_start_time": 3597.0,
+        "fractional_start_records": 0,
+        "invalid_time_records": 0,
+        "end_minus_start_histogram": {
+          "0.0": 6538
+        },
+        "interval_histogram": {
+          "1.0": 6538
+        }
+      },
+      "npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Hangzhou\\anon_4_4_hangzhou_real_5734.npz",
+      "metadata": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Hangzhou\\anon_4_4_hangzhou_real_5734.json",
+      "entrances": 16,
+      "target_intersections": 12,
+      "complete_boundary_axis_pairs": 4
+    },
+    {
+      "city": "Hangzhou",
+      "network": "4_4",
+      "source_file": "anon_4_4_hangzhou_real_5816.json",
+      "source_calendar_date": "not provided by the benchmark filename; variants are not asserted independent days",
+      "role": "external_city_holdout",
+      "source_records": 6984,
+      "selected_source_records": 6984,
+      "selected_generated_events": 6984,
+      "observation_seconds": 3600,
+      "raw_statistics": {
+        "shape": [
+          3600,
+          16
+        ],
+        "vehicles": 6984,
+        "mean_vehicles_per_second_per_entrance": 0.12125,
+        "max_count_per_second": 1,
+        "fraction_bins_zero": 0.87875,
+        "fraction_bins_0_to_3": 1.0,
+        "fraction_bins_above_3": 0.0,
+        "fraction_bins_above_15": 0.0,
+        "vehicles_in_bins_above_3": 0,
+        "count_histogram": {
+          "0": 50616,
+          "1": 6984
+        }
+      },
+      "time_quality": {
+        "min_start_time": 0.0,
+        "max_start_time": 3599.0,
+        "fractional_start_records": 0,
+        "invalid_time_records": 0,
+        "end_minus_start_histogram": {
+          "0.0": 6984
+        },
+        "interval_histogram": {
+          "1.0": 6984
+        }
+      },
+      "npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Hangzhou\\anon_4_4_hangzhou_real_5816.npz",
+      "metadata": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Hangzhou\\anon_4_4_hangzhou_real_5816.json",
+      "entrances": 16,
+      "target_intersections": 12,
+      "complete_boundary_axis_pairs": 4
+    },
+    {
+      "city": "Xuancheng",
+      "network": "xuancheng250319",
+      "source_file": "data_2023_04_01_type_filtered.json",
+      "source_calendar_date": "2023-04-01",
+      "role": "train",
+      "source_records": 353923,
+      "selected_source_records": 34879,
+      "selected_generated_events": 34879,
+      "observation_seconds": 86400,
+      "raw_statistics": {
+        "shape": [
+          86400,
+          46
+        ],
+        "vehicles": 34879,
+        "mean_vehicles_per_second_per_entrance": 0.008775915861513687,
+        "max_count_per_second": 5,
+        "fraction_bins_zero": 0.9928024355877617,
+        "fraction_bins_0_to_3": 0.9999974838969404,
+        "fraction_bins_above_3": 2.5161030595813205e-06,
+        "fraction_bins_above_15": 0.0,
+        "vehicles_in_bins_above_3": 41,
+        "count_histogram": {
+          "0": 3945794,
+          "1": 23100,
+          "2": 4750,
+          "3": 746,
+          "4": 9,
+          "5": 1
+        }
+      },
+      "time_quality": {
+        "min_start_time": 0.0,
+        "max_start_time": 86400.0,
+        "fractional_start_records": 0,
+        "invalid_time_records": 0,
+        "end_minus_start_histogram": {
+          "0.0": 353923
+        },
+        "interval_histogram": {
+          "1.0": 353923
+        }
+      },
+      "npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Xuancheng\\data_2023_04_01_type_filtered.npz",
+      "metadata": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Xuancheng\\data_2023_04_01_type_filtered.json",
+      "entrances": 46,
+      "target_intersections": 43,
+      "complete_boundary_axis_pairs": 1
+    },
+    {
+      "city": "Xuancheng",
+      "network": "xuancheng250319",
+      "source_file": "data_2023_04_02_type_filtered.json",
+      "source_calendar_date": "2023-04-02",
+      "role": "train",
+      "source_records": 348951,
+      "selected_source_records": 35918,
+      "selected_generated_events": 35918,
+      "observation_seconds": 86400,
+      "raw_statistics": {
+        "shape": [
+          86400,
+          46
+        ],
+        "vehicles": 35918,
+        "mean_vehicles_per_second_per_entrance": 0.009037338969404186,
+        "max_count_per_second": 5,
+        "fraction_bins_zero": 0.9926887077294686,
+        "fraction_bins_0_to_3": 0.9999972322866345,
+        "fraction_bins_above_3": 2.7677133655394523e-06,
+        "fraction_bins_above_15": 0.0,
+        "vehicles_in_bins_above_3": 45,
+        "count_histogram": {
+          "0": 3945342,
+          "1": 23046,
+          "2": 5176,
+          "3": 825,
+          "4": 10,
+          "5": 1
+        }
+      },
+      "time_quality": {
+        "min_start_time": 0.0,
+        "max_start_time": 86377.0,
+        "fractional_start_records": 0,
+        "invalid_time_records": 0,
+        "end_minus_start_histogram": {
+          "0.0": 348951
+        },
+        "interval_histogram": {
+          "1.0": 348951
+        }
+      },
+      "npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Xuancheng\\data_2023_04_02_type_filtered.npz",
+      "metadata": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Xuancheng\\data_2023_04_02_type_filtered.json",
+      "entrances": 46,
+      "target_intersections": 43,
+      "complete_boundary_axis_pairs": 1
+    },
+    {
+      "city": "Xuancheng",
+      "network": "xuancheng250319",
+      "source_file": "data_2023_04_03_type_filtered.json",
+      "source_calendar_date": "2023-04-03",
+      "role": "validation",
+      "source_records": 377322,
+      "selected_source_records": 33210,
+      "selected_generated_events": 33210,
+      "observation_seconds": 86400,
+      "raw_statistics": {
+        "shape": [
+          86400,
+          46
+        ],
+        "vehicles": 33210,
+        "mean_vehicles_per_second_per_entrance": 0.008355978260869566,
+        "max_count_per_second": 4,
+        "fraction_bins_zero": 0.9929848530595813,
+        "fraction_bins_0_to_3": 0.9999987419484702,
+        "fraction_bins_above_3": 1.2580515297906603e-06,
+        "fraction_bins_above_15": 0.0,
+        "vehicles_in_bins_above_3": 20,
+        "count_histogram": {
+          "0": 3946519,
+          "1": 23163,
+          "2": 4112,
+          "3": 601,
+          "4": 5
+        }
+      },
+      "time_quality": {
+        "min_start_time": 0.0,
+        "max_start_time": 86400.0,
+        "fractional_start_records": 0,
+        "invalid_time_records": 0,
+        "end_minus_start_histogram": {
+          "0.0": 377322
+        },
+        "interval_histogram": {
+          "1.0": 377322
+        }
+      },
+      "npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Xuancheng\\data_2023_04_03_type_filtered.npz",
+      "metadata": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Xuancheng\\data_2023_04_03_type_filtered.json",
+      "entrances": 46,
+      "target_intersections": 43,
+      "complete_boundary_axis_pairs": 1
+    },
+    {
+      "city": "Xuancheng",
+      "network": "xuancheng250319",
+      "source_file": "data_2023_04_04_type_filtered.json",
+      "source_calendar_date": "2023-04-04",
+      "role": "temporal_holdout",
+      "source_records": 376841,
+      "selected_source_records": 32013,
+      "selected_generated_events": 32013,
+      "observation_seconds": 86400,
+      "raw_statistics": {
+        "shape": [
+          86400,
+          46
+        ],
+        "vehicles": 32013,
+        "mean_vehicles_per_second_per_entrance": 0.00805480072463768,
+        "max_count_per_second": 5,
+        "fraction_bins_zero": 0.9932226247987117,
+        "fraction_bins_0_to_3": 0.9999969806763285,
+        "fraction_bins_above_3": 3.0193236714975845e-06,
+        "fraction_bins_above_15": 0.0,
+        "vehicles_in_bins_above_3": 49,
+        "count_histogram": {
+          "0": 3947464,
+          "1": 22451,
+          "2": 3906,
+          "3": 567,
+          "4": 11,
+          "5": 1
+        }
+      },
+      "time_quality": {
+        "min_start_time": 0.0,
+        "max_start_time": 86416.0,
+        "fractional_start_records": 0,
+        "invalid_time_records": 0,
+        "end_minus_start_histogram": {
+          "0.0": 376841
+        },
+        "interval_histogram": {
+          "1.0": 376841
+        }
+      },
+      "npz": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Xuancheng\\data_2023_04_04_type_filtered.npz",
+      "metadata": "C:\\Users\\YonglinBao\\Desktop\\subjects\\3-1\\EDA-exp\\capstone\\traffic_smart\\ai\\optimization_v3\\public_data\\traces\\Xuancheng\\data_2023_04_04_type_filtered.json",
+      "entrances": 46,
+      "target_intersections": 43,
+      "complete_boundary_axis_pairs": 1
+    }
+  ],
+  "meaning": "Scheduled boundary demand from public real-traffic-derived simulation benchmarks",
+  "no_model_training_or_score_based_selection": true,
+  "counts_preserved_without_clipping": true
+}

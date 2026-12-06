@@ -1,0 +1,20 @@
+{
+  "version": "V4 neural-network publication",
+  "source": "frozen local V4 engineering delivery",
+  "scope": "current NN, quantization, FPGA implementation, reproducible training and concise evidence",
+  "full_local_delivery": "traffic_smart_AI_V4_queue_2026-12-06.zip",
+  "copied_files": 991,
+  "copied_bytes": 222015924,
+  "omitted_kinds": [
+    "full trace retained in local delivery",
+    "generated cache or host binary",
+    "intermediate fitting experiment",
+    "large research arrays retained locally",
+    "local transport or internal handoff",
+    "rebuildable prediction cache",
+    "tool cache",
+    "upstream raw data"
+  ],
+  "tracked_files": 1043,
+  "publication_validation": "evidence/v4-publication.json"
+}

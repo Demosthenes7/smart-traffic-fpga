@@ -1,7 +1,11 @@
 `timescale 1ns/1ps
 module smart_traffic_core_tb;
   reg clk=0; always #5 clk=~clk;
+  reg [31:0] forecast_ew=0,forecast_ns=0;
+  reg adaptive_budget_valid=0,adaptive_budget_available=0;
+  reg [5:0] adaptive_budget=0;reg [1:0] adaptive_budget_phase=0;
   reg rst=1,sec_tick=0,adapt_enable=0,stats_valid=0,prediction_valid=0;
+  reg prediction_available=1;
   reg [1:0] plan_req=1,ped_req=0;
   reg [3:0] priority_req=0;
   reg [7:0] queue_ew=0,queue_ns=0,flow_ew=0,flow_ns=0,predicted_ew=0,predicted_ns=0;

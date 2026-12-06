@@ -1,0 +1,20 @@
+FROZEN_REFERENCE_CASE {"dataset": "coverage", "case": 0, "areas": [5363, 5250, 5324, 5096, 5215, 5235, 5336, 5158]}
+FROZEN_REFERENCE_CASE {"dataset": "coverage", "case": 8, "areas": [8489, 8328, 8065, 8377, 8245, 8065, 8088, 8112]}
+FROZEN_REFERENCE_CASE {"dataset": "coverage", "case": 16, "areas": [11721, 9132, 9338, 8712, 9012, 9441, 11374, 8944]}
+FROZEN_REFERENCE_CASE {"dataset": "coverage", "case": 24, "areas": [6183, 8567, 8395, 7849, 8681, 8393, 6684, 8371]}
+FROZEN_REFERENCE_CASE {"dataset": "coverage", "case": 32, "areas": [3204, 4122, 4058, 3096, 5226, 4427, 3383, 3539]}
+FROZEN_REFERENCE_CASE {"dataset": "coverage", "case": 40, "areas": [7526, 7318, 7719, 7171, 7074, 7678, 7641, 8261]}
+FROZEN_REFERENCE_CASE {"dataset": "coverage", "case": 48, "areas": [9034, 2042, 3307, 1622, 2826, 3059, 2826, 3032]}
+FROZEN_REFERENCE_CASE {"dataset": "coverage", "case": 56, "areas": [6717, 3362, 4226, 6218, 3493, 4482, 5166, 4023]}
+FROZEN_REFERENCE_CASE {"dataset": "coverage", "case": 64, "areas": [4653, 3745, 4231, 3139, 3849, 4218, 4202, 4191]}
+FROZEN_REFERENCE_CASE {"dataset": "coverage", "case": 72, "areas": [8687, 6266, 7358, 6257, 6307, 7089, 7198, 8003]}
+FROZEN_REFERENCE_CASE {"dataset": "coverage", "case": 80, "areas": [4330, 3092, 3229, 2683, 3120, 3295, 3316, 3400]}
+FROZEN_REFERENCE_CASE {"dataset": "coverage", "case": 88, "areas": [3258, 2878, 3128, 2901, 3019, 3253, 3212, 3137]}
+FROZEN_REFERENCE_CASE {"dataset": "coverage", "case": 96, "areas": [333184, 334144, 333184, 334144, 334144, 333184, 333184, 333184]}
+FROZEN_REFERENCE_CASE {"dataset": "coverage", "case": 97, "areas": [4609, 5215, 5477, 4809, 4700, 5221, 4599, 4632]}
+FROZEN_REFERENCE_CASE {"dataset": "coverage", "case": 98, "areas": [6512, 5525, 5527, 4474, 6562, 6758, 5235, 6798]}
+FROZEN_REFERENCE_CASE {"dataset": "coverage", "case": 1000, "areas": [536, 625, 651, 331, 393, 526, 437, 455]}
+FROZEN_REFERENCE_CASE {"dataset": "coverage", "case": 1024, "areas": [3458, 3137, 2851, 3104, 3173, 2845, 3313, 2892]}
+FROZEN_REFERENCE_CASE {"dataset": "coverage", "case": 1048, "areas": [240, 250, 300, 169, 232, 326, 310, 334]}
+FROZEN_REFERENCE_CASE {"dataset": "coverage", "case": 1072, "areas": [2928, 2283, 2643, 2314, 2382, 2706, 2849, 2685]}
+V4_RTL_CROSSCHECK {"tag": "coverage", "passed": true, "rows": 60800, "trace_mismatches": 0, "metric_mismatches": 0}

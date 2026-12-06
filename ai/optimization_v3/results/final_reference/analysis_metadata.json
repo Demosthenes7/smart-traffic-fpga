@@ -1,0 +1,101 @@
+{
+  "source": "Independently checked event-model reference with existing C++ MPC; this performance table is NOT an actual final RTL run.",
+  "synthetic_main": {
+    "mlp_vs_legacy": {
+      "total_area_improvement_percent": 10.640978324130197,
+      "macro_case_improvement_percent": 9.68882918717897,
+      "wins": 41,
+      "ties": 0,
+      "losses": 7
+    },
+    "mlp_vs_current": {
+      "total_area_improvement_percent": -1.4384714314920806,
+      "macro_case_improvement_percent": -1.4423275108380784,
+      "wins": 20,
+      "ties": 0,
+      "losses": 28
+    },
+    "mlp_vs_ma8": {
+      "total_area_improvement_percent": 1.9768862071482445,
+      "macro_case_improvement_percent": 1.5959170548328043,
+      "wins": 27,
+      "ties": 0,
+      "losses": 21
+    },
+    "mlp_vs_v2": {
+      "total_area_improvement_percent": 1.269115892718684,
+      "macro_case_improvement_percent": 0.9155979928908063,
+      "wins": 19,
+      "ties": 0,
+      "losses": 29
+    }
+  },
+  "synthetic_all": {
+    "mlp_vs_legacy": 1.46892649588473,
+    "mlp_vs_current": -0.19821295000808065,
+    "mlp_vs_ma8": 0.2278721228409534,
+    "mlp_vs_v2": 0.1599209826589895
+  },
+  "public_all": {
+    "mlp_vs_legacy": {
+      "total_area_improvement_percent": 11.73477310919946,
+      "wins": 53,
+      "ties": 0,
+      "losses": 7
+    },
+    "mlp_vs_current": {
+      "total_area_improvement_percent": 3.979832592504667,
+      "wins": 49,
+      "ties": 1,
+      "losses": 10
+    },
+    "mlp_vs_ma8": {
+      "total_area_improvement_percent": 0.10318036550764334,
+      "wins": 34,
+      "ties": 0,
+      "losses": 26
+    },
+    "mlp_vs_v2": {
+      "total_area_improvement_percent": 8.5412430000481,
+      "wins": 51,
+      "ties": 0,
+      "losses": 9
+    }
+  },
+  "public_groups": {
+    "Xday4": {
+      "mlp_vs_legacy": 19.505938088013234,
+      "mlp_vs_current": 10.924847875041925,
+      "mlp_vs_ma8": -0.01300089885524844,
+      "mlp_vs_v2": 12.884708877664384
+    },
+    "Jinan": {
+      "mlp_vs_legacy": 3.202648012729918,
+      "mlp_vs_current": 6.75214468881476,
+      "mlp_vs_ma8": -1.3112453882127608,
+      "mlp_vs_v2": 14.812736306460685
+    },
+    "Hangzhou": {
+      "mlp_vs_legacy": 12.22477579596204,
+      "mlp_vs_current": 1.9276305450524567,
+      "mlp_vs_ma8": 0.47329783215297094,
+      "mlp_vs_v2": 5.9894005118246
+    }
+  },
+  "synthetic_main_areas": {
+    "0": 1127152,
+    "1": 1007212,
+    "2": 992929,
+    "3": 1027525,
+    "4": 1020159
+  },
+  "public_areas": {
+    "0": 4179169,
+    "1": 3688753,
+    "2": 3841644,
+    "3": 3692563,
+    "4": 4033242
+  },
+  "public_bootstrap_performed": false,
+  "model_or_policy_changed": false
+}

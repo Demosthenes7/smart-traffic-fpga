@@ -1,0 +1,23 @@
+set_global_assignment -name FAMILY "Cyclone V"
+set_global_assignment -name DEVICE 5CSEMA5F31C6
+set_global_assignment -name TOP_LEVEL_ENTITY traffic_smart
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 17.1.0
+set_global_assignment -name LAST_QUARTUS_VERSION "17.1.0 Standard Edition"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 4
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
+set_global_assignment -name SDC_FILE traffic_smart.sdc
+set_global_assignment -name VERILOG_FILE rtl/smart_support.v
+set_global_assignment -name VERILOG_FILE rtl/smart_traffic_core.v
+set_global_assignment -name VERILOG_FILE rtl/traffic_smart.v
+set_global_assignment -name EDA_SIMULATION_TOOL "ModelSim-Altera (Verilog)"
+set_global_assignment -name EDA_TIME_SCALE "1 ps" -section_id eda_simulation
+set_global_assignment -name EDA_OUTPUT_DATA_FORMAT "VERILOG HDL" -section_id eda_simulation
+set_global_assignment -name EDA_TEST_BENCH_ENABLE_STATUS TEST_BENCH_MODE -section_id eda_simulation
+set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH traffic_smart_board_tb -section_id eda_simulation
+set_global_assignment -name EDA_TEST_BENCH_NAME traffic_smart_board_tb -section_id eda_simulation
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME traffic_smart_board_tb -section_id traffic_smart_board_tb
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME dut -section_id traffic_smart_board_tb
+set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "5 ms" -section_id traffic_smart_board_tb
+set_global_assignment -name EDA_TEST_BENCH_FILE tb/traffic_smart_board_tb.sv -section_id traffic_smart_board_tb
+source board_pins.tcl

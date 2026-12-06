@@ -1,0 +1,82 @@
+    def predict_quantiles(  # type: ignore[override]
+        self,
+        inputs: Inputs,
+        prediction_length: int | None = None,
+        quantile_levels: list[float] = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+        *,
+        aggregation: Literal["sum", "max", "min"] | None = None,
+        aggregation_indices: Sequence[int] | None = None,
+        **predict_kwargs,
+    ) -> tuple[list[torch.Tensor], list[torch.Tensor]]:
+        """
+        Forecast the given quantile levels of time series given as tensors or arrays.
+
+        Parameters
+        ----------
+        inputs
+            The time series to forecast, in one of these formats:
+
+            - A 3-d ``torch.Tensor`` or ``np.ndarray`` of shape (batch, n_variates, history_length). The variates of
+              each series are forecast jointly (multivariate forecasting).
+            - A list of 1-d tensors/arrays of shape (history_length,) (univariate) or 2-d tensors/arrays of shape
+              (n_variates, history_length) (multivariate). Lengths may differ across elements; shorter ones are
+              left-padded.
+            - A list of dicts with the keys
+
+                - ``"target"`` (required): a 1-d or 2-d tensor/array, as above.
+                - ``"past_covariates"`` (optional): dict mapping covariate name to a 1-d tensor/array with the same
+                  length as ``target``. Includes the past values of known future covariates.
+                - ``"future_covariates"`` (optional): dict mapping covariate name to a 1-d tensor/array of length
+                  ``prediction_length``. Its keys must be a subset of the keys of ``past_covariates``.
+
+              Categorical covariates are supported as ``np.ndarray`` of strings. All dicts must share the same schema
+              (``target`` shape and covariate names).
+
+            Missing values are allowed as NaN.
+        prediction_length
+            Number of steps to forecast. Defaults to ``model_prediction_length``; longer horizons are forecast
+            autoregressively, which may reduce accuracy.
+        quantile_levels
+            Quantile levels to forecast. Levels that the model was not trained on are interpolated; levels outside the
+            trained range are clipped to it. Defaults to [0.1, 0.2, ..., 0.9].
+        aggregation
+            One of "sum", "max" or "min". If set, forecast the quantiles of this aggregate of each target over the steps
+            in ``aggregation_indices``, instead of a forecast per step. ``prediction_length`` must then be at most
+            ``model_prediction_length``. Not supported with text. Defaults to None.
+        aggregation_indices
+            0-based steps of the forecast horizon to aggregate over. Defaults to all steps. Requires ``aggregation``.
+        **predict_kwargs
+            Other arguments of ``predict``, e.g. ``batch_size``, ``context_length`` or ``cross_learning``.
+
+        Returns
+        -------
+        quantiles : list[torch.Tensor]
+            One tensor per element of ``inputs``, of shape (n_variates, prediction_length, len(quantile_levels)).
+        mean : list[torch.Tensor]
+            One tensor per element of ``inputs``, of shape (n_variates, prediction_length): the median (0.5 quantile)
+            forecast.
+
+            With ``aggregation``, the prediction_length dimension has size 1.
+        """
+        predictions = self.predict(
+            inputs,
+            prediction_length=prediction_length,
+            aggregation=aggregation,
+            aggregation_indices=aggregation_indices,
+            **predict_kwargs,
+        )
+        predictions = [pred.transpose(-1, -2) for pred in predictions]  # (..., horizon, levels)
+        if set(quantile_levels).issubset(self.quantiles):
+            indices = [self.quantiles.index(q) for q in quantile_levels]
+            quantiles = [pred[..., indices] for pred in predictions]
+        else:
+            if min(quantile_levels) < min(self.quantiles) or max(quantile_levels) > max(self.quantiles):
+                logger.warning(
+                    f"\tQuantiles to be predicted ({quantile_levels}) are not within the range of "
+                    f"quantiles that Chronos-3 was trained on ({self.quantiles}). "
+                    "Quantile predictions will be set to the minimum/maximum levels at which Chronos-3 "
+                    "was trained on. This may significantly affect the quality of the predictions."
+                )
+            quantiles = [interpolate_quantiles(quantile_levels, self.quantiles, pred) for pred in predictions]
+        mean = [pred[..., self.quantiles.index(0.5)] for pred in predictions]
+        return quantiles, mean

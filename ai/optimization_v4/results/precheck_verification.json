@@ -1,0 +1,114 @@
+{
+  "passed": true,
+  "trace_comparison": {
+    "passed": true,
+    "rows": 19200,
+    "cases": [
+      0,
+      16,
+      32,
+      48,
+      64,
+      80,
+      96,
+      191
+    ],
+    "field_checks": 614400,
+    "fields_compared": [
+      "scenario",
+      "second",
+      "side",
+      "arrival_ew",
+      "arrival_ns",
+      "true_queue_ew",
+      "true_queue_ns",
+      "internal_queue_ew",
+      "internal_queue_ns",
+      "stage",
+      "phase",
+      "service",
+      "countdown",
+      "green",
+      "ped_green",
+      "predicted_ew_q4",
+      "predicted_ns_q4",
+      "prediction_ready",
+      "priority_req",
+      "ped_req",
+      "departures_ew",
+      "departures_ns",
+      "forecast_ew_all",
+      "forecast_ns_all",
+      "own_head",
+      "opponent_head",
+      "adaptive_budget",
+      "budget_ready",
+      "budget_phase",
+      "neural_ready",
+      "forecast_source",
+      "valid_samples"
+    ],
+    "actual_extra_fields_not_compared": [],
+    "mismatch_count": 0,
+    "mismatch_examples": [],
+    "actual_trace": "/root/autodl-tmp/traffic_smart_v4_queue_20261206/rtl_inputs/precheck_trace.csv",
+    "event_reference_trace": "/root/autodl-tmp/traffic_smart_v4_queue_20261206/results/precheck_reference/precheck_trace.csv",
+    "scope": "Per-second public controller state, countdown, queues, departures, numerical forecast buses and adaptive planner handshake. No claim of cycle-level or board measurements."
+  },
+  "metrics_comparison": {
+    "passed": true,
+    "case_sides": 64,
+    "field_checks": 1600,
+    "mismatch_count": 0,
+    "mismatch_examples": [],
+    "excluded_field": "safety_checks: RTL per-clock versus reference per-second monitor counts"
+  },
+  "reference_metadata": {
+    "evidence_kind": "event_model_reference",
+    "actual_full_rtl_run": false,
+    "role": "actual_RTL_reference_check_not_performance_selection",
+    "input": "/root/autodl-tmp/traffic_smart_v4_queue_20261206/rtl_inputs/precheck_input.txt",
+    "manifest": null,
+    "case_count": 8,
+    "logical_seconds_per_arm": 2400,
+    "arms": {
+      "0": "legacy_logic",
+      "1": "v4_nn_warm8",
+      "2": "new_nn_shared128",
+      "3": "current_natural1",
+      "4": "ma8_natural8",
+      "5": "frozen_v3_nn_mpc128",
+      "6": "current_shared128",
+      "7": "ma8_shared128"
+    },
+    "trace_rows": 19200,
+    "metric_rows": 64,
+    "trace": "/root/autodl-tmp/traffic_smart_v4_queue_20261206/results/precheck_reference/precheck_trace.csv",
+    "metrics": "/root/autodl-tmp/traffic_smart_v4_queue_20261206/results/precheck_reference/precheck_metrics.csv",
+    "seconds": 0.8332431316375732,
+    "model_or_control_tuned": false
+  },
+  "kernel": {
+    "kernel": "/root/autodl-tmp/traffic_smart_v3_capacity_20261206/mpc_experiment/libmpc.so",
+    "bytes": 15520,
+    "python_reference_check": {
+      "passed": true,
+      "candidate_costs_compared": 3456,
+      "states": 216,
+      "tie_break": "shortest absolute green budget",
+      "seed": 2026120691
+    },
+    "configuration": {
+      "horizon": 32,
+      "terminal_weight": 8
+    },
+    "rebuilt_by_this_script": false
+  },
+  "neural_integer_arithmetic": {
+    "passed": true,
+    "vectors": 67,
+    "q8_and_q4_values": 268,
+    "mode": "GPU FP64 versus CPU int64"
+  },
+  "evidence_scope": "Eight actual controller/statistics/MPC RTL arms; two actual neural engines and actual V4 bootstrap. Full ten-arm performance remains event-reference."
+}

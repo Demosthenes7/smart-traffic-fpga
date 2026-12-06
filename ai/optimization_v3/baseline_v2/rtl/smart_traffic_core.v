@@ -1,0 +1,375 @@
+`default_nettype none
+// One CLOCK domain. sec_tick is an enable, never a generated clock.
+// Arbitration matrix at the end of clearance (row is active service):
+//                   urgent pending  general pending  pedestrian pending
+// normal vehicle    after min green after min green after min green
+// general priority  after min green finish bus hold finish bus hold
+// urgent priority   finish 15s       finish 15s      finish 15s
+// pedestrian        finish ped hold finish ped hold finish ped hold
+// The next target is chosen only after yellow + all-red have completed.
+// Same-rank direction ties rotate. A pedestrian is followed by a vehicle
+// service in daytime; at night a flash interval permits the next pedestrian.
+module smart_traffic_core #(
+    parameter integer MIN_GREEN_SEC = 15,
+    parameter integer MAX_GREEN_SEC = 45,
+    parameter integer YELLOW_SEC = 3,
+    parameter integer ALL_RED_SEC = 1,
+    parameter integer PED_GREEN_SEC = 8,
+    parameter integer EMERGENCY_GREEN_SEC = 15,
+    parameter integer BUS_GREEN_SEC = 30,
+    parameter integer PREDICTION_FRAC_BITS = 0,
+    parameter integer PREDICTION_MODE = 0,
+    parameter integer PRESSURE_BASE_DELTA = -8,
+    parameter integer PRESSURE_OWN_QUEUE_Q4 = 8,
+    parameter integer PRESSURE_OTHER_QUEUE_Q4 = 0,
+    parameter integer PRESSURE_OWN_FORECAST = 16,
+    parameter integer PRESSURE_OTHER_FORECAST = 12
+)(
+    input wire clk,
+    input wire rst,
+    input wire sec_tick,
+    input wire [1:0] plan_req,
+    input wire adapt_enable,
+    input wire [3:0] priority_req,
+    input wire [1:0] ped_req,
+    input wire [7:0] queue_ew, queue_ns,
+    input wire [7:0] flow_ew, flow_ns,
+    input wire stats_valid,
+    input wire prediction_valid,
+    input wire prediction_available,
+    input wire [7:0] predicted_ew, predicted_ns,
+    output reg [3:0] veh_red, veh_yellow, veh_green,
+    output reg [1:0] ped_green,
+    output reg [2:0] phase_id,
+    output reg [2:0] stage,
+    output reg [5:0] countdown,
+    output reg [1:0] active_plan,
+    output reg [1:0] service_level,
+    output reg [3:0] pending_priority,
+    output reg [1:0] pending_ped,
+    output reg [5:0] elapsed
+);
+    localparam [2:0] GREEN=3'd0, YELLOW=3'd1, ALL_RED=3'd2,
+                     NIGHT_FLASH=3'd3;
+    localparam [1:0] NORMAL=2'd0, GENERAL=2'd1, URGENT=2'd2;
+
+    reg [2:0] phase_n, stage_n;
+    reg [1:0] plan_n, level_n;
+    reg [3:0] prio_n;
+    reg [1:0] ped_n;
+    reg [5:0] elapsed_n;
+    reg [1:0] normal_next, normal_next_n;
+    reg rr_urgent, rr_urgent_n, rr_general, rr_general_n;
+    reg rr_ped, rr_ped_n, ped_block, ped_block_n;
+    reg yellow_all, yellow_all_n, flash_on, flash_on_n;
+    reg [5:0] green_budget, budget_n;
+    reg [7:0] saved_queue_ew, saved_queue_ns, saved_flow_ew, saved_flow_ns;
+    reg [7:0] saved_prediction_ew, saved_prediction_ns;
+    reg prediction_seen, saved_adapt;
+    reg [1:0] prediction_age;
+    reg [7:0] use_queue_ew, use_queue_ns, use_flow_ew, use_flow_ns;
+    reg [7:0] use_prediction_ew, use_prediction_ns;
+    reg use_prediction, use_adapt;
+    reg chosen_dir;
+    reg [1:0] requested_plan;
+    reg finish_green;
+    integer remaining;
+
+    function [1:0] normalize_plan;
+        input [1:0] value;
+        begin
+            if(value == 2'd3) normalize_plan=2'd1;
+            else normalize_plan=value;
+        end
+    endfunction
+
+    function [5:0] bounded_vehicle_time;
+        input integer value;
+        integer clipped;
+        begin
+            clipped=value;
+            if(clipped < MIN_GREEN_SEC) clipped=MIN_GREEN_SEC;
+            if(clipped > MAX_GREEN_SEC) clipped=MAX_GREEN_SEC;
+            bounded_vehicle_time=clipped[5:0];
+        end
+    endfunction
+
+    // Pure-logic demand: one second per two queued vehicles, two seconds
+    // per arrival in the last one-second window. Mode0 accepts a larger
+    // forecast; mode1 replaces the estimate, mode2 averages both. Board mode
+    // is frozen by a separate validation set; safety timing is shared.
+    function [5:0] normal_budget;
+        input [1:0] plan;
+        input [1:0] phase;
+        input adaptive;
+        input [7:0] queue_count;
+        input [7:0] arrival_count;
+        input have_prediction;
+        input [7:0] prediction;
+        input [7:0] other_queue;
+        input [7:0] other_prediction;
+        integer base;
+        integer estimate;
+        integer length;
+        integer pressure_term;
+        begin
+            pressure_term=0;
+            case(plan)
+                2'd0: case(phase)
+                    2'd0: base=30;
+                    2'd1: base=20;
+                    2'd2: base=20;
+                    default: base=15;
+                endcase
+                default: begin
+                    if(phase == 2'd0 || phase == 2'd2) base=20;
+                    else base=15;
+                end
+            endcase
+            estimate=arrival_count << PREDICTION_FRAC_BITS;
+            if(have_prediction) begin
+                if(PREDICTION_MODE == 1) estimate=prediction;
+                else if(PREDICTION_MODE == 2) estimate=(estimate+prediction+1) >> 1;
+                else if(prediction > estimate) estimate=prediction;
+            end
+            length=base;
+            if(adaptive) begin
+                if(PREDICTION_FRAC_BITS == 0)
+                    length=base+(queue_count >> 1)+(estimate << 1);
+                else
+                    length=base+(queue_count >> 1)+
+                        (((estimate << 1)+(1 << (PREDICTION_FRAC_BITS-1))) >> PREDICTION_FRAC_BITS);
+                // Mode3 is fitted to closed-loop queue area. Opposing demand
+                // is an explicit cost of extending this ordinary vehicle green.
+                // Forecast inputs in this mode are Q4 vehicles/second.
+                if(PREDICTION_MODE == 3 && have_prediction) begin
+                    pressure_term = PRESSURE_OWN_QUEUE_Q4 * queue_count
+                        - PRESSURE_OTHER_QUEUE_Q4 * other_queue
+                        + PRESSURE_OWN_FORECAST * prediction
+                        - PRESSURE_OTHER_FORECAST * other_prediction;
+                    length=base+PRESSURE_BASE_DELTA+((pressure_term+8) >>> 4);
+                end
+            end
+            normal_budget=bounded_vehicle_time(length);
+        end
+    endfunction
+
+    // Data-valid interfaces publish complete snapshots. Raw switch changes
+    // and unqualified statistics cannot change an active phase budget.
+    always @(posedge clk) begin
+        if(rst) begin
+            saved_queue_ew<=0; saved_queue_ns<=0;
+            saved_flow_ew<=0; saved_flow_ns<=0;
+            saved_prediction_ew<=0; saved_prediction_ns<=0;
+            prediction_seen<=0; saved_adapt<=0;
+            prediction_age<=2;
+        end else begin
+            if(stats_valid) begin
+                saved_queue_ew<=queue_ew; saved_queue_ns<=queue_ns;
+                saved_flow_ew<=flow_ew; saved_flow_ns<=flow_ns;
+                saved_adapt<=adapt_enable;
+            end
+            if(prediction_valid && prediction_available) begin
+                saved_prediction_ew<=predicted_ew;
+                saved_prediction_ns<=predicted_ns;
+                prediction_seen<=1'b1;
+                prediction_age<=0;
+            end else if(sec_tick && prediction_age < 2) begin
+                prediction_age<=prediction_age+1'b1;
+            end
+        end
+    end
+
+    always @* begin
+        use_queue_ew=saved_queue_ew; use_queue_ns=saved_queue_ns;
+        use_flow_ew=saved_flow_ew; use_flow_ns=saved_flow_ns;
+        use_prediction_ew=saved_prediction_ew;
+        use_prediction_ns=saved_prediction_ns;
+        use_prediction=prediction_seen && prediction_available && (prediction_age < 2)
+            && !(sec_tick && prediction_age >= 1) && !stats_valid;
+        use_adapt=saved_adapt;
+        if(stats_valid) begin
+            use_queue_ew=queue_ew; use_queue_ns=queue_ns;
+            use_flow_ew=flow_ew; use_flow_ns=flow_ns;
+            use_adapt=adapt_enable;
+        end
+        if(prediction_valid && prediction_available) begin
+            use_prediction_ew=predicted_ew; use_prediction_ns=predicted_ns;
+            use_prediction=prediction_available;
+        end
+
+        phase_n=phase_id; stage_n=stage; plan_n=active_plan;
+        level_n=service_level; elapsed_n=elapsed;
+        // OR new events before arbitration. A request arriving on the very
+        // clearance-expiry clock is eligible, not delayed by another cycle.
+        prio_n=pending_priority | priority_req;
+        ped_n=pending_ped | ped_req;
+        if(stage==GREEN && phase_id==3'd4) ped_n[0]=1'b0;
+        if(stage==GREEN && phase_id==3'd5) ped_n[1]=1'b0;
+        normal_next_n=normal_next;
+        rr_urgent_n=rr_urgent; rr_general_n=rr_general; rr_ped_n=rr_ped;
+        ped_block_n=ped_block;
+        yellow_all_n=yellow_all; flash_on_n=flash_on;
+        budget_n=green_budget;
+        chosen_dir=1'b0;
+        requested_plan=normalize_plan(plan_req);
+        finish_green=1'b0;
+
+        if(stage==GREEN && phase_id < 3'd4 && service_level==NORMAL &&
+           (stats_valid || prediction_valid || !use_prediction)) begin
+            if(phase_id < 3'd2)
+                budget_n=normal_budget(active_plan,phase_id[1:0],use_adapt,
+                    use_queue_ew,use_flow_ew,use_prediction,use_prediction_ew,
+                    use_queue_ns,use_prediction_ns);
+            else
+                budget_n=normal_budget(active_plan,phase_id[1:0],use_adapt,
+                    use_queue_ns,use_flow_ns,use_prediction,use_prediction_ns,
+                    use_queue_ew,use_prediction_ew);
+        end
+
+        if(sec_tick) begin
+            case(stage)
+                GREEN: begin
+                    if(phase_id >= 3'd4) begin
+                        if(elapsed+1 >= PED_GREEN_SEC) begin
+                            stage_n=ALL_RED; elapsed_n=0;
+                            level_n=NORMAL; yellow_all_n=0;
+                        end else elapsed_n=elapsed+1'b1;
+                    end else begin
+                        finish_green=(elapsed+1 >= budget_n);
+                        if(service_level==NORMAL && elapsed+1 >= MIN_GREEN_SEC &&
+                           ((prio_n != 0) || ((ped_n != 0) && !ped_block)))
+                            finish_green=1'b1;
+                        if(service_level==GENERAL && elapsed+1 >= MIN_GREEN_SEC &&
+                           (prio_n[3:2] != 0)) finish_green=1'b1;
+                        if(elapsed+1 >= MAX_GREEN_SEC) finish_green=1'b1;
+                        // Even a shrunken adaptive target cannot violate minimum.
+                        if(finish_green && elapsed+1 >= MIN_GREEN_SEC) begin
+                            stage_n=YELLOW; elapsed_n=0; yellow_all_n=0;
+                        end else elapsed_n=elapsed+1'b1;
+                    end
+                end
+                YELLOW: begin
+                    if(elapsed+1 >= YELLOW_SEC) begin
+                        stage_n=ALL_RED; elapsed_n=0;
+                    end else elapsed_n=elapsed+1'b1;
+                end
+                ALL_RED: begin
+                    if(elapsed+1 >= ALL_RED_SEC) begin
+                        elapsed_n=0;
+                        plan_n=requested_plan;
+                        yellow_all_n=0;
+                        if(prio_n[3:2] != 0) begin
+                            if(prio_n[3:2]==2'b11) chosen_dir=rr_urgent;
+                            else chosen_dir=prio_n[3];
+                            if(chosen_dir) begin phase_n=3'd2; prio_n[3]=0; end
+                            else begin phase_n=3'd0; prio_n[2]=0; end
+                            rr_urgent_n=~chosen_dir;
+                            level_n=URGENT; stage_n=GREEN;
+                            budget_n=bounded_vehicle_time(EMERGENCY_GREEN_SEC);
+                            ped_block_n=0;
+                        end else if(prio_n[1:0] != 0) begin
+                            if(prio_n[1:0]==2'b11) chosen_dir=rr_general;
+                            else chosen_dir=prio_n[1];
+                            if(chosen_dir) begin phase_n=3'd2; prio_n[1]=0; end
+                            else begin phase_n=3'd0; prio_n[0]=0; end
+                            rr_general_n=~chosen_dir;
+                            level_n=GENERAL; stage_n=GREEN;
+                            budget_n=bounded_vehicle_time(BUS_GREEN_SEC);
+                            ped_block_n=0;
+                        end else if(ped_n != 0 && !ped_block) begin
+                            if(ped_n==2'b11) chosen_dir=rr_ped;
+                            else chosen_dir=ped_n[1];
+                            if(chosen_dir) begin phase_n=3'd5; ped_n[1]=0; end
+                            else begin phase_n=3'd4; ped_n[0]=0; end
+                            rr_ped_n=~chosen_dir;
+                            level_n=NORMAL; stage_n=GREEN;
+                            ped_block_n=1;
+                        end else if(requested_plan==2'd2) begin
+                            phase_n=3'd0; stage_n=NIGHT_FLASH; level_n=NORMAL;
+                            flash_on_n=1;
+                        end else begin
+                            phase_n={1'b0,normal_next};
+                            normal_next_n=normal_next+1'b1;
+                            level_n=NORMAL; stage_n=GREEN; ped_block_n=0;
+                            if(normal_next < 2'd2)
+                                budget_n=normal_budget(requested_plan,normal_next,
+                                    use_adapt,use_queue_ew,use_flow_ew,
+                                    use_prediction,use_prediction_ew,
+                                    use_queue_ns,use_prediction_ns);
+                            else
+                                budget_n=normal_budget(requested_plan,normal_next,
+                                    use_adapt,use_queue_ns,use_flow_ns,
+                                    use_prediction,use_prediction_ns,
+                                    use_queue_ew,use_prediction_ew);
+                        end
+                    end else elapsed_n=elapsed+1'b1;
+                end
+                NIGHT_FLASH: begin
+                    elapsed_n=0; flash_on_n=~flash_on;
+                    // One night-flash interval acts as a crossing cooldown;
+                    // there is no ordinary vehicle green in a night plan.
+                    ped_block_n=0;
+                    if(requested_plan != 2'd2 || prio_n != 0 || ped_n != 0) begin
+                        stage_n=YELLOW; yellow_all_n=1;
+                    end
+                end
+                default: begin
+                    stage_n=ALL_RED; elapsed_n=0; level_n=NORMAL;
+                    phase_n=0; yellow_all_n=0;
+                end
+            endcase
+        end
+    end
+
+    always @(posedge clk) begin
+        if(rst) begin
+            phase_id<=0; stage<=ALL_RED; active_plan<=2'd1;
+            service_level<=NORMAL; pending_priority<=0; pending_ped<=0;
+            elapsed<=0; normal_next<=0;
+            rr_urgent<=0; rr_general<=0; rr_ped<=0; ped_block<=0;
+            yellow_all<=0; flash_on<=1;
+            green_budget<=bounded_vehicle_time(20);
+        end else begin
+            phase_id<=phase_n; stage<=stage_n; active_plan<=plan_n;
+            service_level<=level_n; pending_priority<=prio_n; pending_ped<=ped_n;
+            elapsed<=elapsed_n; normal_next<=normal_next_n;
+            rr_urgent<=rr_urgent_n; rr_general<=rr_general_n; rr_ped<=rr_ped_n;
+            ped_block<=ped_block_n; yellow_all<=yellow_all_n;
+            flash_on<=flash_on_n; green_budget<=budget_n;
+        end
+    end
+
+    always @* begin
+        veh_red=4'b1111; veh_yellow=0; veh_green=0; ped_green=0;
+        remaining=0;
+        case(stage)
+            GREEN: begin
+                if(phase_id < 3'd4) begin
+                    veh_red[phase_id]=0; veh_green[phase_id]=1;
+                    remaining=green_budget-elapsed;
+                end else begin
+                    if(phase_id==3'd4) ped_green=2'b01;
+                    if(phase_id==3'd5) ped_green=2'b10;
+                    remaining=PED_GREEN_SEC-elapsed;
+                end
+            end
+            YELLOW: begin
+                if(yellow_all) begin veh_red=0; veh_yellow=4'b1111; end
+                else if(phase_id < 3'd4) begin
+                    veh_red[phase_id]=0; veh_yellow[phase_id]=1;
+                end
+                remaining=YELLOW_SEC-elapsed;
+            end
+            ALL_RED: remaining=ALL_RED_SEC-elapsed;
+            NIGHT_FLASH: begin
+                veh_red=0; veh_yellow={4{flash_on}}; remaining=1;
+            end
+            default: remaining=ALL_RED_SEC;
+        endcase
+        if(remaining < 0) countdown=0;
+        else if(remaining > 63) countdown=63;
+        else countdown=remaining[5:0];
+    end
+endmodule
+`default_nettype wire
