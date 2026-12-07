@@ -1,0 +1,171 @@
+Info: *******************************************************************
+Info: Running Quartus Prime Shell
+    Info: Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
+    Info: Copyright (C) 2017  Intel Corporation. All rights reserved.
+    Info: Your use of Intel Corporation's design tools, logic functions 
+    Info: and other software and tools, and its AMPP partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Intel Program License 
+    Info: Subscription Agreement, the Intel Quartus Prime License Agreement,
+    Info: the Intel FPGA IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Intel and sold by Intel or its authorized distributors.  Please
+    Info: refer to the applicable agreement for further details.
+    Info: Processing started: Mon Dec 07 23:47:25 2026
+Info: Command: quartus_sh -t scripts/check_vga_backend_synthesis.tcl C:\Users\YONGLI~1\AppData\Local\Temp\traffic_vga_backend_check_20261207_234724
+Info: Quartus(args): {C:\Users\YONGLI~1\AppData\Local\Temp\traffic_vga_backend_check_20261207_234724}
+Info (125061): Changed top-level design entity name to "traffic_smart"
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
+    Info: Processing started: Mon Dec 07 23:47:29 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off vga_backend_check -c vga_backend_check
+Info (20032): Parallel compilation is enabled and will use up to 4 processors
+Info (12021): Found 4 design units, including 4 entities, in source file /users/yonglinbao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_support.v
+    Info (12023): Found entity 1: smart_timebase File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_support.v Line: 4
+    Info (12023): Found entity 2: smart_button File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_support.v Line: 46
+    Info (12023): Found entity 3: smart_flow_stats File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_support.v Line: 105
+    Info (12023): Found entity 4: smart_hex7 File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_support.v Line: 182
+Info (12021): Found 1 design units, including 1 entities, in source file /users/yonglinbao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v
+    Info (12023): Found entity 1: smart_traffic_core File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 12
+Info (12021): Found 1 design units, including 1 entities, in source file /users/yonglinbao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/vga_queue_stats.v
+    Info (12023): Found entity 1: vga_queue_stats File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/vga_queue_stats.v Line: 4
+Info (12021): Found 2 design units, including 2 entities, in source file /users/yonglinbao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v
+    Info (12023): Found entity 1: traffic_smart File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 3
+    Info (12023): Found entity 2: vga_half_second_enable File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 338
+Info (12127): Elaborating entity "traffic_smart" for the top level hierarchy
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(191): object "predictor_busy" assigned a value but never read File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 191
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(192): object "predicted_ew" assigned a value but never read File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 192
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(192): object "predicted_ns" assigned a value but never read File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 192
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(196): object "control_forecast_source" assigned a value but never read File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 196
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(197): object "control_valid_samples" assigned a value but never read File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 197
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(198): object "mpc_busy" assigned a value but never read File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 198
+Info (12128): Elaborating entity "smart_timebase" for hierarchy "smart_timebase:u_timebase" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 82
+Info (12128): Elaborating entity "vga_half_second_enable" for hierarchy "vga_half_second_enable:u_half_timebase" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 90
+Info (12128): Elaborating entity "smart_button" for hierarchy "smart_button:u_priority" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 101
+Info (12128): Elaborating entity "smart_flow_stats" for hierarchy "smart_flow_stats:u_stats" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 171
+Info (12128): Elaborating entity "vga_queue_stats" for hierarchy "vga_queue_stats:g_vga_statistics.u_vga_stats" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 188
+Info (12128): Elaborating entity "smart_traffic_core" for hierarchy "smart_traffic_core:u_core" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 289
+Warning (10230): Verilog HDL assignment warning at smart_traffic_core.v(578): truncated value with size 32 to match size of target (6) File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 578
+Warning (10230): Verilog HDL assignment warning at smart_traffic_core.v(582): truncated value with size 32 to match size of target (6) File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 582
+Warning (10230): Verilog HDL assignment warning at smart_traffic_core.v(590): truncated value with size 32 to match size of target (6) File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 590
+Warning (10230): Verilog HDL assignment warning at smart_traffic_core.v(594): truncated value with size 32 to match size of target (6) File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 594
+Info (12128): Elaborating entity "smart_hex7" for hierarchy "smart_hex7:u_hex0" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 310
+Info (278001): Inferred 12 megafunctions from design logic
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod0" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 305
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div0" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 304
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "smart_traffic_core:u_core|Div0" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 234
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "smart_traffic_core:u_core|Div1" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 242
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "smart_traffic_core:u_core|Div2" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 232
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "smart_traffic_core:u_core|Div3" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 240
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "smart_traffic_core:u_core|Div7" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 234
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "smart_traffic_core:u_core|Div6" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 232
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "smart_traffic_core:u_core|Div9" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 242
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "smart_traffic_core:u_core|Div8" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 240
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "smart_traffic_core:u_core|Div4" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 234
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "smart_traffic_core:u_core|Div5" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 242
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Mod0" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 305
+Info (12133): Instantiated megafunction "lpm_divide:Mod0" with the following parameter: File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 305
+    Info (12134): Parameter "LPM_WIDTHN" = "6"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_62m.tdf
+    Info (12023): Found entity 1: lpm_divide_62m File: C:/Users/YonglinBao/AppData/Local/Temp/traffic_vga_backend_check_20261207_234724/db/lpm_divide_62m.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_9kh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_9kh File: C:/Users/YonglinBao/AppData/Local/Temp/traffic_vga_backend_check_20261207_234724/db/sign_div_unsign_9kh.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_ose.tdf
+    Info (12023): Found entity 1: alt_u_div_ose File: C:/Users/YonglinBao/AppData/Local/Temp/traffic_vga_backend_check_20261207_234724/db/alt_u_div_ose.tdf Line: 22
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Div0" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 304
+Info (12133): Instantiated megafunction "lpm_divide:Div0" with the following parameter: File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 304
+    Info (12134): Parameter "LPM_WIDTHN" = "6"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_3am.tdf
+    Info (12023): Found entity 1: lpm_divide_3am File: C:/Users/YonglinBao/AppData/Local/Temp/traffic_vga_backend_check_20261207_234724/db/lpm_divide_3am.tdf Line: 24
+Info (12130): Elaborated megafunction instantiation "smart_traffic_core:u_core|lpm_divide:Div0" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 234
+Info (12133): Instantiated megafunction "smart_traffic_core:u_core|lpm_divide:Div0" with the following parameter: File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 234
+    Info (12134): Parameter "LPM_WIDTHN" = "12"
+    Info (12134): Parameter "LPM_WIDTHD" = "6"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_ibm.tdf
+    Info (12023): Found entity 1: lpm_divide_ibm File: C:/Users/YonglinBao/AppData/Local/Temp/traffic_vga_backend_check_20261207_234724/db/lpm_divide_ibm.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_olh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_olh File: C:/Users/YonglinBao/AppData/Local/Temp/traffic_vga_backend_check_20261207_234724/db/sign_div_unsign_olh.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_mve.tdf
+    Info (12023): Found entity 1: alt_u_div_mve File: C:/Users/YonglinBao/AppData/Local/Temp/traffic_vga_backend_check_20261207_234724/db/alt_u_div_mve.tdf Line: 22
+Info (12130): Elaborated megafunction instantiation "smart_traffic_core:u_core|lpm_divide:Div1" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 242
+Info (12133): Instantiated megafunction "smart_traffic_core:u_core|lpm_divide:Div1" with the following parameter: File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 242
+    Info (12134): Parameter "LPM_WIDTHN" = "10"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_ebm.tdf
+    Info (12023): Found entity 1: lpm_divide_ebm File: C:/Users/YonglinBao/AppData/Local/Temp/traffic_vga_backend_check_20261207_234724/db/lpm_divide_ebm.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_klh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_klh File: C:/Users/YonglinBao/AppData/Local/Temp/traffic_vga_backend_check_20261207_234724/db/sign_div_unsign_klh.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_eve.tdf
+    Info (12023): Found entity 1: alt_u_div_eve File: C:/Users/YonglinBao/AppData/Local/Temp/traffic_vga_backend_check_20261207_234724/db/alt_u_div_eve.tdf Line: 22
+Info (12130): Elaborated megafunction instantiation "smart_traffic_core:u_core|lpm_divide:Div2" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 232
+Info (12133): Instantiated megafunction "smart_traffic_core:u_core|lpm_divide:Div2" with the following parameter: File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 232
+    Info (12134): Parameter "LPM_WIDTHN" = "12"
+    Info (12134): Parameter "LPM_WIDTHD" = "5"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_hbm.tdf
+    Info (12023): Found entity 1: lpm_divide_hbm File: C:/Users/YonglinBao/AppData/Local/Temp/traffic_vga_backend_check_20261207_234724/db/lpm_divide_hbm.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_nlh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_nlh File: C:/Users/YonglinBao/AppData/Local/Temp/traffic_vga_backend_check_20261207_234724/db/sign_div_unsign_nlh.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_kve.tdf
+    Info (12023): Found entity 1: alt_u_div_kve File: C:/Users/YonglinBao/AppData/Local/Temp/traffic_vga_backend_check_20261207_234724/db/alt_u_div_kve.tdf Line: 22
+Info (12130): Elaborated megafunction instantiation "smart_traffic_core:u_core|lpm_divide:Div3" File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 240
+Info (12133): Instantiated megafunction "smart_traffic_core:u_core|lpm_divide:Div3" with the following parameter: File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/smart_traffic_core.v Line: 240
+    Info (12134): Parameter "LPM_WIDTHN" = "10"
+    Info (12134): Parameter "LPM_WIDTHD" = "3"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_dbm.tdf
+    Info (12023): Found entity 1: lpm_divide_dbm File: C:/Users/YonglinBao/AppData/Local/Temp/traffic_vga_backend_check_20261207_234724/db/lpm_divide_dbm.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_jlh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_jlh File: C:/Users/YonglinBao/AppData/Local/Temp/traffic_vga_backend_check_20261207_234724/db/sign_div_unsign_jlh.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_cve.tdf
+    Info (12023): Found entity 1: alt_u_div_cve File: C:/Users/YonglinBao/AppData/Local/Temp/traffic_vga_backend_check_20261207_234724/db/alt_u_div_cve.tdf Line: 22
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "HEX3[1]" is stuck at GND File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 34
+    Warning (13410): Pin "video_status[24]" is stuck at GND File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 38
+    Warning (13410): Pin "video_status[32]" is stuck at GND File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 38
+    Warning (13410): Pin "video_status[51]" is stuck at GND File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 38
+    Warning (13410): Pin "video_ext[54]" is stuck at GND File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 41
+    Warning (13410): Pin "video_ext[55]" is stuck at GND File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 41
+    Warning (13410): Pin "video_ext[56]" is stuck at GND File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 41
+    Warning (13410): Pin "video_ext[57]" is stuck at GND File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 41
+    Warning (13410): Pin "video_ext[58]" is stuck at GND File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 41
+    Warning (13410): Pin "video_ext[59]" is stuck at GND File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 41
+    Warning (13410): Pin "video_ext[60]" is stuck at GND File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 41
+    Warning (13410): Pin "video_ext[61]" is stuck at GND File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 41
+    Warning (13410): Pin "video_ext[62]" is stuck at GND File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 41
+    Warning (13410): Pin "video_ext[63]" is stuck at GND File: C:/Users/YonglinBao/.codex/worktrees/vga-1400p-backend/traffic_smart/rtl/traffic_smart.v Line: 41
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 2002 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 15 input pins
+    Info (21059): Implemented 185 output pins
+    Info (21061): Implemented 1802 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 25 warnings
+    Info: Peak virtual memory: 4852 megabytes
+    Info: Processing ended: Mon Dec 07 23:47:58 2026
+    Info: Elapsed time: 00:00:29
+    Info: Total CPU time (on all processors): 00:00:26
+VGA_BACKEND_SYNTHESIS_PASS C:/Users/YonglinBao/AppData/Local/Temp/traffic_vga_backend_check_20261207_234724
+Info (23030): Evaluation of Tcl script scripts/check_vga_backend_synthesis.tcl was successful
+Info: Quartus Prime Shell was successful. 0 errors, 25 warnings
+    Info: Peak virtual memory: 4702 megabytes
+    Info: Processing ended: Mon Dec 07 23:47:59 2026
+    Info: Elapsed time: 00:00:34
+    Info: Total CPU time (on all processors): 00:00:01

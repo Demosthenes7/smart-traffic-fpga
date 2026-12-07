@@ -1,0 +1,47 @@
+{
+  "test": "vga_backend_tb",
+  "result": "PASS",
+  "night_rule_revision": 2,
+  "cases": 4,
+  "checks": 141166,
+  "errors": 0,
+  "warnings": 0,
+  "real_top": true,
+  "clock_hz_parameter": 100,
+  "tick_forcing": false,
+  "exit_types": [
+    "KEY1 EW urgent15 with low6s arrivals",
+    "KEY2 NS independent actual8s green with mid3s arrivals",
+    "plan switch to daytime with high2s arrivals"
+  ],
+  "night_entry_nonzero_old_publication_masked_same_edge": true,
+  "night_half_second_no_drain_observations": 90,
+  "night_departure_events_in_residual_case": 15,
+  "queue_rule": "pre-edge stage3 and sec_tick drains each nonempty movement by1; half_tick does not drain; automatic divider reset each night clock",
+  "manual_rule": "KEY3 remains immediate, lane/toggle metadata remains exact; night flow stays0; without new manual commands all queues drain to0",
+  "exit_rule": "yellow3 plus all-red1; automatic rate resumes outside stage3 even while active_plan remains2; waits full current6/3/2 interval and no stale flow window",
+  "evidence": [
+    "logs/vga_backend_night.log",
+    "logs/vga_backend_night_seconds.csv"
+  ],
+  "queue_unit": {
+    "default_periods": [
+      6,
+      3,
+      2
+    ],
+    "default_capacity": 63,
+    "default_checks": 36585,
+    "default_cycles": 4057,
+    "parameter_periods": [
+      2,
+      4,
+      1
+    ],
+    "parameter_capacity": 7,
+    "parameter_checks": 33559,
+    "parameter_cycles": 3721,
+    "scenarios_each": 15,
+    "randomized_cycles_each": 2500
+  }
+}

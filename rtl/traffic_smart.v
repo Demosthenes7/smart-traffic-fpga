@@ -17,7 +17,12 @@ module traffic_smart #(
     parameter integer AI_OWN_QUEUE_Q4 = 8,
     parameter integer AI_OTHER_QUEUE_Q4 = 0,
     parameter integer AI_OWN_FORECAST = 16,
-    parameter integer AI_OTHER_FORECAST = 12
+    parameter integer AI_OTHER_FORECAST = 12,
+    // Append VGA parameters so original positional AI parameter order is intact.
+    parameter integer VGA_MODE = 0,
+    parameter integer VGA_LOW_PERIOD_SEC = 6,
+    parameter integer VGA_MEDIUM_PERIOD_SEC = 3,
+    parameter integer VGA_HIGH_PERIOD_SEC = 2
 ) (
     input  wire CLOCK_50,
     input  wire [3:0] KEY,
@@ -30,7 +35,8 @@ module traffic_smart #(
     output wire [6:0] HEX4,
     output wire [6:0] HEX5
 `ifdef TRAFFIC_VGA
-    ,output wire [68:0] video_status
+    ,output wire [68:0] video_status,
+    output wire [63:0] video_ext
 `endif
 );
     // Quartus implements this initial value as the FPGA power-up reset state.
@@ -42,6 +48,19 @@ module traffic_smart #(
         else reset_pipe <= {reset_pipe[0], 1'b0};
     end
     wire rst = reset_pipe[1];
+
+    // Initial power-up reset does not change the epoch. Each subsequent
+    // sampled rst assertion flips it once, independent of how long KEY0 is held.
+    // The two-stage reset pipe makes even a brief KEY0 assertion observable.
+    reg ctrl_reset_epoch = 1'b0;
+    reg reset_was_asserted = 1'b1;
+    reg reset_initialization_complete = 1'b0;
+    always @(posedge CLOCK_50) begin
+        if (!rst) reset_initialization_complete <= 1'b1;
+        if (VGA_MODE != 0 && reset_initialization_complete && rst && !reset_was_asserted)
+            ctrl_reset_epoch <= ~ctrl_reset_epoch;
+        reset_was_asserted <= rst;
+    end
 
     (* altera_attribute = "-name SYNCHRONIZER_IDENTIFICATION FORCED_IF_ASYNCHRONOUS" *)
     reg [9:0] sw_meta;
@@ -60,6 +79,14 @@ module traffic_smart #(
     wire sec_tick;
     smart_timebase #(.CLK_HZ(CLK_HZ)) u_timebase (
         .clk(CLOCK_50), .rst(rst), .sec_tick(sec_tick)
+    );
+
+    // Same reset and same divisor as u_timebase: halfway and one-second
+    // enables are registered on their respective counter boundaries. Neither
+    // enable creates a clock; odd divisors use floor(CLK_HZ/2) for halfway.
+    wire half_tick;
+    vga_half_second_enable #(.CLK_HZ(CLK_HZ)) u_half_timebase (
+        .clk(CLOCK_50),.rst(rst),.half_tick(half_tick)
     );
 
     wire priority_pulse;
@@ -111,19 +138,55 @@ module traffic_smart #(
     wire [7:0] flow_ew;
     wire [7:0] flow_ns;
     wire stats_valid;
+    wire [5:0] q_ew_str,q_ew_lft,q_ns_str,q_ns_lft;
+    wire [3:0] depart_toggle;
+    wire [1:0] manual_lane_is_left,manual_arrival_toggle;
+    wire [1:0] arr_rate_ew=sw_sync[6:5],arr_rate_ns=sw_sync[8:7];
 `ifdef TRAFFIC_VGA
+    wire [5:0] phase_total,ped_countdown;
+    wire [1:0] veh_cd_valid,ped_flash;
+    wire ped_cd_valid;
     assign video_status={veh_red,veh_yellow,veh_green,ped_green,
         phase_id,stage,countdown,active_plan,service_level,
         pending_priority,pending_ped,queue_ew,queue_ns,flow_ew,flow_ns,sw_sync[9]};
+    // Frozen 64-bit backend/frontend contract, MSB to LSB. Legacy mode
+    // publishes no extension state; its original 69-bit status is unchanged.
+    assign video_ext=(VGA_MODE==0) ? 64'd0 :
+        {10'd0,depart_toggle,manual_lane_is_left,
+         q_ns_lft,q_ns_str,q_ew_lft,q_ew_str,ctrl_reset_epoch,
+         arr_rate_ns,arr_rate_ew,manual_arrival_toggle,
+         veh_cd_valid,ped_cd_valid,ped_flash,ped_countdown,phase_total};
 `endif
 
+    // Preserve the original u_stats hierarchy and implementation for frozen
+    // AI/board regressions. Its outputs are selected only in legacy mode.
+    wire [7:0] legacy_flow_ew,legacy_flow_ns,legacy_queue_ew,legacy_queue_ns;
+    wire legacy_stats_valid;
     smart_flow_stats u_stats (
         .clk(CLOCK_50), .rst(rst), .sec_tick(sec_tick),
         .arrival_ew(arrival_ew), .arrival_ns(arrival_ns),
         .serve_ew(|veh_green[1:0]), .serve_ns(|veh_green[3:2]),
-        .flow_ew(flow_ew), .flow_ns(flow_ns),
-        .queue_ew(queue_ew), .queue_ns(queue_ns), .stats_valid(stats_valid)
+        .flow_ew(legacy_flow_ew), .flow_ns(legacy_flow_ns),
+        .queue_ew(legacy_queue_ew), .queue_ns(legacy_queue_ns), .stats_valid(legacy_stats_valid)
     );
+    generate if (VGA_MODE==0) begin: g_legacy_statistics
+        assign flow_ew=legacy_flow_ew;assign flow_ns=legacy_flow_ns;
+        assign queue_ew=legacy_queue_ew;assign queue_ns=legacy_queue_ns;
+        assign stats_valid=legacy_stats_valid;
+        assign q_ew_str=0;assign q_ew_lft=0;assign q_ns_str=0;assign q_ns_lft=0;
+        assign depart_toggle=0;assign manual_lane_is_left=0;assign manual_arrival_toggle=0;
+    end else begin: g_vga_statistics
+        vga_queue_stats #(.LOW_PERIOD_SEC(VGA_LOW_PERIOD_SEC),
+            .MID_PERIOD_SEC(VGA_MEDIUM_PERIOD_SEC),.HIGH_PERIOD_SEC(VGA_HIGH_PERIOD_SEC)) u_vga_stats (
+            .clk(CLOCK_50),.rst(rst),.sec_tick(sec_tick),.half_tick(half_tick),
+            .arr_rate_ew(arr_rate_ew),.arr_rate_ns(arr_rate_ns),
+            .manual_pulse(arrival_pulse),.manual_dir(sw_sync[3]),.veh_green(veh_green),.stage(stage),
+            .q_ew_str(q_ew_str),.q_ew_lft(q_ew_lft),.q_ns_str(q_ns_str),.q_ns_lft(q_ns_lft),
+            .queue_ew(queue_ew),.queue_ns(queue_ns),.flow_ew(flow_ew),.flow_ns(flow_ns),
+            .stats_valid(stats_valid),.depart_toggle(depart_toggle),
+            .manual_lane_is_left(manual_lane_is_left),.manual_arrival_toggle(manual_arrival_toggle)
+        );
+    end endgenerate
 
     wire prediction_valid, prediction_ready, predictor_busy;
     wire [7:0] predicted_ew, predicted_ns;
@@ -195,7 +258,9 @@ module traffic_smart #(
 
     // V2 model and differential-forecast timing were frozen on independent
     // closed-loop validation; the ordinary safety state machine is shared.
-    smart_traffic_core #(.PREDICTION_FRAC_BITS(4), .PREDICTION_MODE((ENABLE_AI==0)?0:((AI_GENERATION>=3)?((AI_MPC_ENABLE!=0)?5:4):3)),
+    smart_traffic_core #(.VGA_MODE(VGA_MODE),.VGA_LOW_PERIOD_SEC(VGA_LOW_PERIOD_SEC),
+        .VGA_MEDIUM_PERIOD_SEC(VGA_MEDIUM_PERIOD_SEC),.VGA_HIGH_PERIOD_SEC(VGA_HIGH_PERIOD_SEC),
+        .PREDICTION_FRAC_BITS(4), .PREDICTION_MODE((ENABLE_AI==0)?0:((AI_GENERATION>=3)?((AI_MPC_ENABLE!=0)?5:4):3)),
         .PRESSURE_BASE_DELTA(AI_BASE_DELTA), .PRESSURE_OWN_QUEUE_Q4(AI_OWN_QUEUE_Q4),
         .PRESSURE_OTHER_QUEUE_Q4(AI_OTHER_QUEUE_Q4), .PRESSURE_OWN_FORECAST(AI_OWN_FORECAST),
         .PRESSURE_OTHER_FORECAST(AI_OTHER_FORECAST),.PREDICTION_OWN_HEAD(AI_OWN_HEAD),
@@ -215,6 +280,12 @@ module traffic_smart #(
         .countdown(countdown), .active_plan(active_plan),
         .service_level(service_level), .pending_priority(pending_priority),
         .pending_ped(pending_ped), .elapsed(elapsed)
+`ifdef TRAFFIC_VGA
+        ,.q_ew_str(q_ew_str),.q_ew_lft(q_ew_lft),.q_ns_str(q_ns_str),.q_ns_lft(q_ns_lft),
+        .arr_rate_ew(arr_rate_ew),.arr_rate_ns(arr_rate_ns),
+        .phase_total(phase_total),.veh_cd_valid(veh_cd_valid),.ped_cd_valid(ped_cd_valid),
+        .ped_flash(ped_flash),.ped_countdown(ped_countdown)
+`endif
     );
 
     reg heartbeat;
@@ -247,8 +318,50 @@ module traffic_smart #(
     smart_hex7 u_hex5 (.value(display_queue_ns), .segments_n(normal_hex5));
     smart_hex7 u_forecast_hex4 (.value(debug_rate_q4[3:0]),.segments_n(forecast_hex4));
     smart_hex7 u_forecast_hex5 (.value(debug_rate_q4[7:4]),.segments_n(forecast_hex5));
-    assign HEX4=debug_forecast?(prediction_ready?forecast_hex4:7'h3f):normal_hex4;
-    assign HEX5=debug_forecast?(prediction_ready?forecast_hex5:7'h3f):normal_hex5;
+    // VGA uses HEX5:4 as one complete hexadecimal queue byte. SW3 selects
+    // EW=0 / NS=1, matching the manual-arrival selector. Legacy AI retains
+    // one capped queue nibble per axis and its held-KEY3 forecast diagnostic.
+    wire [7:0] vga_display_queue=sw_sync[3]?queue_ns:queue_ew;
+    wire [6:0] vga_queue_hex4,vga_queue_hex5;
+    smart_hex7 u_vga_queue_hex4(.value(vga_display_queue[3:0]),.segments_n(vga_queue_hex4));
+    smart_hex7 u_vga_queue_hex5(.value(vga_display_queue[7:4]),.segments_n(vga_queue_hex5));
+    assign HEX4=(VGA_MODE!=0)?vga_queue_hex4:
+        (debug_forecast?(prediction_ready?forecast_hex4:7'h3f):normal_hex4);
+    assign HEX5=(VGA_MODE!=0)?vga_queue_hex5:
+        (debug_forecast?(prediction_ready?forecast_hex5:7'h3f):normal_hex5);
+endmodule
+
+// Dedicated enable generator preserves the legacy smart_timebase interface.
+// Its counter is phase-aligned with u_timebase by construction: both count
+// 0..CLK_HZ-1 from the same synchronous reset. The sec pulse is not fed back,
+// which would introduce one cycle of rephasing after a registered sec_tick.
+module vga_half_second_enable #(
+    parameter integer CLK_HZ=50000000
+)(
+    input wire clk,rst,
+    output reg half_tick
+);
+    function integer count_width;
+        input integer n;
+        integer value;
+        begin
+            value=n-1;count_width=0;
+            while(value>0)begin count_width=count_width+1;value=value>>1;end
+            if(count_width<1)count_width=1;
+        end
+    endfunction
+    localparam integer DIVISOR=(CLK_HZ<1)?1:CLK_HZ;
+    localparam integer HALF_POINT=(DIVISOR>1)?DIVISOR/2:1;
+    localparam integer WIDTH=count_width(DIVISOR);
+    reg [WIDTH-1:0] counter;
+    always @(posedge clk)begin
+        if(rst)begin counter<=0;half_tick<=0;end
+        else begin
+            half_tick<=(DIVISOR>1 && counter==HALF_POINT-1);
+            if(counter==DIVISOR-1)counter<=0;
+            else counter<=counter+1'b1;
+        end
+    end
 endmodule
 
 `default_nettype wire

@@ -1,0 +1,39 @@
+# do scripts/run_vga_queue_stats.do
+# vga_queue_stats_work
+# Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
+# vmap vga_queue_stats_work vga_queue_stats_work 
+# Modifying modelsim.ini
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 23:42:44 on Dec 07,2026
+# vlog -work vga_queue_stats_work rtl/vga_queue_stats.v 
+# -- Compiling module vga_queue_stats
+# 
+# Top level modules:
+# 	vga_queue_stats
+# End time: 23:42:44 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 23:42:44 on Dec 07,2026
+# vlog -work vga_queue_stats_work -sv tb/vga_queue_stats_tb.sv 
+# -- Compiling module queue_stats_case
+# -- Compiling module vga_queue_stats_tb
+# 
+# Top level modules:
+# 	vga_queue_stats_tb
+# End time: 23:42:44 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -onfinish stop vga_queue_stats_work.vga_queue_stats_tb 
+# Start time: 23:42:44 on Dec 07,2026
+# Loading sv_std.std
+# Loading vga_queue_stats_work.vga_queue_stats_tb
+# Loading vga_queue_stats_work.queue_stats_case
+# Loading vga_queue_stats_work.vga_queue_stats
+# QUEUE_STATS_CASE_PASS id=1 periods=2/4/1 capacity=7 scenarios=15 checks=33559 cycles=3721 randomized_cycles=2500
+# QUEUE_STATS_CASE_PASS id=0 periods=6/3/2 capacity=63 scenarios=15 checks=36585 cycles=4057 randomized_cycles=2500
+# VGA_QUEUE_STATS_PASS default_and_parameterized_cases=2
+# ** Note: $finish    : tb/vga_queue_stats_tb.sv(252)
+#    Time: 40896 ns  Iteration: 1  Instance: /vga_queue_stats_tb
+# Break in Module vga_queue_stats_tb at tb/vga_queue_stats_tb.sv line 252
+# Stopped at tb/vga_queue_stats_tb.sv line 252
+# End time: 23:42:45 on Dec 07,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

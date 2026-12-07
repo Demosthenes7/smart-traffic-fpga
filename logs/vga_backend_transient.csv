@@ -1,0 +1,7 @@
+case,request,adaptive,event_second,event_phase,post_seconds,post_cycles,warm_peak_ew,warm_peak_ns,peak_ew_str,peak_ew_lft,peak_ns_str,peak_ns_lft,mean_ew,mean_ns,peak_ew,peak_ns,end_ew_str,end_ew_lft,end_ns_str,end_ns_lft,end_ew,end_ns,exceeds_axis36,exceeds_str24,exceeds_lft12,first_exceed_post_second,depart_ew_str,depart_ew_lft,depart_ns_str,depart_ns_lft,overflow
+1,ew_urgent,0,326,3,600,60000,30,31,23,15,29,15,17.490650,18.403533,33,40,9,1,17,9,10,26,1,1,1,46,207,104,185,103,0
+2,ns_general,0,345,0,600,60000,30,31,34,17,22,17,20.333083,18.304233,46,34,12,3,2,11,15,13,1,1,1,27,210,105,206,90,0
+3,dual_ped,0,326,3,600,60000,30,31,30,19,23,19,22.347417,20.399317,45,37,1,15,15,8,16,23,1,1,1,46,215,90,187,104,0
+4,ew_urgent,1,362,3,600,60000,28,28,22,13,27,14,15.579000,15.924333,30,38,4,5,17,5,9,22,1,1,1,52,211,99,185,105,0
+5,ns_general,1,305,0,600,60000,28,28,36,16,25,16,17.733867,15.081817,44,33,1,9,14,3,10,17,1,1,1,31,220,98,194,97,0
+6,dual_ped,1,362,3,600,60000,28,28,31,17,24,18,16.870933,15.775750,39,32,19,6,7,0,25,7,1,1,1,52,196,98,195,110,0

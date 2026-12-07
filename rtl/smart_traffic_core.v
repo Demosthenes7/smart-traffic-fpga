@@ -26,7 +26,16 @@ module smart_traffic_core #(
     parameter integer PRESSURE_OTHER_FORECAST = 12,
     parameter integer PREDICTION_OWN_HEAD = 0,
     parameter integer PREDICTION_OTHER_EVEN_HEAD = 2,
-    parameter integer PREDICTION_OTHER_ODD_HEAD = 0
+    parameter integer PREDICTION_OTHER_ODD_HEAD = 0,
+    // The legacy/AI controller is unchanged unless explicitly enabled.
+    parameter integer VGA_MODE = 0,
+    parameter integer VGA_PEAK_STRAIGHT_SEC = 20,
+    parameter integer VGA_PEAK_LEFT_SEC = 15,
+    parameter integer VGA_OFFPEAK_STRAIGHT_SEC = 15,
+    parameter integer VGA_OFFPEAK_LEFT_SEC = 15,
+    parameter integer VGA_LOW_PERIOD_SEC = 6,
+    parameter integer VGA_MEDIUM_PERIOD_SEC = 3,
+    parameter integer VGA_HIGH_PERIOD_SEC = 2
 )(
     input wire clk,
     input wire rst,
@@ -56,6 +65,15 @@ module smart_traffic_core #(
     output reg [3:0] pending_priority,
     output reg [1:0] pending_ped,
     output reg [5:0] elapsed
+`ifdef TRAFFIC_VGA
+    ,input wire [5:0] q_ew_str, q_ew_lft, q_ns_str, q_ns_lft,
+    input wire [1:0] arr_rate_ew, arr_rate_ns,
+    output reg [5:0] phase_total,
+    output reg [1:0] veh_cd_valid,
+    output reg ped_cd_valid,
+    output reg [1:0] ped_flash,
+    output reg [5:0] ped_countdown
+`endif
 );
     localparam [2:0] GREEN=3'd0, YELLOW=3'd1, ALL_RED=3'd2,
                      NIGHT_FLASH=3'd3;
@@ -192,6 +210,44 @@ module smart_traffic_core #(
         end
     endfunction
 
+`ifdef TRAFFIC_VGA
+    // VGA has symmetric fixed plans and a movement-specific net-clearance
+    // budget. Unlike the frozen AI policy, no aggregate-axis queue or base
+    // extension is added. Constant denominators avoid a run-time divider.
+    function [5:0] vga_normal_budget;
+        input [1:0] plan;
+        input [1:0] phase;
+        input adaptive;
+        input [5:0] queued;
+        input [1:0] rate;
+        integer value;
+        begin
+            if(plan==0)
+                value=phase[0] ? VGA_PEAK_LEFT_SEC : VGA_PEAK_STRAIGHT_SEC;
+            else
+                value=phase[0] ? VGA_OFFPEAK_LEFT_SEC : VGA_OFFPEAK_STRAIGHT_SEC;
+            if(adaptive) begin
+                case(rate)
+                    2'd1: if(phase[0])
+                        value=(queued*(3*VGA_LOW_PERIOD_SEC)+(3*VGA_LOW_PERIOD_SEC-2))/(3*VGA_LOW_PERIOD_SEC-1);
+                    else
+                        value=(queued*(3*VGA_LOW_PERIOD_SEC)+(6*VGA_LOW_PERIOD_SEC-3))/(6*VGA_LOW_PERIOD_SEC-2);
+                    2'd2: if(phase[0])
+                        value=(queued*(3*VGA_MEDIUM_PERIOD_SEC)+(3*VGA_MEDIUM_PERIOD_SEC-2))/(3*VGA_MEDIUM_PERIOD_SEC-1);
+                    else
+                        value=(queued*(3*VGA_MEDIUM_PERIOD_SEC)+(6*VGA_MEDIUM_PERIOD_SEC-3))/(6*VGA_MEDIUM_PERIOD_SEC-2);
+                    2'd3: if(phase[0])
+                        value=(queued*(3*VGA_HIGH_PERIOD_SEC)+(3*VGA_HIGH_PERIOD_SEC-2))/(3*VGA_HIGH_PERIOD_SEC-1);
+                    else
+                        value=(queued*(3*VGA_HIGH_PERIOD_SEC)+(6*VGA_HIGH_PERIOD_SEC-3))/(6*VGA_HIGH_PERIOD_SEC-2);
+                    default: value=phase[0] ? queued : ((queued+1)>>1);
+                endcase
+            end
+            vga_normal_budget=bounded_vehicle_time(value);
+        end
+    endfunction
+`endif
+
     // Data-valid interfaces publish complete snapshots. Raw switch changes
     // and unqualified statistics cannot change an active phase budget.
     always @(posedge clk) begin
@@ -273,8 +329,18 @@ module smart_traffic_core #(
         // clearance-expiry clock is eligible, not delayed by another cycle.
         prio_n=pending_priority | priority_req;
         ped_n=pending_ped | ped_req;
-        if(stage==GREEN && phase_id==3'd4) ped_n[0]=1'b0;
-        if(stage==GREEN && phase_id==3'd5) ped_n[1]=1'b0;
+        if(VGA_MODE==0) begin
+            if(stage==GREEN && phase_id==3'd4) ped_n[0]=1'b0;
+            if(stage==GREEN && phase_id==3'd5) ped_n[1]=1'b0;
+        end else if(stage==GREEN) begin
+            // Direction names follow walking direction in the frozen 1400p
+            // contract: EW pedestrians use the north/south horizontal pair.
+            // Only a steady (not flashing/closing) admission serves a new key.
+            if(phase_id==3'd0 && green_budget>elapsed+5) ped_n[0]=0;
+            if(phase_id==3'd2 && green_budget>elapsed+5) ped_n[1]=0;
+            if(phase_id==3'd4 && PED_GREEN_SEC>elapsed+3) ped_n[0]=0;
+            if(phase_id==3'd5 && PED_GREEN_SEC>elapsed+3) ped_n[1]=0;
+        end
         normal_next_n=normal_next;
         rr_urgent_n=rr_urgent; rr_general_n=rr_general; rr_ped_n=rr_ped;
         ped_block_n=ped_block;
@@ -284,7 +350,7 @@ module smart_traffic_core #(
         requested_plan=normalize_plan(plan_req);
         finish_green=1'b0;
 
-        if(stage==GREEN && phase_id < 3'd4 && service_level==NORMAL &&
+        if(VGA_MODE==0 && stage==GREEN && phase_id < 3'd4 && service_level==NORMAL &&
            (stats_valid || prediction_valid || !use_prediction || PREDICTION_MODE==5)) begin
             if(phase_id < 3'd2)
                 budget_n=normal_budget(active_plan,phase_id[1:0],use_adapt,
@@ -359,10 +425,42 @@ module smart_traffic_core #(
                         end else if(ped_n != 0 && !ped_block) begin
                             if(ped_n==2'b11) chosen_dir=rr_ped;
                             else chosen_dir=ped_n[1];
-                            if(chosen_dir) begin phase_n=3'd5; ped_n[1]=0; end
-                            else begin phase_n=3'd4; ped_n[0]=0; end
+                            if(VGA_MODE==0 || requested_plan==2'd2) begin
+                                // Night crossings own a full independent 8s
+                                // pedestrian green; there is no parallel car.
+                                if(chosen_dir) begin phase_n=3'd5; ped_n[1]=0; end
+                                else begin phase_n=3'd4; ped_n[0]=0; end
+                            end else begin
+                                // In daytime serve a queued pedestrian with
+                                // its parallel straight movement, never a left.
+                                if(chosen_dir) begin
+                                    phase_n=3'd2; ped_n[1]=0;
+`ifdef TRAFFIC_VGA
+                                    budget_n=vga_normal_budget(requested_plan,2'd2,
+                                        adapt_enable,q_ns_str,arr_rate_ns);
+`else
+                                    budget_n=normal_budget(requested_plan,2'd2,
+                                        adapt_enable,use_queue_ns,use_flow_ns,
+                                        use_prediction,use_prediction_ns,
+                                        use_queue_ew,use_prediction_ew,use_forecast_ns,use_forecast_ew);
+`endif
+                                end else begin
+                                    phase_n=3'd0; ped_n[0]=0;
+`ifdef TRAFFIC_VGA
+                                    budget_n=vga_normal_budget(requested_plan,2'd0,
+                                        adapt_enable,q_ew_str,arr_rate_ew);
+`else
+                                    budget_n=normal_budget(requested_plan,2'd0,
+                                        adapt_enable,use_queue_ew,use_flow_ew,
+                                        use_prediction,use_prediction_ew,
+                                        use_queue_ns,use_prediction_ns,use_forecast_ew,use_forecast_ns);
+`endif
+                                end
+                            end
                             rr_ped_n=~chosen_dir;
                             level_n=NORMAL; stage_n=GREEN;
+                            // One ordinary sequence slot follows this request
+                            // service, so repeated keys cannot freeze the ring.
                             ped_block_n=1;
                         end else if(requested_plan==2'd2) begin
                             phase_n=3'd0; stage_n=NIGHT_FLASH; level_n=NORMAL;
@@ -371,6 +469,16 @@ module smart_traffic_core #(
                             phase_n={1'b0,normal_next};
                             normal_next_n=normal_next+1'b1;
                             level_n=NORMAL; stage_n=GREEN; ped_block_n=0;
+`ifdef TRAFFIC_VGA
+                            if(VGA_MODE!=0) begin
+                                case(normal_next)
+                                    2'd0: budget_n=vga_normal_budget(requested_plan,normal_next,adapt_enable,q_ew_str,arr_rate_ew);
+                                    2'd1: budget_n=vga_normal_budget(requested_plan,normal_next,adapt_enable,q_ew_lft,arr_rate_ew);
+                                    2'd2: budget_n=vga_normal_budget(requested_plan,normal_next,adapt_enable,q_ns_str,arr_rate_ns);
+                                    default: budget_n=vga_normal_budget(requested_plan,normal_next,adapt_enable,q_ns_lft,arr_rate_ns);
+                                endcase
+                            end else begin
+`endif
                             if(normal_next < 2'd2)
                                 budget_n=normal_budget(requested_plan,normal_next,
                                     use_adapt,use_queue_ew,use_flow_ew,
@@ -381,6 +489,9 @@ module smart_traffic_core #(
                                     use_adapt,use_queue_ns,use_flow_ns,
                                     use_prediction,use_prediction_ns,
                                     use_queue_ew,use_prediction_ew,use_forecast_ns,use_forecast_ew);
+`ifdef TRAFFIC_VGA
+                            end
+`endif
                         end
                     end else elapsed_n=elapsed+1'b1;
                 end
@@ -446,9 +557,46 @@ module smart_traffic_core #(
             end
             default: remaining=ALL_RED_SEC;
         endcase
+        if(VGA_MODE!=0 && stage==GREEN && (phase_id==0 || phase_id==2)) begin
+            // Parallel pedestrians stop entering two seconds before yellow.
+            // 5/4/3s vehicle remaining = flashing 3/2/1s pedestrian remaining.
+            if(remaining>2) ped_green=phase_id[1] ? 2'b10 : 2'b01;
+        end
         if(remaining < 0) countdown=0;
         else if(remaining > 63) countdown=63;
         else countdown=remaining[5:0];
+`ifdef TRAFFIC_VGA
+        phase_total=1; veh_cd_valid=0; ped_cd_valid=0;
+        ped_flash=0; ped_countdown=0;
+        case(stage)
+            GREEN: begin
+                if(phase_id<4) begin
+                    phase_total=green_budget;
+                    veh_cd_valid=phase_id[1] ? 2'b10 : 2'b01;
+                    if(VGA_MODE!=0 && (phase_id==0 || phase_id==2) && remaining>2) begin
+                        ped_cd_valid=1;
+                        ped_countdown=remaining-2;
+                        if(remaining<=5) ped_flash=ped_green;
+                    end
+                end else begin
+                    phase_total=(PED_GREEN_SEC>63) ? 6'd63 : PED_GREEN_SEC;
+                    if(|ped_green) begin
+                        ped_cd_valid=1;ped_countdown=countdown;
+                        if(VGA_MODE!=0 && remaining<=3) ped_flash=ped_green;
+                    end
+                end
+            end
+            YELLOW: begin
+                phase_total=(YELLOW_SEC>63) ? 6'd63 : YELLOW_SEC;
+                if(yellow_all) veh_cd_valid=2'b11;
+                else if(phase_id<4) veh_cd_valid=phase_id[1] ? 2'b10 : 2'b01;
+            end
+            ALL_RED: phase_total=(ALL_RED_SEC>63) ? 6'd63 : ALL_RED_SEC;
+            default: phase_total=1;
+        endcase
+        if(phase_total<1) phase_total=1;
+        if(phase_total<countdown) phase_total=countdown;
+`endif
     end
 endmodule
 `default_nettype wire

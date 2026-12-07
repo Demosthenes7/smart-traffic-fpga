@@ -1,0 +1,217 @@
+{
+  "title": "1400p pure-logic FPGA backend handoff",
+  "revision": 2,
+  "created_at": "2026-12-07T23:56:33+08:00",
+  "branch": "feat/vga-1400p-backend",
+  "base_commit": "be6ab23",
+  "worktree": "C:\\Users\\YonglinBao\\.codex\\worktrees\\vga-1400p-backend\\traffic_smart",
+  "shared_contract": "D:/EDA-work/traffic_smart_coordination/1400p/interface.json",
+  "implementation": {
+    "VGA_MODE0": "unchanged frozen behavior; three original testbenches unmodified and passed",
+    "VGA_MODE1": "four movement queues, parallel straight/pedestrian phases, precise events, stage3 night pause/drain",
+    "output_contract": "video_status69 unchanged + output video_ext64; no return ports",
+    "phase_ids": [
+      "EW straight",
+      "EW left",
+      "NS straight",
+      "NS left",
+      "EW pedestrian independent",
+      "NS pedestrian independent"
+    ],
+    "pedestrian_names": "walking direction: EW is N/S horizontal crosswalks; NS is W/E vertical crosswalks"
+  },
+  "parameters": {
+    "arrival_periods_seconds": [
+      6,
+      3,
+      2
+    ],
+    "arrival_ratio": "per-axis straight,straight,left shared rotor",
+    "queue_per_movement_max": 63,
+    "fixed_peak_seconds": [
+      20,
+      15,
+      20,
+      15
+    ],
+    "fixed_offpeak_seconds": [
+      15,
+      15,
+      15,
+      15
+    ],
+    "adaptive": "ceil(single-movement queue/(service rate - configured mean arrival rate)),clamp15..45,latched at phase entry",
+    "vehicle_services_per_second": {
+      "straight": 2,
+      "left": 1
+    },
+    "yellow_seconds": 3,
+    "all_red_seconds": 1,
+    "night_independent_pedestrian_green_seconds": 8,
+    "straight_pedestrian_tail": "remaining5..3 flash, ped_countdown3..1; final2 red and invalid"
+  },
+  "night_revision2": {
+    "automatic_arrivals": "disabled and dividers held reset in stage3",
+    "flows": "combinationally zero in stage3 and hidden windows cleared",
+    "residual_service": "each nonempty movement removes1 at each second; each removal flips its toggle; no half-second drain",
+    "manual": "explicitKEY3 remains an immediate command, nightflow stays0",
+    "restore": "count the full selected period after leaving stage3; no stale window"
+  },
+  "hex_display": {
+    "VGA_MODE1": "HEX5:4 complete hexadecimal total selected by SW3 (0EW,1NS); decimal values remain on both VGA totals",
+    "VGA_MODE0": "original separate capF/AI diagnostic behavior"
+  },
+  "validation": {
+    "queue": {
+      "status": "PASS",
+      "pass_line": "VGA_QUEUE_STATS_PASS default_and_parameterized_cases=2",
+      "log": "logs/vga_queue_stats.log"
+    },
+    "core": {
+      "status": "PASS",
+      "pass_line": "VGA_BACKEND_CORE_PASS checks=55010 scenarios=10 legacy_compare_clocks=all phase_total_and_tail=PASS",
+      "log": "logs/vga_backend_core.log"
+    },
+    "top": {
+      "status": "PASS",
+      "pass_line": "VGA_BACKEND_TOP_PASS checks=858315 scenarios=8 manual_events=6 ped_events=2",
+      "log": "logs/vga_backend_top.log"
+    },
+    "night": {
+      "status": "PASS",
+      "pass_line": "VGA_BACKEND_NIGHT_PASS cases=4 checks=141166 exits=3 independent_starts=1 entry_nonzero_mask=1 real_half_no_drain_checks=90",
+      "log": "logs/vga_backend_night.log"
+    },
+    "capacity": {
+      "status": "PASS",
+      "pass_line": "VGA_BACKEND_CAPACITY_PASS normal_cases=24 pressure_cases=1 logical_seconds_each=3600 total_seconds=90000 checks=134010423 CLK_HZ=100",
+      "log": "logs/vga_backend_capacity.log"
+    },
+    "transient": {
+      "status": "PASS",
+      "pass_line": "VGA_BACKEND_TRANSIENT_PASS cases=6 warmup_at_least=300 post_seconds_each=600 checks=5407498; capacity limits reported as observations",
+      "log": "logs/vga_backend_transient.log"
+    },
+    "legacy_support": {
+      "status": "PASS",
+      "pass_line": "SMART_SUPPORT_PASS checks=37 scenarios=5",
+      "log": "logs/vga_backend_legacy_smart_support_tb.log"
+    },
+    "legacy_core": {
+      "status": "PASS",
+      "pass_line": "SMART_TRAFFIC_CORE_PASS checks=71041 scenarios=14 green_visits=145 yellow_checks=124 clearance_checks=176 random_seed=5eed1234",
+      "log": "logs/vga_backend_legacy_smart_traffic_core_tb.log"
+    },
+    "legacy_board": {
+      "status": "PASS",
+      "pass_line": "TRAFFIC_SMART_BOARD_PASS checks=4798968 scenarios=5 CLK_HZ=2000 debounce_cycles=40 AI_INPUTS=128",
+      "log": "logs/vga_backend_legacy_traffic_smart_board_tb.log"
+    }
+  },
+  "synthesis": {
+    "tool": "Quartus Standard17.1 Analysis and Synthesis",
+    "errors": 0,
+    "warnings": 25,
+    "latch_diagnostics": 0,
+    "scope": "backend only; not1400p place-and-route or101MHz signoff",
+    "log": "logs/vga_backend_synthesis.log"
+  },
+  "verilog": "Icarus -g2001 top compile passed with ENABLE_AI0,VGA_MODE1,TRAFFIC_VGA",
+  "capacity": {
+    "ordinary_cases": 24,
+    "seconds_per_case": 3600,
+    "ordinary_max_axes": [
+      30,
+      31
+    ],
+    "high_adaptive_max_axes": [
+      28,
+      28
+    ],
+    "ordinary_limits": "each axis<=36,str<=24,left<=12; no rejected tokens",
+    "night_idle_seconds": 3600,
+    "night_idle_queue_and_flow": 0,
+    "single_request_transient_max_axes": [
+      46,
+      40
+    ],
+    "frontend_obligation": "single legal priority/pedestrian requests can exceed visible slots; preserve full numeric backlog and represent excess explicitly"
+  },
+  "frontend_integration": [
+    "Read interface.json revision2 and backend.jsonl, acknowledge in frontend.jsonl",
+    "Add rtl/vga_queue_stats.v to frontend project source list; instantiate ENABLE_AI0,VGA_MODE1",
+    "Snapshot69+64 bits atomically; consume release toggles using prior-stage provenance",
+    "Handle four simultaneous stage3 drain toggles separately from normal green release; independent night decoration must not change backend traffic counts",
+    "Normal final-entry trajectories must clear conflict regions within the3+1second clearance budget including frame latency",
+    "Complete frontend1400x1050/101MHz full compilation, timing and board observation after merge; baseline output_files SOF is not a new1400p bitstream"
+  ],
+  "modified_rtl": [
+    "rtl/smart_traffic_core.v",
+    "rtl/traffic_smart.v",
+    "rtl/vga_queue_stats.v"
+  ],
+  "new_tests": [
+    "tb/vga_backend_capacity_tb.sv",
+    "tb/vga_backend_core_tb.sv",
+    "tb/vga_backend_tb.sv",
+    "tb/vga_backend_top_tb.sv",
+    "tb/vga_backend_transient_tb.sv",
+    "tb/vga_queue_stats_tb.sv"
+  ],
+  "backend_scripts": [
+    "scripts/check_vga_backend_synthesis.tcl",
+    "scripts/run_vga_backend.do",
+    "scripts/run_vga_backend_capacity.do",
+    "scripts/run_vga_backend_core.do",
+    "scripts/run_vga_backend_legacy.do",
+    "scripts/run_vga_backend_top.do",
+    "scripts/run_vga_backend_transient.do",
+    "scripts/verify_vga_backend.ps1",
+    "scripts/verify_vga_backend_legacy.ps1",
+    "scripts/run_vga_queue_stats.do"
+  ],
+  "commit_files": [
+    "logs/vga_backend_capacity.csv",
+    "logs/vga_backend_capacity.json",
+    "logs/vga_backend_capacity.log",
+    "logs/vga_backend_capacity_seconds.csv",
+    "logs/vga_backend_core.log",
+    "logs/vga_backend_core_trace.csv",
+    "logs/vga_backend_handoff.json",
+    "logs/vga_backend_legacy_smart_support_tb.log",
+    "logs/vga_backend_legacy_smart_traffic_core_tb.log",
+    "logs/vga_backend_legacy_traffic_smart_board_tb.log",
+    "logs/vga_backend_night.json",
+    "logs/vga_backend_night.log",
+    "logs/vga_backend_night_seconds.csv",
+    "logs/vga_backend_synthesis.log",
+    "logs/vga_backend_synthesis.rpt",
+    "logs/vga_backend_synthesis.summary",
+    "logs/vga_backend_top.log",
+    "logs/vga_backend_transient.csv",
+    "logs/vga_backend_transient.json",
+    "logs/vga_backend_transient.log",
+    "logs/vga_backend_transient_phases.csv",
+    "logs/vga_backend_transient_seconds.csv",
+    "logs/vga_queue_stats.log",
+    "rtl/smart_traffic_core.v",
+    "rtl/traffic_smart.v",
+    "rtl/vga_queue_stats.v",
+    "scripts/check_vga_backend_synthesis.tcl",
+    "scripts/run_vga_backend.do",
+    "scripts/run_vga_backend_capacity.do",
+    "scripts/run_vga_backend_core.do",
+    "scripts/run_vga_backend_legacy.do",
+    "scripts/run_vga_backend_top.do",
+    "scripts/run_vga_backend_transient.do",
+    "scripts/run_vga_queue_stats.do",
+    "scripts/verify_vga_backend.ps1",
+    "scripts/verify_vga_backend_legacy.ps1",
+    "tb/vga_backend_capacity_tb.sv",
+    "tb/vga_backend_core_tb.sv",
+    "tb/vga_backend_tb.sv",
+    "tb/vga_backend_top_tb.sv",
+    "tb/vga_backend_transient_tb.sv",
+    "tb/vga_queue_stats_tb.sv"
+  ]
+}
