@@ -18,8 +18,9 @@ draw = ImageDraw.Draw(text_mask)
 font_title = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 24)
 font_sec   = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 16)
 font_pill  = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc",   16)
-font_dir   = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 17)
-font_sub   = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc",   15)
+font_seg   = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc",   15)
+font_dir   = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 18)
+font_sub   = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc",   14)
 font_tiny  = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc",   13)
 font_unit  = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc",   18)
 
@@ -35,57 +36,56 @@ def center_text(x0, y0, x1, y1, text, font):
 # Header bar (py 0..56)
 draw.text((30, 12), "智能路口控制看板", font=font_title, fill=255)
 
-# Card 1: Current timing state (px 12..337, py 72..292)
-draw.text((22, 80), "当前配时状态", font=font_sec, fill=235)
-# 6 phase pills (2 rows x 3 cols, 100x38, gap 6 -> x: 20..119, 126..225, 232..331)
-for (x0, x1), label in zip([(20, 119), (126, 225), (232, 331)], ["东西直", "东西左", "东西人"]):
-    center_text(x0, 110, x1, 147, label, font_pill)
-for (x0, x1), label in zip([(20, 119), (126, 225), (232, 331)], ["南北直", "南北左", "南北人"]):
-    center_text(x0, 154, x1, 191, label, font_pill)
-# 4 stage pills (2 rows x 2 cols, 80x36, gap 6 -> x: 20..99, 106..185)
-center_text(20,  204,  99, 239, "绿灯", font_pill)
-center_text(106, 204, 185, 239, "黄灯", font_pill)
-center_text(20,  246,  99, 281, "全红", font_pill)
-center_text(106, 246, 185, 281, "夜闪", font_pill)
-# Big countdown unit inside well (px 196..331, py 204..281)
-draw.text((296, 248), "秒", font=font_unit, fill=230)
+# Card 1: Current timing state (px 12..337, py 70..298)
+draw.text((22, 78), "当前配时状态", font=font_sec, fill=235)
+# 4-segment horizontal stage bar (py 106..134)
+for (x0, x1), label in zip([(20, 97), (98, 175), (176, 253), (254, 331)], ["绿灯", "黄灯", "全红", "夜闪"]):
+    center_text(x0, 106, x1, 134, label, font_seg)
+# Wide hero countdown banner (px 20..331, py 142..198)
+draw.text((38, 159), "阶段倒计时", font=font_sub, fill=215)
+draw.text((284, 166), "秒", font=font_unit, fill=230)
+# Directional release matrix (veh | ped split, with EW-blue / NS-orange dots)
+for (x0, x1), label in zip([(34, 122), (128, 216), (232, 331)], ["东西直", "东西左", "东西人"]):
+    center_text(x0, 210, x1, 243, label, font_pill)
+for (x0, x1), label in zip([(34, 122), (128, 216), (232, 331)], ["南北直", "南北左", "南北人"]):
+    center_text(x0, 251, x1, 284, label, font_pill)
 
-# Card 2: Plan, adaptive mode and priority service (px 12..337, py 308..504)
-draw.text((22, 316), "配时方案 / 控制模式", font=font_sec, fill=235)
+# Card 2: Plan, adaptive mode and priority service (px 12..337, py 312..504)
+draw.text((22, 320), "配时方案 / 控制模式", font=font_sec, fill=235)
 for (x0, x1), label in zip([(20, 119), (126, 225), (232, 331)], ["高峰", "平峰", "夜间"]):
-    center_text(x0, 346, x1, 385, label, font_pill)
-center_text(20,  396, 171, 435, "固定配时", font_pill)
-center_text(178, 396, 331, 435, "自适应",   font_pill)
+    center_text(x0, 348, x1, 385, label, font_pill)
+center_text(20,  396, 171, 433, "固定配时", font_pill)
+center_text(178, 396, 331, 433, "自适应",   font_pill)
 for (x0, x1), label in zip([(20, 119), (126, 225), (232, 331)], ["普通", "一般优先", "紧急优先"]):
-    center_text(x0, 446, x1, 485, label, font_pill)
+    center_text(x0, 444, x1, 481, label, font_pill)
 
-# Card 3: Real-time 4-movement queues (px 12..337, py 520..768)
-draw.text((22, 528), "实时排队 / 辆（1:1 真实对应）", font=font_sec, fill=235)
+# Card 3: Real-time queues with clear Total > Straight/Left hierarchy (px 12..337, py 518..770)
+draw.text((22, 526), "实时排队（辆）", font=font_sec, fill=235)
 # EW block
-draw.text((40, 561), "东西总计", font=font_dir, fill=255)
-for (x0, x1), label in zip([(124, 149), (152, 177), (180, 205), (208, 233)], ["停", "低", "中", "高"]):
+draw.text((40, 561), "东西", font=font_dir, fill=255)
+for (x0, x1), label in zip([(92, 117), (120, 145), (148, 173), (176, 201)], ["停", "低", "中", "高"]):
     center_text(x0, 562, x1, 585, label, font_tiny)
-draw.text((24,  622), "直行", font=font_sub, fill=230)
-draw.text((178, 622), "左转", font=font_sub, fill=230)
+draw.text((34,  621), "直行", font=font_tiny, fill=215)
+draw.text((190, 621), "左转", font=font_tiny, fill=215)
 # NS block
-draw.text((40, 667), "南北总计", font=font_dir, fill=255)
-for (x0, x1), label in zip([(124, 149), (152, 177), (180, 205), (208, 233)], ["停", "低", "中", "高"]):
-    center_text(x0, 668, x1, 691, label, font_tiny)
-draw.text((24,  728), "直行", font=font_sub, fill=230)
-draw.text((178, 728), "左转", font=font_sub, fill=230)
+draw.text((40, 669), "南北", font=font_dir, fill=255)
+for (x0, x1), label in zip([(92, 117), (120, 145), (148, 173), (176, 201)], ["停", "低", "中", "高"]):
+    center_text(x0, 670, x1, 693, label, font_tiny)
+draw.text((34,  729), "直行", font=font_tiny, fill=215)
+draw.text((190, 729), "左转", font=font_tiny, fill=215)
 
-# Card 4: Pending priority / pedestrian requests (px 12..337, py 784..914)
+# Card 4: Pending requests (Row 1 = East-West, Row 2 = North-South; Col = Ped -> Transit -> Emergency)
 draw.text((22, 792), "待处理请求", font=font_sec, fill=235)
-for (x0, x1), label in zip([(20, 119), (126, 225), (232, 331)], ["东一般", "南一般", "东行人"]):
+for (x0, x1), label in zip([(20, 119), (126, 225), (232, 331)], ["东西行人", "东西一般", "东西紧急"]):
     center_text(x0, 822, x1, 857, label, font_pill)
-for (x0, x1), label in zip([(20, 119), (126, 225), (232, 331)], ["东紧急", "南紧急", "南行人"]):
+for (x0, x1), label in zip([(20, 119), (126, 225), (232, 331)], ["南北行人", "南北一般", "南北紧急"]):
     center_text(x0, 864, x1, 899, label, font_pill)
 
-# Card 5: Legend & key hints (px 12..337, py 930..1038)
-draw.text((24, 938),  "KEY1 优先请求   KEY2 行人请求", font=font_tiny, fill=230)
-draw.text((24, 962),  "KEY3 手动加车（SW3 选方向）",  font=font_tiny, fill=230)
-draw.text((24, 986),  "SW1:0 方案  SW6:5/8:7 车流档位", font=font_tiny, fill=230)
-draw.text((24, 1010), "斑马线亮绿 = 行人放行（绿闪清场）", font=font_tiny, fill=245)
+# Card 5: Legend & key hints (px 12..337, py 928..1038)
+draw.text((24, 937),  "KEY1 优先请求   KEY2 行人请求", font=font_tiny, fill=230)
+draw.text((24, 961),  "KEY3 手动加车（SW3 选方向）",  font=font_tiny, fill=230)
+draw.text((24, 985),  "SW1:0 方案  SW6:5/8:7 车流档位", font=font_tiny, fill=230)
+draw.text((24, 1009), "斑马线亮绿 = 行人放行（绿闪清场）", font=font_tiny, fill=245)
 
 # Quantize grayscale mask to 2-bit alpha (0..3)
 raw = list(text_mask.get_flattened_data()) if hasattr(text_mask, "get_flattened_data") else list(text_mask.getdata())
@@ -112,8 +112,8 @@ prev = Image.new("RGB", (W, H), (0x0f, 0x19, 0x22))
 pd = ImageDraw.Draw(prev)
 pd.rectangle([0, 0, 349, 56], fill=(0x16, 0x24, 0x30))
 pd.rectangle([14, 12, 20, 44], fill=(0x4c, 0xc3, 0xf0))
-for box in [(12, 72, 337, 292), (12, 308, 337, 504), (12, 520, 337, 768),
-            (12, 784, 337, 914), (12, 930, 337, 1038)]:
+for box in [(12, 70, 337, 298), (12, 312, 337, 504), (12, 518, 337, 770),
+            (12, 784, 337, 914), (12, 928, 337, 1038)]:
     pd.rectangle(box, fill=(0x16, 0x24, 0x30), outline=(0x28, 0x3d, 0x4f))
 prev_px = prev.load()
 for y in range(H):

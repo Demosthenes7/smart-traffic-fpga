@@ -852,21 +852,39 @@ module traffic_scene (
         end
     endfunction
 
-    // 12x18 digit (2px strokes) for dashboard 4-movement sub-queues
-    function digit12x18;
+    // 18x30 bold hero digit (4px strokes) for dashboard primary EW/NS queue totals
+    function digit18x30;
         input signed [11:0] px, py;
         input [3:0] n;
         reg [6:0] s;
         begin
             s = seg7(n);
-            digit12x18 = (px >= 0 && px < 12 && py >= 0 && py < 18) && (
-                (s[6] && py < 2  && px >= 2 && px < 10) ||
-                (s[5] && px >= 10 && py >= 1 && py < 9) ||
-                (s[4] && px >= 10 && py >= 9 && py < 17) ||
-                (s[3] && py >= 16 && px >= 2 && px < 10) ||
-                (s[2] && px < 2  && py >= 9 && py < 17) ||
-                (s[1] && px < 2  && py >= 1 && py < 9) ||
-                (s[0] && py >= 8 && py < 10 && px >= 2 && px < 10));
+            digit18x30 = (px >= 0 && px < 18 && py >= 0 && py < 30) && (
+                (s[6] && py < 4  && px >= 3 && px < 15) ||
+                (s[5] && px >= 14 && py >= 3 && py < 15) ||
+                (s[4] && px >= 14 && py >= 15 && py < 27) ||
+                (s[3] && py >= 26 && px >= 3 && px < 15) ||
+                (s[2] && px < 4  && py >= 15 && py < 27) ||
+                (s[1] && px < 4  && py >= 3 && py < 15) ||
+                (s[0] && py >= 13 && py < 17 && px >= 3 && px < 15));
+        end
+    endfunction
+
+    // 10x14 compact subtle digit (2px strokes) for secondary straight/left sub-queues
+    function digit10x14;
+        input signed [11:0] px, py;
+        input [3:0] n;
+        reg [6:0] s;
+        begin
+            s = seg7(n);
+            digit10x14 = (px >= 0 && px < 10 && py >= 0 && py < 14) && (
+                (s[6] && py < 2  && px >= 2 && px < 8) ||
+                (s[5] && px >= 8 && py >= 1 && py < 7) ||
+                (s[4] && px >= 8 && py >= 7 && py < 13) ||
+                (s[3] && py >= 12 && px >= 2 && px < 8) ||
+                (s[2] && px < 2  && py >= 7 && py < 13) ||
+                (s[1] && px < 2  && py >= 1 && py < 7) ||
+                (s[0] && py >= 6 && py < 8 && px >= 2 && px < 8));
         end
     endfunction
 
@@ -1922,137 +1940,141 @@ module traffic_scene (
                 if (px_s2 >= 12'sd14 && px_s2 <= 12'sd20 && y_s2 >= 11'd12 && y_s2 <= 11'd44)
                     p_bg = 24'h4cc3f0;
             end
-            // 5 Card containers (clean 16px uniform vertical rhythm)
+            // 5 Card containers (balanced 14px vertical rhythm)
             else if (px_s2 >= 12'sd12 && px_s2 <= 12'sd337 &&
-                     ((y_s2 >= 11'd72  && y_s2 <= 11'd292) ||
-                      (y_s2 >= 11'd308 && y_s2 <= 11'd504) ||
-                      (y_s2 >= 11'd520 && y_s2 <= 11'd768) ||
+                     ((y_s2 >= 11'd70  && y_s2 <= 11'd298) ||
+                      (y_s2 >= 11'd312 && y_s2 <= 11'd504) ||
+                      (y_s2 >= 11'd518 && y_s2 <= 11'd770) ||
                       (y_s2 >= 11'd784 && y_s2 <= 11'd914) ||
-                      (y_s2 >= 11'd930 && y_s2 <= 11'd1038))) begin
+                      (y_s2 >= 11'd928 && y_s2 <= 11'd1038))) begin
                 if (px_s2 == 12'sd12 || px_s2 == 12'sd337 ||
-                    y_s2 == 11'd72  || y_s2 == 11'd292 ||
-                    y_s2 == 11'd308 || y_s2 == 11'd504 ||
-                    y_s2 == 11'd520 || y_s2 == 11'd768 ||
+                    y_s2 == 11'd70  || y_s2 == 11'd298 ||
+                    y_s2 == 11'd312 || y_s2 == 11'd504 ||
+                    y_s2 == 11'd518 || y_s2 == 11'd770 ||
                     y_s2 == 11'd784 || y_s2 == 11'd914 ||
-                    y_s2 == 11'd930 || y_s2 == 11'd1038)
+                    y_s2 == 11'd928 || y_s2 == 11'd1038)
                     p_bg = 24'h283d4f;
                 else
                     p_bg = 24'h162430;
             end
 
-            // Card 1: 6 Phase pills
-            if (y_s2 >= 11'd110 && y_s2 <= 11'd147) begin
-                if (px_s2 >= 12'sd20 && px_s2 <= 12'sd119) begin
+            // Card 1: 4-Segment Horizontal Stage Bar (py 106..134)
+            if (y_s2 >= 11'd106 && y_s2 <= 11'd134 && px_s2 >= 12'sd20 && px_s2 <= 12'sd331) begin
+                if (px_s2 <= 12'sd97) begin
+                    p_in_pill = 1'b1; p_act = (stage == 3'd0); p_fill = 24'h166240; p_bdr = 24'h46eb94;
+                    p_is_bdr = (px_s2 == 12'sd20 || px_s2 == 12'sd97 || y_s2 == 11'd106 || y_s2 == 11'd134);
+                end else if (px_s2 <= 12'sd175) begin
+                    p_in_pill = 1'b1; p_act = (stage == 3'd1); p_fill = 24'h6e5418; p_bdr = 24'hffcc44;
+                    p_is_bdr = (px_s2 == 12'sd98 || px_s2 == 12'sd175 || y_s2 == 11'd106 || y_s2 == 11'd134);
+                end else if (px_s2 <= 12'sd253) begin
+                    p_in_pill = 1'b1; p_act = (stage == 3'd2); p_fill = 24'h70222a; p_bdr = 24'hff5a60;
+                    p_is_bdr = (px_s2 == 12'sd176 || px_s2 == 12'sd253 || y_s2 == 11'd106 || y_s2 == 11'd134);
+                end else begin
+                    p_in_pill = 1'b1; p_act = (stage == 3'd3); p_fill = 24'h634c18; p_bdr = 24'hffcc44;
+                    p_is_bdr = (px_s2 == 12'sd254 || px_s2 == 12'sd331 || y_s2 == 11'd106 || y_s2 == 11'd134);
+                end
+            end
+            // Card 1: Directional Release Matrix (Veh | Ped split)
+            else if (y_s2 >= 11'd210 && y_s2 <= 11'd243) begin
+                if (px_s2 >= 12'sd34 && px_s2 <= 12'sd122) begin
                     p_in_pill = 1'b1; p_act = (stage != 3'd3 && phase_id == 3'd0);
-                    p_fill = 24'h175c46; p_bdr = stg_col;
-                    p_is_bdr = (px_s2 == 12'sd20 || px_s2 == 12'sd119 || y_s2 == 11'd110 || y_s2 == 11'd147);
-                end else if (px_s2 >= 12'sd126 && px_s2 <= 12'sd225) begin
+                    p_fill = 24'h155070; p_bdr = stg_col;
+                    p_is_bdr = (px_s2 == 12'sd34 || px_s2 == 12'sd122 || y_s2 == 11'd210 || y_s2 == 11'd243);
+                end else if (px_s2 >= 12'sd128 && px_s2 <= 12'sd216) begin
                     p_in_pill = 1'b1; p_act = (stage != 3'd3 && phase_id == 3'd1);
-                    p_fill = 24'h175c46; p_bdr = stg_col;
-                    p_is_bdr = (px_s2 == 12'sd126 || px_s2 == 12'sd225 || y_s2 == 11'd110 || y_s2 == 11'd147);
+                    p_fill = 24'h155070; p_bdr = stg_col;
+                    p_is_bdr = (px_s2 == 12'sd128 || px_s2 == 12'sd216 || y_s2 == 11'd210 || y_s2 == 11'd243);
                 end else if (px_s2 >= 12'sd232 && px_s2 <= 12'sd331) begin
                     p_in_pill = 1'b1; p_act = ped_green[0] || (stage != 3'd3 && phase_id == 3'd4);
                     p_fill = 24'h166440; p_bdr = 24'h5effa8;
-                    p_is_bdr = (px_s2 == 12'sd232 || px_s2 == 12'sd331 || y_s2 == 11'd110 || y_s2 == 11'd147);
+                    p_is_bdr = (px_s2 == 12'sd232 || px_s2 == 12'sd331 || y_s2 == 11'd210 || y_s2 == 11'd243);
                 end
-            end else if (y_s2 >= 11'd154 && y_s2 <= 11'd191) begin
-                if (px_s2 >= 12'sd20 && px_s2 <= 12'sd119) begin
+            end else if (y_s2 >= 11'd251 && y_s2 <= 11'd284) begin
+                if (px_s2 >= 12'sd34 && px_s2 <= 12'sd122) begin
                     p_in_pill = 1'b1; p_act = (stage != 3'd3 && phase_id == 3'd2);
                     p_fill = 24'h6d4220; p_bdr = stg_col;
-                    p_is_bdr = (px_s2 == 12'sd20 || px_s2 == 12'sd119 || y_s2 == 11'd154 || y_s2 == 11'd191);
-                end else if (px_s2 >= 12'sd126 && px_s2 <= 12'sd225) begin
+                    p_is_bdr = (px_s2 == 12'sd34 || px_s2 == 12'sd122 || y_s2 == 11'd251 || y_s2 == 11'd284);
+                end else if (px_s2 >= 12'sd128 && px_s2 <= 12'sd216) begin
                     p_in_pill = 1'b1; p_act = (stage != 3'd3 && phase_id == 3'd3);
                     p_fill = 24'h6d4220; p_bdr = stg_col;
-                    p_is_bdr = (px_s2 == 12'sd126 || px_s2 == 12'sd225 || y_s2 == 11'd154 || y_s2 == 11'd191);
+                    p_is_bdr = (px_s2 == 12'sd128 || px_s2 == 12'sd216 || y_s2 == 11'd251 || y_s2 == 11'd284);
                 end else if (px_s2 >= 12'sd232 && px_s2 <= 12'sd331) begin
                     p_in_pill = 1'b1; p_act = ped_green[1] || (stage != 3'd3 && phase_id == 3'd5);
                     p_fill = 24'h166440; p_bdr = 24'h5effa8;
-                    p_is_bdr = (px_s2 == 12'sd232 || px_s2 == 12'sd331 || y_s2 == 11'd154 || y_s2 == 11'd191);
-                end
-            end
-            // Card 1: 4 Stage pills + big countdown well
-            else if (y_s2 >= 11'd204 && y_s2 <= 11'd239) begin
-                if (px_s2 >= 12'sd20 && px_s2 <= 12'sd99) begin
-                    p_in_pill = 1'b1; p_act = (stage == 3'd0); p_fill = 24'h166240; p_bdr = 24'h46eb94;
-                    p_is_bdr = (px_s2 == 12'sd20 || px_s2 == 12'sd99 || y_s2 == 11'd204 || y_s2 == 11'd239);
-                end else if (px_s2 >= 12'sd106 && px_s2 <= 12'sd185) begin
-                    p_in_pill = 1'b1; p_act = (stage == 3'd1); p_fill = 24'h6e5418; p_bdr = 24'hffcc44;
-                    p_is_bdr = (px_s2 == 12'sd106 || px_s2 == 12'sd185 || y_s2 == 11'd204 || y_s2 == 11'd239);
-                end
-            end else if (y_s2 >= 11'd246 && y_s2 <= 11'd281) begin
-                if (px_s2 >= 12'sd20 && px_s2 <= 12'sd99) begin
-                    p_in_pill = 1'b1; p_act = (stage == 3'd2); p_fill = 24'h70222a; p_bdr = 24'hff5a60;
-                    p_is_bdr = (px_s2 == 12'sd20 || px_s2 == 12'sd99 || y_s2 == 11'd246 || y_s2 == 11'd281);
-                end else if (px_s2 >= 12'sd106 && px_s2 <= 12'sd185) begin
-                    p_in_pill = 1'b1; p_act = (stage == 3'd3); p_fill = 24'h634c18; p_bdr = 24'hffcc44;
-                    p_is_bdr = (px_s2 == 12'sd106 || px_s2 == 12'sd185 || y_s2 == 11'd246 || y_s2 == 11'd281);
+                    p_is_bdr = (px_s2 == 12'sd232 || px_s2 == 12'sd331 || y_s2 == 11'd251 || y_s2 == 11'd284);
                 end
             end
             // Card 2: Plan / Adaptive / Service pills
-            else if (y_s2 >= 11'd346 && y_s2 <= 11'd385) begin
+            else if (y_s2 >= 11'd348 && y_s2 <= 11'd385) begin
                 if (px_s2 >= 12'sd20 && px_s2 <= 12'sd119) begin
                     p_in_pill = 1'b1; p_act = (active_plan == 2'd0); p_fill = 24'h733824; p_bdr = 24'hff8855;
-                    p_is_bdr = (px_s2 == 12'sd20 || px_s2 == 12'sd119 || y_s2 == 11'd346 || y_s2 == 11'd385);
+                    p_is_bdr = (px_s2 == 12'sd20 || px_s2 == 12'sd119 || y_s2 == 11'd348 || y_s2 == 11'd385);
                 end else if (px_s2 >= 12'sd126 && px_s2 <= 12'sd225) begin
                     p_in_pill = 1'b1; p_act = (active_plan == 2'd1); p_fill = 24'h185e4a; p_bdr = 24'h46eb94;
-                    p_is_bdr = (px_s2 == 12'sd126 || px_s2 == 12'sd225 || y_s2 == 11'd346 || y_s2 == 11'd385);
+                    p_is_bdr = (px_s2 == 12'sd126 || px_s2 == 12'sd225 || y_s2 == 11'd348 || y_s2 == 11'd385);
                 end else if (px_s2 >= 12'sd232 && px_s2 <= 12'sd331) begin
                     p_in_pill = 1'b1; p_act = (active_plan == 2'd2); p_fill = 24'h5c4a1c; p_bdr = 24'hffcc44;
-                    p_is_bdr = (px_s2 == 12'sd232 || px_s2 == 12'sd331 || y_s2 == 11'd346 || y_s2 == 11'd385);
+                    p_is_bdr = (px_s2 == 12'sd232 || px_s2 == 12'sd331 || y_s2 == 11'd348 || y_s2 == 11'd385);
                 end
-            end else if (y_s2 >= 11'd396 && y_s2 <= 11'd435) begin
+            end else if (y_s2 >= 11'd396 && y_s2 <= 11'd433) begin
                 if (px_s2 >= 12'sd20 && px_s2 <= 12'sd171) begin
                     p_in_pill = 1'b1; p_act = !adaptive; p_fill = 24'h2c485e; p_bdr = 24'h8ab4cc;
-                    p_is_bdr = (px_s2 == 12'sd20 || px_s2 == 12'sd171 || y_s2 == 11'd396 || y_s2 == 11'd435);
+                    p_is_bdr = (px_s2 == 12'sd20 || px_s2 == 12'sd171 || y_s2 == 11'd396 || y_s2 == 11'd433);
                 end else if (px_s2 >= 12'sd178 && px_s2 <= 12'sd331) begin
                     p_in_pill = 1'b1; p_act = adaptive; p_fill = 24'h15547a; p_bdr = 24'h55ccff;
-                    p_is_bdr = (px_s2 == 12'sd178 || px_s2 == 12'sd331 || y_s2 == 11'd396 || y_s2 == 11'd435);
+                    p_is_bdr = (px_s2 == 12'sd178 || px_s2 == 12'sd331 || y_s2 == 11'd396 || y_s2 == 11'd433);
                 end
-            end else if (y_s2 >= 11'd446 && y_s2 <= 11'd485) begin
+            end else if (y_s2 >= 11'd444 && y_s2 <= 11'd481) begin
                 if (px_s2 >= 12'sd20 && px_s2 <= 12'sd119) begin
                     p_in_pill = 1'b1; p_act = (service_level == 2'd0); p_fill = 24'h2a4454; p_bdr = 24'h86a8bc;
-                    p_is_bdr = (px_s2 == 12'sd20 || px_s2 == 12'sd119 || y_s2 == 11'd446 || y_s2 == 11'd485);
+                    p_is_bdr = (px_s2 == 12'sd20 || px_s2 == 12'sd119 || y_s2 == 11'd444 || y_s2 == 11'd481);
                 end else if (px_s2 >= 12'sd126 && px_s2 <= 12'sd225) begin
                     p_in_pill = 1'b1; p_act = (service_level == 2'd1); p_fill = 24'h6e5418; p_bdr = 24'hffd24c;
-                    p_is_bdr = (px_s2 == 12'sd126 || px_s2 == 12'sd225 || y_s2 == 11'd446 || y_s2 == 11'd485);
+                    p_is_bdr = (px_s2 == 12'sd126 || px_s2 == 12'sd225 || y_s2 == 11'd444 || y_s2 == 11'd481);
                 end else if (px_s2 >= 12'sd232 && px_s2 <= 12'sd331) begin
                     p_in_pill = 1'b1; p_act = (service_level == 2'd2); p_fill = 24'h7a202c; p_bdr = 24'hff5566;
-                    p_is_bdr = (px_s2 == 12'sd232 || px_s2 == 12'sd331 || y_s2 == 11'd446 || y_s2 == 11'd485);
+                    p_is_bdr = (px_s2 == 12'sd232 || px_s2 == 12'sd331 || y_s2 == 11'd444 || y_s2 == 11'd481);
                 end
             end
-            // Card 3: Arrival-rate mini pills (EW & NS)
-            else if (y_s2 >= 11'd562 && y_s2 <= 11'd585 && px_s2 >= 12'sd124 && px_s2 <= 12'sd233) begin
-                if      (px_s2 <= 12'sd149) begin p_in_pill = 1'b1; p_act = (arr_rate_ew == 2'd0); p_fill = 24'h284050; p_bdr = 24'h82a4b8; p_is_bdr = (px_s2==12'sd124||px_s2==12'sd149||y_s2==11'd562||y_s2==11'd585); end
-                else if (px_s2 >= 12'sd152 && px_s2 <= 12'sd177) begin p_in_pill = 1'b1; p_act = (arr_rate_ew == 2'd1); p_fill = 24'h185c48; p_bdr = 24'h46eb94; p_is_bdr = (px_s2==12'sd152||px_s2==12'sd177||y_s2==11'd562||y_s2==11'd585); end
-                else if (px_s2 >= 12'sd180 && px_s2 <= 12'sd205) begin p_in_pill = 1'b1; p_act = (arr_rate_ew == 2'd2); p_fill = 24'h6b5218; p_bdr = 24'hffcc44; p_is_bdr = (px_s2==12'sd180||px_s2==12'sd205||y_s2==11'd562||y_s2==11'd585); end
-                else if (px_s2 >= 12'sd208) begin p_in_pill = 1'b1; p_act = (arr_rate_ew == 2'd3); p_fill = 24'h76262e; p_bdr = 24'hff6666; p_is_bdr = (px_s2==12'sd208||px_s2==12'sd233||y_s2==11'd562||y_s2==11'd585); end
-            end else if (y_s2 >= 11'd668 && y_s2 <= 11'd691 && px_s2 >= 12'sd124 && px_s2 <= 12'sd233) begin
-                if      (px_s2 <= 12'sd149) begin p_in_pill = 1'b1; p_act = (arr_rate_ns == 2'd0); p_fill = 24'h284050; p_bdr = 24'h82a4b8; p_is_bdr = (px_s2==12'sd124||px_s2==12'sd149||y_s2==11'd668||y_s2==11'd691); end
-                else if (px_s2 >= 12'sd152 && px_s2 <= 12'sd177) begin p_in_pill = 1'b1; p_act = (arr_rate_ns == 2'd1); p_fill = 24'h185c48; p_bdr = 24'h46eb94; p_is_bdr = (px_s2==12'sd152||px_s2==12'sd177||y_s2==11'd668||y_s2==11'd691); end
-                else if (px_s2 >= 12'sd180 && px_s2 <= 12'sd205) begin p_in_pill = 1'b1; p_act = (arr_rate_ns == 2'd2); p_fill = 24'h6b5218; p_bdr = 24'hffcc44; p_is_bdr = (px_s2==12'sd180||px_s2==12'sd205||y_s2==11'd668||y_s2==11'd691); end
-                else if (px_s2 >= 12'sd208) begin p_in_pill = 1'b1; p_act = (arr_rate_ns == 2'd3); p_fill = 24'h76262e; p_bdr = 24'hff6666; p_is_bdr = (px_s2==12'sd208||px_s2==12'sd233||y_s2==11'd668||y_s2==11'd691); end
+            // Card 3: Arrival-rate mini pills (EW & NS, compact left-aligned so big total shines!)
+            else if (y_s2 >= 11'd562 && y_s2 <= 11'd585 && px_s2 >= 12'sd92 && px_s2 <= 12'sd201) begin
+                if      (px_s2 <= 12'sd117) begin p_in_pill = 1'b1; p_act = (arr_rate_ew == 2'd0); p_fill = 24'h284050; p_bdr = 24'h82a4b8; p_is_bdr = (px_s2==12'sd92||px_s2==12'sd117||y_s2==11'd562||y_s2==11'd585); end
+                else if (px_s2 >= 12'sd120 && px_s2 <= 12'sd145) begin p_in_pill = 1'b1; p_act = (arr_rate_ew == 2'd1); p_fill = 24'h185c48; p_bdr = 24'h46eb94; p_is_bdr = (px_s2==12'sd120||px_s2==12'sd145||y_s2==11'd562||y_s2==11'd585); end
+                else if (px_s2 >= 12'sd148 && px_s2 <= 12'sd173) begin p_in_pill = 1'b1; p_act = (arr_rate_ew == 2'd2); p_fill = 24'h6b5218; p_bdr = 24'hffcc44; p_is_bdr = (px_s2==12'sd148||px_s2==12'sd173||y_s2==11'd562||y_s2==11'd585); end
+                else if (px_s2 >= 12'sd176) begin p_in_pill = 1'b1; p_act = (arr_rate_ew == 2'd3); p_fill = 24'h76262e; p_bdr = 24'hff6666; p_is_bdr = (px_s2==12'sd176||px_s2==12'sd201||y_s2==11'd562||y_s2==11'd585); end
+            end else if (y_s2 >= 11'd670 && y_s2 <= 11'd693 && px_s2 >= 12'sd92 && px_s2 <= 12'sd201) begin
+                if      (px_s2 <= 12'sd117) begin p_in_pill = 1'b1; p_act = (arr_rate_ns == 2'd0); p_fill = 24'h284050; p_bdr = 24'h82a4b8; p_is_bdr = (px_s2==12'sd92||px_s2==12'sd117||y_s2==11'd670||y_s2==11'd693); end
+                else if (px_s2 >= 12'sd120 && px_s2 <= 12'sd145) begin p_in_pill = 1'b1; p_act = (arr_rate_ns == 2'd1); p_fill = 24'h185c48; p_bdr = 24'h46eb94; p_is_bdr = (px_s2==12'sd120||px_s2==12'sd145||y_s2==11'd670||y_s2==11'd693); end
+                else if (px_s2 >= 12'sd148 && px_s2 <= 12'sd173) begin p_in_pill = 1'b1; p_act = (arr_rate_ns == 2'd2); p_fill = 24'h6b5218; p_bdr = 24'hffcc44; p_is_bdr = (px_s2==12'sd148||px_s2==12'sd173||y_s2==11'd670||y_s2==11'd693); end
+                else if (px_s2 >= 12'sd176) begin p_in_pill = 1'b1; p_act = (arr_rate_ns == 2'd3); p_fill = 24'h76262e; p_bdr = 24'hff6666; p_is_bdr = (px_s2==12'sd176||px_s2==12'sd201||y_s2==11'd670||y_s2==11'd693); end
             end
-            // Card 4: 6 Pending Request pills
+            // Card 4: 6 Pending Requests (Row 1 = EW, Row 2 = NS; Escalating Urgency: Teal -> Amber -> Crimson!)
             else if (y_s2 >= 11'd822 && y_s2 <= 11'd857) begin
                 if (px_s2 >= 12'sd20 && px_s2 <= 12'sd119) begin
-                    p_in_pill = 1'b1; p_act = pending_priority[0]; p_fill = 24'h6b5218; p_bdr = 24'hffd24c;
+                    // Tier 1: East-West Ped (Calm Teal)
+                    p_in_pill = 1'b1; p_act = pending_ped[0]; p_fill = 24'h144c54; p_bdr = 24'h46d4cc;
                     p_is_bdr = (px_s2 == 12'sd20 || px_s2 == 12'sd119 || y_s2 == 11'd822 || y_s2 == 11'd857);
                 end else if (px_s2 >= 12'sd126 && px_s2 <= 12'sd225) begin
-                    p_in_pill = 1'b1; p_act = pending_priority[1]; p_fill = 24'h6b5218; p_bdr = 24'hffd24c;
+                    // Tier 2: East-West Transit (Warm Amber-Gold)
+                    p_in_pill = 1'b1; p_act = pending_priority[0]; p_fill = 24'h6b4c14; p_bdr = 24'hffbf3c;
                     p_is_bdr = (px_s2 == 12'sd126 || px_s2 == 12'sd225 || y_s2 == 11'd822 || y_s2 == 11'd857);
                 end else if (px_s2 >= 12'sd232 && px_s2 <= 12'sd331) begin
-                    p_in_pill = 1'b1; p_act = pending_ped[0]; p_fill = 24'h185c48; p_bdr = 24'h5effa8;
+                    // Tier 3: East-West Emergency (Vivid Crimson)
+                    p_in_pill = 1'b1; p_act = pending_priority[2]; p_fill = 24'h861826; p_bdr = 24'hff4455;
                     p_is_bdr = (px_s2 == 12'sd232 || px_s2 == 12'sd331 || y_s2 == 11'd822 || y_s2 == 11'd857);
                 end
             end else if (y_s2 >= 11'd864 && y_s2 <= 11'd899) begin
                 if (px_s2 >= 12'sd20 && px_s2 <= 12'sd119) begin
-                    p_in_pill = 1'b1; p_act = pending_priority[2]; p_fill = 24'h7a222e; p_bdr = 24'hff5566;
+                    // Tier 1: North-South Ped (Calm Teal)
+                    p_in_pill = 1'b1; p_act = pending_ped[1]; p_fill = 24'h144c54; p_bdr = 24'h46d4cc;
                     p_is_bdr = (px_s2 == 12'sd20 || px_s2 == 12'sd119 || y_s2 == 11'd864 || y_s2 == 11'd899);
                 end else if (px_s2 >= 12'sd126 && px_s2 <= 12'sd225) begin
-                    p_in_pill = 1'b1; p_act = pending_priority[3]; p_fill = 24'h7a222e; p_bdr = 24'hff5566;
+                    // Tier 2: North-South Transit (Warm Amber-Gold)
+                    p_in_pill = 1'b1; p_act = pending_priority[1]; p_fill = 24'h6b4c14; p_bdr = 24'hffbf3c;
                     p_is_bdr = (px_s2 == 12'sd126 || px_s2 == 12'sd225 || y_s2 == 11'd864 || y_s2 == 11'd899);
                 end else if (px_s2 >= 12'sd232 && px_s2 <= 12'sd331) begin
-                    p_in_pill = 1'b1; p_act = pending_ped[1]; p_fill = 24'h185c48; p_bdr = 24'h5effa8;
+                    // Tier 3: North-South Emergency (Vivid Crimson)
+                    p_in_pill = 1'b1; p_act = pending_priority[3]; p_fill = 24'h861826; p_bdr = 24'hff4455;
                     p_is_bdr = (px_s2 == 12'sd232 || px_s2 == 12'sd331 || y_s2 == 11'd864 || y_s2 == 11'd899);
                 end
             end
@@ -2062,72 +2084,95 @@ module traffic_scene (
                 p_fg = p_act ? 24'hf6fbff : 24'h6d8699;
             end
 
-            // Card 1: Big countdown recessed well (px 196..331, py 204..281)
-            if (px_s2 >= 12'sd196 && px_s2 <= 12'sd331 && y_s2 >= 11'd204 && y_s2 <= 11'd281) begin
-                p_bg = (px_s2 == 12'sd196 || px_s2 == 12'sd331 || y_s2 == 11'd204 || y_s2 == 11'd281)
-                       ? 24'h283d4f : 24'h0d161d;
+            // Card 1: Wide Hero Countdown Banner (px 20..331, py 142..198) + left stage accent stripe
+            if (px_s2 >= 12'sd20 && px_s2 <= 12'sd331 && y_s2 >= 11'd142 && y_s2 <= 11'd198) begin
+                if (px_s2 == 12'sd20 || px_s2 == 12'sd331 || y_s2 == 11'd142 || y_s2 == 11'd198)
+                    p_bg = 24'h283d4f;
+                else if (px_s2 <= 12'sd24)
+                    p_bg = stg_col;
+                else
+                    p_bg = 24'h0d161d;
+                p_fg = (px_s2 < 12'sd180) ? 24'h8ea7b8 : 24'hc8dce8;
             end
-
-            // Card 3: Direction color squares + queue bar wells
-            if (px_s2 >= 12'sd22 && px_s2 <= 12'sd33 && y_s2 >= 11'd567 && y_s2 <= 11'd578)
+            // Card 1: Directional dots (EW blue / NS orange) & Veh|Ped thin vertical divider
+            if (px_s2 >= 12'sd21 && px_s2 <= 12'sd26 && y_s2 >= 11'd224 && y_s2 <= 11'd229)
                 p_bg = 24'h57c0f5;
-            if (px_s2 >= 12'sd22 && px_s2 <= 12'sd33 && y_s2 >= 11'd673 && y_s2 <= 11'd684)
+            if (px_s2 >= 12'sd21 && px_s2 <= 12'sd26 && y_s2 >= 11'd265 && y_s2 <= 11'd270)
+                p_bg = 24'hf59b52;
+            if (px_s2 == 12'sd224 && ((y_s2 >= 11'd214 && y_s2 <= 11'd239) || (y_s2 >= 11'd255 && y_s2 <= 11'd280)))
+                p_bg = 24'h2d4356;
+
+            // Card 3: Direction color squares + slim queue bar wells + muted recessed sub-queue strips
+            if (px_s2 >= 12'sd22 && px_s2 <= 12'sd33 && y_s2 >= 11'd568 && y_s2 <= 11'd579)
+                p_bg = 24'h57c0f5;
+            if (px_s2 >= 12'sd22 && px_s2 <= 12'sd33 && y_s2 >= 11'd676 && y_s2 <= 11'd687)
                 p_bg = 24'hf59b52;
 
-            if (px_s2 >= 12'sd22 && px_s2 <= 12'sd329 && y_s2 >= 11'd594 && y_s2 <= 11'd609) begin
-                if (px_s2 == 12'sd22 || px_s2 == 12'sd329 || y_s2 == 11'd594 || y_s2 == 11'd609)
+            if (px_s2 >= 12'sd22 && px_s2 <= 12'sd329 && y_s2 >= 11'd596 && y_s2 <= 11'd608) begin
+                if (px_s2 == 12'sd22 || px_s2 == 12'sd329 || y_s2 == 11'd596 || y_s2 == 11'd608)
                     p_bg = 24'h283d4f;
                 else if ((px_s2 - 12'sd24) < {1'b0, bar_ew_px} && px_s2 >= 12'sd24)
                     p_bg = 24'h57c0f5;
                 else
                     p_bg = 24'h0d161d;
             end
-            if (px_s2 >= 12'sd22 && px_s2 <= 12'sd329 && y_s2 >= 11'd700 && y_s2 <= 11'd715) begin
-                if (px_s2 == 12'sd22 || px_s2 == 12'sd329 || y_s2 == 11'd700 || y_s2 == 11'd715)
+            if (px_s2 >= 12'sd22 && px_s2 <= 12'sd329 && y_s2 >= 11'd616 && y_s2 <= 11'd642) begin
+                p_bg = (px_s2 == 12'sd22 || px_s2 == 12'sd329 || y_s2 == 11'd616 || y_s2 == 11'd642)
+                       ? 24'h1f3242 : ((px_s2 == 12'sd175 && y_s2 >= 11'd620 && y_s2 <= 11'd638) ? 24'h263c4e : 24'h111d27);
+                p_fg = 24'h7691a4;
+            end
+
+            if (px_s2 >= 12'sd22 && px_s2 <= 12'sd329 && y_s2 >= 11'd704 && y_s2 <= 11'd716) begin
+                if (px_s2 == 12'sd22 || px_s2 == 12'sd329 || y_s2 == 11'd704 || y_s2 == 11'd716)
                     p_bg = 24'h283d4f;
                 else if ((px_s2 - 12'sd24) < {1'b0, bar_ns_px} && px_s2 >= 12'sd24)
                     p_bg = 24'hf59b52;
                 else
                     p_bg = 24'h0d161d;
             end
+            if (px_s2 >= 12'sd22 && px_s2 <= 12'sd329 && y_s2 >= 11'd724 && y_s2 <= 11'd750) begin
+                p_bg = (px_s2 == 12'sd22 || px_s2 == 12'sd329 || y_s2 == 11'd724 || y_s2 == 11'd750)
+                       ? 24'h1f3242 : ((px_s2 == 12'sd175 && y_s2 >= 11'd728 && y_s2 <= 11'd746) ? 24'h263c4e : 24'h111d27);
+                p_fg = 24'h7691a4;
+            end
 
             // Blend 2-bit anti-aliased Chinese font alpha over structural card/pill color
             ui_rgb_w = blend2(p_bg, p_fg, panel_alpha_s2);
 
             // Overlay live 7-segment numbers on top of dashboard
-            // Card 1 primary countdown (26x46 digits inside well)
-            if (y_s2 >= 11'd220 && y_s2 < 11'd266 && px_s2 >= 12'sd212 && px_s2 < 12'sd286) begin
-                if (digit26x46(px_s2 - 12'sd214, {1'b0, y_s2} - 12'sd220, (stage == 3'd3) ? 4'd10 : cd_bcd[7:4]) ||
-                    digit26x46(px_s2 - 12'sd248, {1'b0, y_s2} - 12'sd220, (stage == 3'd3) ? 4'd10 : cd_bcd[3:0]))
+            // Card 1 primary countdown (26x46 bold digits inside wide hero banner)
+            if (y_s2 >= 11'd147 && y_s2 < 11'd193 && px_s2 >= 12'sd204 && px_s2 < 12'sd278) begin
+                if (digit26x46(px_s2 - 12'sd206, {1'b0, y_s2} - 12'sd147, (stage == 3'd3) ? 4'd10 : cd_bcd[7:4]) ||
+                    digit26x46(px_s2 - 12'sd240, {1'b0, y_s2} - 12'sd147, (stage == 3'd3) ? 4'd10 : cd_bcd[3:0]))
                     ui_rgb_w = stg_col;
             end
-            // Card 3 EW total (14x22) + EW straight/left sub-queues (12x18)
-            if (y_s2 >= 11'd561 && y_s2 < 11'd583 && px_s2 >= 12'sd252 && px_s2 < 12'sd330) begin
-                if ((qew_bcd[11:8] != 4'd0 && digit14x22(px_s2 - 12'sd258, {1'b0, y_s2} - 12'sd561, qew_bcd[11:8])) ||
-                    (qew_bcd[11:4] != 8'd0 && digit14x22(px_s2 - 12'sd278, {1'b0, y_s2} - 12'sd561, qew_bcd[7:4])) ||
-                    digit14x22(px_s2 - 12'sd298, {1'b0, y_s2} - 12'sd561, qew_bcd[3:0]))
-                    ui_rgb_w = 24'h78d4fa;
+            // Card 3 EW Hero Total (18x30 bold bright) + Secondary Straight/Left (10x14 calm muted)
+            if (y_s2 >= 11'd556 && y_s2 < 11'd586 && px_s2 >= 12'sd258 && px_s2 < 12'sd330) begin
+                if ((qew_bcd[11:8] != 4'd0 && digit18x30(px_s2 - 12'sd262, {1'b0, y_s2} - 12'sd556, qew_bcd[11:8])) ||
+                    (qew_bcd[11:4] != 8'd0 && digit18x30(px_s2 - 12'sd284, {1'b0, y_s2} - 12'sd556, qew_bcd[7:4])) ||
+                    digit18x30(px_s2 - 12'sd306, {1'b0, y_s2} - 12'sd556, qew_bcd[3:0]))
+                    ui_rgb_w = 24'h7ee0ff;
             end
-            if (y_s2 >= 11'd623 && y_s2 < 11'd641) begin
-                if (digit12x18(px_s2 - 12'sd74,  {1'b0, y_s2} - 12'sd623, qew_str_bcd[7:4]) ||
-                    digit12x18(px_s2 - 12'sd90,  {1'b0, y_s2} - 12'sd623, qew_str_bcd[3:0]) ||
-                    digit12x18(px_s2 - 12'sd228, {1'b0, y_s2} - 12'sd623, qew_lft_bcd[7:4]) ||
-                    digit12x18(px_s2 - 12'sd244, {1'b0, y_s2} - 12'sd623, qew_lft_bcd[3:0]))
-                    ui_rgb_w = 24'hb8e6ff;
+            if (y_s2 >= 11'd622 && y_s2 < 11'd636) begin
+                if (digit10x14(px_s2 - 12'sd76,  {1'b0, y_s2} - 12'sd622, qew_str_bcd[7:4]) ||
+                    digit10x14(px_s2 - 12'sd89,  {1'b0, y_s2} - 12'sd622, qew_str_bcd[3:0]) ||
+                    digit10x14(px_s2 - 12'sd232, {1'b0, y_s2} - 12'sd622, qew_lft_bcd[7:4]) ||
+                    digit10x14(px_s2 - 12'sd245, {1'b0, y_s2} - 12'sd622, qew_lft_bcd[3:0]))
+                    ui_rgb_w = 24'h8ab8d0;
             end
-            // Card 3 NS total (14x22) + NS straight/left sub-queues (12x18)
-            if (y_s2 >= 11'd667 && y_s2 < 11'd689 && px_s2 >= 12'sd252 && px_s2 < 12'sd330) begin
-                if ((qns_bcd[11:8] != 4'd0 && digit14x22(px_s2 - 12'sd258, {1'b0, y_s2} - 12'sd667, qns_bcd[11:8])) ||
-                    (qns_bcd[11:4] != 8'd0 && digit14x22(px_s2 - 12'sd278, {1'b0, y_s2} - 12'sd667, qns_bcd[7:4])) ||
-                    digit14x22(px_s2 - 12'sd298, {1'b0, y_s2} - 12'sd667, qns_bcd[3:0]))
-                    ui_rgb_w = 24'hffae6b;
+            // Card 3 NS Hero Total (18x30 bold bright) + Secondary Straight/Left (10x14 calm muted)
+            if (y_s2 >= 11'd664 && y_s2 < 11'd694 && px_s2 >= 12'sd258 && px_s2 < 12'sd330) begin
+                if ((qns_bcd[11:8] != 4'd0 && digit18x30(px_s2 - 12'sd262, {1'b0, y_s2} - 12'sd664, qns_bcd[11:8])) ||
+                    (qns_bcd[11:4] != 8'd0 && digit18x30(px_s2 - 12'sd284, {1'b0, y_s2} - 12'sd664, qns_bcd[7:4])) ||
+                    digit18x30(px_s2 - 12'sd306, {1'b0, y_s2} - 12'sd664, qns_bcd[3:0]))
+                    ui_rgb_w = 24'hffb86c;
             end
-            if (y_s2 >= 11'd729 && y_s2 < 11'd747) begin
-                if (digit12x18(px_s2 - 12'sd74,  {1'b0, y_s2} - 12'sd729, qns_str_bcd[7:4]) ||
-                    digit12x18(px_s2 - 12'sd90,  {1'b0, y_s2} - 12'sd729, qns_str_bcd[3:0]) ||
-                    digit12x18(px_s2 - 12'sd228, {1'b0, y_s2} - 12'sd729, qns_lft_bcd[7:4]) ||
-                    digit12x18(px_s2 - 12'sd244, {1'b0, y_s2} - 12'sd729, qns_lft_bcd[3:0]))
-                    ui_rgb_w = 24'hffd4ad;
+            if (y_s2 >= 11'd730 && y_s2 < 11'd744) begin
+                if (digit10x14(px_s2 - 12'sd76,  {1'b0, y_s2} - 12'sd730, qns_str_bcd[7:4]) ||
+                    digit10x14(px_s2 - 12'sd89,  {1'b0, y_s2} - 12'sd730, qns_str_bcd[3:0]) ||
+                    digit10x14(px_s2 - 12'sd232, {1'b0, y_s2} - 12'sd730, qns_lft_bcd[7:4]) ||
+                    digit10x14(px_s2 - 12'sd245, {1'b0, y_s2} - 12'sd730, qns_lft_bcd[3:0]))
+                    ui_rgb_w = 24'hc4a07e;
             end
         end
     end
