@@ -1,9 +1,9 @@
 # do scripts/run_vga.do
 # Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
-# vmap work work
+# vmap work work 
 # Modifying modelsim.ini
-# Start time: 09:22:25 on Dec 02,2026
-# vlog rtl/smart_support.v rtl/smart_traffic_core.v rtl/traffic_scene.v rtl/vga_video.v
+# Start time: 20:16:28 on Dec 07,2026
+# vlog rtl/smart_support.v rtl/smart_traffic_core.v rtl/traffic_scene.v rtl/vga_video.v 
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
 # -- Compiling module smart_timebase
 # -- Compiling module smart_button
@@ -13,7 +13,7 @@
 # -- Compiling module traffic_scene
 # -- Compiling module vga_640x480
 # -- Compiling module vga_colorbars
-#
+# 
 # Top level modules:
 # 	smart_timebase
 # 	smart_button
@@ -23,27 +23,36 @@
 # 	traffic_scene
 # 	vga_640x480
 # 	vga_colorbars
-# End time: 09:22:25 on Dec 02,2026, Elapsed time: 0:00:00
+# End time: 20:16:28 on Dec 07,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
-# Start time: 09:22:25 on Dec 02,2026
-# vlog -sv tb/traffic_scene_tb.sv tb/vga_video_tb.sv
+# Start time: 20:16:28 on Dec 07,2026
+# vlog -sv tb/traffic_scene_tb.sv tb/vga_video_tb.sv 
 # -- Compiling module traffic_scene_tb
 # -- Compiling module vga_video_tb
-#
+# 
 # Top level modules:
 # 	traffic_scene_tb
 # 	vga_video_tb
-# End time: 09:22:25 on Dec 02,2026, Elapsed time: 0:00:00
+# End time: 20:16:28 on Dec 07,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
-# vsim -onfinish exit work.traffic_scene_tb
-# Start time: 09:22:25 on Dec 02,2026
+# vsim -onfinish exit work.traffic_scene_tb 
+# Start time: 20:16:28 on Dec 07,2026
 # Loading sv_std.std
 # Loading work.traffic_scene_tb
 # Loading work.smart_traffic_core
 # Loading work.traffic_scene
+# ** Warning: (vsim-3017) tb/traffic_scene_tb.sv(11): [TFMPC] - Too few port connections. Expected 34, found 27.
+#    Time: 0 ps  Iteration: 0  Instance: /traffic_scene_tb/core File: rtl/smart_traffic_core.v
+# ** Warning: (vsim-3722) tb/traffic_scene_tb.sv(11): [TFMPC] - Missing connection for port 'prediction_available'.
+# ** Warning: (vsim-3722) tb/traffic_scene_tb.sv(11): [TFMPC] - Missing connection for port 'forecast_ew'.
+# ** Warning: (vsim-3722) tb/traffic_scene_tb.sv(11): [TFMPC] - Missing connection for port 'forecast_ns'.
+# ** Warning: (vsim-3722) tb/traffic_scene_tb.sv(11): [TFMPC] - Missing connection for port 'adaptive_budget_valid'.
+# ** Warning: (vsim-3722) tb/traffic_scene_tb.sv(11): [TFMPC] - Missing connection for port 'adaptive_budget_available'.
+# ** Warning: (vsim-3722) tb/traffic_scene_tb.sv(11): [TFMPC] - Missing connection for port 'adaptive_budget'.
+# ** Warning: (vsim-3722) tb/traffic_scene_tb.sv(11): [TFMPC] - Missing connection for port 'adaptive_budget_phase'.
 # TRAFFIC_SCENE_PASS checks=9 logical_seconds=87
 # ** Note: $finish    : tb/traffic_scene_tb.sv(61)
 #    Time: 12295461 ns  Iteration: 0  Instance: /traffic_scene_tb
-# End time: 09:22:28 on Dec 02,2026, Elapsed time: 0:00:03
-# Errors: 0, Warnings: 0
+# End time: 20:16:33 on Dec 07,2026, Elapsed time: 0:00:05
+# Errors: 0, Warnings: 8

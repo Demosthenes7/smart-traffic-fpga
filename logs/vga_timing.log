@@ -3,8 +3,8 @@
 #  onbreak {quit -f -code 1}
 #  Warning: onbreak command for use within macro
 #  vsim -onfinish exit work.vga_video_tb
-# vsim -onfinish exit work.vga_video_tb
-# Start time: 09:22:28 on Dec 02,2026
+# vsim -onfinish exit work.vga_video_tb 
+# Start time: 20:16:33 on Dec 07,2026
 # Loading sv_std.std
 # Loading work.vga_video_tb
 # Loading work.vga_colorbars
@@ -13,5 +13,5 @@
 # VGA_VIDEO_PASS frames=2 samples=840000
 # ** Note: $finish    : tb/vga_video_tb.sv(71)
 #    Time: 33333178615 ps  Iteration: 0  Instance: /vga_video_tb
-# End time: 09:22:31 on Dec 02,2026, Elapsed time: 0:00:03
+# End time: 20:16:35 on Dec 07,2026, Elapsed time: 0:00:02
 # Errors: 0, Warnings: 0

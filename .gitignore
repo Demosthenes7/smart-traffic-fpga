@@ -47,6 +47,7 @@ license.dat
 !/logs/vga_timing.log
 !/logs/vga_cdc.log
 !/logs/vga_rom.log
+!/logs/vga_anim.log
 *.dll
 *.exe
 *.qdz
