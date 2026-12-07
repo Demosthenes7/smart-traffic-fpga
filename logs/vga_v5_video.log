@@ -1,0 +1,32 @@
+# do scripts/run_vga_v5_video.do
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 20:09:42 on Dec 07,2026
+# vlog -work vga_v5_timing_work rtl/vga_video.v 
+# -- Compiling module vga_640x480
+# -- Compiling module vga_colorbars
+# 
+# Top level modules:
+# 	vga_640x480
+# 	vga_colorbars
+# End time: 20:09:42 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 20:09:42 on Dec 07,2026
+# vlog -sv -work vga_v5_timing_work tb/vga_video_tb.sv 
+# -- Compiling module vga_video_tb
+# 
+# Top level modules:
+# 	vga_video_tb
+# End time: 20:09:42 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -onfinish exit vga_v5_timing_work.vga_video_tb 
+# Start time: 20:09:42 on Dec 07,2026
+# Loading sv_std.std
+# Loading vga_v5_timing_work.vga_video_tb
+# Loading vga_v5_timing_work.vga_colorbars
+# Loading vga_v5_timing_work.vga_640x480
+# VGA_VIDEO_PASS frames=2 samples=840000
+# ** Note: $finish    : tb/vga_video_tb.sv(71)
+#    Time: 33333178615 ps  Iteration: 0  Instance: /vga_video_tb
+# End time: 20:09:44 on Dec 07,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 0

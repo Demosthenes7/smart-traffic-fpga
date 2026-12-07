@@ -9,6 +9,7 @@ set_global_assignment -name QIP_FILE ip/pixel_pll/pixel_pll_project.qip
 set_global_assignment -name VERILOG_MACRO "TRAFFIC_VGA=1"
 set_global_assignment -name VERILOG_MACRO "FPGA_SYNTHESIS=1"
 set_global_assignment -name VERILOG_FILE rtl/smart_support.v
+set_global_assignment -name VERILOG_FILE rtl/vga_board_control.v
 set_global_assignment -name VERILOG_FILE rtl/smart_traffic_core.v
 set_global_assignment -name VERILOG_FILE rtl/traffic_smart.v
 set_global_assignment -name VERILOG_FILE rtl/traffic_smart_vga.v

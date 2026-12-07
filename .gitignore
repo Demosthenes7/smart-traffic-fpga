@@ -90,3 +90,19 @@ ai/**/HANDOFF*.md
 !/logs/ai_v2_selected_precheck.log
 !/logs/ai_v2_parallel_runs.json
 !/logs/publication_compat.log
+
+# VGA V5 local simulation libraries and expanded delivery copies
+/*_work/
+/cr_ie_info.json
+/deliverables/*/
+/output/playwright/
+!/logs/vga_control_revision.log
+!/logs/vga_board_control.log
+!/logs/vga_v5_*.log
+!/logs/scene_motion.log
+!/logs/scene_motion_ui.log
+!/logs/scene_motion_quick.log
+
+/evidence/vga-v5-publish-paths.txt
+
+/.playwright-cli/

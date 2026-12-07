@@ -1,0 +1,33 @@
+{
+  "version": "VGA V5",
+  "scope": "pure logic VGA engineering and actual RTL animation viewer",
+  "rtl_direct_content_match_with_validated_delivery": [
+    "smart_support.v",
+    "vga_board_control.v",
+    "smart_traffic_core.v",
+    "traffic_smart.v",
+    "traffic_smart_vga.v",
+    "vga_video.v",
+    "traffic_scene.v"
+  ],
+  "hardware_variant": {
+    "ENABLE_AI": 0,
+    "VGA_MODE": 1
+  },
+  "software_validation": "VGA_V5_验证记录.txt",
+  "operations": "VGA_V5_操作说明.txt",
+  "preview": "preview/vga-v5.html",
+  "preview_source": "60 actual traffic_scene raster frames, not a second browser controller",
+  "old_preview": "preview/intersection.html retains historical reference traces",
+  "sof": "output_files/traffic_smart_vga.sof",
+  "complete_bundle": "deliverables/VGA_V5.zip",
+  "board_validation": "deferred by user",
+  "independent_ai_v4": "unchanged",
+  "publication_exclusions": [
+    "simulation caches",
+    "raw PPM dumps",
+    "expanded delivery directories",
+    "before snapshots except the original control RTL required for before/after simulation",
+    "credentials and licenses"
+  ]
+}

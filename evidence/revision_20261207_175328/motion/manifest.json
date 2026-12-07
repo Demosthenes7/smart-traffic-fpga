@@ -1,0 +1,332 @@
+{
+  "source": "traffic_scene RTL with intersection/panel ROM",
+  "frame_rate_hz": 60,
+  "frame_updates": "one y=1 pass per frame; all active pixels sampled for exported frames",
+  "signals": "controlled lifecycle scenarios; controller integration is tested separately",
+  "pedestrian_names": {
+    "EW": "west/east side crosswalks; people move north/south",
+    "NS": "north/south crosswalks; people move east/west"
+  },
+  "collision_oracle": "exact car-body pixel-set intersections for every close pair at every update; decorative headlight beams excluded",
+  "gif_playback": "slow inspection playback; the PNG frame numbers retain the original 60 Hz times",
+  "scenarios": [
+    {
+      "name": "vehicle_phase0",
+      "frames": [
+        {
+          "frame": 0,
+          "png": "vehicle_phase0_f0.png"
+        },
+        {
+          "frame": 15,
+          "png": "vehicle_phase0_f15.png"
+        },
+        {
+          "frame": 57,
+          "png": "vehicle_phase0_f57.png"
+        },
+        {
+          "frame": 165,
+          "png": "vehicle_phase0_f165.png"
+        },
+        {
+          "frame": 269,
+          "png": "vehicle_phase0_f269.png"
+        }
+      ],
+      "sequence": "vehicle_phase0_sequence.png"
+    },
+    {
+      "name": "vehicle_phase1",
+      "frames": [
+        {
+          "frame": 0,
+          "png": "vehicle_phase1_f0.png"
+        },
+        {
+          "frame": 15,
+          "png": "vehicle_phase1_f15.png"
+        },
+        {
+          "frame": 54,
+          "png": "vehicle_phase1_f54.png"
+        },
+        {
+          "frame": 55,
+          "png": "vehicle_phase1_f55.png"
+        },
+        {
+          "frame": 56,
+          "png": "vehicle_phase1_f56.png"
+        },
+        {
+          "frame": 57,
+          "png": "vehicle_phase1_f57.png"
+        },
+        {
+          "frame": 58,
+          "png": "vehicle_phase1_f58.png"
+        },
+        {
+          "frame": 59,
+          "png": "vehicle_phase1_f59.png"
+        },
+        {
+          "frame": 60,
+          "png": "vehicle_phase1_f60.png"
+        },
+        {
+          "frame": 165,
+          "png": "vehicle_phase1_f165.png"
+        },
+        {
+          "frame": 269,
+          "png": "vehicle_phase1_f269.png"
+        }
+      ],
+      "sequence": "vehicle_phase1_sequence.png"
+    },
+    {
+      "name": "vehicle_phase2",
+      "frames": [
+        {
+          "frame": 0,
+          "png": "vehicle_phase2_f0.png"
+        },
+        {
+          "frame": 15,
+          "png": "vehicle_phase2_f15.png"
+        },
+        {
+          "frame": 57,
+          "png": "vehicle_phase2_f57.png"
+        },
+        {
+          "frame": 165,
+          "png": "vehicle_phase2_f165.png"
+        },
+        {
+          "frame": 269,
+          "png": "vehicle_phase2_f269.png"
+        }
+      ],
+      "sequence": "vehicle_phase2_sequence.png"
+    },
+    {
+      "name": "vehicle_phase3",
+      "frames": [
+        {
+          "frame": 0,
+          "png": "vehicle_phase3_f0.png"
+        },
+        {
+          "frame": 15,
+          "png": "vehicle_phase3_f15.png"
+        },
+        {
+          "frame": 54,
+          "png": "vehicle_phase3_f54.png"
+        },
+        {
+          "frame": 55,
+          "png": "vehicle_phase3_f55.png"
+        },
+        {
+          "frame": 56,
+          "png": "vehicle_phase3_f56.png"
+        },
+        {
+          "frame": 57,
+          "png": "vehicle_phase3_f57.png"
+        },
+        {
+          "frame": 58,
+          "png": "vehicle_phase3_f58.png"
+        },
+        {
+          "frame": 59,
+          "png": "vehicle_phase3_f59.png"
+        },
+        {
+          "frame": 60,
+          "png": "vehicle_phase3_f60.png"
+        },
+        {
+          "frame": 165,
+          "png": "vehicle_phase3_f165.png"
+        },
+        {
+          "frame": 269,
+          "png": "vehicle_phase3_f269.png"
+        }
+      ],
+      "sequence": "vehicle_phase3_sequence.png"
+    },
+    {
+      "name": "pedestrian_axis0",
+      "frames": [
+        {
+          "frame": 1,
+          "png": "pedestrian_axis0_f1.png"
+        },
+        {
+          "frame": 10,
+          "png": "pedestrian_axis0_f10.png"
+        },
+        {
+          "frame": 71,
+          "png": "pedestrian_axis0_f71.png"
+        },
+        {
+          "frame": 72,
+          "png": "pedestrian_axis0_f72.png"
+        },
+        {
+          "frame": 73,
+          "png": "pedestrian_axis0_f73.png"
+        },
+        {
+          "frame": 136,
+          "png": "pedestrian_axis0_f136.png"
+        },
+        {
+          "frame": 141,
+          "png": "pedestrian_axis0_f141.png"
+        },
+        {
+          "frame": 275,
+          "png": "pedestrian_axis0_f275.png"
+        }
+      ],
+      "sequence": "pedestrian_axis0_sequence.png"
+    },
+    {
+      "name": "pedestrian_axis1",
+      "frames": [
+        {
+          "frame": 1,
+          "png": "pedestrian_axis1_f1.png"
+        },
+        {
+          "frame": 10,
+          "png": "pedestrian_axis1_f10.png"
+        },
+        {
+          "frame": 71,
+          "png": "pedestrian_axis1_f71.png"
+        },
+        {
+          "frame": 72,
+          "png": "pedestrian_axis1_f72.png"
+        },
+        {
+          "frame": 73,
+          "png": "pedestrian_axis1_f73.png"
+        },
+        {
+          "frame": 136,
+          "png": "pedestrian_axis1_f136.png"
+        },
+        {
+          "frame": 141,
+          "png": "pedestrian_axis1_f141.png"
+        },
+        {
+          "frame": 275,
+          "png": "pedestrian_axis1_f275.png"
+        }
+      ],
+      "sequence": "pedestrian_axis1_sequence.png"
+    },
+    {
+      "name": "ui_group0",
+      "frames": [
+        {
+          "frame": 0,
+          "png": "ui_group0_f0.png"
+        }
+      ],
+      "sequence": "ui_group0_sequence.png"
+    },
+    {
+      "name": "ui_group1",
+      "frames": [
+        {
+          "frame": 0,
+          "png": "ui_group1_f0.png"
+        }
+      ],
+      "sequence": "ui_group1_sequence.png"
+    },
+    {
+      "name": "ui_group2",
+      "frames": [
+        {
+          "frame": 0,
+          "png": "ui_group2_f0.png"
+        }
+      ],
+      "sequence": "ui_group2_sequence.png"
+    },
+    {
+      "name": "ui_group3",
+      "frames": [
+        {
+          "frame": 0,
+          "png": "ui_group3_f0.png"
+        }
+      ],
+      "sequence": "ui_group3_sequence.png"
+    },
+    {
+      "name": "ui_group4",
+      "frames": [
+        {
+          "frame": 0,
+          "png": "ui_group4_f0.png"
+        }
+      ],
+      "sequence": "ui_group4_sequence.png"
+    },
+    {
+      "name": "ui_group5",
+      "frames": [
+        {
+          "frame": 0,
+          "png": "ui_group5_f0.png"
+        }
+      ],
+      "sequence": "ui_group5_sequence.png"
+    },
+    {
+      "name": "single_waiting_route",
+      "frames": [
+        {
+          "frame": 0,
+          "png": "single_waiting_route_f0.png"
+        },
+        {
+          "frame": 1,
+          "png": "single_waiting_route_f1.png"
+        },
+        {
+          "frame": 119,
+          "png": "single_waiting_route_f119.png"
+        },
+        {
+          "frame": 120,
+          "png": "single_waiting_route_f120.png"
+        },
+        {
+          "frame": 180,
+          "png": "single_waiting_route_f180.png"
+        },
+        {
+          "frame": 369,
+          "png": "single_waiting_route_f369.png"
+        }
+      ],
+      "sequence": "single_waiting_route_sequence.png"
+    }
+  ]
+}

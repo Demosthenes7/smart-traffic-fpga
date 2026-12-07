@@ -1,0 +1,57 @@
+# do scripts/run_vga_v5_cdc.do
+# vga_v5_cdc_work
+# Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
+# vmap vga_v5_cdc_work vga_v5_cdc_work 
+# Modifying modelsim.ini
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 20:15:26 on Dec 07,2026
+# vlog -work vga_v5_cdc_work "+define+TRAFFIC_VGA" rtl/smart_support.v rtl/vga_board_control.v rtl/smart_traffic_core.v rtl/traffic_smart.v rtl/traffic_scene.v rtl/vga_video.v rtl/traffic_smart_vga.v 
+# -- Compiling module smart_timebase
+# -- Compiling module smart_button
+# -- Compiling module smart_flow_stats
+# -- Compiling module smart_hex7
+# -- Compiling module vga_board_control
+# -- Compiling module vga_flow_stats
+# -- Compiling module smart_traffic_core
+# -- Compiling module traffic_smart
+# -- Compiling module traffic_scene
+# -- Compiling module vga_640x480
+# -- Compiling module vga_colorbars
+# -- Compiling module traffic_smart_vga
+# 
+# Top level modules:
+# 	vga_colorbars
+# 	traffic_smart_vga
+# End time: 20:15:27 on Dec 07,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 20:15:27 on Dec 07,2026
+# vlog -work vga_v5_cdc_work -sv tb/vga_v5_cdc_tb.sv 
+# -- Compiling module pixel_pll
+# -- Compiling module vga_v5_cdc_tb
+# 
+# Top level modules:
+# 	pixel_pll
+# 	vga_v5_cdc_tb
+# End time: 20:15:27 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -onfinish exit vga_v5_cdc_work.vga_v5_cdc_tb 
+# Start time: 20:15:27 on Dec 07,2026
+# Loading sv_std.std
+# Loading vga_v5_cdc_work.vga_v5_cdc_tb
+# Loading vga_v5_cdc_work.traffic_smart_vga
+# Loading vga_v5_cdc_work.traffic_smart
+# Loading vga_v5_cdc_work.smart_timebase
+# Loading vga_v5_cdc_work.smart_traffic_core
+# Loading vga_v5_cdc_work.smart_hex7
+# Loading vga_v5_cdc_work.pixel_pll
+# Loading vga_v5_cdc_work.traffic_scene
+# Loading vga_v5_cdc_work.vga_640x480
+# Loading vga_v5_cdc_work.vga_board_control
+# Loading vga_v5_cdc_work.vga_flow_stats
+# Loading vga_v5_cdc_work.smart_button
+# VGA_V5_CDC_PASS checks=102 coherent_frames=33 ew_tokens=11 ns_tokens=7
+# ** Note: $finish    : tb/vga_v5_cdc_tb.sv(92)
+#    Time: 34483658 ps  Iteration: 1  Instance: /vga_v5_cdc_tb
+# End time: 20:15:27 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0

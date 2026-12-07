@@ -1,0 +1,37 @@
+VGA V5 change: original non-VGA top compatibility check — 2026-12-07
+
+Tool: ModelSim Intel FPGA Starter10.5b.
+Entry: scripts/run_vga_v5_legacy_top.do
+Library: vga_v5_legacy_top_work (independent from all VGA simulation libraries).
+Transcript: logs/vga_v5_legacy_top.log
+
+The script parses the seven VERILOG_FILE entries in traffic_smart.qsf and
+compiles them without TRAFFIC_VGA. It compiles and runs the unchanged original
+tb/traffic_smart_board_tb.sv. There is no VGA_MODE parameter override, so the
+original top uses VGA_MODE=0 and the original V4 AI defaults. All model/weight
+files are read in place; no AI directory file, RTL file or board test is edited.
+This check performs no training, parameter search or AI bitstream compilation.
+
+Result: full board test PASS, process exit0, Errors0, Warnings0.
+TRAFFIC_SMART_BOARD_PASS checks=4798968 scenarios=5
+CLK_HZ=2000 debounce_cycles=40 AI_INPUTS=128
+Simulator run elapsed1m44s; simulated time5,314,927ns, using the original
+board test acceleration/clock and original assertions. Assertion count is
+monitor observations, not the number of independent scenarios.
+
+Original scenarios completed:
+1. Original asynchronous KEY0 reset, priority debounce/held input, selected urgentNS.
+2. Original held pedestrian key gives one independent pedestrian request.
+3. Original automatic switch rates and KEY3 selected-direction manual arrival.
+4. Original night switch is applied only after the safe phase boundary.
+5. Original frozen ROM V4 neural predictor cold-start, MA8 bootstrap after8
+   valid samples, neural readiness after configured128-sample history, Q4
+   prediction publication into core, MPC budget publication into core, and
+   held KEY3 forecast diagnostics followed by queue display restoration.
+
+This is an RTL/top-level backward-compatibility regression. It does not replace
+physical AI/VGA timing reports or board observation. The V5 software/bitstream
+workflow remains separate from the frozen AI V4 implementation.
+
+The original test also writes traffic_smart_board.vcd in the project root.
+That generated waveform is not required in the VGA V5 delivery package.

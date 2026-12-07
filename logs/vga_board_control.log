@@ -1,0 +1,61 @@
+# do scripts/run_vga_board_control.do
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:00:51 on Dec 07,2026
+# vlog -work work_vga_board_control rtl/smart_support.v rtl/vga_board_control.v 
+# -- Compiling module smart_timebase
+# -- Compiling module smart_button
+# -- Compiling module smart_flow_stats
+# -- Compiling module smart_hex7
+# -- Compiling module vga_board_control
+# -- Compiling module vga_flow_stats
+# 
+# Top level modules:
+# 	smart_timebase
+# 	smart_flow_stats
+# 	smart_hex7
+# 	vga_board_control
+# 	vga_flow_stats
+# End time: 18:00:51 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 18:00:51 on Dec 07,2026
+# vlog -sv -work work_vga_board_control tb/vga_board_control_tb.sv 
+# -- Compiling module vga_board_control_tb
+# 
+# Top level modules:
+# 	vga_board_control_tb
+# End time: 18:00:51 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -onfinish exit work_vga_board_control.vga_board_control_tb 
+# Start time: 18:00:51 on Dec 07,2026
+# Loading sv_std.std
+# Loading work_vga_board_control.vga_board_control_tb
+# Loading work_vga_board_control.vga_board_control
+# Loading work_vga_board_control.vga_flow_stats
+# Loading work_vga_board_control.smart_button
+# BOARD_SCENARIO startup, group guard and declared default demonstration rates EW=1 NS=1
+# BOARD_SCENARIO KEY0 bounce is rejected and four keys are one-shot
+# BOARD_SCENARIO priority group maps all four keys, including KEY0 without reset
+# BOARD_EVENT priority t=4450000 group=1 bits=0001
+# BOARD_EVENT priority t=5150000 group=1 bits=0010
+# BOARD_EVENT priority t=5850000 group=1 bits=0100
+# BOARD_EVENT priority t=6550000 group=1 bits=1000
+# BOARD_SCENARIO pedestrian and timing groups, inactive keys cannot reset
+# BOARD_EVENT pedestrian t=7900000 group=2 bits=01
+# BOARD_EVENT pedestrian t=8600000 group=2 bits=10
+# BOARD_SCENARIO automatic rate adjustments saturate at 0 and 3, persist after exit
+# BOARD_SCENARIO illegal multi-selection rejects all keys, retains pending work and automatic traffic
+# BOARD_SCENARIO held keys must release after switching groups, including pre-debounce hold
+# BOARD_EVENT priority t=26560000 group=1 bits=0010
+# BOARD_EVENT pedestrian t=28460000 group=2 bits=01
+# BOARD_EVENT priority t=31490000 group=1 bits=1000
+# BOARD_SCENARIO switch bounce blocks keys before 20ms stable group, release bounce cannot rearm
+# BOARD_EVENT priority t=34750000 group=1 bits=0001
+# BOARD_SCENARIO default KEY0 is one synchronous reset, settings clear, held keys stay blocked
+# BOARD_EVENT reset t=37450000 group=0
+# STATS_SCENARIO departures on arbitrary frames, boundary events and saturation
+# VGA_BOARD_CONTROL_PASS checks=3206 scenarios=10 reset_events=1 priority_events=7 pedestrian_events=3 randomized_stats_cycles=1000 debounce_cycles=20
+# ** Note: $finish    : tb/vga_board_control_tb.sv(313)
+#    Time: 50417 ns  Iteration: 0  Instance: /vga_board_control_tb
+# End time: 18:00:52 on Dec 07,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

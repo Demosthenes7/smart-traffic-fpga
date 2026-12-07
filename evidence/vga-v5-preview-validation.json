@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "preview": "preview/vga-v5.html",
+  "engine": "Microsoft Edge / Playwright CLI",
+  "scenario_groups": 13,
+  "traffic_groups": 7,
+  "raster_images_decoded": 60,
+  "animated_gifs_verified": 4,
+  "checks": [
+    "scenario selection",
+    "previous/next frame",
+    "range keyboard navigation",
+    "sample playback",
+    "animated GIF motion and pause",
+    "all linked artifacts available",
+    "no browser script errors",
+    "responsive document width and 4:3 frame display",
+    "historical page label and V5 return link"
+  ],
+  "viewport_widths": [
+    1440,
+    768,
+    390
+  ],
+  "screenshots": [
+    "output/playwright/vga-v5-desktop.png",
+    "output/playwright/vga-v5-mobile.png"
+  ],
+  "history_page": "preview/intersection.html",
+  "evidence_class": "real RTL pixel exports; controlled scene stimuli; controller integration documented separately"
+}

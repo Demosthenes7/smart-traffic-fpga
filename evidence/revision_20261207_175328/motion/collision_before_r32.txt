@@ -1,0 +1,5 @@
+R32 pre-fix actual RTL trace collision evidence
+CSV source: objects_before_r32.csv
+Car body pixel sets include body/outline; decorative light beam excluded.
+scenario=1 frame=71 ids=4/12 centers=(255,223)/(267,225) progress=142/82
+scenario=3 frame=71 ids=20/28 centers=(257,255)/(255,267) progress=142/82

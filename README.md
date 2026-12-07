@@ -1,31 +1,77 @@
-# 智能交通灯控制系统（V4整体排队优化）
+# 智能交通灯控制系统：VGA V5 与独立 AI V4
+
+本仓库并列提供 **VGA V5 纯逻辑路口**与**独立 AI V4 冻结版**，目标器件均为 DE1-SoC / Cyclone V 5CSEMA5F31C6。两版采用各自的工程、位流和操作映射。
+
+|版本|工程与顶层|位流与说明|
+|---|---|---|
+|**VGA V5**|[traffic_smart_vga.qpf](traffic_smart_vga.qpf)，`traffic_smart_vga`，`ENABLE_AI=0`、`VGA_MODE=1`|[最新SOF](output_files/traffic_smart_vga.sof) · [操作说明](VGA_V5_操作说明.txt) · [验证记录](VGA_V5_验证记录.txt) · [完整交付ZIP](deliverables/VGA_V5.zip)|
+|**独立 AI V4**|[traffic_smart.qpf](traffic_smart.qpf)，`traffic_smart`，默认 `ENABLE_AI=1`、`AI_GENERATION=4`、`VGA_MODE=0`|[AI位流](output_files/traffic_smart.sof) · [冻结模型与技术说明](ai/optimization_v4/README.md)|
+
+## VGA V5：连续路口动画与纯逻辑控制
+
+VGA V5 已完成 ModelSim 控制、按键、跨域、连续对象和完整集成验证，以及 Quartus Standard 17.1 完整编译与四角 TimeQuest 检查。本轮交付软件验证和位流；实板下载与现场观察由用户后续开展。
+
+FPGA 独立生成 **640×480、25.2MHz、60Hz** VGA 视频。原有道路、车道箭头、信号灯和中文侧栏布局继续使用，控制卡显示当前拨码组、四键用途与两方向来车设定。下载仓库后可用浏览器打开 [真实 RTL 连续动画查看器](preview/vga-v5.html)，查看四个车辆相位及两组行人的逐帧运动。
+
+下列动画和画面由实际 `traffic_scene.v` 仿真逐帧、逐像素导出：
+
+![VGA V5：东西车辆沿连续圆弧左转](evidence/revision_20261207_175328/motion/vehicle_phase1_arc_slow.gif)
+
+![VGA V5：南北左转相位与实时侧栏](evidence/revision_20261207_175328/motion/vehicle_phase3_f57.png)
+
+### V5 控制与动画
+
+- **相位入口锁存绿灯预算。** 流量与队列继续按真实秒统计；同一相位倒计时逐秒减1，SW9 从下一普通车辆相位起生效。实际车绿保持15—45秒，黄灯3秒，全红至少1秒。
+- **车人与横道按实际路径联动。** “东西行人”指西、东两侧竖向横道，实际南北向行走；“南北行人”指北、南两侧横向横道，实际东西向行走。东西直行配合南北横道组，南北直行配合东西横道组，实际行走方向与直行车辆平行。
+- **左转同相位分时。** 先4秒允许相应行人出发，再4秒清空；确认在途对象清空后执行15—45秒车辆绿灯。左转因此额外含8秒行人前缀，主倒计时最高53秒。独立8秒行人相位、双向公平请求及紧急/黄灯/全红/夜间过渡继续保留。
+- **对象拥有独立生命周期。** 8条车道各4个槽，最多32辆可见车辆，另有8个行人对象。候车对象保持原车道与路线；已出发对象不因队列递减或信号变化消失。车辆走完整停止线、横道、路口及出口，左转使用提前起弧的 **R72 连续四分之一圆**；行人走到对面人行道后离场。
+- **实际出发才扣队列。** 对象越过停止线的累计发车事件返回控制域，队列按实际事件减少；行人启动回执携带请求代号，新请求不会被旧回执清除。清空期间禁止新对象出发，在途对象完成通行。
+- **整帧跨域握手。** 前向为69位交通状态加32位控制/请求/确认字段，反馈为36位占用、发车计数与行人实际服务回执。复位 epoch 阻止旧回执进入新队列。
+
+本轮明确设置的演示默认值为东西1辆/秒、南北1辆/秒；两方向每12秒各生成一次行人请求，错开6秒。数字队列表示0—255辆的方向聚合积压，可见对象数量受32辆显示槽限制。
+
+### V5 板上操作
+
+拨码选择功能，按键提交命令；SW0—3 一次只打开一只，按键按一次并松开。
+
+|拨码组|KEY0|KEY1|KEY2|KEY3|
+|---|---|---|---|---|
+|SW0—3 全关：默认|同步复位|—|—|手动加1辆车，方向由SW4选择|
+|只开SW0：优先|东西一般|南北一般|东西紧急|南北紧急|
+|只开SW1：行人|—|东西行人请求|南北行人请求|—|
+|只开SW2：配时|—|高峰|平峰|夜间黄闪|
+|只开SW3：自动来车|东西减1|东西加1|南北减1|南北加1|
+
+SW4 仅选默认组手动加车方向，0东西、1南北；SW9 独立控制自适应；SW5—8 无功能。两方向来车量各自保存在0—3辆/秒，退出SW3继续运行，显式设为0后停止该方向自动来车。四键均20ms消抖；切组时按住的键需先松开。SW0—3 多选时提示只保留一只，停止接收新按键命令，既有请求及交通继续运行。
+
+完整灯号、HEX含义与操作边界见 [VGA_V5_操作说明.txt](VGA_V5_操作说明.txt)。下文的原KEY/SW映射仅适用于独立AI V4。
+
+### V5 复现与交付
+
+- `open_vga.cmd`：打开 VGA 工程。
+- `compile_vga.cmd`：完整编译 VGA V5，位流输出为 [output_files/traffic_smart_vga.sof](output_files/traffic_smart_vga.sof)。
+- `run_vga_sim.cmd`：运行 VGA V5 软件验证入口。
+- [VGA_V5_验证记录.txt](VGA_V5_验证记录.txt)：具体故障原因、修改、复测、资源及最终时序结果。
+- [VGA_V5.zip](deliverables/VGA_V5.zip)：本轮完整工程交付包。
+- [preview/vga-v5.html](preview/vga-v5.html)：实际 RTL 导出动画与连续帧查看入口。
+
+|最终 VGA V5 检查|结果|
+|---|---|
+|完整编译与器件|Quartus Standard17.1，5CSEMA5F31C6，成功生成新SOF|
+|资源|4816 ALM、2671寄存器、96 I/O、362/397 M10K、1 PLL、0 DSP|
+|四角TimeQuest|最差setup **+1.234ns**、hold **+0.168ns**；TNS=0，无未约束路径|
+|VGA视频时序|800×525总周期、640×480有效区，2帧840000采样通过|
+|完整集成|183逻辑秒、10962帧，四车辆相位、两组联动与独立行人、实际发车扣队列及请求回执通过|
+|默认演示|全SW0、四键释放，24秒实际RTL默认车流与两组自动行人服务通过|
+|旧顶层兼容|不定义TRAFFIC_VGA、VGA_MODE默认0，原AI V4板级TB全部5场景通过|
+
+## 独立 AI V4：冻结范围
 
 当前冻结版本为V4“非对称预测训练＋MA8因果启动＋约束队列MPC”。目标DE1-SoC 5CSEMA5F31C6，50MHz。2026-12-06真实完成Quartus Standard17.1整机编译、ModelSim组件/边界/板级与八臂闭环、NativeLink和独立参考交叉核对。实板下载与最终报告尚未完成。
 
 默认ENABLE_AI=1、AI_GENERATION=4；AI位流为output_files/traffic_smart.sof。[V4技术说明](ai/optimization_v4/README.md)、[教师要求覆盖](ai/optimization_v4/REQUIREMENT_COVERAGE.md)、[最终机器汇总](verification_summary.json)。V1/V2/V3目录与旧交付包作为历史保留。
 
-## VGA路口界面（保留的纯逻辑变体）
-
-新增独立工程 `traffic_smart_vga.qpf`，顶层 `traffic_smart_vga`。双击 `compile_vga.cmd` 完整编译，生成 `output_files/traffic_smart_vga.sof`；`run_vga_sim.cmd` 运行画面、VGA 时序和跨时钟快照自检。原 `traffic_smart.qpf` 和全部 KEY/SW/LED/HEX 操作保持兼容。
-
-板端输出 640×480、25.2 MHz 像素时钟（60 Hz），由 FPGA 自己生成 VGA 信号，不需要电脑向板子发送视频。使用 DE1-SoC VGA 口和支持该时序的有源 VGA→HDMI 转换器。新界面尚未实板验收，不能把编译/仿真结果当成显示器接线和转换器兼容性的验证。
-
-画面取自确认后的路口：等宽车道、按参考 SVG 原始轮廓等比缩放的路面箭头、远端机动车灯、独立行人灯；东西左转绿箭头分别朝下/朝上，南北机动车灯位于各自驶入车道的正对面。道路及中文标签存储为 RGB332 图形 ROM，灯态、剩余秒数、相位/方案编号和队列直接读取原控制器。50 MHz 到像素域使用请求/应答握手，每帧垂直消隐时取得一致快照。右侧待处理值为 `{pending_priority[3:0],pending_ped[1:0]}` 的十进制位图值。
-
-车辆是队列驱动的示意动画：有队列时在对应车道显示最多两辆车，绿灯时运动，左转路径折向出路；原统计只有东西/南北聚合队列，不能表示每条车道的真实车辆数量。底部六段指示相位 0–5（东西直行、东西左转、南北直行、南北左转、东西行人、南北行人）。640×480 板端采用紧凑布局与有限色深，电脑浏览器预览保留原布局与抗锯齿效果。
-
-- `rtl/traffic_scene.v`：同步图形 ROM、灯态合成、数字、车辆动画。
-- `rtl/traffic_smart_vga.v`：PLL、完整状态快照、VGA 输出连接。
-- `assets/intersection.hex` / `panel.hex`：可直接用于综合的 ROM 内容。
-- `assets/road-arrows-reference.svg`：用户指定的路面箭头尺寸和位置参考。
-- `preview/intersection.html`：确认后的电脑预览源码（内嵌 ModelSim 历史轨迹，不是实时上板数据）。
-- `scripts/export_scene.cjs`：用 Playwright 和 Edge 从确认版界面重建图形 ROM；需安装 Playwright 或设置 `PLAYWRIGHT_MODULE`。
-- `scripts/make_panel.py`：使用 Pillow 和微软雅黑重建中文面板 ROM。
-- `evidence/board-left-turn.png`：由真实 RTL 仿真逐像素导出的板端画面。
-
-本节的VGA位流与资源属于2026-12-02历史记录；当前AI V4使用独立主工程，VGA包装器保持ENABLE_AI=0，联合AI与VGA尚未实现，详见PUBLICATION.md。
-
-## 打开和复现
+## 独立 AI V4：打开和复现
 
 - open_quartus.cmd：准备到D:/EDA-work/traffic_smart短路径并打开工程。
 - compile.cmd：完整编译并检查新SOF。
@@ -33,13 +79,13 @@
 - run_nativelink.cmd：Quartus自动启动真实板级TB。
 - open_wave.cmd：打开核心自检波形，首次先运行仿真。
 
-本目录是权威工程，D盘仅工具副本。入口逐个运行，仿真前关闭旧波形窗口以释放WLF。QPF为traffic_smart.qpf，顶层traffic_smart，设计Verilog-2001、TB为SystemVerilog。[训练与验证复现](ai/optimization_v4/REPRODUCE.md)。
+以上为独立 AI V4 的既有入口，脚本使用 D:/EDA-work/traffic_smart 工具副本；VGA V5 使用上方独立工程入口。入口逐个运行，仿真前关闭旧波形窗口以释放WLF。AI QPF为traffic_smart.qpf，顶层traffic_smart，设计Verilog-2001、TB为SystemVerilog。[训练与验证复现](ai/optimization_v4/REPRODUCE.md)。
 
-## GitHub模型入口
+## 独立 AI V4：模型入口
 
 当前模型、checkpoint、ROM、训练/导出和推理代码见[发布说明](PUBLICATION.md)；大型原件、全量性能trace和预测缓存保留本地，GitHub提供指标与可复现代码。
 
-## 总体结构与控制接口
+## 独立 AI V4：总体结构与控制接口
 
 ```mermaid
 flowchart LR
@@ -62,7 +108,7 @@ flowchart LR
 
 MPC在15、17、…、45秒中最小化未来32秒双向队列面积＋8倍终端最大队列，同成本取较短预算。双published queue同时≥224时普通自适应预算取45秒；安全FSM最终执行最小绿、黄灯/全红、优先与行人规则。
 
-## 必做功能、配时与仲裁
+## 独立 AI V4：功能、配时与仲裁
 
 |功能|实现|
 |---|---|
@@ -102,7 +148,9 @@ stateDiagram-v2
 
 全红结束按紧急→一般→可服务行人→普通车辆或夜间选择，同级方向轮询。黄灯、全红期间继续锁存请求。额外服务不改变保存的下一个普通相位。pending合并同向请求，持键只形成一次事件；当前行人绿同向新请求视为本次服务，另一方向继续排队。夜间两次行人间至少插入1秒黄闪。行人相位4/5为东西/南北；阶段0/1/2/3为绿/黄/全红/夜间。
 
-## 上板映射
+## 独立 AI V4：上板映射（不用于 VGA V5）
+
+以下操作只适用于 `traffic_smart.sof` 的独立 AI V4。VGA V5 使用上方分组命令表及 [V5操作说明](VGA_V5_操作说明.txt)。
 
 KEY低有效，SW向上为1。
 
@@ -127,7 +175,7 @@ KEY低有效，SW向上为1。
 
 队列只估计双方向积压，不区分直行/左转；每个车辆绿秒最多服务2辆。核心保留全部红黄绿信号供仿真，板上用四路绿灯、共用黄灯和相位号观察。KEY3兼作到达输入，观察预测时仍会增加1辆，比较两版本须匹配操作。纯逻辑SOF为`ai/results/logic_reference/traffic_smart.sof`，两版均置SW9=1比较；SW9=0关闭整个自适应。[板级对比步骤](ai/BOARD_COMPARISON.md)。
 
-## 当前真实验证
+## 独立 AI V4：已完成验证
 
 |检查|结果|
 |---|---|
@@ -148,7 +196,7 @@ KEY低有效，SW向上为1。
 
 板级/闭环TB每逻辑秒2000拍，20ms消抖40拍，控制秒数未改；综合顶层仍50MHz。日志分别位于logs/simulation_results_v4.json、ai_v4_coverage_runs.json、nativelink.log，完整性能在ai/optimization_v4/results。
 
-## 文件与待办
+## 独立 AI V4：文件与待办
 
 RTL包含时基/消抖/统计/显示、参数ROM并行MLP、V4因果启动器、整数MPC、安全核心及板级连接。引脚在board_pins.tcl，时序在SDC，器件/NativeLink在QSF。原始作业和历史合同保留于requirements，2026-12-01合同中的AI预留状态属于历史。
 

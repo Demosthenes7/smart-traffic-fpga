@@ -1,0 +1,535 @@
+# do scripts/run_vga_control.do
+# evidence/revision_20261207_175328
+# vga_control_work
+# Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
+# vmap vga_control_work vga_control_work 
+# Modifying modelsim.ini
+# filede8a098
+# 1
+# filede8a048
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 20:15:28 on Dec 07,2026
+# vlog -work vga_control_work rtl/smart_support.v evidence/revision_20261207_175328/control_before_core.v rtl/smart_traffic_core.v 
+# -- Compiling module smart_timebase
+# -- Compiling module smart_button
+# -- Compiling module smart_flow_stats
+# -- Compiling module smart_hex7
+# -- Compiling module smart_traffic_core_before
+# -- Compiling module smart_traffic_core
+# 
+# Top level modules:
+# 	smart_timebase
+# 	smart_button
+# 	smart_flow_stats
+# 	smart_hex7
+# 	smart_traffic_core_before
+# 	smart_traffic_core
+# End time: 20:15:28 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 20:15:28 on Dec 07,2026
+# vlog -sv -work vga_control_work tb/vga_control_tb.sv 
+# -- Compiling module vga_control_tb
+# 
+# Top level modules:
+# 	vga_control_tb
+# End time: 20:15:28 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -onfinish exit vga_control_work.vga_control_tb 
+# Start time: 20:15:28 on Dec 07,2026
+# Loading sv_std.std
+# Loading vga_control_work.vga_control_tb
+# Loading vga_control_work.smart_flow_stats
+# Loading vga_control_work.smart_traffic_core
+# Loading vga_control_work.smart_traffic_core_before
+# VGA_CONTROL_SCENARIO 1: same conditions: 3 EW arrivals/s, one initially queued car, SW9 ON at015
+# TICK case=1 s=1 sec_tick=1 EW flow=4 q=4 candidate=20 latched=20 actual=20 phase=0 stage=0 old_target=20 old_actual=20
+# TICK case=1 s=2 sec_tick=1 EW flow=3 q=5 candidate=20 latched=20 actual=19 phase=0 stage=0 old_target=20 old_actual=19
+# TICK case=1 s=3 sec_tick=1 EW flow=3 q=6 candidate=20 latched=20 actual=18 phase=0 stage=0 old_target=20 old_actual=18
+# TICK case=1 s=4 sec_tick=1 EW flow=3 q=7 candidate=20 latched=20 actual=17 phase=0 stage=0 old_target=20 old_actual=17
+# TICK case=1 s=5 sec_tick=1 EW flow=3 q=8 candidate=20 latched=20 actual=16 phase=0 stage=0 old_target=20 old_actual=16
+# TICK case=1 s=6 sec_tick=1 EW flow=3 q=9 candidate=20 latched=20 actual=15 phase=0 stage=0 old_target=20 old_actual=15
+# TICK case=1 s=7 sec_tick=1 EW flow=3 q=10 candidate=31 latched=20 actual=14 phase=0 stage=0 old_target=31 old_actual=25
+# TICK case=1 s=8 sec_tick=1 EW flow=3 q=11 candidate=31 latched=20 actual=13 phase=0 stage=0 old_target=31 old_actual=24
+# TICK case=1 s=9 sec_tick=1 EW flow=3 q=12 candidate=32 latched=20 actual=12 phase=0 stage=0 old_target=32 old_actual=24
+# TICK case=1 s=10 sec_tick=1 EW flow=3 q=13 candidate=32 latched=20 actual=11 phase=0 stage=0 old_target=32 old_actual=23
+# TICK case=1 s=11 sec_tick=1 EW flow=3 q=14 candidate=33 latched=20 actual=10 phase=0 stage=0 old_target=33 old_actual=23
+# TICK case=1 s=12 sec_tick=1 EW flow=3 q=15 candidate=33 latched=20 actual=9 phase=0 stage=0 old_target=33 old_actual=22
+# TICK case=1 s=13 sec_tick=1 EW flow=3 q=16 candidate=34 latched=20 actual=8 phase=0 stage=0 old_target=34 old_actual=22
+# TICK case=1 s=14 sec_tick=1 EW flow=3 q=17 candidate=34 latched=20 actual=7 phase=0 stage=0 old_target=34 old_actual=21
+# TICK case=1 s=15 sec_tick=1 EW flow=3 q=18 candidate=35 latched=20 actual=6 phase=0 stage=0 old_target=35 old_actual=21
+# TICK case=1 s=16 sec_tick=1 EW flow=3 q=19 candidate=35 latched=20 actual=5 phase=0 stage=0 old_target=35 old_actual=20
+# TICK case=1 s=17 sec_tick=1 EW flow=3 q=20 candidate=36 latched=20 actual=4 phase=0 stage=0 old_target=36 old_actual=20
+# TICK case=1 s=18 sec_tick=1 EW flow=3 q=21 candidate=36 latched=20 actual=3 phase=0 stage=0 old_target=36 old_actual=19
+# TICK case=1 s=19 sec_tick=1 EW flow=3 q=22 candidate=37 latched=20 actual=2 phase=0 stage=0 old_target=37 old_actual=19
+# TICK case=1 s=20 sec_tick=1 EW flow=3 q=23 candidate=37 latched=20 actual=1 phase=0 stage=0 old_target=37 old_actual=18
+# TICK case=1 s=21 sec_tick=1 EW flow=3 q=24 candidate=38 latched=20 actual=3 phase=0 stage=1 old_target=38 old_actual=18
+# TICK case=1 s=22 sec_tick=1 EW flow=3 q=27 candidate=39 latched=20 actual=2 phase=0 stage=1 old_target=38 old_actual=17
+# TICK case=1 s=23 sec_tick=1 EW flow=3 q=30 candidate=41 latched=20 actual=1 phase=0 stage=1 old_target=39 old_actual=17
+# TICK case=1 s=24 sec_tick=1 EW flow=3 q=33 candidate=42 latched=20 actual=1 phase=0 stage=2 old_target=39 old_actual=16
+# TICK case=1 s=25 sec_tick=1 EW flow=3 q=36 candidate=39 latched=37 actual=45 phase=1 stage=0 old_target=40 old_actual=16
+# VGA_CONTROL_SCENARIO 2: zero flow and four normal phases with uninterrupted one-second countdown
+# TICK case=2 s=1 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=20 phase=0 stage=0 old_target=20 old_actual=20
+# TICK case=2 s=2 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=19 phase=0 stage=0 old_target=20 old_actual=19
+# TICK case=2 s=3 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=18 phase=0 stage=0 old_target=20 old_actual=18
+# TICK case=2 s=4 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=17 phase=0 stage=0 old_target=20 old_actual=17
+# TICK case=2 s=5 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=16 phase=0 stage=0 old_target=20 old_actual=16
+# TICK case=2 s=6 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=15 phase=0 stage=0 old_target=20 old_actual=15
+# TICK case=2 s=7 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=14 phase=0 stage=0 old_target=20 old_actual=14
+# TICK case=2 s=8 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=13 phase=0 stage=0 old_target=20 old_actual=13
+# TICK case=2 s=9 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=12 phase=0 stage=0 old_target=20 old_actual=12
+# TICK case=2 s=10 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=11 phase=0 stage=0 old_target=20 old_actual=11
+# TICK case=2 s=11 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=10 phase=0 stage=0 old_target=20 old_actual=10
+# TICK case=2 s=12 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=9 phase=0 stage=0 old_target=20 old_actual=9
+# TICK case=2 s=13 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=8 phase=0 stage=0 old_target=20 old_actual=8
+# TICK case=2 s=14 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=7 phase=0 stage=0 old_target=20 old_actual=7
+# TICK case=2 s=15 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=6 phase=0 stage=0 old_target=20 old_actual=6
+# TICK case=2 s=16 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=5 phase=0 stage=0 old_target=20 old_actual=5
+# TICK case=2 s=17 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=4 phase=0 stage=0 old_target=20 old_actual=4
+# TICK case=2 s=18 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=3 phase=0 stage=0 old_target=20 old_actual=3
+# TICK case=2 s=19 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=2 phase=0 stage=0 old_target=20 old_actual=2
+# TICK case=2 s=20 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=1 phase=0 stage=0 old_target=20 old_actual=1
+# TICK case=2 s=21 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=3 phase=0 stage=1 old_target=20 old_actual=3
+# TICK case=2 s=22 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=2 phase=0 stage=1 old_target=20 old_actual=2
+# TICK case=2 s=23 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=1 phase=0 stage=1 old_target=20 old_actual=1
+# TICK case=2 s=24 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=1 phase=0 stage=2 old_target=20 old_actual=1
+# TICK case=2 s=25 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=23 phase=1 stage=0 old_target=15 old_actual=15
+# TICK case=2 s=26 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=22 phase=1 stage=0 old_target=15 old_actual=14
+# TICK case=2 s=27 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=21 phase=1 stage=0 old_target=15 old_actual=13
+# TICK case=2 s=28 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=20 phase=1 stage=0 old_target=15 old_actual=12
+# TICK case=2 s=29 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=19 phase=1 stage=0 old_target=15 old_actual=11
+# TICK case=2 s=30 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=18 phase=1 stage=0 old_target=15 old_actual=10
+# TICK case=2 s=31 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=17 phase=1 stage=0 old_target=15 old_actual=9
+# TICK case=2 s=32 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=16 phase=1 stage=0 old_target=15 old_actual=8
+# TICK case=2 s=33 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=15 phase=1 stage=0 old_target=15 old_actual=7
+# TICK case=2 s=34 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=14 phase=1 stage=0 old_target=15 old_actual=6
+# TICK case=2 s=35 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=13 phase=1 stage=0 old_target=15 old_actual=5
+# TICK case=2 s=36 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=12 phase=1 stage=0 old_target=15 old_actual=4
+# TICK case=2 s=37 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=11 phase=1 stage=0 old_target=15 old_actual=3
+# TICK case=2 s=38 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=10 phase=1 stage=0 old_target=15 old_actual=2
+# TICK case=2 s=39 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=9 phase=1 stage=0 old_target=15 old_actual=1
+# TICK case=2 s=40 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=8 phase=1 stage=0 old_target=15 old_actual=3
+# TICK case=2 s=41 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=7 phase=1 stage=0 old_target=15 old_actual=2
+# TICK case=2 s=42 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=6 phase=1 stage=0 old_target=15 old_actual=1
+# TICK case=2 s=43 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=5 phase=1 stage=0 old_target=15 old_actual=1
+# TICK case=2 s=44 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=4 phase=1 stage=0 old_target=20 old_actual=20
+# TICK case=2 s=45 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=3 phase=1 stage=0 old_target=20 old_actual=19
+# TICK case=2 s=46 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=2 phase=1 stage=0 old_target=20 old_actual=18
+# TICK case=2 s=47 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=1 phase=1 stage=0 old_target=20 old_actual=17
+# TICK case=2 s=48 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=3 phase=1 stage=1 old_target=20 old_actual=16
+# TICK case=2 s=49 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=2 phase=1 stage=1 old_target=20 old_actual=15
+# TICK case=2 s=50 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=1 phase=1 stage=1 old_target=20 old_actual=14
+# TICK case=2 s=51 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=1 phase=1 stage=2 old_target=20 old_actual=13
+# TICK case=2 s=52 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=20 phase=2 stage=0 old_target=20 old_actual=12
+# TICK case=2 s=53 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=19 phase=2 stage=0 old_target=20 old_actual=11
+# TICK case=2 s=54 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=18 phase=2 stage=0 old_target=20 old_actual=10
+# TICK case=2 s=55 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=17 phase=2 stage=0 old_target=20 old_actual=9
+# TICK case=2 s=56 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=16 phase=2 stage=0 old_target=20 old_actual=8
+# TICK case=2 s=57 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=15 phase=2 stage=0 old_target=20 old_actual=7
+# TICK case=2 s=58 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=14 phase=2 stage=0 old_target=20 old_actual=6
+# TICK case=2 s=59 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=13 phase=2 stage=0 old_target=20 old_actual=5
+# TICK case=2 s=60 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=12 phase=2 stage=0 old_target=20 old_actual=4
+# TICK case=2 s=61 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=11 phase=2 stage=0 old_target=20 old_actual=3
+# TICK case=2 s=62 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=10 phase=2 stage=0 old_target=20 old_actual=2
+# TICK case=2 s=63 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=9 phase=2 stage=0 old_target=20 old_actual=1
+# TICK case=2 s=64 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=8 phase=2 stage=0 old_target=20 old_actual=3
+# TICK case=2 s=65 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=7 phase=2 stage=0 old_target=20 old_actual=2
+# TICK case=2 s=66 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=6 phase=2 stage=0 old_target=20 old_actual=1
+# TICK case=2 s=67 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=5 phase=2 stage=0 old_target=20 old_actual=1
+# TICK case=2 s=68 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=4 phase=2 stage=0 old_target=15 old_actual=15
+# TICK case=2 s=69 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=3 phase=2 stage=0 old_target=15 old_actual=14
+# TICK case=2 s=70 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=2 phase=2 stage=0 old_target=15 old_actual=13
+# TICK case=2 s=71 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=1 phase=2 stage=0 old_target=15 old_actual=12
+# TICK case=2 s=72 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=3 phase=2 stage=1 old_target=15 old_actual=11
+# TICK case=2 s=73 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=2 phase=2 stage=1 old_target=15 old_actual=10
+# TICK case=2 s=74 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=1 phase=2 stage=1 old_target=15 old_actual=9
+# TICK case=2 s=75 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=1 phase=2 stage=2 old_target=15 old_actual=8
+# TICK case=2 s=76 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=23 phase=3 stage=0 old_target=15 old_actual=7
+# TICK case=2 s=77 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=22 phase=3 stage=0 old_target=15 old_actual=6
+# TICK case=2 s=78 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=21 phase=3 stage=0 old_target=15 old_actual=5
+# TICK case=2 s=79 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=20 phase=3 stage=0 old_target=15 old_actual=4
+# TICK case=2 s=80 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=19 phase=3 stage=0 old_target=15 old_actual=3
+# TICK case=2 s=81 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=18 phase=3 stage=0 old_target=15 old_actual=2
+# TICK case=2 s=82 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=17 phase=3 stage=0 old_target=15 old_actual=1
+# TICK case=2 s=83 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=16 phase=3 stage=0 old_target=15 old_actual=3
+# TICK case=2 s=84 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=15 phase=3 stage=0 old_target=15 old_actual=2
+# TICK case=2 s=85 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=14 phase=3 stage=0 old_target=15 old_actual=1
+# TICK case=2 s=86 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=13 phase=3 stage=0 old_target=15 old_actual=1
+# TICK case=2 s=87 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=12 phase=3 stage=0 old_target=20 old_actual=20
+# TICK case=2 s=88 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=11 phase=3 stage=0 old_target=20 old_actual=19
+# TICK case=2 s=89 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=10 phase=3 stage=0 old_target=20 old_actual=18
+# TICK case=2 s=90 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=9 phase=3 stage=0 old_target=20 old_actual=17
+# TICK case=2 s=91 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=8 phase=3 stage=0 old_target=20 old_actual=16
+# TICK case=2 s=92 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=7 phase=3 stage=0 old_target=20 old_actual=15
+# TICK case=2 s=93 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=6 phase=3 stage=0 old_target=20 old_actual=14
+# TICK case=2 s=94 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=5 phase=3 stage=0 old_target=20 old_actual=13
+# TICK case=2 s=95 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=4 phase=3 stage=0 old_target=20 old_actual=12
+# TICK case=2 s=96 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=3 phase=3 stage=0 old_target=20 old_actual=11
+# TICK case=2 s=97 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=2 phase=3 stage=0 old_target=20 old_actual=10
+# TICK case=2 s=98 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=1 phase=3 stage=0 old_target=20 old_actual=9
+# TICK case=2 s=99 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=3 phase=3 stage=1 old_target=20 old_actual=8
+# VGA_CONTROL_SCENARIO 3: adaptive45 maximum, switch OFF midgreen, next ordinary phase fixed
+# TICK case=3 s=1 sec_tick=1 EW flow=255 q=255 candidate=45 latched=20 actual=0 phase=0 stage=2 old_target=45 old_actual=45
+# TICK case=3 s=2 sec_tick=1 EW flow=0 q=255 candidate=45 latched=45 actual=45 phase=0 stage=0 old_target=45 old_actual=44
+# TICK case=3 s=3 sec_tick=1 EW flow=0 q=253 candidate=45 latched=45 actual=44 phase=0 stage=0 old_target=45 old_actual=43
+# TICK case=3 s=4 sec_tick=1 EW flow=0 q=251 candidate=45 latched=45 actual=43 phase=0 stage=0 old_target=45 old_actual=42
+# TICK case=3 s=5 sec_tick=1 EW flow=0 q=249 candidate=45 latched=45 actual=42 phase=0 stage=0 old_target=45 old_actual=41
+# TICK case=3 s=6 sec_tick=1 EW flow=0 q=247 candidate=45 latched=45 actual=41 phase=0 stage=0 old_target=45 old_actual=40
+# TICK case=3 s=7 sec_tick=1 EW flow=0 q=245 candidate=45 latched=45 actual=40 phase=0 stage=0 old_target=45 old_actual=39
+# TICK case=3 s=8 sec_tick=1 EW flow=0 q=243 candidate=20 latched=45 actual=39 phase=0 stage=0 old_target=20 old_actual=13
+# TICK case=3 s=9 sec_tick=1 EW flow=0 q=241 candidate=20 latched=45 actual=38 phase=0 stage=0 old_target=20 old_actual=12
+# TICK case=3 s=10 sec_tick=1 EW flow=0 q=239 candidate=20 latched=45 actual=37 phase=0 stage=0 old_target=20 old_actual=11
+# TICK case=3 s=11 sec_tick=1 EW flow=0 q=237 candidate=20 latched=45 actual=36 phase=0 stage=0 old_target=20 old_actual=10
+# TICK case=3 s=12 sec_tick=1 EW flow=0 q=235 candidate=20 latched=45 actual=35 phase=0 stage=0 old_target=20 old_actual=9
+# TICK case=3 s=13 sec_tick=1 EW flow=0 q=233 candidate=20 latched=45 actual=34 phase=0 stage=0 old_target=20 old_actual=8
+# TICK case=3 s=14 sec_tick=1 EW flow=0 q=231 candidate=20 latched=45 actual=33 phase=0 stage=0 old_target=20 old_actual=7
+# TICK case=3 s=15 sec_tick=1 EW flow=0 q=229 candidate=20 latched=45 actual=32 phase=0 stage=0 old_target=20 old_actual=6
+# TICK case=3 s=16 sec_tick=1 EW flow=0 q=227 candidate=20 latched=45 actual=31 phase=0 stage=0 old_target=20 old_actual=5
+# TICK case=3 s=17 sec_tick=1 EW flow=0 q=225 candidate=20 latched=45 actual=30 phase=0 stage=0 old_target=20 old_actual=4
+# TICK case=3 s=18 sec_tick=1 EW flow=0 q=223 candidate=20 latched=45 actual=29 phase=0 stage=0 old_target=20 old_actual=3
+# TICK case=3 s=19 sec_tick=1 EW flow=0 q=221 candidate=20 latched=45 actual=28 phase=0 stage=0 old_target=20 old_actual=2
+# TICK case=3 s=20 sec_tick=1 EW flow=0 q=219 candidate=20 latched=45 actual=27 phase=0 stage=0 old_target=20 old_actual=1
+# TICK case=3 s=21 sec_tick=1 EW flow=0 q=217 candidate=20 latched=45 actual=26 phase=0 stage=0 old_target=20 old_actual=3
+# TICK case=3 s=22 sec_tick=1 EW flow=0 q=215 candidate=20 latched=45 actual=25 phase=0 stage=0 old_target=20 old_actual=2
+# TICK case=3 s=23 sec_tick=1 EW flow=0 q=213 candidate=20 latched=45 actual=24 phase=0 stage=0 old_target=20 old_actual=1
+# TICK case=3 s=24 sec_tick=1 EW flow=0 q=211 candidate=20 latched=45 actual=23 phase=0 stage=0 old_target=20 old_actual=1
+# TICK case=3 s=25 sec_tick=1 EW flow=0 q=209 candidate=20 latched=45 actual=22 phase=0 stage=0 old_target=15 old_actual=15
+# TICK case=3 s=26 sec_tick=1 EW flow=0 q=207 candidate=20 latched=45 actual=21 phase=0 stage=0 old_target=15 old_actual=14
+# TICK case=3 s=27 sec_tick=1 EW flow=0 q=205 candidate=20 latched=45 actual=20 phase=0 stage=0 old_target=15 old_actual=13
+# TICK case=3 s=28 sec_tick=1 EW flow=0 q=203 candidate=20 latched=45 actual=19 phase=0 stage=0 old_target=15 old_actual=12
+# TICK case=3 s=29 sec_tick=1 EW flow=0 q=201 candidate=20 latched=45 actual=18 phase=0 stage=0 old_target=15 old_actual=11
+# TICK case=3 s=30 sec_tick=1 EW flow=0 q=199 candidate=20 latched=45 actual=17 phase=0 stage=0 old_target=15 old_actual=10
+# TICK case=3 s=31 sec_tick=1 EW flow=0 q=197 candidate=20 latched=45 actual=16 phase=0 stage=0 old_target=15 old_actual=9
+# TICK case=3 s=32 sec_tick=1 EW flow=0 q=195 candidate=20 latched=45 actual=15 phase=0 stage=0 old_target=15 old_actual=8
+# TICK case=3 s=33 sec_tick=1 EW flow=0 q=193 candidate=20 latched=45 actual=14 phase=0 stage=0 old_target=15 old_actual=7
+# TICK case=3 s=34 sec_tick=1 EW flow=0 q=191 candidate=20 latched=45 actual=13 phase=0 stage=0 old_target=15 old_actual=6
+# TICK case=3 s=35 sec_tick=1 EW flow=0 q=189 candidate=20 latched=45 actual=12 phase=0 stage=0 old_target=15 old_actual=5
+# TICK case=3 s=36 sec_tick=1 EW flow=0 q=187 candidate=20 latched=45 actual=11 phase=0 stage=0 old_target=15 old_actual=4
+# TICK case=3 s=37 sec_tick=1 EW flow=0 q=185 candidate=20 latched=45 actual=10 phase=0 stage=0 old_target=15 old_actual=3
+# TICK case=3 s=38 sec_tick=1 EW flow=0 q=183 candidate=20 latched=45 actual=9 phase=0 stage=0 old_target=15 old_actual=2
+# TICK case=3 s=39 sec_tick=1 EW flow=0 q=181 candidate=20 latched=45 actual=8 phase=0 stage=0 old_target=15 old_actual=1
+# TICK case=3 s=40 sec_tick=1 EW flow=0 q=179 candidate=20 latched=45 actual=7 phase=0 stage=0 old_target=15 old_actual=3
+# TICK case=3 s=41 sec_tick=1 EW flow=0 q=177 candidate=20 latched=45 actual=6 phase=0 stage=0 old_target=15 old_actual=2
+# TICK case=3 s=42 sec_tick=1 EW flow=0 q=175 candidate=20 latched=45 actual=5 phase=0 stage=0 old_target=15 old_actual=1
+# TICK case=3 s=43 sec_tick=1 EW flow=0 q=173 candidate=20 latched=45 actual=4 phase=0 stage=0 old_target=15 old_actual=1
+# TICK case=3 s=44 sec_tick=1 EW flow=0 q=171 candidate=20 latched=45 actual=3 phase=0 stage=0 old_target=20 old_actual=20
+# TICK case=3 s=45 sec_tick=1 EW flow=0 q=169 candidate=20 latched=45 actual=2 phase=0 stage=0 old_target=20 old_actual=19
+# TICK case=3 s=46 sec_tick=1 EW flow=0 q=167 candidate=20 latched=45 actual=1 phase=0 stage=0 old_target=20 old_actual=18
+# TICK case=3 s=47 sec_tick=1 EW flow=0 q=165 candidate=20 latched=45 actual=3 phase=0 stage=1 old_target=20 old_actual=17
+# TICK case=3 s=48 sec_tick=1 EW flow=0 q=165 candidate=20 latched=45 actual=2 phase=0 stage=1 old_target=20 old_actual=16
+# TICK case=3 s=49 sec_tick=1 EW flow=0 q=165 candidate=20 latched=45 actual=1 phase=0 stage=1 old_target=20 old_actual=15
+# TICK case=3 s=50 sec_tick=1 EW flow=0 q=165 candidate=20 latched=45 actual=1 phase=0 stage=2 old_target=20 old_actual=14
+# TICK case=3 s=51 sec_tick=1 EW flow=0 q=165 candidate=15 latched=15 actual=23 phase=1 stage=0 old_target=20 old_actual=13
+# VGA_CONTROL_SCENARIO 4: sustained3/s: live queue grows and45 cap remains latched
+# TICK case=4 s=1 sec_tick=1 EW flow=3 q=3 candidate=27 latched=20 actual=20 phase=0 stage=0 old_target=27 old_actual=27
+# TICK case=4 s=2 sec_tick=1 EW flow=3 q=4 candidate=28 latched=20 actual=19 phase=0 stage=0 old_target=28 old_actual=27
+# TICK case=4 s=3 sec_tick=1 EW flow=3 q=5 candidate=28 latched=20 actual=18 phase=0 stage=0 old_target=28 old_actual=26
+# TICK case=4 s=4 sec_tick=1 EW flow=3 q=6 candidate=29 latched=20 actual=17 phase=0 stage=0 old_target=29 old_actual=26
+# TICK case=4 s=5 sec_tick=1 EW flow=3 q=7 candidate=29 latched=20 actual=16 phase=0 stage=0 old_target=29 old_actual=25
+# TICK case=4 s=6 sec_tick=1 EW flow=3 q=8 candidate=30 latched=20 actual=15 phase=0 stage=0 old_target=30 old_actual=25
+# TICK case=4 s=7 sec_tick=1 EW flow=3 q=9 candidate=30 latched=20 actual=14 phase=0 stage=0 old_target=30 old_actual=24
+# TICK case=4 s=8 sec_tick=1 EW flow=3 q=10 candidate=31 latched=20 actual=13 phase=0 stage=0 old_target=31 old_actual=24
+# TICK case=4 s=9 sec_tick=1 EW flow=3 q=11 candidate=31 latched=20 actual=12 phase=0 stage=0 old_target=31 old_actual=23
+# TICK case=4 s=10 sec_tick=1 EW flow=3 q=12 candidate=32 latched=20 actual=11 phase=0 stage=0 old_target=32 old_actual=23
+# TICK case=4 s=11 sec_tick=1 EW flow=3 q=13 candidate=32 latched=20 actual=10 phase=0 stage=0 old_target=32 old_actual=22
+# TICK case=4 s=12 sec_tick=1 EW flow=3 q=14 candidate=33 latched=20 actual=9 phase=0 stage=0 old_target=33 old_actual=22
+# TICK case=4 s=13 sec_tick=1 EW flow=3 q=15 candidate=33 latched=20 actual=8 phase=0 stage=0 old_target=33 old_actual=21
+# TICK case=4 s=14 sec_tick=1 EW flow=3 q=16 candidate=34 latched=20 actual=7 phase=0 stage=0 old_target=34 old_actual=21
+# TICK case=4 s=15 sec_tick=1 EW flow=3 q=17 candidate=34 latched=20 actual=6 phase=0 stage=0 old_target=34 old_actual=20
+# TICK case=4 s=16 sec_tick=1 EW flow=3 q=18 candidate=35 latched=20 actual=5 phase=0 stage=0 old_target=35 old_actual=20
+# TICK case=4 s=17 sec_tick=1 EW flow=3 q=19 candidate=35 latched=20 actual=4 phase=0 stage=0 old_target=35 old_actual=19
+# TICK case=4 s=18 sec_tick=1 EW flow=3 q=20 candidate=36 latched=20 actual=3 phase=0 stage=0 old_target=36 old_actual=19
+# TICK case=4 s=19 sec_tick=1 EW flow=3 q=21 candidate=36 latched=20 actual=2 phase=0 stage=0 old_target=36 old_actual=18
+# TICK case=4 s=20 sec_tick=1 EW flow=3 q=22 candidate=37 latched=20 actual=1 phase=0 stage=0 old_target=37 old_actual=18
+# TICK case=4 s=21 sec_tick=1 EW flow=3 q=23 candidate=37 latched=20 actual=3 phase=0 stage=1 old_target=37 old_actual=17
+# TICK case=4 s=22 sec_tick=1 EW flow=3 q=26 candidate=39 latched=20 actual=2 phase=0 stage=1 old_target=38 old_actual=17
+# TICK case=4 s=23 sec_tick=1 EW flow=3 q=29 candidate=40 latched=20 actual=1 phase=0 stage=1 old_target=38 old_actual=16
+# TICK case=4 s=24 sec_tick=1 EW flow=3 q=32 candidate=42 latched=20 actual=1 phase=0 stage=2 old_target=39 old_actual=16
+# TICK case=4 s=25 sec_tick=1 EW flow=3 q=35 candidate=38 latched=37 actual=45 phase=1 stage=0 old_target=39 old_actual=15
+# TICK case=4 s=26 sec_tick=1 EW flow=3 q=38 candidate=40 latched=37 actual=44 phase=1 stage=0 old_target=40 old_actual=15
+# TICK case=4 s=27 sec_tick=1 EW flow=3 q=41 candidate=41 latched=37 actual=43 phase=1 stage=0 old_target=40 old_actual=14
+# TICK case=4 s=28 sec_tick=1 EW flow=3 q=44 candidate=43 latched=37 actual=42 phase=1 stage=0 old_target=41 old_actual=14
+# TICK case=4 s=29 sec_tick=1 EW flow=3 q=47 candidate=44 latched=37 actual=41 phase=1 stage=0 old_target=41 old_actual=13
+# TICK case=4 s=30 sec_tick=1 EW flow=3 q=50 candidate=45 latched=37 actual=40 phase=1 stage=0 old_target=42 old_actual=13
+# TICK case=4 s=31 sec_tick=1 EW flow=3 q=53 candidate=45 latched=37 actual=39 phase=1 stage=0 old_target=42 old_actual=12
+# TICK case=4 s=32 sec_tick=1 EW flow=3 q=56 candidate=45 latched=37 actual=38 phase=1 stage=0 old_target=43 old_actual=12
+# TICK case=4 s=33 sec_tick=1 EW flow=3 q=59 candidate=45 latched=37 actual=37 phase=1 stage=0 old_target=43 old_actual=11
+# TICK case=4 s=34 sec_tick=1 EW flow=3 q=60 candidate=45 latched=37 actual=36 phase=1 stage=0 old_target=44 old_actual=11
+# TICK case=4 s=35 sec_tick=1 EW flow=3 q=61 candidate=45 latched=37 actual=35 phase=1 stage=0 old_target=44 old_actual=10
+# TICK case=4 s=36 sec_tick=1 EW flow=3 q=62 candidate=45 latched=37 actual=34 phase=1 stage=0 old_target=45 old_actual=10
+# TICK case=4 s=37 sec_tick=1 EW flow=3 q=63 candidate=45 latched=37 actual=33 phase=1 stage=0 old_target=45 old_actual=9
+# TICK case=4 s=38 sec_tick=1 EW flow=3 q=64 candidate=45 latched=37 actual=32 phase=1 stage=0 old_target=45 old_actual=8
+# TICK case=4 s=39 sec_tick=1 EW flow=3 q=65 candidate=45 latched=37 actual=31 phase=1 stage=0 old_target=45 old_actual=7
+# TICK case=4 s=40 sec_tick=1 EW flow=3 q=66 candidate=45 latched=37 actual=30 phase=1 stage=0 old_target=45 old_actual=6
+# TICK case=4 s=41 sec_tick=1 EW flow=3 q=67 candidate=45 latched=37 actual=29 phase=1 stage=0 old_target=45 old_actual=5
+# TICK case=4 s=42 sec_tick=1 EW flow=3 q=68 candidate=45 latched=37 actual=28 phase=1 stage=0 old_target=45 old_actual=4
+# TICK case=4 s=43 sec_tick=1 EW flow=3 q=69 candidate=45 latched=37 actual=27 phase=1 stage=0 old_target=45 old_actual=3
+# TICK case=4 s=44 sec_tick=1 EW flow=3 q=70 candidate=45 latched=37 actual=26 phase=1 stage=0 old_target=45 old_actual=2
+# TICK case=4 s=45 sec_tick=1 EW flow=3 q=71 candidate=45 latched=37 actual=25 phase=1 stage=0 old_target=45 old_actual=1
+# TICK case=4 s=46 sec_tick=1 EW flow=3 q=72 candidate=45 latched=37 actual=24 phase=1 stage=0 old_target=45 old_actual=3
+# TICK case=4 s=47 sec_tick=1 EW flow=3 q=73 candidate=45 latched=37 actual=23 phase=1 stage=0 old_target=45 old_actual=2
+# TICK case=4 s=48 sec_tick=1 EW flow=3 q=74 candidate=45 latched=37 actual=22 phase=1 stage=0 old_target=45 old_actual=1
+# TICK case=4 s=49 sec_tick=1 EW flow=3 q=75 candidate=45 latched=37 actual=21 phase=1 stage=0 old_target=45 old_actual=1
+# TICK case=4 s=50 sec_tick=1 EW flow=3 q=76 candidate=45 latched=37 actual=20 phase=1 stage=0 old_target=45 old_actual=45
+# TICK case=4 s=51 sec_tick=1 EW flow=3 q=77 candidate=45 latched=37 actual=19 phase=1 stage=0 old_target=45 old_actual=44
+# TICK case=4 s=52 sec_tick=1 EW flow=3 q=78 candidate=45 latched=37 actual=18 phase=1 stage=0 old_target=45 old_actual=43
+# TICK case=4 s=53 sec_tick=1 EW flow=3 q=79 candidate=45 latched=37 actual=17 phase=1 stage=0 old_target=45 old_actual=42
+# TICK case=4 s=54 sec_tick=1 EW flow=3 q=80 candidate=45 latched=37 actual=16 phase=1 stage=0 old_target=45 old_actual=41
+# TICK case=4 s=55 sec_tick=1 EW flow=3 q=81 candidate=45 latched=37 actual=15 phase=1 stage=0 old_target=45 old_actual=40
+# TICK case=4 s=56 sec_tick=1 EW flow=3 q=82 candidate=45 latched=37 actual=14 phase=1 stage=0 old_target=45 old_actual=39
+# TICK case=4 s=57 sec_tick=1 EW flow=3 q=83 candidate=45 latched=37 actual=13 phase=1 stage=0 old_target=45 old_actual=38
+# TICK case=4 s=58 sec_tick=1 EW flow=3 q=84 candidate=45 latched=37 actual=12 phase=1 stage=0 old_target=45 old_actual=37
+# TICK case=4 s=59 sec_tick=1 EW flow=3 q=85 candidate=45 latched=37 actual=11 phase=1 stage=0 old_target=45 old_actual=36
+# TICK case=4 s=60 sec_tick=1 EW flow=3 q=86 candidate=45 latched=37 actual=10 phase=1 stage=0 old_target=45 old_actual=35
+# TICK case=4 s=61 sec_tick=1 EW flow=3 q=87 candidate=45 latched=37 actual=9 phase=1 stage=0 old_target=45 old_actual=34
+# TICK case=4 s=62 sec_tick=1 EW flow=3 q=88 candidate=45 latched=37 actual=8 phase=1 stage=0 old_target=45 old_actual=33
+# TICK case=4 s=63 sec_tick=1 EW flow=3 q=89 candidate=45 latched=37 actual=7 phase=1 stage=0 old_target=45 old_actual=32
+# TICK case=4 s=64 sec_tick=1 EW flow=3 q=90 candidate=45 latched=37 actual=6 phase=1 stage=0 old_target=45 old_actual=31
+# TICK case=4 s=65 sec_tick=1 EW flow=3 q=91 candidate=45 latched=37 actual=5 phase=1 stage=0 old_target=45 old_actual=30
+# TICK case=4 s=66 sec_tick=1 EW flow=3 q=92 candidate=45 latched=37 actual=4 phase=1 stage=0 old_target=45 old_actual=29
+# TICK case=4 s=67 sec_tick=1 EW flow=3 q=93 candidate=45 latched=37 actual=3 phase=1 stage=0 old_target=45 old_actual=28
+# TICK case=4 s=68 sec_tick=1 EW flow=3 q=94 candidate=45 latched=37 actual=2 phase=1 stage=0 old_target=45 old_actual=27
+# TICK case=4 s=69 sec_tick=1 EW flow=3 q=95 candidate=45 latched=37 actual=1 phase=1 stage=0 old_target=45 old_actual=26
+# TICK case=4 s=70 sec_tick=1 EW flow=3 q=96 candidate=45 latched=37 actual=3 phase=1 stage=1 old_target=45 old_actual=25
+# TICK case=4 s=71 sec_tick=1 EW flow=3 q=99 candidate=45 latched=37 actual=2 phase=1 stage=1 old_target=45 old_actual=24
+# TICK case=4 s=72 sec_tick=1 EW flow=3 q=102 candidate=45 latched=37 actual=1 phase=1 stage=1 old_target=45 old_actual=23
+# TICK case=4 s=73 sec_tick=1 EW flow=3 q=105 candidate=45 latched=37 actual=1 phase=1 stage=2 old_target=45 old_actual=22
+# TICK case=4 s=74 sec_tick=1 EW flow=3 q=108 candidate=45 latched=45 actual=45 phase=2 stage=0 old_target=45 old_actual=21
+# VGA_CONTROL_SCENARIO 5: left prefix waits for actual crossing clearance and then holds vehicle release
+# TICK case=5 s=1 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=20 phase=0 stage=0 old_target=20 old_actual=20
+# TICK case=5 s=2 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=19 phase=0 stage=0 old_target=20 old_actual=19
+# TICK case=5 s=3 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=18 phase=0 stage=0 old_target=20 old_actual=18
+# TICK case=5 s=4 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=17 phase=0 stage=0 old_target=20 old_actual=17
+# TICK case=5 s=5 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=16 phase=0 stage=0 old_target=20 old_actual=16
+# TICK case=5 s=6 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=15 phase=0 stage=0 old_target=20 old_actual=15
+# TICK case=5 s=7 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=14 phase=0 stage=0 old_target=20 old_actual=14
+# TICK case=5 s=8 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=13 phase=0 stage=0 old_target=20 old_actual=13
+# TICK case=5 s=9 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=12 phase=0 stage=0 old_target=20 old_actual=12
+# TICK case=5 s=10 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=11 phase=0 stage=0 old_target=20 old_actual=11
+# TICK case=5 s=11 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=10 phase=0 stage=0 old_target=20 old_actual=10
+# TICK case=5 s=12 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=9 phase=0 stage=0 old_target=20 old_actual=9
+# TICK case=5 s=13 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=8 phase=0 stage=0 old_target=20 old_actual=8
+# TICK case=5 s=14 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=7 phase=0 stage=0 old_target=20 old_actual=7
+# TICK case=5 s=15 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=6 phase=0 stage=0 old_target=20 old_actual=6
+# TICK case=5 s=16 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=5 phase=0 stage=0 old_target=20 old_actual=5
+# TICK case=5 s=17 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=4 phase=0 stage=0 old_target=20 old_actual=4
+# TICK case=5 s=18 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=3 phase=0 stage=0 old_target=20 old_actual=3
+# TICK case=5 s=19 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=2 phase=0 stage=0 old_target=20 old_actual=2
+# TICK case=5 s=20 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=1 phase=0 stage=0 old_target=20 old_actual=1
+# TICK case=5 s=21 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=3 phase=0 stage=1 old_target=20 old_actual=3
+# TICK case=5 s=22 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=2 phase=0 stage=1 old_target=20 old_actual=2
+# TICK case=5 s=23 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=1 phase=0 stage=1 old_target=20 old_actual=1
+# TICK case=5 s=24 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=1 phase=0 stage=2 old_target=20 old_actual=1
+# TICK case=5 s=25 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=23 phase=1 stage=0 old_target=15 old_actual=15
+# TICK case=5 s=26 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=22 phase=1 stage=0 old_target=15 old_actual=14
+# TICK case=5 s=27 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=21 phase=1 stage=0 old_target=15 old_actual=13
+# TICK case=5 s=28 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=20 phase=1 stage=0 old_target=15 old_actual=12
+# TICK case=5 s=29 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=19 phase=1 stage=0 old_target=15 old_actual=11
+# TICK case=5 s=30 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=18 phase=1 stage=0 old_target=15 old_actual=10
+# TICK case=5 s=31 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=17 phase=1 stage=0 old_target=15 old_actual=9
+# TICK case=5 s=32 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=16 phase=1 stage=0 old_target=15 old_actual=8
+# TICK case=5 s=33 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=0 phase=1 stage=0 old_target=15 old_actual=7
+# TICK case=5 s=34 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=0 phase=1 stage=0 old_target=15 old_actual=6
+# TICK case=5 s=35 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=0 phase=1 stage=0 old_target=15 old_actual=5
+# TICK case=5 s=36 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=0 phase=1 stage=0 old_target=15 old_actual=4
+# TICK case=5 s=37 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=0 phase=1 stage=0 old_target=15 old_actual=3
+# TICK case=5 s=38 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=0 phase=1 stage=0 old_target=15 old_actual=2
+# TICK case=5 s=39 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=15 phase=1 stage=0 old_target=15 old_actual=1
+# TICK case=5 s=40 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=14 phase=1 stage=0 old_target=15 old_actual=3
+# TICK case=5 s=41 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=13 phase=1 stage=0 old_target=15 old_actual=2
+# VGA_CONTROL_SCENARIO 6: urgent request while ordinary green preserves minimum15/yellow3/all-red1
+# TICK case=6 s=1 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=20 phase=0 stage=0 old_target=20 old_actual=20
+# TICK case=6 s=2 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=19 phase=0 stage=0 old_target=20 old_actual=19
+# TICK case=6 s=3 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=18 phase=0 stage=0 old_target=20 old_actual=18
+# TICK case=6 s=4 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=17 phase=0 stage=0 old_target=20 old_actual=17
+# TICK case=6 s=5 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=16 phase=0 stage=0 old_target=20 old_actual=16
+# TICK case=6 s=6 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=15 phase=0 stage=0 old_target=20 old_actual=15
+# TICK case=6 s=7 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=14 phase=0 stage=0 old_target=20 old_actual=14
+# TICK case=6 s=8 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=13 phase=0 stage=0 old_target=20 old_actual=13
+# TICK case=6 s=9 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=12 phase=0 stage=0 old_target=20 old_actual=12
+# TICK case=6 s=10 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=11 phase=0 stage=0 old_target=20 old_actual=11
+# TICK case=6 s=11 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=10 phase=0 stage=0 old_target=20 old_actual=10
+# TICK case=6 s=12 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=9 phase=0 stage=0 old_target=20 old_actual=9
+# TICK case=6 s=13 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=8 phase=0 stage=0 old_target=20 old_actual=8
+# TICK case=6 s=14 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=7 phase=0 stage=0 old_target=20 old_actual=7
+# TICK case=6 s=15 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=6 phase=0 stage=0 old_target=20 old_actual=6
+# TICK case=6 s=16 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=3 phase=0 stage=1 old_target=20 old_actual=3
+# TICK case=6 s=17 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=2 phase=0 stage=1 old_target=20 old_actual=2
+# TICK case=6 s=18 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=1 phase=0 stage=1 old_target=20 old_actual=1
+# TICK case=6 s=19 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=1 phase=0 stage=2 old_target=20 old_actual=1
+# TICK case=6 s=20 sec_tick=1 EW flow=0 q=0 candidate=20 latched=15 actual=15 phase=2 stage=0 old_target=15 old_actual=15
+# VGA_CONTROL_SCENARIO 7: urgent can cancel left prefix once admitted pedestrians have cleared
+# TICK case=7 s=1 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=20 phase=0 stage=0 old_target=20 old_actual=20
+# TICK case=7 s=2 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=19 phase=0 stage=0 old_target=20 old_actual=19
+# TICK case=7 s=3 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=18 phase=0 stage=0 old_target=20 old_actual=18
+# TICK case=7 s=4 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=17 phase=0 stage=0 old_target=20 old_actual=17
+# TICK case=7 s=5 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=16 phase=0 stage=0 old_target=20 old_actual=16
+# TICK case=7 s=6 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=15 phase=0 stage=0 old_target=20 old_actual=15
+# TICK case=7 s=7 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=14 phase=0 stage=0 old_target=20 old_actual=14
+# TICK case=7 s=8 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=13 phase=0 stage=0 old_target=20 old_actual=13
+# TICK case=7 s=9 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=12 phase=0 stage=0 old_target=20 old_actual=12
+# TICK case=7 s=10 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=11 phase=0 stage=0 old_target=20 old_actual=11
+# TICK case=7 s=11 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=10 phase=0 stage=0 old_target=20 old_actual=10
+# TICK case=7 s=12 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=9 phase=0 stage=0 old_target=20 old_actual=9
+# TICK case=7 s=13 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=8 phase=0 stage=0 old_target=20 old_actual=8
+# TICK case=7 s=14 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=7 phase=0 stage=0 old_target=20 old_actual=7
+# TICK case=7 s=15 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=6 phase=0 stage=0 old_target=20 old_actual=6
+# TICK case=7 s=16 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=5 phase=0 stage=0 old_target=20 old_actual=5
+# TICK case=7 s=17 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=4 phase=0 stage=0 old_target=20 old_actual=4
+# TICK case=7 s=18 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=3 phase=0 stage=0 old_target=20 old_actual=3
+# TICK case=7 s=19 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=2 phase=0 stage=0 old_target=20 old_actual=2
+# TICK case=7 s=20 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=1 phase=0 stage=0 old_target=20 old_actual=1
+# TICK case=7 s=21 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=3 phase=0 stage=1 old_target=20 old_actual=3
+# TICK case=7 s=22 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=2 phase=0 stage=1 old_target=20 old_actual=2
+# TICK case=7 s=23 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=1 phase=0 stage=1 old_target=20 old_actual=1
+# TICK case=7 s=24 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=1 phase=0 stage=2 old_target=20 old_actual=1
+# TICK case=7 s=25 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=23 phase=1 stage=0 old_target=15 old_actual=15
+# TICK case=7 s=26 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=22 phase=1 stage=0 old_target=15 old_actual=14
+# TICK case=7 s=27 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=21 phase=1 stage=0 old_target=15 old_actual=13
+# TICK case=7 s=28 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=20 phase=1 stage=0 old_target=15 old_actual=12
+# TICK case=7 s=29 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=3 phase=1 stage=1 old_target=15 old_actual=11
+# TICK case=7 s=30 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=2 phase=1 stage=1 old_target=15 old_actual=10
+# TICK case=7 s=31 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=1 phase=1 stage=1 old_target=15 old_actual=9
+# TICK case=7 s=32 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=1 phase=1 stage=2 old_target=15 old_actual=8
+# TICK case=7 s=33 sec_tick=1 EW flow=0 q=0 candidate=20 latched=15 actual=15 phase=2 stage=0 old_target=15 old_actual=7
+# VGA_CONTROL_SCENARIO 8: all-red object occupancy holds safely past counter width
+# TICK case=8 s=1 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=20
+# TICK case=8 s=2 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=19
+# TICK case=8 s=3 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=18
+# TICK case=8 s=4 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=17
+# TICK case=8 s=5 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=16
+# TICK case=8 s=6 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=15
+# TICK case=8 s=7 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=14
+# TICK case=8 s=8 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=13
+# TICK case=8 s=9 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=12
+# TICK case=8 s=10 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=11
+# TICK case=8 s=11 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=10
+# TICK case=8 s=12 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=9
+# TICK case=8 s=13 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=8
+# TICK case=8 s=14 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=7
+# TICK case=8 s=15 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=6
+# TICK case=8 s=16 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=5
+# TICK case=8 s=17 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=4
+# TICK case=8 s=18 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=3
+# TICK case=8 s=19 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=2
+# TICK case=8 s=20 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=1
+# TICK case=8 s=21 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=3
+# TICK case=8 s=22 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=2
+# TICK case=8 s=23 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=1
+# TICK case=8 s=24 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=1
+# TICK case=8 s=25 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=15
+# TICK case=8 s=26 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=14
+# TICK case=8 s=27 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=13
+# TICK case=8 s=28 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=12
+# TICK case=8 s=29 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=11
+# TICK case=8 s=30 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=10
+# TICK case=8 s=31 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=9
+# TICK case=8 s=32 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=8
+# TICK case=8 s=33 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=7
+# TICK case=8 s=34 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=6
+# TICK case=8 s=35 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=5
+# TICK case=8 s=36 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=4
+# TICK case=8 s=37 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=3
+# TICK case=8 s=38 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=2
+# TICK case=8 s=39 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=1
+# TICK case=8 s=40 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=3
+# TICK case=8 s=41 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=2
+# TICK case=8 s=42 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=1
+# TICK case=8 s=43 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=1
+# TICK case=8 s=44 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=20
+# TICK case=8 s=45 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=19
+# TICK case=8 s=46 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=18
+# TICK case=8 s=47 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=17
+# TICK case=8 s=48 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=16
+# TICK case=8 s=49 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=15
+# TICK case=8 s=50 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=14
+# TICK case=8 s=51 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=13
+# TICK case=8 s=52 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=12
+# TICK case=8 s=53 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=11
+# TICK case=8 s=54 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=10
+# TICK case=8 s=55 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=9
+# TICK case=8 s=56 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=8
+# TICK case=8 s=57 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=7
+# TICK case=8 s=58 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=6
+# TICK case=8 s=59 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=5
+# TICK case=8 s=60 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=4
+# TICK case=8 s=61 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=3
+# TICK case=8 s=62 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=2
+# TICK case=8 s=63 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=1
+# TICK case=8 s=64 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=3
+# TICK case=8 s=65 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=2
+# TICK case=8 s=66 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=1
+# TICK case=8 s=67 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=20 old_actual=1
+# TICK case=8 s=68 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=15
+# TICK case=8 s=69 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=14
+# TICK case=8 s=70 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=0 phase=0 stage=2 old_target=15 old_actual=13
+# TICK case=8 s=71 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=20 phase=0 stage=0 old_target=15 old_actual=12
+# VGA_CONTROL_SCENARIO 9: actual pedestrian service, simultaneous new request, independent8s, dual fairness
+# TICK case=9 s=1 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=20 phase=0 stage=0 old_target=20 old_actual=20
+# TICK case=9 s=2 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=19 phase=0 stage=0 old_target=20 old_actual=19
+# TICK case=9 s=3 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=18 phase=0 stage=0 old_target=20 old_actual=18
+# TICK case=9 s=4 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=17 phase=0 stage=0 old_target=20 old_actual=17
+# TICK case=9 s=5 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=16 phase=0 stage=0 old_target=20 old_actual=16
+# TICK case=9 s=6 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=15 phase=0 stage=0 old_target=20 old_actual=15
+# TICK case=9 s=7 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=14 phase=0 stage=0 old_target=20 old_actual=14
+# TICK case=9 s=8 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=13 phase=0 stage=0 old_target=20 old_actual=13
+# TICK case=9 s=9 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=12 phase=0 stage=0 old_target=20 old_actual=12
+# TICK case=9 s=10 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=11 phase=0 stage=0 old_target=20 old_actual=11
+# TICK case=9 s=11 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=10 phase=0 stage=0 old_target=20 old_actual=10
+# TICK case=9 s=12 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=9 phase=0 stage=0 old_target=20 old_actual=9
+# TICK case=9 s=13 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=8 phase=0 stage=0 old_target=20 old_actual=8
+# TICK case=9 s=14 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=7 phase=0 stage=0 old_target=20 old_actual=7
+# TICK case=9 s=15 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=6 phase=0 stage=0 old_target=20 old_actual=6
+# TICK case=9 s=16 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=3 phase=0 stage=1 old_target=20 old_actual=3
+# TICK case=9 s=17 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=2 phase=0 stage=1 old_target=20 old_actual=2
+# TICK case=9 s=18 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=1 phase=0 stage=1 old_target=20 old_actual=1
+# TICK case=9 s=19 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=1 phase=0 stage=2 old_target=20 old_actual=1
+# TICK case=9 s=20 sec_tick=1 EW flow=0 q=0 candidate=15 latched=20 actual=8 phase=4 stage=0 old_target=20 old_actual=8
+# TICK case=9 s=21 sec_tick=1 EW flow=0 q=0 candidate=15 latched=20 actual=7 phase=4 stage=0 old_target=20 old_actual=7
+# TICK case=9 s=22 sec_tick=1 EW flow=0 q=0 candidate=15 latched=20 actual=6 phase=4 stage=0 old_target=20 old_actual=6
+# TICK case=9 s=23 sec_tick=1 EW flow=0 q=0 candidate=15 latched=20 actual=5 phase=4 stage=0 old_target=20 old_actual=5
+# TICK case=9 s=24 sec_tick=1 EW flow=0 q=0 candidate=15 latched=20 actual=4 phase=4 stage=0 old_target=20 old_actual=4
+# TICK case=9 s=25 sec_tick=1 EW flow=0 q=0 candidate=15 latched=20 actual=3 phase=4 stage=0 old_target=20 old_actual=3
+# TICK case=9 s=26 sec_tick=1 EW flow=0 q=0 candidate=15 latched=20 actual=2 phase=4 stage=0 old_target=20 old_actual=2
+# TICK case=9 s=27 sec_tick=1 EW flow=0 q=0 candidate=15 latched=20 actual=1 phase=4 stage=0 old_target=20 old_actual=1
+# TICK case=9 s=28 sec_tick=1 EW flow=0 q=0 candidate=15 latched=20 actual=1 phase=4 stage=2 old_target=20 old_actual=1
+# TICK case=9 s=29 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=23 phase=1 stage=0 old_target=15 old_actual=15
+# TICK case=9 s=30 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=22 phase=1 stage=0 old_target=15 old_actual=14
+# TICK case=9 s=31 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=21 phase=1 stage=0 old_target=15 old_actual=13
+# TICK case=9 s=32 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=20 phase=1 stage=0 old_target=15 old_actual=12
+# TICK case=9 s=33 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=19 phase=1 stage=0 old_target=15 old_actual=11
+# TICK case=9 s=34 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=18 phase=1 stage=0 old_target=15 old_actual=10
+# TICK case=9 s=35 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=17 phase=1 stage=0 old_target=15 old_actual=9
+# TICK case=9 s=36 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=16 phase=1 stage=0 old_target=15 old_actual=8
+# TICK case=9 s=37 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=15 phase=1 stage=0 old_target=15 old_actual=7
+# TICK case=9 s=38 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=14 phase=1 stage=0 old_target=15 old_actual=6
+# TICK case=9 s=39 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=13 phase=1 stage=0 old_target=15 old_actual=5
+# TICK case=9 s=40 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=12 phase=1 stage=0 old_target=15 old_actual=4
+# TICK case=9 s=41 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=11 phase=1 stage=0 old_target=15 old_actual=3
+# TICK case=9 s=42 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=10 phase=1 stage=0 old_target=15 old_actual=2
+# TICK case=9 s=43 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=9 phase=1 stage=0 old_target=15 old_actual=1
+# TICK case=9 s=44 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=8 phase=1 stage=0 old_target=15 old_actual=3
+# TICK case=9 s=45 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=7 phase=1 stage=0 old_target=15 old_actual=2
+# TICK case=9 s=46 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=6 phase=1 stage=0 old_target=15 old_actual=1
+# TICK case=9 s=47 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=5 phase=1 stage=0 old_target=15 old_actual=1
+# TICK case=9 s=48 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=4 phase=1 stage=0 old_target=15 old_actual=8
+# TICK case=9 s=49 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=3 phase=1 stage=0 old_target=15 old_actual=7
+# TICK case=9 s=50 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=2 phase=1 stage=0 old_target=15 old_actual=6
+# TICK case=9 s=51 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=1 phase=1 stage=0 old_target=15 old_actual=5
+# TICK case=9 s=52 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=3 phase=1 stage=1 old_target=15 old_actual=4
+# TICK case=9 s=53 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=2 phase=1 stage=1 old_target=15 old_actual=3
+# TICK case=9 s=54 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=1 phase=1 stage=1 old_target=15 old_actual=2
+# TICK case=9 s=55 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=1 phase=1 stage=2 old_target=15 old_actual=1
+# TICK case=9 s=56 sec_tick=1 EW flow=0 q=0 candidate=15 latched=15 actual=8 phase=5 stage=0 old_target=15 old_actual=1
+# VGA_CONTROL_SCENARIO 10: night flash and requests retain yellow/all-red transition
+# TICK case=10 s=1 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=1 phase=0 stage=3 old_target=20 old_actual=1
+# TICK case=10 s=2 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=3 phase=0 stage=1 old_target=20 old_actual=3
+# TICK case=10 s=3 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=2 phase=0 stage=1 old_target=20 old_actual=2
+# TICK case=10 s=4 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=1 phase=0 stage=1 old_target=20 old_actual=1
+# TICK case=10 s=5 sec_tick=1 EW flow=0 q=0 candidate=20 latched=20 actual=1 phase=0 stage=2 old_target=20 old_actual=1
+# TICK case=10 s=6 sec_tick=1 EW flow=0 q=0 candidate=15 latched=20 actual=8 phase=4 stage=0 old_target=20 old_actual=8
+# VGA_CONTROL_PASS checks=10336 scenarios=10; baseline exact-cycle default compatibility also passed
+# ** Note: $finish    : tb/vga_control_tb.sv(268)
+#    Time: 20087 ns  Iteration: 0  Instance: /vga_control_tb
+# End time: 20:15:28 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0

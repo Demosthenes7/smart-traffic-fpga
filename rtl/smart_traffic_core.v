@@ -26,7 +26,10 @@ module smart_traffic_core #(
     parameter integer PRESSURE_OTHER_FORECAST = 12,
     parameter integer PREDICTION_OWN_HEAD = 0,
     parameter integer PREDICTION_OTHER_EVEN_HEAD = 2,
-    parameter integer PREDICTION_OTHER_ODD_HEAD = 0
+    parameter integer PREDICTION_OTHER_ODD_HEAD = 0,
+    // The independent V4 controller keeps its frozen dynamic-budget policy.
+    // Only the VGA pure-logic top enables admission and latched phase budgets.
+    parameter integer VGA_MODE = 0
 )(
     input wire clk,
     input wire rst,
@@ -35,6 +38,8 @@ module smart_traffic_core #(
     input wire adapt_enable,
     input wire [3:0] priority_req,
     input wire [1:0] ped_req,
+    input wire clearance_busy,
+    input wire [1:0] ped_served,
     input wire [7:0] queue_ew, queue_ns,
     input wire [7:0] flow_ew, flow_ns,
     input wire stats_valid,
@@ -48,6 +53,7 @@ module smart_traffic_core #(
     input wire [1:0] adaptive_budget_phase,
     output reg [3:0] veh_red, veh_yellow, veh_green,
     output reg [1:0] ped_green,
+    output reg [1:0] ped_admit,
     output reg [2:0] phase_id,
     output reg [2:0] stage,
     output reg [5:0] countdown,
@@ -71,6 +77,7 @@ module smart_traffic_core #(
     reg rr_ped, rr_ped_n, ped_block, ped_block_n;
     reg yellow_all, yellow_all_n, flash_on, flash_on_n;
     reg [5:0] green_budget, budget_n;
+    reg left_released, left_released_n;
     reg [7:0] saved_queue_ew, saved_queue_ns, saved_flow_ew, saved_flow_ns;
     reg [7:0] saved_prediction_ew, saved_prediction_ns;
     reg [31:0] saved_forecast_ew, saved_forecast_ns;
@@ -89,6 +96,7 @@ module smart_traffic_core #(
     reg [1:0] requested_plan;
     reg finish_green;
     integer remaining;
+    integer vehicle_elapsed;
 
     function [1:0] normalize_plan;
         input [1:0] value;
@@ -272,19 +280,34 @@ module smart_traffic_core #(
         // OR new events before arbitration. A request arriving on the very
         // clearance-expiry clock is eligible, not delayed by another cycle.
         prio_n=pending_priority | priority_req;
-        ped_n=pending_ped | ped_req;
-        if(stage==GREEN && phase_id==3'd4) ped_n[0]=1'b0;
-        if(stage==GREEN && phase_id==3'd5) ped_n[1]=1'b0;
+        if(VGA_MODE != 0)
+            ped_n=(pending_ped & ~ped_served) | ped_req;
+        else begin
+            ped_n=pending_ped | ped_req;
+            if(stage==GREEN && phase_id==3'd4) ped_n[0]=1'b0;
+            if(stage==GREEN && phase_id==3'd5) ped_n[1]=1'b0;
+        end
         normal_next_n=normal_next;
         rr_urgent_n=rr_urgent; rr_general_n=rr_general; rr_ped_n=rr_ped;
         ped_block_n=ped_block;
         yellow_all_n=yellow_all; flash_on_n=flash_on;
         budget_n=green_budget;
+        left_released_n=left_released;
+        if(stage!=GREEN || phase_id>=4 || !phase_id[0])
+            left_released_n=0;
+        else if(VGA_MODE!=0 && !left_released && sec_tick &&
+                elapsed+1>=8 && !clearance_busy)
+            left_released_n=1;
         chosen_dir=1'b0;
         requested_plan=normalize_plan(plan_req);
         finish_green=1'b0;
+        vehicle_elapsed=elapsed;
+        if(VGA_MODE!=0 && phase_id<4 && phase_id[0]) begin
+            if(elapsed>=8) vehicle_elapsed=elapsed-8;
+            else vehicle_elapsed=0;
+        end
 
-        if(stage==GREEN && phase_id < 3'd4 && service_level==NORMAL &&
+        if(VGA_MODE==0 && stage==GREEN && phase_id < 3'd4 && service_level==NORMAL &&
            (stats_valid || prediction_valid || !use_prediction || PREDICTION_MODE==5)) begin
             if(phase_id < 3'd2)
                 budget_n=normal_budget(active_plan,phase_id[1:0],use_adapt,
@@ -315,15 +338,23 @@ module smart_traffic_core #(
                             level_n=NORMAL; yellow_all_n=0;
                         end else elapsed_n=elapsed+1'b1;
                     end else begin
-                        finish_green=(elapsed+1 >= budget_n);
-                        if(service_level==NORMAL && elapsed+1 >= MIN_GREEN_SEC &&
+                        finish_green=(vehicle_elapsed+1 >= budget_n);
+                        if(service_level==NORMAL && vehicle_elapsed+1 >= MIN_GREEN_SEC &&
                            ((prio_n != 0) || ((ped_n != 0) && !ped_block)))
                             finish_green=1'b1;
-                        if(service_level==GENERAL && elapsed+1 >= MIN_GREEN_SEC &&
+                        if(service_level==GENERAL && vehicle_elapsed+1 >= MIN_GREEN_SEC &&
                            (prio_n[3:2] != 0)) finish_green=1'b1;
-                        if(elapsed+1 >= MAX_GREEN_SEC) finish_green=1'b1;
+                        if(vehicle_elapsed+1 >= MAX_GREEN_SEC) finish_green=1'b1;
                         // Even a shrunken adaptive target cannot violate minimum.
-                        if(finish_green && elapsed+1 >= MIN_GREEN_SEC) begin
+                        if(VGA_MODE!=0 && phase_id[0] && !left_released) begin
+                            // A left-turn phase first admits pedestrians for 4s,
+                            // then clears them for 4s. No vehicle starts early.
+                            // Urgent traffic can cancel this unused vehicle slot
+                            // after the crossing has actually cleared.
+                            if(prio_n[3:2]!=0 && !clearance_busy) begin
+                                stage_n=YELLOW; elapsed_n=0; yellow_all_n=0;
+                            end else if(elapsed<8) elapsed_n=elapsed+1'b1;
+                        end else if(finish_green && vehicle_elapsed+1 >= MIN_GREEN_SEC) begin
                             stage_n=YELLOW; elapsed_n=0; yellow_all_n=0;
                         end else elapsed_n=elapsed+1'b1;
                     end
@@ -334,7 +365,8 @@ module smart_traffic_core #(
                     end else elapsed_n=elapsed+1'b1;
                 end
                 ALL_RED: begin
-                    if(elapsed+1 >= ALL_RED_SEC) begin
+                    if(elapsed+1 >= ALL_RED_SEC &&
+                       (VGA_MODE==0 || !clearance_busy)) begin
                         elapsed_n=0;
                         plan_n=requested_plan;
                         yellow_all_n=0;
@@ -359,8 +391,13 @@ module smart_traffic_core #(
                         end else if(ped_n != 0 && !ped_block) begin
                             if(ped_n==2'b11) chosen_dir=rr_ped;
                             else chosen_dir=ped_n[1];
-                            if(chosen_dir) begin phase_n=3'd5; ped_n[1]=0; end
-                            else begin phase_n=3'd4; ped_n[0]=0; end
+                            if(chosen_dir) begin
+                                phase_n=3'd5;
+                                if(VGA_MODE==0) ped_n[1]=0;
+                            end else begin
+                                phase_n=3'd4;
+                                if(VGA_MODE==0) ped_n[0]=0;
+                            end
                             rr_ped_n=~chosen_dir;
                             level_n=NORMAL; stage_n=GREEN;
                             ped_block_n=1;
@@ -373,16 +410,17 @@ module smart_traffic_core #(
                             level_n=NORMAL; stage_n=GREEN; ped_block_n=0;
                             if(normal_next < 2'd2)
                                 budget_n=normal_budget(requested_plan,normal_next,
-                                    use_adapt,use_queue_ew,use_flow_ew,
+                                    (VGA_MODE!=0 ? adapt_enable : use_adapt),use_queue_ew,use_flow_ew,
                                     use_prediction,use_prediction_ew,
                                     use_queue_ns,use_prediction_ns,use_forecast_ew,use_forecast_ns);
                             else
                                 budget_n=normal_budget(requested_plan,normal_next,
-                                    use_adapt,use_queue_ns,use_flow_ns,
+                                    (VGA_MODE!=0 ? adapt_enable : use_adapt),use_queue_ns,use_flow_ns,
                                     use_prediction,use_prediction_ns,
                                     use_queue_ew,use_prediction_ew,use_forecast_ns,use_forecast_ew);
                         end
-                    end else elapsed_n=elapsed+1'b1;
+                    end else if(VGA_MODE==0 || elapsed<63)
+                        elapsed_n=elapsed+1'b1;
                 end
                 NIGHT_FLASH: begin
                     elapsed_n=0; flash_on_n=~flash_on;
@@ -409,6 +447,7 @@ module smart_traffic_core #(
             rr_urgent<=0; rr_general<=0; rr_ped<=0; ped_block<=0;
             yellow_all<=0; flash_on<=1;
             green_budget<=bounded_vehicle_time(20);
+            left_released<=0;
         end else begin
             phase_id<=phase_n; stage<=stage_n; active_plan<=plan_n;
             service_level<=level_n; pending_priority<=prio_n; pending_ped<=ped_n;
@@ -416,20 +455,41 @@ module smart_traffic_core #(
             rr_urgent<=rr_urgent_n; rr_general<=rr_general_n; rr_ped<=rr_ped_n;
             ped_block<=ped_block_n; yellow_all<=yellow_all_n;
             flash_on<=flash_on_n; green_budget<=budget_n;
+            left_released<=left_released_n;
         end
     end
 
     always @* begin
         veh_red=4'b1111; veh_yellow=0; veh_green=0; ped_green=0;
+        ped_admit=0;
         remaining=0;
         case(stage)
             GREEN: begin
                 if(phase_id < 3'd4) begin
-                    veh_red[phase_id]=0; veh_green[phase_id]=1;
+                    if(VGA_MODE==0 || !phase_id[0] || left_released) begin
+                        veh_red[phase_id]=0; veh_green[phase_id]=1;
+                    end
                     remaining=green_budget-elapsed;
+                    if(VGA_MODE!=0) begin
+                        if(phase_id[0]) begin
+                            // Budget is 15..45s of actual vehicle green. The
+                            // pedestrian prefix is an additional 8s (max53).
+                            remaining=green_budget+8-elapsed;
+                            if(!left_released && elapsed>=8) remaining=0;
+                            if(elapsed<4 && pending_priority[3:2]==0 && priority_req[3:2]==0)
+                                ped_admit=phase_id[1] ? 2'b01 : 2'b10;
+                        end else if(service_level!=URGENT && remaining>3) begin
+                            ped_admit=phase_id[1] ? 2'b01 : 2'b10;
+                        end
+                        ped_green=ped_admit;
+                    end
                 end else begin
                     if(phase_id==3'd4) ped_green=2'b01;
                     if(phase_id==3'd5) ped_green=2'b10;
+                    if(VGA_MODE!=0) begin
+                        if(elapsed>=4) ped_green=0;
+                        ped_admit=ped_green;
+                    end
                     remaining=PED_GREEN_SEC-elapsed;
                 end
             end

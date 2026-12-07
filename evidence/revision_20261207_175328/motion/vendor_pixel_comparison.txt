@@ -1,0 +1,3 @@
+VENDOR_ROM_PIXEL_EQUIVALENCE_PASS
+640 x 480 RGB pixels compared directly; HEX behavioral ROM and altsyncram MIF ROM match.
+Final source includes R72 curves, registered sprite selection, persistent waiting objects and departure acknowledgements.

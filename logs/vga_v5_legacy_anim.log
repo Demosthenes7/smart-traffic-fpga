@@ -1,0 +1,47 @@
+# do scripts/run_vga_legacy_animation.do
+# Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
+# vmap legacy_animation_work legacy_animation_work 
+# Modifying modelsim.ini
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 20:16:18 on Dec 07,2026
+# vlog -work legacy_animation_work "+define+TRAFFIC_VGA" rtl/smart_support.v rtl/smart_traffic_core.v rtl/vga_board_control.v rtl/traffic_smart.v rtl/traffic_scene.v 
+# -- Compiling module smart_timebase
+# -- Compiling module smart_button
+# -- Compiling module smart_flow_stats
+# -- Compiling module smart_hex7
+# -- Compiling module smart_traffic_core
+# -- Compiling module vga_board_control
+# -- Compiling module vga_flow_stats
+# -- Compiling module traffic_smart
+# -- Compiling module traffic_scene
+# 
+# Top level modules:
+# 	traffic_smart
+# 	traffic_scene
+# End time: 20:16:18 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 20:16:18 on Dec 07,2026
+# vlog -sv -work legacy_animation_work tb/traffic_vga_anim_tb.sv 
+# -- Compiling module traffic_vga_anim_tb
+# 
+# Top level modules:
+# 	traffic_vga_anim_tb
+# End time: 20:16:18 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -onfinish exit legacy_animation_work.traffic_vga_anim_tb 
+# Start time: 20:16:18 on Dec 07,2026
+# Loading sv_std.std
+# Loading legacy_animation_work.traffic_vga_anim_tb
+# Loading legacy_animation_work.traffic_scene
+# Loading legacy_animation_work.traffic_smart
+# Loading legacy_animation_work.smart_timebase
+# Loading legacy_animation_work.smart_traffic_core
+# Loading legacy_animation_work.smart_hex7
+# Loading legacy_animation_work.smart_button
+# Loading legacy_animation_work.smart_flow_stats
+# TRAFFIC_VGA_ANIM_PASS checks=17
+# ** Note: $finish    : tb/traffic_vga_anim_tb.sv(401)
+#    Time: 65880781 ns  Iteration: 0  Instance: /traffic_vga_anim_tb
+# End time: 20:17:06 on Dec 07,2026, Elapsed time: 0:00:48
+# Errors: 0, Warnings: 0

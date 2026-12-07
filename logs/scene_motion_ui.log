@@ -1,0 +1,40 @@
+# set UI_ONLY 1
+# 1
+#  do scripts/run_scene_motion.do
+# Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
+# vmap motion_work motion_work 
+# Modifying modelsim.ini
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 20:21:11 on Dec 07,2026
+# vlog -work motion_work rtl/traffic_scene.v 
+# -- Compiling module traffic_scene
+# 
+# Top level modules:
+# 	traffic_scene
+# End time: 20:21:11 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 20:21:11 on Dec 07,2026
+# vlog -sv -work motion_work tb/traffic_scene_motion_tb.sv 
+# -- Compiling module traffic_scene_motion_tb
+# 
+# Top level modules:
+# 	traffic_scene_motion_tb
+# End time: 20:21:11 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -onfinish exit motion_work.traffic_scene_motion_tb "+UI_ONLY" 
+# Start time: 20:21:11 on Dec 07,2026
+# Loading sv_std.std
+# Loading motion_work.traffic_scene_motion_tb
+# Loading motion_work.traffic_scene
+# MOTION_FRAME evidence/revision_20261207_175328/motion/ui_group0_f0.ppm scenario=7 frame=0
+# MOTION_FRAME evidence/revision_20261207_175328/motion/ui_group1_f0.ppm scenario=8 frame=0
+# MOTION_FRAME evidence/revision_20261207_175328/motion/ui_group2_f0.ppm scenario=9 frame=0
+# MOTION_FRAME evidence/revision_20261207_175328/motion/ui_group3_f0.ppm scenario=10 frame=0
+# MOTION_FRAME evidence/revision_20261207_175328/motion/ui_group4_f0.ppm scenario=11 frame=0
+# MOTION_FRAME evidence/revision_20261207_175328/motion/ui_group5_f0.ppm scenario=12 frame=0
+# TRAFFIC_SCENE_MOTION_PASS checks=0 collision_pairs=800 raster_frames=6 continuous_frames=106
+# ** Note: $finish    : tb/traffic_scene_motion_tb.sv(261)
+#    Time: 74025360 ns  Iteration: 1  Instance: /traffic_scene_motion_tb
+# End time: 20:21:33 on Dec 07,2026, Elapsed time: 0:00:22
+# Errors: 0, Warnings: 0

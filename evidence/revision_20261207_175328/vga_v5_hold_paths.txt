@@ -1,0 +1,628 @@
+----------------
+; Command Info ;
+----------------
+Report Timing: Found 6 hold paths (0 violated).  Worst case slack is 0.344 
+
+Tcl Command:
+    report_timing -hold -file evidence/revision_20261207_175328/vga_v5_hold_paths.txt -npaths 6 -detail full_path
+
+Options:
+    -hold 
+    -npaths 6 
+    -detail full_path 
+    -file {evidence/revision_20261207_175328/vga_v5_hold_paths.txt} 
+
+Delay Model:
+    Slow 1100mV 85C Model
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Summary of Paths                                                                                                                                                                                                                                                                                                                                                                                                  ;
++-------+-------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------+--------------------------------------------------------------------+--------------+------------+------------+
+; Slack ; From Node                                                                                                   ; To Node                                                                                                  ; Launch Clock                                                       ; Latch Clock                                                        ; Relationship ; Clock Skew ; Data Delay ;
++-------+-------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------+--------------------------------------------------------------------+--------------+------------+------------+
+; 0.344 ; traffic_smart:u_traffic|vga_board_control:g_vga_commands.controls|smart_button:buttons[3].u_button|stable_n ; traffic_smart:u_traffic|vga_board_control:g_vga_commands.controls|smart_button:buttons[3].u_button|pulse ; CLOCK_50                                                           ; CLOCK_50                                                           ; 0.000        ; 0.429      ; 0.773      ;
+; 0.346 ; traffic_smart:u_traffic|vga_flow_stats:g_vga_stats.u_stats|flow_ew[6]                                       ; traffic_smart:u_traffic|smart_traffic_core:u_core|saved_flow_ew[6]                                       ; CLOCK_50                                                           ; CLOCK_50                                                           ; 0.000        ; 0.406      ; 0.752      ;
+; 0.347 ; traffic_scene:u_scene|departure_cooldown_ew[2]                                                              ; traffic_scene:u_scene|departure_cooldown_ew[3]                                                           ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.000        ; 0.087      ; 0.434      ;
+; 0.351 ; traffic_scene:u_scene|departure_cooldown_ns[2]                                                              ; traffic_scene:u_scene|departure_cooldown_ns[3]~DUPLICATE                                                 ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.000        ; 0.085      ; 0.436      ;
+; 0.354 ; traffic_scene:u_scene|departure_cooldown_ns[2]                                                              ; traffic_scene:u_scene|departure_cooldown_ns[3]                                                           ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.000        ; 0.083      ; 0.437      ;
+; 0.354 ; traffic_scene:u_scene|visible_wait_ns[2]                                                                    ; traffic_scene:u_scene|visible_wait_ns[3]                                                                 ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.000        ; 0.091      ; 0.445      ;
++-------+-------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------+--------------------------------------------------------------------+--------------+------------+------------+
+
+Path #1: Hold slack is 0.344 
+===============================================================================
++----------------------------------------------------------------------------------------------------------------------------------+
+; Path Summary                                                                                                                     ;
++--------------------+-------------------------------------------------------------------------------------------------------------+
+; Property           ; Value                                                                                                       ;
++--------------------+-------------------------------------------------------------------------------------------------------------+
+; From Node          ; traffic_smart:u_traffic|vga_board_control:g_vga_commands.controls|smart_button:buttons[3].u_button|stable_n ;
+; To Node            ; traffic_smart:u_traffic|vga_board_control:g_vga_commands.controls|smart_button:buttons[3].u_button|pulse    ;
+; Launch Clock       ; CLOCK_50                                                                                                    ;
+; Latch Clock        ; CLOCK_50                                                                                                    ;
+; Data Arrival Time  ; 4.074                                                                                                       ;
+; Data Required Time ; 3.730                                                                                                       ;
+; Slack              ; 0.344                                                                                                       ;
++--------------------+-------------------------------------------------------------------------------------------------------------+
+
++-----------------------------------------------------------------------------------+
+; Statistics                                                                        ;
++------------------------+-------+-------+-------------+------------+-------+-------+
+; Property               ; Value ; Count ; Total Delay ; % of Total ; Min   ; Max   ;
++------------------------+-------+-------+-------------+------------+-------+-------+
+; Hold Relationship      ; 0.000 ;       ;             ;            ;       ;       ;
+; Clock Skew             ; 0.429 ;       ;             ;            ;       ;       ;
+; Data Delay             ; 0.773 ;       ;             ;            ;       ;       ;
+; Number of Logic Levels ;       ; 1     ;             ;            ;       ;       ;
+; Physical Delays        ;       ;       ;             ;            ;       ;       ;
+;  Arrival Path          ;       ;       ;             ;            ;       ;       ;
+;   Clock                ;       ;       ;             ;            ;       ;       ;
+;    IC                  ;       ; 3     ; 1.982       ; 60         ; 0.000 ; 1.654 ;
+;    Cell                ;       ; 3     ; 1.319       ; 40         ; 0.252 ; 0.661 ;
+;   Data                 ;       ;       ;             ;            ;       ;       ;
+;    IC                  ;       ; 2     ; 0.501       ; 65         ; 0.000 ; 0.501 ;
+;    Cell                ;       ; 3     ; 0.272       ; 35         ; 0.000 ; 0.217 ;
+;    uTco                ;       ; 1     ; 0.000       ; 0          ; 0.000 ; 0.000 ;
+;  Required Path         ;       ;       ;             ;            ;       ;       ;
+;   Clock                ;       ;       ;             ;            ;       ;       ;
+;    IC                  ;       ; 3     ; 2.384       ; 63         ; 0.000 ; 2.037 ;
+;    Cell                ;       ; 3     ; 1.386       ; 37         ; 0.273 ; 0.661 ;
++------------------------+-------+-------+-------------+------------+-------+-------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                                                          ;
++---------+---------+----+------+--------+---------------------+-------------------------------------------------------------------------------------------------------------+
+; Total   ; Incr    ; RF ; Type ; Fanout ; Location            ; Element                                                                                                     ;
++---------+---------+----+------+--------+---------------------+-------------------------------------------------------------------------------------------------------------+
+; 0.000   ; 0.000   ;    ;      ;        ;                     ; launch edge time                                                                                            ;
+; 3.301   ; 3.301   ;    ;      ;        ;                     ; clock path                                                                                                  ;
+;   0.000 ;   0.000 ;    ;      ;        ;                     ; source latency                                                                                              ;
+;   0.000 ;   0.000 ;    ;      ; 1      ; PIN_AF14            ; CLOCK_50                                                                                                    ;
+;   0.000 ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1    ; CLOCK_50~input|i                                                                                            ;
+;   0.661 ;   0.661 ; RR ; CELL ; 2      ; IOIBUF_X32_Y0_N1    ; CLOCK_50~input|o                                                                                            ;
+;   0.989 ;   0.328 ; RR ; IC   ; 1      ; CLKCTRL_G7          ; CLOCK_50~inputCLKENA0|inclk                                                                                 ;
+;   1.241 ;   0.252 ; RR ; CELL ; 607    ; CLKCTRL_G7          ; CLOCK_50~inputCLKENA0|outclk                                                                                ;
+;   2.895 ;   1.654 ; RR ; IC   ; 1      ; FF_X67_Y17_N4       ; u_traffic|g_vga_commands.controls|buttons[3].u_button|stable_n|clk                                          ;
+;   3.301 ;   0.406 ; RR ; CELL ; 1      ; FF_X67_Y17_N4       ; traffic_smart:u_traffic|vga_board_control:g_vga_commands.controls|smart_button:buttons[3].u_button|stable_n ;
+; 4.074   ; 0.773   ;    ;      ;        ;                     ; data path                                                                                                   ;
+;   3.301 ;   0.000 ;    ; uTco ; 1      ; FF_X67_Y17_N4       ; traffic_smart:u_traffic|vga_board_control:g_vga_commands.controls|smart_button:buttons[3].u_button|stable_n ;
+;   3.301 ;   0.000 ; RR ; CELL ; 4      ; FF_X67_Y17_N4       ; u_traffic|g_vga_commands.controls|buttons[3].u_button|stable_n|q                                            ;
+;   3.802 ;   0.501 ; RR ; IC   ; 1      ; LABCELL_X62_Y17_N39 ; u_traffic|g_vga_commands.controls|buttons[3].u_button|pulse~0|datac                                         ;
+;   4.019 ;   0.217 ; RR ; CELL ; 1      ; LABCELL_X62_Y17_N39 ; u_traffic|g_vga_commands.controls|buttons[3].u_button|pulse~0|combout                                       ;
+;   4.019 ;   0.000 ; RR ; IC   ; 1      ; FF_X62_Y17_N40      ; u_traffic|g_vga_commands.controls|buttons[3].u_button|pulse|d                                               ;
+;   4.074 ;   0.055 ; RR ; CELL ; 1      ; FF_X62_Y17_N40      ; traffic_smart:u_traffic|vga_board_control:g_vga_commands.controls|smart_button:buttons[3].u_button|pulse    ;
++---------+---------+----+------+--------+---------------------+-------------------------------------------------------------------------------------------------------------+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                                                    ;
++---------+----------+----+------+--------+------------------+----------------------------------------------------------------------------------------------------------+
+; Total   ; Incr     ; RF ; Type ; Fanout ; Location         ; Element                                                                                                  ;
++---------+----------+----+------+--------+------------------+----------------------------------------------------------------------------------------------------------+
+; 0.000   ; 0.000    ;    ;      ;        ;                  ; latch edge time                                                                                          ;
+; 3.730   ; 3.730    ;    ;      ;        ;                  ; clock path                                                                                               ;
+;   0.000 ;   0.000  ;    ;      ;        ;                  ; source latency                                                                                           ;
+;   0.000 ;   0.000  ;    ;      ; 1      ; PIN_AF14         ; CLOCK_50                                                                                                 ;
+;   0.000 ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1 ; CLOCK_50~input|i                                                                                         ;
+;   0.661 ;   0.661  ; RR ; CELL ; 2      ; IOIBUF_X32_Y0_N1 ; CLOCK_50~input|o                                                                                         ;
+;   1.008 ;   0.347  ; RR ; IC   ; 1      ; CLKCTRL_G7       ; CLOCK_50~inputCLKENA0|inclk                                                                              ;
+;   1.281 ;   0.273  ; RR ; CELL ; 607    ; CLKCTRL_G7       ; CLOCK_50~inputCLKENA0|outclk                                                                             ;
+;   3.318 ;   2.037  ; RR ; IC   ; 1      ; FF_X62_Y17_N40   ; u_traffic|g_vga_commands.controls|buttons[3].u_button|pulse|clk                                          ;
+;   3.770 ;   0.452  ; RR ; CELL ; 1      ; FF_X62_Y17_N40   ; traffic_smart:u_traffic|vga_board_control:g_vga_commands.controls|smart_button:buttons[3].u_button|pulse ;
+;   3.730 ;   -0.040 ;    ;      ;        ;                  ; clock pessimism removed                                                                                  ;
+; 3.730   ; 0.000    ;    ;      ;        ;                  ; clock uncertainty                                                                                        ;
+; 3.730   ; 0.000    ;    ; uTh  ; 1      ; FF_X62_Y17_N40   ; traffic_smart:u_traffic|vga_board_control:g_vga_commands.controls|smart_button:buttons[3].u_button|pulse ;
++---------+----------+----+------+--------+------------------+----------------------------------------------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #2: Hold slack is 0.346 
+===============================================================================
++--------------------------------------------------------------------------------------------+
+; Path Summary                                                                               ;
++--------------------+-----------------------------------------------------------------------+
+; Property           ; Value                                                                 ;
++--------------------+-----------------------------------------------------------------------+
+; From Node          ; traffic_smart:u_traffic|vga_flow_stats:g_vga_stats.u_stats|flow_ew[6] ;
+; To Node            ; traffic_smart:u_traffic|smart_traffic_core:u_core|saved_flow_ew[6]    ;
+; Launch Clock       ; CLOCK_50                                                              ;
+; Latch Clock        ; CLOCK_50                                                              ;
+; Data Arrival Time  ; 4.044                                                                 ;
+; Data Required Time ; 3.698                                                                 ;
+; Slack              ; 0.346                                                                 ;
++--------------------+-----------------------------------------------------------------------+
+
++-----------------------------------------------------------------------------------+
+; Statistics                                                                        ;
++------------------------+-------+-------+-------------+------------+-------+-------+
+; Property               ; Value ; Count ; Total Delay ; % of Total ; Min   ; Max   ;
++------------------------+-------+-------+-------------+------------+-------+-------+
+; Hold Relationship      ; 0.000 ;       ;             ;            ;       ;       ;
+; Clock Skew             ; 0.406 ;       ;             ;            ;       ;       ;
+; Data Delay             ; 0.752 ;       ;             ;            ;       ;       ;
+; Number of Logic Levels ;       ; 1     ;             ;            ;       ;       ;
+; Physical Delays        ;       ;       ;             ;            ;       ;       ;
+;  Arrival Path          ;       ;       ;             ;            ;       ;       ;
+;   Clock                ;       ;       ;             ;            ;       ;       ;
+;    IC                  ;       ; 3     ; 1.981       ; 60         ; 0.000 ; 1.653 ;
+;    Cell                ;       ; 3     ; 1.311       ; 40         ; 0.252 ; 0.661 ;
+;   Data                 ;       ;       ;             ;            ;       ;       ;
+;    IC                  ;       ; 2     ; 0.648       ; 86         ; 0.000 ; 0.648 ;
+;    Cell                ;       ; 3     ; 0.104       ; 14         ; 0.000 ; 0.055 ;
+;    uTco                ;       ; 1     ; 0.000       ; 0          ; 0.000 ; 0.000 ;
+;  Required Path         ;       ;       ;             ;            ;       ;       ;
+;   Clock                ;       ;       ;             ;            ;       ;       ;
+;    IC                  ;       ; 3     ; 2.347       ; 63         ; 0.000 ; 2.000 ;
+;    Cell                ;       ; 3     ; 1.391       ; 37         ; 0.273 ; 0.661 ;
++------------------------+-------+-------+-------------+------------+-------+-------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                   ;
++---------+---------+----+------+--------+--------------------+-----------------------------------------------------------------------+
+; Total   ; Incr    ; RF ; Type ; Fanout ; Location           ; Element                                                               ;
++---------+---------+----+------+--------+--------------------+-----------------------------------------------------------------------+
+; 0.000   ; 0.000   ;    ;      ;        ;                    ; launch edge time                                                      ;
+; 3.292   ; 3.292   ;    ;      ;        ;                    ; clock path                                                            ;
+;   0.000 ;   0.000 ;    ;      ;        ;                    ; source latency                                                        ;
+;   0.000 ;   0.000 ;    ;      ; 1      ; PIN_AF14           ; CLOCK_50                                                              ;
+;   0.000 ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1   ; CLOCK_50~input|i                                                      ;
+;   0.661 ;   0.661 ; RR ; CELL ; 2      ; IOIBUF_X32_Y0_N1   ; CLOCK_50~input|o                                                      ;
+;   0.989 ;   0.328 ; RR ; IC   ; 1      ; CLKCTRL_G7         ; CLOCK_50~inputCLKENA0|inclk                                           ;
+;   1.241 ;   0.252 ; RR ; CELL ; 607    ; CLKCTRL_G7         ; CLOCK_50~inputCLKENA0|outclk                                          ;
+;   2.894 ;   1.653 ; RR ; IC   ; 1      ; FF_X71_Y17_N37     ; u_traffic|g_vga_stats.u_stats|flow_ew[6]|clk                          ;
+;   3.292 ;   0.398 ; RR ; CELL ; 1      ; FF_X71_Y17_N37     ; traffic_smart:u_traffic|vga_flow_stats:g_vga_stats.u_stats|flow_ew[6] ;
+; 4.044   ; 0.752   ;    ;      ;        ;                    ; data path                                                             ;
+;   3.292 ;   0.000 ;    ; uTco ; 1      ; FF_X71_Y17_N37     ; traffic_smart:u_traffic|vga_flow_stats:g_vga_stats.u_stats|flow_ew[6] ;
+;   3.292 ;   0.000 ; RR ; CELL ; 2      ; FF_X71_Y17_N37     ; u_traffic|g_vga_stats.u_stats|flow_ew[6]|q                            ;
+;   3.940 ;   0.648 ; RR ; IC   ; 1      ; LABCELL_X73_Y19_N0 ; u_traffic|u_core|use_flow_ew[6]~0|dataf                               ;
+;   3.989 ;   0.049 ; RR ; CELL ; 1      ; LABCELL_X73_Y19_N0 ; u_traffic|u_core|use_flow_ew[6]~0|combout                             ;
+;   3.989 ;   0.000 ; RR ; IC   ; 1      ; FF_X73_Y19_N1      ; u_traffic|u_core|saved_flow_ew[6]|d                                   ;
+;   4.044 ;   0.055 ; RR ; CELL ; 1      ; FF_X73_Y19_N1      ; traffic_smart:u_traffic|smart_traffic_core:u_core|saved_flow_ew[6]    ;
++---------+---------+----+------+--------+--------------------+-----------------------------------------------------------------------+
+
++---------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                              ;
++---------+----------+----+------+--------+------------------+--------------------------------------------------------------------+
+; Total   ; Incr     ; RF ; Type ; Fanout ; Location         ; Element                                                            ;
++---------+----------+----+------+--------+------------------+--------------------------------------------------------------------+
+; 0.000   ; 0.000    ;    ;      ;        ;                  ; latch edge time                                                    ;
+; 3.698   ; 3.698    ;    ;      ;        ;                  ; clock path                                                         ;
+;   0.000 ;   0.000  ;    ;      ;        ;                  ; source latency                                                     ;
+;   0.000 ;   0.000  ;    ;      ; 1      ; PIN_AF14         ; CLOCK_50                                                           ;
+;   0.000 ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1 ; CLOCK_50~input|i                                                   ;
+;   0.661 ;   0.661  ; RR ; CELL ; 2      ; IOIBUF_X32_Y0_N1 ; CLOCK_50~input|o                                                   ;
+;   1.008 ;   0.347  ; RR ; IC   ; 1      ; CLKCTRL_G7       ; CLOCK_50~inputCLKENA0|inclk                                        ;
+;   1.281 ;   0.273  ; RR ; CELL ; 607    ; CLKCTRL_G7       ; CLOCK_50~inputCLKENA0|outclk                                       ;
+;   3.281 ;   2.000  ; RR ; IC   ; 1      ; FF_X73_Y19_N1    ; u_traffic|u_core|saved_flow_ew[6]|clk                              ;
+;   3.738 ;   0.457  ; RR ; CELL ; 1      ; FF_X73_Y19_N1    ; traffic_smart:u_traffic|smart_traffic_core:u_core|saved_flow_ew[6] ;
+;   3.698 ;   -0.040 ;    ;      ;        ;                  ; clock pessimism removed                                            ;
+; 3.698   ; 0.000    ;    ;      ;        ;                  ; clock uncertainty                                                  ;
+; 3.698   ; 0.000    ;    ; uTh  ; 1      ; FF_X73_Y19_N1    ; traffic_smart:u_traffic|smart_traffic_core:u_core|saved_flow_ew[6] ;
++---------+----------+----+------+--------+------------------+--------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #3: Hold slack is 0.347 
+===============================================================================
++-----------------------------------------------------------------------------------------+
+; Path Summary                                                                            ;
++--------------------+--------------------------------------------------------------------+
+; Property           ; Value                                                              ;
++--------------------+--------------------------------------------------------------------+
+; From Node          ; traffic_scene:u_scene|departure_cooldown_ew[2]                     ;
+; To Node            ; traffic_scene:u_scene|departure_cooldown_ew[3]                     ;
+; Launch Clock       ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;
+; Latch Clock        ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;
+; Data Arrival Time  ; 6.919                                                              ;
+; Data Required Time ; 6.572                                                              ;
+; Slack              ; 0.347                                                              ;
++--------------------+--------------------------------------------------------------------+
+
++-------------------------------------------------------------------------------------+
+; Statistics                                                                          ;
++------------------------+-------+-------+-------------+------------+--------+--------+
+; Property               ; Value ; Count ; Total Delay ; % of Total ; Min    ; Max    ;
++------------------------+-------+-------+-------------+------------+--------+--------+
+; Hold Relationship      ; 0.000 ;       ;             ;            ;        ;        ;
+; Clock Skew             ; 0.087 ;       ;             ;            ;        ;        ;
+; Data Delay             ; 0.434 ;       ;             ;            ;        ;        ;
+; Number of Logic Levels ;       ; 1     ;             ;            ;        ;        ;
+; Physical Delays        ;       ;       ;             ;            ;        ;        ;
+;  Arrival Path          ;       ;       ;             ;            ;        ;        ;
+;   Clock                ;       ;       ;             ;            ;        ;        ;
+;    IC                  ;       ; 6     ; 3.642       ; 56         ; 0.000  ; 1.649  ;
+;    Cell                ;       ; 5     ; 2.902       ; 44         ; 0.249  ; 1.323  ;
+;    PLL Compensation    ;       ; 1     ; -0.059      ; 0          ; -0.059 ; -0.059 ;
+;   Data                 ;       ;       ;             ;            ;        ;        ;
+;    IC                  ;       ; 2     ; 0.332       ; 76         ; 0.000  ; 0.332  ;
+;    Cell                ;       ; 3     ; 0.102       ; 24         ; 0.000  ; 0.057  ;
+;    uTco                ;       ; 1     ; 0.000       ; 0          ; 0.000  ; 0.000  ;
+;  Required Path         ;       ;       ;             ;            ;        ;        ;
+;   Clock                ;       ;       ;             ;            ;        ;        ;
+;    IC                  ;       ; 6     ; 4.274       ; 55         ; 0.000  ; 2.014  ;
+;    Cell                ;       ; 6     ; 3.489       ; 45         ; 0.235  ; 1.572  ;
++------------------------+-------+-------+-------------+------------+--------+--------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++----------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                            ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+; Total   ; Incr     ; RF ; Type ; Fanout ; Location                   ; Element                                                               ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+; 0.000   ; 0.000    ;    ;      ;        ;                            ; launch edge time                                                      ;
+; 6.485   ; 6.485    ;    ;      ;        ;                            ; clock path                                                            ;
+;   0.000 ;   0.000  ;    ;      ;        ;                            ; source latency                                                        ;
+;   0.000 ;   0.000  ;    ;      ; 1      ; PIN_AF14                   ; CLOCK_50                                                              ;
+;   0.000 ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1           ; CLOCK_50~input|i                                                      ;
+;   0.661 ;   0.661  ; RR ; CELL ; 2      ; IOIBUF_X32_Y0_N1           ; CLOCK_50~input|o                                                      ;
+;   1.711 ;   1.050  ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkin[0]   ;
+;   1.980 ;   0.269  ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkout     ;
+;   1.980 ;   0.000  ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y15_N0    ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ;
+;   1.921 ;   -0.059 ; RR ; COMP ; 1      ; FRACTIONALPLL_X0_Y15_N0    ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]      ;
+;   1.921 ;   0.000  ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y20_N1 ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ;
+;   3.244 ;   1.323  ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y20_N1 ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ;
+;   4.187 ;   0.943  ; RR ; IC   ; 1      ; CLKCTRL_G5                 ; u_pixel_pll|altera_pll_i|outclk_wire[0]~CLKENA0|inclk                 ;
+;   4.436 ;   0.249  ; RR ; CELL ; 2427   ; CLKCTRL_G5                 ; u_pixel_pll|altera_pll_i|outclk_wire[0]~CLKENA0|outclk                ;
+;   6.085 ;   1.649  ; RR ; IC   ; 1      ; FF_X35_Y25_N16             ; u_scene|departure_cooldown_ew[2]|clk                                  ;
+;   6.485 ;   0.400  ; RR ; CELL ; 1      ; FF_X35_Y25_N16             ; traffic_scene:u_scene|departure_cooldown_ew[2]                        ;
+; 6.919   ; 0.434    ;    ;      ;        ;                            ; data path                                                             ;
+;   6.485 ;   0.000  ;    ; uTco ; 1      ; FF_X35_Y25_N16             ; traffic_scene:u_scene|departure_cooldown_ew[2]                        ;
+;   6.485 ;   0.000  ; FF ; CELL ; 4      ; FF_X35_Y25_N16             ; u_scene|departure_cooldown_ew[2]|q                                    ;
+;   6.817 ;   0.332  ; FF ; IC   ; 1      ; LABCELL_X35_Y25_N30        ; u_scene|departure_cooldown_ew~4|dataf                                 ;
+;   6.862 ;   0.045  ; FF ; CELL ; 1      ; LABCELL_X35_Y25_N30        ; u_scene|departure_cooldown_ew~4|combout                               ;
+;   6.862 ;   0.000  ; FF ; IC   ; 1      ; FF_X35_Y25_N32             ; u_scene|departure_cooldown_ew[3]|d                                    ;
+;   6.919 ;   0.057  ; FF ; CELL ; 1      ; FF_X35_Y25_N32             ; traffic_scene:u_scene|departure_cooldown_ew[3]                        ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                           ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+; Total   ; Incr     ; RF ; Type ; Fanout ; Location                   ; Element                                                               ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+; 0.000   ; 0.000    ;    ;      ;        ;                            ; latch edge time                                                       ;
+; 6.572   ; 6.572    ;    ;      ;        ;                            ; clock path                                                            ;
+;   0.000 ;   0.000  ;    ;      ;        ;                            ; source latency                                                        ;
+;   0.000 ;   0.000  ;    ;      ; 1      ; PIN_AF14                   ; CLOCK_50                                                              ;
+;   0.000 ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1           ; CLOCK_50~input|i                                                      ;
+;   0.661 ;   0.661  ; RR ; CELL ; 2      ; IOIBUF_X32_Y0_N1           ; CLOCK_50~input|o                                                      ;
+;   1.839 ;   1.178  ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkin[0]   ;
+;   2.129 ;   0.290  ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkout     ;
+;   2.129 ;   0.000  ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y15_N0    ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ;
+;   2.364 ;   0.235  ; RR ; CELL ; 1      ; FRACTIONALPLL_X0_Y15_N0    ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]      ;
+;   2.364 ;   0.000  ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y20_N1 ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ;
+;   3.936 ;   1.572  ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y20_N1 ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ;
+;   5.018 ;   1.082  ; RR ; IC   ; 1      ; CLKCTRL_G5                 ; u_pixel_pll|altera_pll_i|outclk_wire[0]~CLKENA0|inclk                 ;
+;   5.288 ;   0.270  ; RR ; CELL ; 2427   ; CLKCTRL_G5                 ; u_pixel_pll|altera_pll_i|outclk_wire[0]~CLKENA0|outclk                ;
+;   7.302 ;   2.014  ; RR ; IC   ; 1      ; FF_X35_Y25_N32             ; u_scene|departure_cooldown_ew[3]|clk                                  ;
+;   7.763 ;   0.461  ; RR ; CELL ; 1      ; FF_X35_Y25_N32             ; traffic_scene:u_scene|departure_cooldown_ew[3]                        ;
+;   6.572 ;   -1.191 ;    ;      ;        ;                            ; clock pessimism removed                                               ;
+; 6.572   ; 0.000    ;    ;      ;        ;                            ; clock uncertainty                                                     ;
+; 6.572   ; 0.000    ;    ; uTh  ; 1      ; FF_X35_Y25_N32             ; traffic_scene:u_scene|departure_cooldown_ew[3]                        ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #4: Hold slack is 0.351 
+===============================================================================
++-----------------------------------------------------------------------------------------+
+; Path Summary                                                                            ;
++--------------------+--------------------------------------------------------------------+
+; Property           ; Value                                                              ;
++--------------------+--------------------------------------------------------------------+
+; From Node          ; traffic_scene:u_scene|departure_cooldown_ns[2]                     ;
+; To Node            ; traffic_scene:u_scene|departure_cooldown_ns[3]~DUPLICATE           ;
+; Launch Clock       ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;
+; Latch Clock        ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;
+; Data Arrival Time  ; 6.920                                                              ;
+; Data Required Time ; 6.569                                                              ;
+; Slack              ; 0.351                                                              ;
++--------------------+--------------------------------------------------------------------+
+
++-------------------------------------------------------------------------------------+
+; Statistics                                                                          ;
++------------------------+-------+-------+-------------+------------+--------+--------+
+; Property               ; Value ; Count ; Total Delay ; % of Total ; Min    ; Max    ;
++------------------------+-------+-------+-------------+------------+--------+--------+
+; Hold Relationship      ; 0.000 ;       ;             ;            ;        ;        ;
+; Clock Skew             ; 0.085 ;       ;             ;            ;        ;        ;
+; Data Delay             ; 0.436 ;       ;             ;            ;        ;        ;
+; Number of Logic Levels ;       ; 1     ;             ;            ;        ;        ;
+; Physical Delays        ;       ;       ;             ;            ;        ;        ;
+;  Arrival Path          ;       ;       ;             ;            ;        ;        ;
+;   Clock                ;       ;       ;             ;            ;        ;        ;
+;    IC                  ;       ; 6     ; 3.642       ; 56         ; 0.000  ; 1.649  ;
+;    Cell                ;       ; 5     ; 2.901       ; 44         ; 0.249  ; 1.323  ;
+;    PLL Compensation    ;       ; 1     ; -0.059      ; 0          ; -0.059 ; -0.059 ;
+;   Data                 ;       ;       ;             ;            ;        ;        ;
+;    IC                  ;       ; 2     ; 0.333       ; 76         ; 0.000  ; 0.333  ;
+;    Cell                ;       ; 3     ; 0.103       ; 24         ; 0.000  ; 0.058  ;
+;    uTco                ;       ; 1     ; 0.000       ; 0          ; 0.000  ; 0.000  ;
+;  Required Path         ;       ;       ;             ;            ;        ;        ;
+;   Clock                ;       ;       ;             ;            ;        ;        ;
+;    IC                  ;       ; 6     ; 4.274       ; 55         ; 0.000  ; 2.014  ;
+;    Cell                ;       ; 6     ; 3.486       ; 45         ; 0.235  ; 1.572  ;
++------------------------+-------+-------+-------------+------------+--------+--------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++----------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                            ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+; Total   ; Incr     ; RF ; Type ; Fanout ; Location                   ; Element                                                               ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+; 0.000   ; 0.000    ;    ;      ;        ;                            ; launch edge time                                                      ;
+; 6.484   ; 6.484    ;    ;      ;        ;                            ; clock path                                                            ;
+;   0.000 ;   0.000  ;    ;      ;        ;                            ; source latency                                                        ;
+;   0.000 ;   0.000  ;    ;      ; 1      ; PIN_AF14                   ; CLOCK_50                                                              ;
+;   0.000 ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1           ; CLOCK_50~input|i                                                      ;
+;   0.661 ;   0.661  ; RR ; CELL ; 2      ; IOIBUF_X32_Y0_N1           ; CLOCK_50~input|o                                                      ;
+;   1.711 ;   1.050  ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkin[0]   ;
+;   1.980 ;   0.269  ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkout     ;
+;   1.980 ;   0.000  ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y15_N0    ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ;
+;   1.921 ;   -0.059 ; RR ; COMP ; 1      ; FRACTIONALPLL_X0_Y15_N0    ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]      ;
+;   1.921 ;   0.000  ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y20_N1 ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ;
+;   3.244 ;   1.323  ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y20_N1 ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ;
+;   4.187 ;   0.943  ; RR ; IC   ; 1      ; CLKCTRL_G5                 ; u_pixel_pll|altera_pll_i|outclk_wire[0]~CLKENA0|inclk                 ;
+;   4.436 ;   0.249  ; RR ; CELL ; 2427   ; CLKCTRL_G5                 ; u_pixel_pll|altera_pll_i|outclk_wire[0]~CLKENA0|outclk                ;
+;   6.085 ;   1.649  ; RR ; IC   ; 1      ; FF_X35_Y25_N19             ; u_scene|departure_cooldown_ns[2]|clk                                  ;
+;   6.484 ;   0.399  ; RR ; CELL ; 1      ; FF_X35_Y25_N19             ; traffic_scene:u_scene|departure_cooldown_ns[2]                        ;
+; 6.920   ; 0.436    ;    ;      ;        ;                            ; data path                                                             ;
+;   6.484 ;   0.000  ;    ; uTco ; 1      ; FF_X35_Y25_N19             ; traffic_scene:u_scene|departure_cooldown_ns[2]                        ;
+;   6.484 ;   0.000  ; FF ; CELL ; 4      ; FF_X35_Y25_N19             ; u_scene|departure_cooldown_ns[2]|q                                    ;
+;   6.817 ;   0.333  ; FF ; IC   ; 1      ; LABCELL_X35_Y25_N36        ; u_scene|departure_cooldown_ns~4|dataf                                 ;
+;   6.862 ;   0.045  ; FF ; CELL ; 2      ; LABCELL_X35_Y25_N36        ; u_scene|departure_cooldown_ns~4|combout                               ;
+;   6.862 ;   0.000  ; FF ; IC   ; 1      ; FF_X35_Y25_N37             ; u_scene|departure_cooldown_ns[3]~DUPLICATE|d                          ;
+;   6.920 ;   0.058  ; FF ; CELL ; 1      ; FF_X35_Y25_N37             ; traffic_scene:u_scene|departure_cooldown_ns[3]~DUPLICATE              ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                           ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+; Total   ; Incr     ; RF ; Type ; Fanout ; Location                   ; Element                                                               ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+; 0.000   ; 0.000    ;    ;      ;        ;                            ; latch edge time                                                       ;
+; 6.569   ; 6.569    ;    ;      ;        ;                            ; clock path                                                            ;
+;   0.000 ;   0.000  ;    ;      ;        ;                            ; source latency                                                        ;
+;   0.000 ;   0.000  ;    ;      ; 1      ; PIN_AF14                   ; CLOCK_50                                                              ;
+;   0.000 ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1           ; CLOCK_50~input|i                                                      ;
+;   0.661 ;   0.661  ; RR ; CELL ; 2      ; IOIBUF_X32_Y0_N1           ; CLOCK_50~input|o                                                      ;
+;   1.839 ;   1.178  ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkin[0]   ;
+;   2.129 ;   0.290  ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkout     ;
+;   2.129 ;   0.000  ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y15_N0    ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ;
+;   2.364 ;   0.235  ; RR ; CELL ; 1      ; FRACTIONALPLL_X0_Y15_N0    ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]      ;
+;   2.364 ;   0.000  ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y20_N1 ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ;
+;   3.936 ;   1.572  ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y20_N1 ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ;
+;   5.018 ;   1.082  ; RR ; IC   ; 1      ; CLKCTRL_G5                 ; u_pixel_pll|altera_pll_i|outclk_wire[0]~CLKENA0|inclk                 ;
+;   5.288 ;   0.270  ; RR ; CELL ; 2427   ; CLKCTRL_G5                 ; u_pixel_pll|altera_pll_i|outclk_wire[0]~CLKENA0|outclk                ;
+;   7.302 ;   2.014  ; RR ; IC   ; 1      ; FF_X35_Y25_N37             ; u_scene|departure_cooldown_ns[3]~DUPLICATE|clk                        ;
+;   7.760 ;   0.458  ; RR ; CELL ; 1      ; FF_X35_Y25_N37             ; traffic_scene:u_scene|departure_cooldown_ns[3]~DUPLICATE              ;
+;   6.569 ;   -1.191 ;    ;      ;        ;                            ; clock pessimism removed                                               ;
+; 6.569   ; 0.000    ;    ;      ;        ;                            ; clock uncertainty                                                     ;
+; 6.569   ; 0.000    ;    ; uTh  ; 1      ; FF_X35_Y25_N37             ; traffic_scene:u_scene|departure_cooldown_ns[3]~DUPLICATE              ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #5: Hold slack is 0.354 
+===============================================================================
++-----------------------------------------------------------------------------------------+
+; Path Summary                                                                            ;
++--------------------+--------------------------------------------------------------------+
+; Property           ; Value                                                              ;
++--------------------+--------------------------------------------------------------------+
+; From Node          ; traffic_scene:u_scene|departure_cooldown_ns[2]                     ;
+; To Node            ; traffic_scene:u_scene|departure_cooldown_ns[3]                     ;
+; Launch Clock       ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;
+; Latch Clock        ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;
+; Data Arrival Time  ; 6.921                                                              ;
+; Data Required Time ; 6.567                                                              ;
+; Slack              ; 0.354                                                              ;
++--------------------+--------------------------------------------------------------------+
+
++-------------------------------------------------------------------------------------+
+; Statistics                                                                          ;
++------------------------+-------+-------+-------------+------------+--------+--------+
+; Property               ; Value ; Count ; Total Delay ; % of Total ; Min    ; Max    ;
++------------------------+-------+-------+-------------+------------+--------+--------+
+; Hold Relationship      ; 0.000 ;       ;             ;            ;        ;        ;
+; Clock Skew             ; 0.083 ;       ;             ;            ;        ;        ;
+; Data Delay             ; 0.437 ;       ;             ;            ;        ;        ;
+; Number of Logic Levels ;       ; 1     ;             ;            ;        ;        ;
+; Physical Delays        ;       ;       ;             ;            ;        ;        ;
+;  Arrival Path          ;       ;       ;             ;            ;        ;        ;
+;   Clock                ;       ;       ;             ;            ;        ;        ;
+;    IC                  ;       ; 6     ; 3.642       ; 56         ; 0.000  ; 1.649  ;
+;    Cell                ;       ; 5     ; 2.901       ; 44         ; 0.249  ; 1.323  ;
+;    PLL Compensation    ;       ; 1     ; -0.059      ; 0          ; -0.059 ; -0.059 ;
+;   Data                 ;       ;       ;             ;            ;        ;        ;
+;    IC                  ;       ; 2     ; 0.333       ; 76         ; 0.000  ; 0.333  ;
+;    Cell                ;       ; 3     ; 0.104       ; 24         ; 0.000  ; 0.059  ;
+;    uTco                ;       ; 1     ; 0.000       ; 0          ; 0.000  ; 0.000  ;
+;  Required Path         ;       ;       ;             ;            ;        ;        ;
+;   Clock                ;       ;       ;             ;            ;        ;        ;
+;    IC                  ;       ; 6     ; 4.274       ; 55         ; 0.000  ; 2.014  ;
+;    Cell                ;       ; 6     ; 3.484       ; 45         ; 0.235  ; 1.572  ;
++------------------------+-------+-------+-------------+------------+--------+--------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++----------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                            ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+; Total   ; Incr     ; RF ; Type ; Fanout ; Location                   ; Element                                                               ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+; 0.000   ; 0.000    ;    ;      ;        ;                            ; launch edge time                                                      ;
+; 6.484   ; 6.484    ;    ;      ;        ;                            ; clock path                                                            ;
+;   0.000 ;   0.000  ;    ;      ;        ;                            ; source latency                                                        ;
+;   0.000 ;   0.000  ;    ;      ; 1      ; PIN_AF14                   ; CLOCK_50                                                              ;
+;   0.000 ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1           ; CLOCK_50~input|i                                                      ;
+;   0.661 ;   0.661  ; RR ; CELL ; 2      ; IOIBUF_X32_Y0_N1           ; CLOCK_50~input|o                                                      ;
+;   1.711 ;   1.050  ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkin[0]   ;
+;   1.980 ;   0.269  ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkout     ;
+;   1.980 ;   0.000  ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y15_N0    ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ;
+;   1.921 ;   -0.059 ; RR ; COMP ; 1      ; FRACTIONALPLL_X0_Y15_N0    ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]      ;
+;   1.921 ;   0.000  ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y20_N1 ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ;
+;   3.244 ;   1.323  ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y20_N1 ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ;
+;   4.187 ;   0.943  ; RR ; IC   ; 1      ; CLKCTRL_G5                 ; u_pixel_pll|altera_pll_i|outclk_wire[0]~CLKENA0|inclk                 ;
+;   4.436 ;   0.249  ; RR ; CELL ; 2427   ; CLKCTRL_G5                 ; u_pixel_pll|altera_pll_i|outclk_wire[0]~CLKENA0|outclk                ;
+;   6.085 ;   1.649  ; RR ; IC   ; 1      ; FF_X35_Y25_N19             ; u_scene|departure_cooldown_ns[2]|clk                                  ;
+;   6.484 ;   0.399  ; RR ; CELL ; 1      ; FF_X35_Y25_N19             ; traffic_scene:u_scene|departure_cooldown_ns[2]                        ;
+; 6.921   ; 0.437    ;    ;      ;        ;                            ; data path                                                             ;
+;   6.484 ;   0.000  ;    ; uTco ; 1      ; FF_X35_Y25_N19             ; traffic_scene:u_scene|departure_cooldown_ns[2]                        ;
+;   6.484 ;   0.000  ; FF ; CELL ; 4      ; FF_X35_Y25_N19             ; u_scene|departure_cooldown_ns[2]|q                                    ;
+;   6.817 ;   0.333  ; FF ; IC   ; 1      ; LABCELL_X35_Y25_N36        ; u_scene|departure_cooldown_ns~4|dataf                                 ;
+;   6.862 ;   0.045  ; FF ; CELL ; 2      ; LABCELL_X35_Y25_N36        ; u_scene|departure_cooldown_ns~4|combout                               ;
+;   6.862 ;   0.000  ; FF ; IC   ; 1      ; FF_X35_Y25_N38             ; u_scene|departure_cooldown_ns[3]|d                                    ;
+;   6.921 ;   0.059  ; FF ; CELL ; 1      ; FF_X35_Y25_N38             ; traffic_scene:u_scene|departure_cooldown_ns[3]                        ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                           ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+; Total   ; Incr     ; RF ; Type ; Fanout ; Location                   ; Element                                                               ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+; 0.000   ; 0.000    ;    ;      ;        ;                            ; latch edge time                                                       ;
+; 6.567   ; 6.567    ;    ;      ;        ;                            ; clock path                                                            ;
+;   0.000 ;   0.000  ;    ;      ;        ;                            ; source latency                                                        ;
+;   0.000 ;   0.000  ;    ;      ; 1      ; PIN_AF14                   ; CLOCK_50                                                              ;
+;   0.000 ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1           ; CLOCK_50~input|i                                                      ;
+;   0.661 ;   0.661  ; RR ; CELL ; 2      ; IOIBUF_X32_Y0_N1           ; CLOCK_50~input|o                                                      ;
+;   1.839 ;   1.178  ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkin[0]   ;
+;   2.129 ;   0.290  ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkout     ;
+;   2.129 ;   0.000  ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y15_N0    ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ;
+;   2.364 ;   0.235  ; RR ; CELL ; 1      ; FRACTIONALPLL_X0_Y15_N0    ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]      ;
+;   2.364 ;   0.000  ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y20_N1 ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ;
+;   3.936 ;   1.572  ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y20_N1 ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ;
+;   5.018 ;   1.082  ; RR ; IC   ; 1      ; CLKCTRL_G5                 ; u_pixel_pll|altera_pll_i|outclk_wire[0]~CLKENA0|inclk                 ;
+;   5.288 ;   0.270  ; RR ; CELL ; 2427   ; CLKCTRL_G5                 ; u_pixel_pll|altera_pll_i|outclk_wire[0]~CLKENA0|outclk                ;
+;   7.302 ;   2.014  ; RR ; IC   ; 1      ; FF_X35_Y25_N38             ; u_scene|departure_cooldown_ns[3]|clk                                  ;
+;   7.758 ;   0.456  ; RR ; CELL ; 1      ; FF_X35_Y25_N38             ; traffic_scene:u_scene|departure_cooldown_ns[3]                        ;
+;   6.567 ;   -1.191 ;    ;      ;        ;                            ; clock pessimism removed                                               ;
+; 6.567   ; 0.000    ;    ;      ;        ;                            ; clock uncertainty                                                     ;
+; 6.567   ; 0.000    ;    ; uTh  ; 1      ; FF_X35_Y25_N38             ; traffic_scene:u_scene|departure_cooldown_ns[3]                        ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #6: Hold slack is 0.354 
+===============================================================================
++-----------------------------------------------------------------------------------------+
+; Path Summary                                                                            ;
++--------------------+--------------------------------------------------------------------+
+; Property           ; Value                                                              ;
++--------------------+--------------------------------------------------------------------+
+; From Node          ; traffic_scene:u_scene|visible_wait_ns[2]                           ;
+; To Node            ; traffic_scene:u_scene|visible_wait_ns[3]                           ;
+; Launch Clock       ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;
+; Latch Clock        ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;
+; Data Arrival Time  ; 6.940                                                              ;
+; Data Required Time ; 6.586                                                              ;
+; Slack              ; 0.354                                                              ;
++--------------------+--------------------------------------------------------------------+
+
++-------------------------------------------------------------------------------------+
+; Statistics                                                                          ;
++------------------------+-------+-------+-------------+------------+--------+--------+
+; Property               ; Value ; Count ; Total Delay ; % of Total ; Min    ; Max    ;
++------------------------+-------+-------+-------------+------------+--------+--------+
+; Hold Relationship      ; 0.000 ;       ;             ;            ;        ;        ;
+; Clock Skew             ; 0.091 ;       ;             ;            ;        ;        ;
+; Data Delay             ; 0.445 ;       ;             ;            ;        ;        ;
+; Number of Logic Levels ;       ; 1     ;             ;            ;        ;        ;
+; Physical Delays        ;       ;       ;             ;            ;        ;        ;
+;  Arrival Path          ;       ;       ;             ;            ;        ;        ;
+;   Clock                ;       ;       ;             ;            ;        ;        ;
+;    IC                  ;       ; 6     ; 3.642       ; 56         ; 0.000  ; 1.649  ;
+;    Cell                ;       ; 5     ; 2.912       ; 44         ; 0.249  ; 1.323  ;
+;    PLL Compensation    ;       ; 1     ; -0.059      ; 0          ; -0.059 ; -0.059 ;
+;   Data                 ;       ;       ;             ;            ;        ;        ;
+;    IC                  ;       ; 2     ; 0.344       ; 77         ; 0.000  ; 0.344  ;
+;    Cell                ;       ; 3     ; 0.101       ; 23         ; 0.000  ; 0.056  ;
+;    uTco                ;       ; 1     ; 0.000       ; 0          ; 0.000  ; 0.000  ;
+;  Required Path         ;       ;       ;             ;            ;        ;        ;
+;   Clock                ;       ;       ;             ;            ;        ;        ;
+;    IC                  ;       ; 6     ; 4.275       ; 55         ; 0.000  ; 2.015  ;
+;    Cell                ;       ; 6     ; 3.502       ; 45         ; 0.235  ; 1.572  ;
++------------------------+-------+-------+-------------+------------+--------+--------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++----------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                            ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+; Total   ; Incr     ; RF ; Type ; Fanout ; Location                   ; Element                                                               ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+; 0.000   ; 0.000    ;    ;      ;        ;                            ; launch edge time                                                      ;
+; 6.495   ; 6.495    ;    ;      ;        ;                            ; clock path                                                            ;
+;   0.000 ;   0.000  ;    ;      ;        ;                            ; source latency                                                        ;
+;   0.000 ;   0.000  ;    ;      ; 1      ; PIN_AF14                   ; CLOCK_50                                                              ;
+;   0.000 ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1           ; CLOCK_50~input|i                                                      ;
+;   0.661 ;   0.661  ; RR ; CELL ; 2      ; IOIBUF_X32_Y0_N1           ; CLOCK_50~input|o                                                      ;
+;   1.711 ;   1.050  ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkin[0]   ;
+;   1.980 ;   0.269  ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkout     ;
+;   1.980 ;   0.000  ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y15_N0    ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ;
+;   1.921 ;   -0.059 ; RR ; COMP ; 1      ; FRACTIONALPLL_X0_Y15_N0    ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]      ;
+;   1.921 ;   0.000  ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y20_N1 ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ;
+;   3.244 ;   1.323  ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y20_N1 ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ;
+;   4.187 ;   0.943  ; RR ; IC   ; 1      ; CLKCTRL_G5                 ; u_pixel_pll|altera_pll_i|outclk_wire[0]~CLKENA0|inclk                 ;
+;   4.436 ;   0.249  ; RR ; CELL ; 2427   ; CLKCTRL_G5                 ; u_pixel_pll|altera_pll_i|outclk_wire[0]~CLKENA0|outclk                ;
+;   6.085 ;   1.649  ; RR ; IC   ; 1      ; FF_X35_Y24_N16             ; u_scene|visible_wait_ns[2]|clk                                        ;
+;   6.495 ;   0.410  ; RR ; CELL ; 1      ; FF_X35_Y24_N16             ; traffic_scene:u_scene|visible_wait_ns[2]                              ;
+; 6.940   ; 0.445    ;    ;      ;        ;                            ; data path                                                             ;
+;   6.495 ;   0.000  ;    ; uTco ; 1      ; FF_X35_Y24_N16             ; traffic_scene:u_scene|visible_wait_ns[2]                              ;
+;   6.495 ;   0.000  ; FF ; CELL ; 4      ; FF_X35_Y24_N16             ; u_scene|visible_wait_ns[2]|q                                          ;
+;   6.839 ;   0.344  ; FF ; IC   ; 1      ; LABCELL_X35_Y24_N30        ; u_scene|visible_wait_ns~3|dataf                                       ;
+;   6.884 ;   0.045  ; FF ; CELL ; 1      ; LABCELL_X35_Y24_N30        ; u_scene|visible_wait_ns~3|combout                                     ;
+;   6.884 ;   0.000  ; FF ; IC   ; 1      ; FF_X35_Y24_N31             ; u_scene|visible_wait_ns[3]|d                                          ;
+;   6.940 ;   0.056  ; FF ; CELL ; 1      ; FF_X35_Y24_N31             ; traffic_scene:u_scene|visible_wait_ns[3]                              ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+
++----------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                           ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+; Total   ; Incr     ; RF ; Type ; Fanout ; Location                   ; Element                                                               ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+; 0.000   ; 0.000    ;    ;      ;        ;                            ; latch edge time                                                       ;
+; 6.586   ; 6.586    ;    ;      ;        ;                            ; clock path                                                            ;
+;   0.000 ;   0.000  ;    ;      ;        ;                            ; source latency                                                        ;
+;   0.000 ;   0.000  ;    ;      ; 1      ; PIN_AF14                   ; CLOCK_50                                                              ;
+;   0.000 ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1           ; CLOCK_50~input|i                                                      ;
+;   0.661 ;   0.661  ; RR ; CELL ; 2      ; IOIBUF_X32_Y0_N1           ; CLOCK_50~input|o                                                      ;
+;   1.839 ;   1.178  ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkin[0]   ;
+;   2.129 ;   0.290  ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y21_N0  ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkout     ;
+;   2.129 ;   0.000  ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y15_N0    ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ;
+;   2.364 ;   0.235  ; RR ; CELL ; 1      ; FRACTIONALPLL_X0_Y15_N0    ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]      ;
+;   2.364 ;   0.000  ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y20_N1 ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ;
+;   3.936 ;   1.572  ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y20_N1 ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ;
+;   5.018 ;   1.082  ; RR ; IC   ; 1      ; CLKCTRL_G5                 ; u_pixel_pll|altera_pll_i|outclk_wire[0]~CLKENA0|inclk                 ;
+;   5.288 ;   0.270  ; RR ; CELL ; 2427   ; CLKCTRL_G5                 ; u_pixel_pll|altera_pll_i|outclk_wire[0]~CLKENA0|outclk                ;
+;   7.303 ;   2.015  ; RR ; IC   ; 1      ; FF_X35_Y24_N31             ; u_scene|visible_wait_ns[3]|clk                                        ;
+;   7.777 ;   0.474  ; RR ; CELL ; 1      ; FF_X35_Y24_N31             ; traffic_scene:u_scene|visible_wait_ns[3]                              ;
+;   6.586 ;   -1.191 ;    ;      ;        ;                            ; clock pessimism removed                                               ;
+; 6.586   ; 0.000    ;    ;      ;        ;                            ; clock uncertainty                                                     ;
+; 6.586   ; 0.000    ;    ; uTh  ; 1      ; FF_X35_Y24_N31             ; traffic_scene:u_scene|visible_wait_ns[3]                              ;
++---------+----------+----+------+--------+----------------------------+-----------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+

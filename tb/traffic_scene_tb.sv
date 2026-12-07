@@ -8,10 +8,20 @@ module traffic_scene_tb;
  wire [68:0] status={r,w,g,pg,phase,stage,count,plan,service,pr,pp,
                      8'd2,8'd2,8'd1,8'd1,1'b0};
  wire [23:0] rgb;
+ wire [31:0] auxiliary=0;
+ wire clearance_busy;
+ wire [7:0] departed_ew,departed_ns;
+ wire [1:0] ped_service_toggle;
+ wire [15:0] ped_service_generation;
+ wire [1:0] ped_admit;
  smart_traffic_core core(.clk(clk),.rst(reset),.sec_tick(tick),
+   .clearance_busy(1'b0),.ped_served(2'b00),
    .plan_req(plan_req),.adapt_enable(1'b0),.priority_req(4'd0),.ped_req(2'd0),
    .queue_ew(8'd0),.queue_ns(8'd0),.flow_ew(8'd0),.flow_ns(8'd0),
-   .stats_valid(1'b0),.prediction_valid(1'b0),.predicted_ew(8'd0),.predicted_ns(8'd0),
+   .stats_valid(1'b0),.prediction_valid(1'b0),.prediction_available(1'b0),
+   .predicted_ew(8'd0),.predicted_ns(8'd0),.forecast_ew(32'd0),.forecast_ns(32'd0),
+   .adaptive_budget_valid(1'b0),.adaptive_budget_available(1'b0),
+   .adaptive_budget(6'd0),.adaptive_budget_phase(2'd0),.ped_admit(ped_admit),
    .veh_red(r),.veh_yellow(w),.veh_green(g),.ped_green(pg),.phase_id(phase),
    .stage(stage),.countdown(count),.active_plan(plan),.service_level(service),
    .pending_priority(pr),.pending_ped(pp),.elapsed(elapsed));
@@ -27,7 +37,10 @@ module traffic_scene_tb;
    end
  endtask
  task dump;
-   begin fd=$fopen("evidence/board-left-turn.ppm","w");
+   begin
+     if($test$plusargs("VENDOR_DUMP"))
+       fd=$fopen("evidence/revision_20261207_175328/motion/scene_smoke_vendor.ppm","w");
+     else fd=$fopen("evidence/revision_20261207_175328/motion/scene_smoke.ppm","w");
      $fwrite(fd,"P3\n640 480\n255\n");
      for(iy=0;iy<480;iy++)for(ix=0;ix<640;ix++)begin
        @(negedge clk);x=ix;y=iy;@(posedge clk);#1;

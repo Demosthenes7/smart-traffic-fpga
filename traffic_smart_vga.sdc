@@ -11,7 +11,9 @@ derive_clock_uncertainty
 
 # Bundled-data handshake: the producer holds all bits until the next frame;
 # the ack traverses two pixel registers before the held bus is consumed.
-set_false_path -from [get_registers {*held_status*}] -to [get_registers {*frame_status*}]
+set_false_path -from [get_registers {*held_status* *held_auxiliary*}] -to [get_registers {*frame_status* *frame_auxiliary*}]
+# Return counters/occupancy are captured before request traverses two stages.
+set_false_path -from [get_registers {*feedback_held*}] -to [get_registers {*previous_ew* *previous_ns* *previous_ped* *feedback_epoch* *clearance_busy_50* *departed_ew_50* *departed_ns_50* *ped_served_50* *feedback_valid*}]
 # Only the first stage samples an asynchronous toggle. The second stage
 # and all ordinary datapaths remain timed; these are not clock-wide cuts.
 set_false_path -from [get_registers {request}] -to [get_registers {request_sync[0]}]

@@ -1,0 +1,66 @@
+VGA pure-logic controller verification — 2026-12-07
+
+Tool: ModelSim Intel FPGA Starter 10.5b, D:/1Z_2026EDA/modelsim_ase/win32aloem/vsim.exe
+Command from project root:
+  vsim.exe -c -l logs/vga_control_revision.log -do "do scripts/run_vga_control.do"
+Result: exit code 0; Errors: 0; Warnings: 0.
+VGA_CONTROL_PASS checks=10336 scenarios=10
+
+Source before modification: before/rtl/smart_traffic_core.v, preserved untouched.
+The do script renames only the copied module identifier for simultaneous simulation.
+Current default VGA_MODE=0 is compared against the saved source every clock for
+all public state/lamp/countdown outputs in these scenarios. No digest is used.
+
+The test accelerates logical seconds: sec_tick is a one-clock enable. Real
+smart_flow_stats instances publish the flow/queue and perform 2-car/s service.
+sec_tick_sampled=1 in the CSV records the enable edge; outputs are recorded
+after the published statistics and controller have settled. This controller
+test does not measure the hardware oscillator or constitute board observation.
+
+Exact before/after comparison, scenario1:
+EW continuing arrivals=3/s, NS=0/s, one pre-existing EW car before first second;
+SW9 is switched ON at phase0 elapsed5, displayed015, EW queue9.
+second  SW9 flowEW queueEW candidate before_target before_count after_latched after_count
+6       0   3      9       20        20            015          20            015
+7       1   3      10      31        31            025          20            014
+8       1   3      11      31        31            024          20            013
+9       1   3      12      32        32            024          20            012
+10      1   3      13      32        32            023          20            011
+11      1   3      14      33        33            023          20            010
+The supplied original adaptive_baseline.log was not present on this machine;
+these values are a new run from the preserved pre-change RTL under the stated
+initial queue condition, and not a quotation of that missing log.
+
+Covered scenarios:
+1. Exact repeated-count reproduction and next-normal-phase adaptive adoption.
+2. Zero flow; four ordinary vehicle phases; every same-phase second decrements1.
+3. Validated high queue reaches45; SW9 OFF cannot change current green budget.
+4. Sustained3/s both axes; queue/flow updates continue; next-phase45 cap.
+5. Left prefix: first4s pedestrian admission, next4s clearance; crossing-busy
+   stalls vehicle release at elapsed8/count0; release persists when its own
+   vehicle subsequently occupies the intersection. Clearance releases only on
+   a true sec_tick boundary, so the admitted vehicle green contains full seconds.
+   Every FPGA clock is also monitored for forbidden between-tick countdown changes,
+   including the former one-clock zero at the 7s-to-8s left-prefix boundary.
+6. Urgent preemption after actual15s vehicle minimum; yellow3/all-red1; urgent15.
+7. Urgent cancellation of an unused left vehicle slot after crossing clearance.
+8. All-red remains safe for an injected70s occupancy; elapsed saturates63 and
+   count0 does not wrap; normal operation resumes only after busy clears.
+9. Requests clear on actual ped_served; same-clock new request wins; late
+   requests survive; independent8s pedestrian phase; two-direction round-robin.
+10. Night flash admits no objects; night request traverses yellow/all-red.
+
+VGA naming is by crosswalk position:
+  ped[0] = west/east vertical crosswalks (东西行人), walking north/south.
+  ped[1] = north/south horizontal crosswalks (南北行人), walking west/east.
+  EW straight parallels ped[1]; NS straight parallels ped[0].
+Pedestrian green equals permission for a new object to start. An independent
+8s pedestrian phase contains4s green/admission plus4s red/clearance. Left-turn
+phases prepend the same8s to their separately bounded15..45s vehicle green;
+therefore the main phase countdown can start at53. The vehicle15s minimum and
+45s maximum apply to actual vehicle green, excluding the pedestrian prefix.
+Straight pedestrian admission closes when the remaining phase time is<=3s.
+Urgent service, yellow, all-red and night flash admit no pedestrians.
+
+Raw trace: vga_control_seconds.csv (all logical-second samples).
+Full tool transcript: ../../logs/vga_control_revision.log

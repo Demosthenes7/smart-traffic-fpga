@@ -1,0 +1,73 @@
+VGA V5 complete controller/scene/CDC integration — 2026-12-07
+
+ModelSim Starter 10.5b; real traffic_smart_vga, controller, board decoder,
+flow statistics and traffic_scene RTL. The PLL is a functional 25.2 MHz stub;
+physical clocks and timing closure are checked separately by Quartus.
+This final revision also uses auxiliary[29:28]/[31:30] to acknowledge the EW/NS
+cumulative departure low bits. Unacknowledged departures remain represented
+in the visible spawn budget, preventing duplicate queuing during CDC latency.
+
+Final R72 + persistent waiting-object regression:
+VGA_V5_CDC_PASS checks=102 coherent_frames=33 ew_tokens=11 ns_tokens=7
+VGA_CONTROL_PASS checks=10336 scenarios=10
+VGA_V5_INTEGRATION_PASS checks=569079 frames=10962 logical_seconds=183
+queue_cycles=2196848 departure_tokens=95/70 served=3/3 masks=1111/11/11
+VGA_V5_DEMO_PASS checks=44833 frames=1436 logical_seconds=24 queue_cycles=288007
+departure_tokens=13/0 served=1/1
+All four runs: Errors 0, Warnings 0, explicit PASS marker present, no Fatal.
+Check counts are assertions/observations, not independent test cases.
+
+The integrated simulation keeps approximately 60 scene updates per logical
+second (12,000 controller clocks per second; 101 pixel clocks per frame =
+59.88 frame updates/second). Only idle raster clocks are skipped; y=1 object
+updates and the y=480 bidirectional CDC handshake use their real RTL.
+DEMO_PEDESTRIANS=0 permits deterministic physical KEY/SW test requests.
+The separate default-demo test enables the actual default parameter, leaves all
+switches0 and keys released, and confirms one automatic arrival/s per axis,
+peak fixed timing, both automatic crosswalk requests actually walking/served,
+and the conflicting direction receiving its independent8s phase. Its24s run
+also checks actual queue tokens and occupied body pixels with no collision.
+Default transcript: logs/vga_v5_demo.log; raw seconds: vga_v5_demo_seconds.csv.
+
+Covered integrated behavior:
+- A complete normal cycle, all four actual vehicle greens, both parallel
+  pedestrian directions and both left pedestrian prefixes.
+- Every same-stage/phase second reduces the countdown exactly one.
+- Every statistics clock is compared with an independent arrival-minus-actual-
+  departure queue reference, including reset and feedback counter namespaces.
+- Every frame checks waiting cars remain active on their fixed lane/route,
+  with no backward jump or early removal when aggregate queues/phase change.
+  A traffic reset epoch explicitly resets the comparison namespace.
+- Every frame checks committed car and pedestrian progress across queue/light
+  changes, all-red occupancy interlock, actual new-entry permissions, and no
+  new starts in yellow, all-red or night flashing.
+- Every frame checks all visible car pairs with the RTL car-body pixel sets;
+  cardinal/diagonal exact shape intersection follows a fast bounding-box filter.
+  Car body pixels are also checked against every visible pedestrian envelope.
+  No occupied bounding boxes intersected in the final R72 integrated run.
+- A new command is injected after an actual NS walking batch launches and before
+  its old acknowledgement returns. The new pending request survives and clears
+  only when its own tagged batch actually launches.
+- Actual board KEY commands obtain two independent 8-second pedestrian phases,
+  enter night flash, test illegal multi-select KEY0 inhibition with continuing
+  traffic, then default KEY0 resets traffic/objects while PLL/video lock remains.
+- A real NS urgent request reaches a safely cleared 15-second priority service.
+
+Concrete corrected geometry defect:
+The pre-R72 integrated RTL failed the occupied-pixel oracle at logical second53,
+frame3184: car slots4/12, centres(213,255)/(225,257), route progress82/142.
+The R32 opposite left-turn paths overlapped; the R72 paths pass the same oracle.
+Failure transcript: logs/vga_v5_integration_before_geometry.log.
+Final transcript: logs/vga_v5_integration.log.
+Raw seconds: vga_v5_integration_seconds.csv.
+No board display observation is claimed by these simulation results.
+
+Reproduction entry point:
+  powershell -File scripts/verify_vga_v5_integration.ps1
+The wrapper requires the PASS marker and rejects Fatal/Error records because
+ModelSim Starter may return process exit0 after a SystemVerilog fatal.
+
+Additional original non-VGA top regression:
+TRAFFIC_SMART_BOARD_PASS checks=4798968 scenarios=5, Errors0 Warnings0,
+full unchanged boardTB completed in104s with defaultVGA_MODE0/AI V4.
+See legacy_top_compatibility.txt and logs/vga_v5_legacy_top.log.

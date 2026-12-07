@@ -1,3 +1,7 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>智能路口 · 历史示意回放</title>
+<link rel="icon" href="data:,">
 <div id="traffic-replay-panel">
   <style>
     #traffic-replay-panel {
@@ -70,7 +74,12 @@
     }
   </style>
 
-  <h2>智能路口</h2>
+  <nav data-vga-v5-notice aria-label="预览版本" style="padding:14px 16px;border:1px solid #3a7da0;border-radius:10px;background:#152c3b;color:#e5f3fa;font:15px/1.7 system-ui,sans-serif">
+    <strong>这里保留历史浏览器示意回放。</strong>
+    <a href="vga-v5.html" style="color:#7cd4ff;font-weight:700">打开 VGA V5 · 真实 RTL 动画与新版操作 →</a><br>
+    本页的 JavaScript 位置动画和内嵌 ModelSim 历史控制轨迹保留作参考；V5 的锁存倒计时、车人联动、R72 圆弧及操作映射见新版入口。
+  </nav>
+  <h2>智能路口 · 历史示意回放</h2>
   <div class="tr-content">
     <div class="tr-board">
       <canvas data-map width="480" height="370" role="img"
@@ -485,7 +494,7 @@
 
       function paint(rows, index, fraction) {
         const row = rows[index];
-        const [, stage, phase, plan, left, , red, yellow, green, ped, , , , , ew, ns] = row;
+        const [, stage, phase, plan, left, , red, yellow, green, ped, , pedPending, , , ew, ns] = row;
         const night = plan === 2;
         const map = night ? colors.nighttime : colors.daytime;
         const size = canvas.getBoundingClientRect();
@@ -509,6 +518,29 @@
         ctx.setTransform(width / 480, 0, 0, height / 370, 0, 0);
         ctx.drawImage(backdrop, 0, 0, 480, 370);
 
+        // Illuminate active pedestrian zebra crossings so crossing direction is obvious.
+        const drawLitCrosswalk = (axis) => {
+          ctx.save();
+          if (axis === 1) {
+            for (const y0 of [95, 262]) {
+              box(182, y0 - 2, 116, 17, "rgba(40, 140, 95, 0.35)");
+              box(182, y0 - 2, 116, 2, colors.green);
+              box(182, y0 + 13, 116, 2, colors.green);
+              for (let i = 0; i < 10; i++) box(184 + 11.7 * i, y0, 5.5, 13, colors.green);
+            }
+          } else {
+            for (const x0 of [151, 316]) {
+              box(x0 - 2, 127, 17, 116, "rgba(40, 140, 95, 0.35)");
+              box(x0 - 2, 127, 2, 116, colors.green);
+              box(x0 + 13, 127, 2, 116, colors.green);
+              for (let i = 0; i < 10; i++) box(x0, 129 + 11.7 * i, 13, 5.5, colors.green);
+            }
+          }
+          ctx.restore();
+        };
+        if (ped & 1) drawLitCrosswalk(1);
+        if (ped & 2) drawLitCrosswalk(2);
+
         if (green && phase < 4) {
           ctx.save();
           ctx.beginPath();
@@ -526,12 +558,12 @@
         const queued = [Math.ceil(ew / 2), Math.floor(ew / 2), Math.ceil(ns / 2), Math.floor(ns / 2)];
         approaches.forEach((approach, i) => {
           const color = approach.horizontal ? colors.ew : colors.ns;
-          const capacity = approach.horizontal ? 4 : 3;
+          const capacity = approach.horizontal ? 8 : 6;
           for (let j = 0; j < Math.min(queued[i], capacity); j++) {
             const center = j % 2 === 0 ? approach.lanes.straight : approach.lanes.left;
-            const distance = 17 + 25 * Math.floor(j / 2);
-            const along = approach.stopAt + approach.away * distance;
-            drawCar(...lanePoint(approach, along, center), approach.heading, color, night, false);
+            const distance = 15 + 22 * Math.floor(j / 2);
+            const alongPos = approach.stopAt + approach.away * distance;
+            drawCar(...lanePoint(approach, alongPos, center), approach.heading, color, night, false);
           }
         });
 
@@ -540,11 +572,11 @@
         const instant = index + fraction;
         for (let launch = Math.max(0, index - 2); launch <= index; launch++) {
           const state = rows[launch];
-          const phase = state[2];
-          if (!state[8] || phase >= 4) continue;
-          const direction = phase < 2 ? 0 : 1;
+          const launchPhase = state[2];
+          if (!state[8] || launchPhase >= 4) continue;
+          const direction = launchPhase < 2 ? 0 : 1;
           if (!(state[12 + direction] || state[14 + direction])) continue;
-          turns[phase].forEach((route, i) => {
+          turns[launchPhase].forEach((route, i) => {
             const travel = (instant - launch - i * 0.24) / 1.65;
             if (travel < 0 || travel > 1) return;
             const point = along(route, travel);
@@ -552,25 +584,71 @@
           });
         }
 
+        const walker = (x, y, jacket) => {
+          dot(x, y + 1, 5.2, colors.signal);
+          dot(x, y + 1, 4.1, jacket);
+          dot(x, y - 3.2, 2.7, colors.signal);
+          dot(x, y - 3.2, 1.9, "#ffe3c2");
+        };
         if (ped) {
           const progress = Math.max(0, Math.min(1, (8 - left + fraction) / 8));
-          const walker = (x, y, color) => {
-            dot(x, y + 2, 4.8, colors.signal);
-            dot(x, y + 1, 4.3, color);
-            dot(x, y - 2.2, 2.4, map.mark);
-          };
           if (ped & 1) {
-            walker(183 + 113 * progress, 102, colors.ew);
-            walker(296 - 113 * progress, 269, colors.ew);
+            walker(180 + 120 * progress, 99, "#ffdf55");
+            walker(300 - 120 * progress, 105, "#ff7890");
+            walker(300 - 120 * progress, 266, "#ffdf55");
+            walker(180 + 120 * progress, 272, "#ff7890");
           }
           if (ped & 2) {
-            walker(157, 128 + 115 * progress, colors.ns);
-            walker(323, 243 - 115 * progress, colors.ns);
+            walker(154, 125 + 120 * progress, "#ffdf55");
+            walker(161, 245 - 120 * progress, "#ff7890");
+            walker(319, 245 - 120 * progress, "#ffdf55");
+            walker(326, 125 + 120 * progress, "#ff7890");
           }
+        }
+        if (!(ped & 1) && (pedPending & 1)) {
+          walker(176, 101, "#ffdf55");
+          walker(304, 269, "#ff7890");
+        }
+        if (!(ped & 2) && (pedPending & 2)) {
+          walker(157, 122, "#ffdf55");
+          walker(323, 248, "#ff7890");
         }
 
         vehicleSignals.forEach(signal => drawVehicleSignal(signal, red, yellow, green, map));
         pedestrianSignals.forEach(([x, y, direction]) => drawPedestrianSignal(x, y, Boolean(ped & direction), map));
+
+        // Per-signal-group valid-only countdown badges (never show uncertain red/night timers).
+        const drawCountdownBadge = (x, y, valid, textVal, color) => {
+          ctx.save();
+          shape(x, y, 24, 16, 3, colors.signal);
+          ctx.strokeStyle = valid ? color : colors.off;
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(x + 0.6, y + 0.6, 22.8, 14.8);
+          ctx.font = "700 11px monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = valid ? color : colors.off;
+          ctx.fillText(valid ? String(textVal).padStart(2, "0") : "--", x + 12, y + 8.5);
+          ctx.restore();
+        };
+        const ewGreen = stage === 0 && (phase === 0 || phase === 1);
+        const ewYellow = stage === 1 && Boolean(yellow & 3);
+        const nsGreen = stage === 0 && (phase === 2 || phase === 3);
+        const nsYellow = stage === 1 && Boolean(yellow & 12);
+        const ewCol = ewGreen ? colors.green : colors.yellow;
+        const nsCol = nsGreen ? colors.green : colors.yellow;
+        drawCountdownBadge(294, 66, nsGreen || nsYellow, left, nsCol);
+        drawCountdownBadge(159, 284, nsGreen || nsYellow, left, nsCol);
+        drawCountdownBadge(123, 178, ewGreen || ewYellow, left, ewCol);
+        drawCountdownBadge(331, 173, ewGreen || ewYellow, left, ewCol);
+        if (stage === 0 && (ped & 1)) {
+          drawCountdownBadge(228, 113, true, left, colors.green);
+          drawCountdownBadge(228, 242, true, left, colors.green);
+        }
+        if (stage === 0 && (ped & 2)) {
+          drawCountdownBadge(169, 177, true, left, colors.green);
+          drawCountdownBadge(287, 177, true, left, colors.green);
+        }
         if (stage === 2) {
           shape(194, 171, 92, 28, 6, colors.signal);
           ctx.fillStyle = colors.red;

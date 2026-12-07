@@ -3,6 +3,8 @@
 module traffic_smart #(
     parameter integer CLK_HZ = 50000000,
     parameter integer ENABLE_AI = 1,
+    parameter integer VGA_MODE = 0,
+    parameter integer DEMO_PEDESTRIANS = 1,
     parameter integer AI_GENERATION = 4,
     parameter integer AI_INPUTS = 128,
     parameter integer AI_HIDDEN = 256,
@@ -30,18 +32,27 @@ module traffic_smart #(
     output wire [6:0] HEX4,
     output wire [6:0] HEX5
 `ifdef TRAFFIC_VGA
-    ,output wire [68:0] video_status
+    ,output wire [68:0] video_status,
+    output wire [31:0] video_auxiliary,
+    input wire clearance_busy,
+    input wire [3:0] departed_ew, departed_ns,
+    input wire [1:0] ped_served
 `endif
 );
     // Quartus implements this initial value as the FPGA power-up reset state.
     // KEY0 asserts asynchronously; its release traverses both clocked stages.
     (* altera_attribute = "-name SYNCHRONIZER_IDENTIFICATION FORCED_IF_ASYNCHRONOUS" *)
     reg [1:0] reset_pipe = 2'b11;
-    always @(posedge CLOCK_50 or negedge KEY[0]) begin
-        if (!KEY[0]) reset_pipe <= 2'b11;
-        else reset_pipe <= {reset_pipe[0], 1'b0};
-    end
-    wire rst = reset_pipe[1];
+    generate if (VGA_MODE != 0) begin: g_vga_power_reset
+        always @(posedge CLOCK_50) reset_pipe <= {reset_pipe[0], 1'b0};
+    end else begin: g_legacy_reset
+        always @(posedge CLOCK_50 or negedge KEY[0]) begin
+            if (!KEY[0]) reset_pipe <= 2'b11;
+            else reset_pipe <= {reset_pipe[0], 1'b0};
+        end
+    end endgenerate
+    wire control_reset;
+    wire rst = reset_pipe[1] | control_reset;
 
     (* altera_attribute = "-name SYNCHRONIZER_IDENTIFICATION FORCED_IF_ASYNCHRONOUS" *)
     reg [9:0] sw_meta;
@@ -68,6 +79,8 @@ module traffic_smart #(
     wire priority_pressed;
     wire ped_pressed;
     wire arrival_pressed;
+    generate if (VGA_MODE == 0) begin: g_legacy_buttons
+    assign control_reset=1'b0;
     smart_button #(.CLK_HZ(CLK_HZ), .DEBOUNCE_MS(20)) u_priority (
         .clk(CLOCK_50), .rst(rst), .button_n(KEY[1]),
         .pulse(priority_pulse), .pressed(priority_pressed)
@@ -81,18 +94,69 @@ module traffic_smart #(
         .pulse(arrival_pulse), .pressed(arrival_pressed)
     );
 
-    wire [3:0] priority_req = priority_pulse ?
+    end endgenerate
+    wire [3:0] priority_req;
+    wire [1:0] ped_req, selected_plan;
+    wire selected_adaptive;
+    wire [3:0] arrival_ew, arrival_ns;
+    wire [2:0] control_group;
+    wire [1:0] rate_ew,rate_ns,manual_override;
+    reg reset_epoch=0;
+    reg [7:0] pedestrian_generation_ew, pedestrian_generation_ns;
+    reg [1:0] departure_ack_ew, departure_ack_ns;
+    wire [7:0] published_generation_ew=pedestrian_generation_ew+{7'd0,ped_req[0]};
+    wire [7:0] published_generation_ns=pedestrian_generation_ns+{7'd0,ped_req[1]};
+    reg [3:0] demo_second;
+    generate if (VGA_MODE == 0) begin: g_legacy_commands
+    assign priority_req = priority_pulse ?
         (sw_sync[4] ? (sw_sync[2] ? 4'b1000 : 4'b0100)
                     : (sw_sync[2] ? 4'b0010 : 4'b0001)) : 4'b0000;
-    wire [1:0] ped_req = ped_pulse ?
+    assign ped_req = ped_pulse ?
         (sw_sync[2] ? 2'b10 : 2'b01) : 2'b00;
     // Auto-arrival tokens are combinationally present on exactly the same
     // sec_tick edge that the statistics block publishes. Do not register these
     // for another clock, which would put them into the wrong counting window.
-    wire [3:0] arrival_ew = (sec_tick ? {2'b00, sw_sync[6:5]} : 4'd0)
+    assign arrival_ew = (sec_tick ? {2'b00, sw_sync[6:5]} : 4'd0)
                           + ((arrival_pulse && !sw_sync[3]) ? 4'd1 : 4'd0);
-    wire [3:0] arrival_ns = (sec_tick ? {2'b00, sw_sync[8:7]} : 4'd0)
+    assign arrival_ns = (sec_tick ? {2'b00, sw_sync[8:7]} : 4'd0)
                           + ((arrival_pulse && sw_sync[3]) ? 4'd1 : 4'd0);
+    assign selected_plan=sw_sync[1:0];
+    assign selected_adaptive=sw_sync[9];
+    assign control_group=0; assign rate_ew=0; assign rate_ns=0; assign manual_override=0;
+    end else begin: g_vga_commands
+        wire [1:0] manual_ped;
+        vga_board_control #(.CLK_HZ(CLK_HZ)) controls (
+            .clk(CLOCK_50),.power_reset(reset_pipe[1]),.KEY(KEY),.SW(SW),.sec_tick(sec_tick),
+            .control_reset(control_reset),.priority_req(priority_req),.ped_req(manual_ped),
+            .plan_req(selected_plan),.adaptive(selected_adaptive),
+            .arrival_ew(arrival_ew),.arrival_ns(arrival_ns),.group_id(control_group),
+            .rate_ew(rate_ew),.rate_ns(rate_ns),.manual_override(manual_override));
+        // New V5 demonstration defaults: one arrival/s per axis and one
+        // pedestrian request per axis every 12 s, offset by six seconds.
+        always @(posedge CLOCK_50) begin
+            if (rst) demo_second<=0;
+            else if (sec_tick) demo_second<=(demo_second==11)?0:demo_second+1'b1;
+            if (control_reset) reset_epoch<=~reset_epoch;
+        end
+        assign ped_req=manual_ped | ((DEMO_PEDESTRIANS!=0) ?
+            {sec_tick && demo_second==11, sec_tick && demo_second==5} : 2'b00);
+        always @(posedge CLOCK_50) begin
+            if(rst) begin
+                pedestrian_generation_ew<=0;pedestrian_generation_ns<=0;
+                departure_ack_ew<=0;departure_ack_ns<=0;
+            end
+            else begin
+`ifdef TRAFFIC_VGA
+                departure_ack_ew<=departure_ack_ew+departed_ew[1:0];
+                departure_ack_ns<=departure_ack_ns+departed_ns[1:0];
+`endif
+                if(ped_req[0]) pedestrian_generation_ew<=pedestrian_generation_ew+1'b1;
+                if(ped_req[1]) pedestrian_generation_ns<=pedestrian_generation_ns+1'b1;
+            end
+        end
+        assign priority_pulse=0; assign ped_pulse=0; assign arrival_pulse=0;
+        assign priority_pressed=0; assign ped_pressed=0; assign arrival_pressed=0;
+    end endgenerate
 
     wire [3:0] veh_red;
     wire [3:0] veh_yellow;
@@ -111,12 +175,16 @@ module traffic_smart #(
     wire [7:0] flow_ew;
     wire [7:0] flow_ns;
     wire stats_valid;
+    wire [1:0] ped_admit;
 `ifdef TRAFFIC_VGA
     assign video_status={veh_red,veh_yellow,veh_green,ped_green,
         phase_id,stage,countdown,active_plan,service_level,
-        pending_priority,pending_ped,queue_ew,queue_ns,flow_ew,flow_ns,sw_sync[9]};
+        pending_priority,pending_ped,queue_ew,queue_ns,flow_ew,flow_ns,selected_adaptive};
+    assign video_auxiliary={departure_ack_ns,departure_ack_ew,published_generation_ns,published_generation_ew,
+        reset_epoch,manual_override,rate_ns,rate_ew,control_group,ped_admit};
 `endif
 
+    generate if (VGA_MODE == 0) begin: g_legacy_stats
     smart_flow_stats u_stats (
         .clk(CLOCK_50), .rst(rst), .sec_tick(sec_tick),
         .arrival_ew(arrival_ew), .arrival_ns(arrival_ns),
@@ -124,6 +192,15 @@ module traffic_smart #(
         .flow_ew(flow_ew), .flow_ns(flow_ns),
         .queue_ew(queue_ew), .queue_ns(queue_ns), .stats_valid(stats_valid)
     );
+    end else begin: g_vga_stats
+`ifdef TRAFFIC_VGA
+        vga_flow_stats u_stats(.clk(CLOCK_50),.rst(rst),.sec_tick(sec_tick),
+            .arrival_ew(arrival_ew),.arrival_ns(arrival_ns),
+            .departed_ew(departed_ew),.departed_ns(departed_ns),
+            .flow_ew(flow_ew),.flow_ns(flow_ns),.queue_ew(queue_ew),.queue_ns(queue_ns),
+            .stats_valid(stats_valid));
+`endif
+    end endgenerate
 
     wire prediction_valid, prediction_ready, predictor_busy;
     wire [7:0] predicted_ew, predicted_ns;
@@ -195,13 +272,19 @@ module traffic_smart #(
 
     // V2 model and differential-forecast timing were frozen on independent
     // closed-loop validation; the ordinary safety state machine is shared.
-    smart_traffic_core #(.PREDICTION_FRAC_BITS(4), .PREDICTION_MODE((ENABLE_AI==0)?0:((AI_GENERATION>=3)?((AI_MPC_ENABLE!=0)?5:4):3)),
+    smart_traffic_core #(.VGA_MODE(VGA_MODE), .PREDICTION_FRAC_BITS(4), .PREDICTION_MODE((ENABLE_AI==0)?0:((AI_GENERATION>=3)?((AI_MPC_ENABLE!=0)?5:4):3)),
         .PRESSURE_BASE_DELTA(AI_BASE_DELTA), .PRESSURE_OWN_QUEUE_Q4(AI_OWN_QUEUE_Q4),
         .PRESSURE_OTHER_QUEUE_Q4(AI_OTHER_QUEUE_Q4), .PRESSURE_OWN_FORECAST(AI_OWN_FORECAST),
         .PRESSURE_OTHER_FORECAST(AI_OTHER_FORECAST),.PREDICTION_OWN_HEAD(AI_OWN_HEAD),
         .PREDICTION_OTHER_EVEN_HEAD(AI_OTHER_EVEN_HEAD),.PREDICTION_OTHER_ODD_HEAD(AI_OTHER_ODD_HEAD)) u_core (
         .clk(CLOCK_50), .rst(rst), .sec_tick(sec_tick),
-        .plan_req(sw_sync[1:0]), .adapt_enable(sw_sync[9]),
+        .plan_req(selected_plan), .adapt_enable(selected_adaptive),
+`ifdef TRAFFIC_VGA
+        .clearance_busy(clearance_busy),.ped_served(ped_served),
+`else
+        .clearance_busy(1'b0),.ped_served(2'b00),
+`endif
+        .ped_admit(ped_admit),
         .priority_req(priority_req), .ped_req(ped_req),
         .queue_ew(queue_ew), .queue_ns(queue_ns),
         .flow_ew(flow_ew), .flow_ns(flow_ns), .stats_valid(stats_valid),

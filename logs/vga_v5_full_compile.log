@@ -1,0 +1,594 @@
+Info: *******************************************************************
+Info: Running Quartus Prime Shell
+    Info: Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
+    Info: Copyright (C) 2017  Intel Corporation. All rights reserved.
+    Info: Your use of Intel Corporation's design tools, logic functions 
+    Info: and other software and tools, and its AMPP partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Intel Program License 
+    Info: Subscription Agreement, the Intel Quartus Prime License Agreement,
+    Info: the Intel FPGA IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Intel and sold by Intel or its authorized distributors.  Please
+    Info: refer to the applicable agreement for further details.
+    Info: Processing started: Mon Dec 07 20:20:48 2026
+Info: Command: quartus_sh --flow compile traffic_smart_vga
+Info: Quartus(args): compile traffic_smart_vga
+Info: Project Name = D:/EDA-work/traffic_smart_github_v4/traffic_smart_vga
+Info: Revision Name = traffic_smart_vga
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
+    Info: Processing started: Mon Dec 07 20:20:48 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off traffic_smart_vga -c traffic_smart_vga
+Info (20032): Parallel compilation is enabled and will use up to 4 processors
+Info (12021): Found 1 design units, including 1 entities, in source file ip/pixel_pll/pixel_pll.v
+    Info (12023): Found entity 1: pixel_pll File: D:/EDA-work/traffic_smart_github_v4/ip/pixel_pll/pixel_pll.v Line: 2
+Info (12021): Found 4 design units, including 4 entities, in source file rtl/smart_support.v
+    Info (12023): Found entity 1: smart_timebase File: D:/EDA-work/traffic_smart_github_v4/rtl/smart_support.v Line: 4
+    Info (12023): Found entity 2: smart_button File: D:/EDA-work/traffic_smart_github_v4/rtl/smart_support.v Line: 46
+    Info (12023): Found entity 3: smart_flow_stats File: D:/EDA-work/traffic_smart_github_v4/rtl/smart_support.v Line: 105
+    Info (12023): Found entity 4: smart_hex7 File: D:/EDA-work/traffic_smart_github_v4/rtl/smart_support.v Line: 182
+Info (12021): Found 2 design units, including 2 entities, in source file rtl/vga_board_control.v
+    Info (12023): Found entity 1: vga_board_control File: D:/EDA-work/traffic_smart_github_v4/rtl/vga_board_control.v Line: 6
+    Info (12023): Found entity 2: vga_flow_stats File: D:/EDA-work/traffic_smart_github_v4/rtl/vga_board_control.v Line: 226
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/smart_traffic_core.v
+    Info (12023): Found entity 1: smart_traffic_core File: D:/EDA-work/traffic_smart_github_v4/rtl/smart_traffic_core.v Line: 12
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/traffic_smart.v
+    Info (12023): Found entity 1: traffic_smart File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/traffic_smart_vga.v
+    Info (12023): Found entity 1: traffic_smart_vga File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart_vga.v Line: 4
+Info (12021): Found 2 design units, including 2 entities, in source file rtl/vga_video.v
+    Info (12023): Found entity 1: vga_640x480 File: D:/EDA-work/traffic_smart_github_v4/rtl/vga_video.v Line: 3
+    Info (12023): Found entity 2: vga_colorbars File: D:/EDA-work/traffic_smart_github_v4/rtl/vga_video.v Line: 59
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/traffic_scene.v
+    Info (12023): Found entity 1: traffic_scene File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 7
+Info (12127): Elaborating entity "traffic_smart_vga" for the top level hierarchy
+Info (12128): Elaborating entity "traffic_smart" for hierarchy "traffic_smart:u_traffic" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart_vga.v Line: 27
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(76): object "priority_pulse" assigned a value but never read File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 76
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(77): object "ped_pulse" assigned a value but never read File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 77
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(78): object "arrival_pulse" assigned a value but never read File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 78
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(79): object "priority_pressed" assigned a value but never read File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 79
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(80): object "ped_pressed" assigned a value but never read File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 80
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(205): object "predictor_busy" assigned a value but never read File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 205
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(206): object "predicted_ew" assigned a value but never read File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 206
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(206): object "predicted_ns" assigned a value but never read File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 206
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(210): object "control_forecast_source" assigned a value but never read File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 210
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(211): object "control_valid_samples" assigned a value but never read File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 211
+Warning (10036): Verilog HDL or VHDL warning at traffic_smart.v(212): object "mpc_busy" assigned a value but never read File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 212
+Warning (10230): Verilog HDL assignment warning at traffic_smart.v(138): truncated value with size 32 to match size of target (4) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 138
+Info (12128): Elaborating entity "smart_timebase" for hierarchy "traffic_smart:u_traffic|smart_timebase:u_timebase" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 74
+Info (12128): Elaborating entity "vga_board_control" for hierarchy "traffic_smart:u_traffic|vga_board_control:g_vga_commands.controls" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 133
+Warning (10230): Verilog HDL assignment warning at vga_board_control.v(56): truncated value with size 32 to match size of target (2) File: D:/EDA-work/traffic_smart_github_v4/rtl/vga_board_control.v Line: 56
+Warning (10230): Verilog HDL assignment warning at vga_board_control.v(58): truncated value with size 32 to match size of target (2) File: D:/EDA-work/traffic_smart_github_v4/rtl/vga_board_control.v Line: 58
+Info (10264): Verilog HDL Case Statement information at vga_board_control.v(204): all case item expressions in this case statement are onehot File: D:/EDA-work/traffic_smart_github_v4/rtl/vga_board_control.v Line: 204
+Info (10264): Verilog HDL Case Statement information at vga_board_control.v(209): all case item expressions in this case statement are onehot File: D:/EDA-work/traffic_smart_github_v4/rtl/vga_board_control.v Line: 209
+Info (12128): Elaborating entity "smart_button" for hierarchy "traffic_smart:u_traffic|vga_board_control:g_vga_commands.controls|smart_button:buttons[0].u_button" File: D:/EDA-work/traffic_smart_github_v4/rtl/vga_board_control.v Line: 85
+Info (12128): Elaborating entity "vga_flow_stats" for hierarchy "traffic_smart:u_traffic|vga_flow_stats:g_vga_stats.u_stats" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 201
+Info (12128): Elaborating entity "smart_traffic_core" for hierarchy "traffic_smart:u_traffic|smart_traffic_core:u_core" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 301
+Info (12128): Elaborating entity "smart_hex7" for hierarchy "traffic_smart:u_traffic|smart_hex7:u_hex0" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 322
+Info (12128): Elaborating entity "pixel_pll" for hierarchy "pixel_pll:u_pixel_pll" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart_vga.v Line: 33
+Info (12128): Elaborating entity "altera_pll" for hierarchy "pixel_pll:u_pixel_pll|altera_pll:altera_pll_i" File: D:/EDA-work/traffic_smart_github_v4/ip/pixel_pll/pixel_pll.v Line: 85
+Info (10008): Verilog HDL or VHDL information: EDA Netlist Writer cannot regroup multidimensional array "wire_to_nowhere_64" into its bus
+Info (12130): Elaborated megafunction instantiation "pixel_pll:u_pixel_pll|altera_pll:altera_pll_i" File: D:/EDA-work/traffic_smart_github_v4/ip/pixel_pll/pixel_pll.v Line: 85
+Info (12133): Instantiated megafunction "pixel_pll:u_pixel_pll|altera_pll:altera_pll_i" with the following parameter: File: D:/EDA-work/traffic_smart_github_v4/ip/pixel_pll/pixel_pll.v Line: 85
+    Info (12134): Parameter "fractional_vco_multiplier" = "false"
+    Info (12134): Parameter "reference_clock_frequency" = "50.0 MHz"
+    Info (12134): Parameter "operation_mode" = "direct"
+    Info (12134): Parameter "number_of_clocks" = "1"
+    Info (12134): Parameter "output_clock_frequency0" = "25.200000 MHz"
+    Info (12134): Parameter "phase_shift0" = "0 ps"
+    Info (12134): Parameter "duty_cycle0" = "50"
+    Info (12134): Parameter "output_clock_frequency1" = "0 MHz"
+    Info (12134): Parameter "phase_shift1" = "0 ps"
+    Info (12134): Parameter "duty_cycle1" = "50"
+    Info (12134): Parameter "output_clock_frequency2" = "0 MHz"
+    Info (12134): Parameter "phase_shift2" = "0 ps"
+    Info (12134): Parameter "duty_cycle2" = "50"
+    Info (12134): Parameter "output_clock_frequency3" = "0 MHz"
+    Info (12134): Parameter "phase_shift3" = "0 ps"
+    Info (12134): Parameter "duty_cycle3" = "50"
+    Info (12134): Parameter "output_clock_frequency4" = "0 MHz"
+    Info (12134): Parameter "phase_shift4" = "0 ps"
+    Info (12134): Parameter "duty_cycle4" = "50"
+    Info (12134): Parameter "output_clock_frequency5" = "0 MHz"
+    Info (12134): Parameter "phase_shift5" = "0 ps"
+    Info (12134): Parameter "duty_cycle5" = "50"
+    Info (12134): Parameter "output_clock_frequency6" = "0 MHz"
+    Info (12134): Parameter "phase_shift6" = "0 ps"
+    Info (12134): Parameter "duty_cycle6" = "50"
+    Info (12134): Parameter "output_clock_frequency7" = "0 MHz"
+    Info (12134): Parameter "phase_shift7" = "0 ps"
+    Info (12134): Parameter "duty_cycle7" = "50"
+    Info (12134): Parameter "output_clock_frequency8" = "0 MHz"
+    Info (12134): Parameter "phase_shift8" = "0 ps"
+    Info (12134): Parameter "duty_cycle8" = "50"
+    Info (12134): Parameter "output_clock_frequency9" = "0 MHz"
+    Info (12134): Parameter "phase_shift9" = "0 ps"
+    Info (12134): Parameter "duty_cycle9" = "50"
+    Info (12134): Parameter "output_clock_frequency10" = "0 MHz"
+    Info (12134): Parameter "phase_shift10" = "0 ps"
+    Info (12134): Parameter "duty_cycle10" = "50"
+    Info (12134): Parameter "output_clock_frequency11" = "0 MHz"
+    Info (12134): Parameter "phase_shift11" = "0 ps"
+    Info (12134): Parameter "duty_cycle11" = "50"
+    Info (12134): Parameter "output_clock_frequency12" = "0 MHz"
+    Info (12134): Parameter "phase_shift12" = "0 ps"
+    Info (12134): Parameter "duty_cycle12" = "50"
+    Info (12134): Parameter "output_clock_frequency13" = "0 MHz"
+    Info (12134): Parameter "phase_shift13" = "0 ps"
+    Info (12134): Parameter "duty_cycle13" = "50"
+    Info (12134): Parameter "output_clock_frequency14" = "0 MHz"
+    Info (12134): Parameter "phase_shift14" = "0 ps"
+    Info (12134): Parameter "duty_cycle14" = "50"
+    Info (12134): Parameter "output_clock_frequency15" = "0 MHz"
+    Info (12134): Parameter "phase_shift15" = "0 ps"
+    Info (12134): Parameter "duty_cycle15" = "50"
+    Info (12134): Parameter "output_clock_frequency16" = "0 MHz"
+    Info (12134): Parameter "phase_shift16" = "0 ps"
+    Info (12134): Parameter "duty_cycle16" = "50"
+    Info (12134): Parameter "output_clock_frequency17" = "0 MHz"
+    Info (12134): Parameter "phase_shift17" = "0 ps"
+    Info (12134): Parameter "duty_cycle17" = "50"
+    Info (12134): Parameter "pll_type" = "General"
+    Info (12134): Parameter "pll_subtype" = "General"
+Info (12128): Elaborating entity "traffic_scene" for hierarchy "traffic_scene:u_scene" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart_vga.v Line: 112
+Warning (10036): Verilog HDL or VHDL warning at traffic_scene.v(22): object "flow_ew" assigned a value but never read File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 22
+Warning (10036): Verilog HDL or VHDL warning at traffic_scene.v(22): object "flow_ns" assigned a value but never read File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 22
+Warning (10036): Verilog HDL or VHDL warning at traffic_scene.v(230): object "upd_base" assigned a value but never read File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 230
+Warning (10036): Verilog HDL or VHDL warning at traffic_scene.v(240): object "u_rear_slot" assigned a value but never read File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 240
+Warning (10036): Verilog HDL or VHDL warning at traffic_scene.v(827): object "p_ady" assigned a value but never read File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 827
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(76): truncated value with size 6 to match size of target (4) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 76
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(77): truncated value with size 6 to match size of target (4) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 77
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(78): truncated value with size 6 to match size of target (4) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 78
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(79): truncated value with size 6 to match size of target (4) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 79
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(80): truncated value with size 6 to match size of target (4) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 80
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(81): truncated value with size 6 to match size of target (4) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 81
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(351): truncated value with size 11 to match size of target (7) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 351
+Warning (10027): Verilog HDL or VHDL warning at the traffic_scene.v(482): index expression is not wide enough to address all of the elements in the array File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 482
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(93): truncated value with size 8 to match size of target (4) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 93
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(94): truncated value with size 8 to match size of target (4) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 94
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(95): truncated value with size 8 to match size of target (4) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 95
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(96): truncated value with size 8 to match size of target (4) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 96
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(97): truncated value with size 8 to match size of target (4) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 97
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(98): truncated value with size 8 to match size of target (4) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 98
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(99): truncated value with size 8 to match size of target (4) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 99
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(100): truncated value with size 8 to match size of target (4) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 100
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(101): truncated value with size 8 to match size of target (4) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 101
+Warning (10764): Verilog HDL warning at traffic_scene.v(1225): converting signed shift amount to unsigned File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 1225
+Warning (10270): Verilog HDL Case Statement warning at traffic_scene.v(1226): incomplete case statement has no default case item File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 1226
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(1542): truncated value with size 32 to match size of target (3) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 1542
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(1543): truncated value with size 32 to match size of target (3) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 1543
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(1544): truncated value with size 32 to match size of target (3) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 1544
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(1545): truncated value with size 32 to match size of target (3) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 1545
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(1546): truncated value with size 32 to match size of target (3) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 1546
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(1547): truncated value with size 32 to match size of target (3) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 1547
+Warning (10230): Verilog HDL assignment warning at traffic_scene.v(992): truncated value with size 160 to match size of target (152) File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 992
+Info (12128): Elaborating entity "altsyncram" for hierarchy "traffic_scene:u_scene|altsyncram:map_rom" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 46
+Info (12130): Elaborated megafunction instantiation "traffic_scene:u_scene|altsyncram:map_rom" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 46
+Info (12133): Instantiated megafunction "traffic_scene:u_scene|altsyncram:map_rom" with the following parameter: File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 46
+    Info (12134): Parameter "operation_mode" = "ROM"
+    Info (12134): Parameter "width_a" = "16"
+    Info (12134): Parameter "widthad_a" = "18"
+    Info (12134): Parameter "numwords_a" = "177600"
+    Info (12134): Parameter "init_file" = "assets/intersection.mif"
+    Info (12134): Parameter "outdata_reg_a" = "UNREGISTERED"
+    Info (12134): Parameter "intended_device_family" = "Cyclone V"
+    Info (12134): Parameter "lpm_type" = "altsyncram"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_fl41.tdf
+    Info (12023): Found entity 1: altsyncram_fl41 File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 31
+Info (12128): Elaborating entity "altsyncram_fl41" for hierarchy "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated" File: d:/1z_2026eda/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
+Warning (287013): Variable or input pin "data_a" is defined but never used. File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 35
+Info (12021): Found 1 design units, including 1 entities, in source file db/decode_k2a.tdf
+    Info (12023): Found entity 1: decode_k2a File: D:/EDA-work/traffic_smart_github_v4/db/decode_k2a.tdf Line: 22
+Info (12128): Elaborating entity "decode_k2a" for hierarchy "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|decode_k2a:rden_decode" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 40
+Info (12021): Found 1 design units, including 1 entities, in source file db/mux_qib.tdf
+    Info (12023): Found entity 1: mux_qib File: D:/EDA-work/traffic_smart_github_v4/db/mux_qib.tdf Line: 22
+Info (12128): Elaborating entity "mux_qib" for hierarchy "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|mux_qib:mux2" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 41
+Info (12128): Elaborating entity "altsyncram" for hierarchy "traffic_scene:u_scene|altsyncram:panel_rom" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 53
+Info (12130): Elaborated megafunction instantiation "traffic_scene:u_scene|altsyncram:panel_rom" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 53
+Info (12133): Instantiated megafunction "traffic_scene:u_scene|altsyncram:panel_rom" with the following parameter: File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 53
+    Info (12134): Parameter "operation_mode" = "ROM"
+    Info (12134): Parameter "width_a" = "8"
+    Info (12134): Parameter "widthad_a" = "17"
+    Info (12134): Parameter "numwords_a" = "76800"
+    Info (12134): Parameter "init_file" = "assets/panel.mif"
+    Info (12134): Parameter "outdata_reg_a" = "UNREGISTERED"
+    Info (12134): Parameter "intended_device_family" = "Cyclone V"
+    Info (12134): Parameter "lpm_type" = "altsyncram"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_8q31.tdf
+    Info (12023): Found entity 1: altsyncram_8q31 File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_8q31.tdf Line: 31
+Info (12128): Elaborating entity "altsyncram_8q31" for hierarchy "traffic_scene:u_scene|altsyncram:panel_rom|altsyncram_8q31:auto_generated" File: d:/1z_2026eda/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
+Warning (287013): Variable or input pin "data_a" is defined but never used. File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_8q31.tdf Line: 35
+Info (12021): Found 1 design units, including 1 entities, in source file db/decode_g2a.tdf
+    Info (12023): Found entity 1: decode_g2a File: D:/EDA-work/traffic_smart_github_v4/db/decode_g2a.tdf Line: 22
+Info (12128): Elaborating entity "decode_g2a" for hierarchy "traffic_scene:u_scene|altsyncram:panel_rom|altsyncram_8q31:auto_generated|decode_g2a:rden_decode" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_8q31.tdf Line: 40
+Info (12021): Found 1 design units, including 1 entities, in source file db/mux_7hb.tdf
+    Info (12023): Found entity 1: mux_7hb File: D:/EDA-work/traffic_smart_github_v4/db/mux_7hb.tdf Line: 22
+Info (12128): Elaborating entity "mux_7hb" for hierarchy "traffic_scene:u_scene|altsyncram:panel_rom|altsyncram_8q31:auto_generated|mux_7hb:mux2" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_8q31.tdf Line: 41
+Info (12128): Elaborating entity "vga_640x480" for hierarchy "vga_640x480:u_video" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart_vga.v Line: 116
+Warning (14284): Synthesized away the following node(s):
+    Warning (14285): Synthesized away the following RAM node(s):
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a13" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 302
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a14" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 322
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a15" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 342
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a29" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 622
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a30" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 642
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a31" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 662
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a45" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 942
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a46" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 962
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a47" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 982
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a61" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 1262
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a62" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 1282
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a63" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 1302
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a77" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 1582
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a78" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 1602
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a79" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 1622
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a93" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 1902
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a94" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 1922
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a95" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 1942
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a109" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 2222
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a110" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 2242
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a111" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 2262
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a125" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 2542
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a126" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 2562
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a127" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 2582
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a141" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 2862
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a142" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 2882
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a143" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 2902
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a157" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 3182
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a158" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 3202
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a159" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 3222
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a173" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 3502
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a174" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 3522
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a175" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 3542
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a189" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 3822
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a190" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 3842
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a191" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 3862
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a205" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 4142
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a206" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 4162
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a207" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 4182
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a221" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 4462
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a222" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 4482
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a223" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 4502
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a237" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 4782
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a238" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 4802
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a239" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 4822
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a253" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 5102
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a254" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 5122
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a255" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 5142
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a269" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 5422
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a270" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 5442
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a271" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 5462
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a285" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 5742
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a286" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 5762
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a287" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 5782
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a301" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 6062
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a302" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 6082
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a303" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 6102
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a317" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 6382
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a318" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 6402
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a319" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 6422
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a333" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 6702
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a334" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 6722
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a335" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 6742
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a349" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 7022
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a350" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 7042
+        Warning (14320): Synthesized away node "traffic_scene:u_scene|altsyncram:map_rom|altsyncram_fl41:auto_generated|ram_block1a351" File: D:/EDA-work/traffic_smart_github_v4/db/altsyncram_fl41.tdf Line: 7062
+Warning (330000): Timing-Driven Synthesis is skipped because it could not initialize the timing netlist
+Info (276014): Found 1 instances of uninferred RAM logic
+    Info (276004): RAM logic "traffic_scene:u_scene|Ram0" is uninferred due to inappropriate RAM size File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_scene.v Line: 163
+Info (278001): Inferred 2 megafunctions from design logic
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "traffic_smart:u_traffic|Mod0" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 317
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "traffic_smart:u_traffic|Div0" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 316
+Info (12130): Elaborated megafunction instantiation "traffic_smart:u_traffic|lpm_divide:Mod0" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 317
+Info (12133): Instantiated megafunction "traffic_smart:u_traffic|lpm_divide:Mod0" with the following parameter: File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 317
+    Info (12134): Parameter "LPM_WIDTHN" = "6"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_62m.tdf
+    Info (12023): Found entity 1: lpm_divide_62m File: D:/EDA-work/traffic_smart_github_v4/db/lpm_divide_62m.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_9kh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_9kh File: D:/EDA-work/traffic_smart_github_v4/db/sign_div_unsign_9kh.tdf Line: 24
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_ose.tdf
+    Info (12023): Found entity 1: alt_u_div_ose File: D:/EDA-work/traffic_smart_github_v4/db/alt_u_div_ose.tdf Line: 22
+Info (12130): Elaborated megafunction instantiation "traffic_smart:u_traffic|lpm_divide:Div0" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 316
+Info (12133): Instantiated megafunction "traffic_smart:u_traffic|lpm_divide:Div0" with the following parameter: File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart.v Line: 316
+    Info (12134): Parameter "LPM_WIDTHN" = "6"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_3am.tdf
+    Info (12023): Found entity 1: lpm_divide_3am File: D:/EDA-work/traffic_smart_github_v4/db/lpm_divide_3am.tdf Line: 24
+Warning (12241): 1 hierarchies have connectivity warnings - see the Connectivity Checks report folder
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "HEX3[1]" is stuck at GND File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart_vga.v Line: 12
+    Warning (13410): Pin "VGA_SYNC_N" is stuck at GND File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart_vga.v Line: 15
+Info (17049): 21 registers lost all their fanouts during netlist optimizations.
+Info (144001): Generated suppressed messages file D:/EDA-work/traffic_smart_github_v4/output_files/traffic_smart_vga.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 5 node(s), including 0 DDIO, 1 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 4 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "SW[5]" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart_vga.v Line: 10
+    Warning (15610): No output dependent on input pin "SW[6]" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart_vga.v Line: 10
+    Warning (15610): No output dependent on input pin "SW[7]" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart_vga.v Line: 10
+    Warning (15610): No output dependent on input pin "SW[8]" File: D:/EDA-work/traffic_smart_github_v4/rtl/traffic_smart_vga.v Line: 10
+Info (21057): Implemented 9599 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 15 input pins
+    Info (21059): Implemented 81 output pins
+    Info (21061): Implemented 9136 logic cells
+    Info (21064): Implemented 366 RAM segments
+    Info (21065): Implemented 1 PLLs
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 125 warnings
+    Info: Peak virtual memory: 4938 megabytes
+    Info: Processing ended: Mon Dec 07 20:21:50 2026
+    Info: Elapsed time: 00:01:02
+    Info: Total CPU time (on all processors): 00:01:17
+Info: *******************************************************************
+Info: Running Quartus Prime Fitter
+    Info: Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
+    Info: Processing started: Mon Dec 07 20:21:51 2026
+Info: Command: quartus_fit --read_settings_files=off --write_settings_files=off traffic_smart_vga -c traffic_smart_vga
+Info: qfit2_default_script.tcl version: #3
+Info: Project  = traffic_smart_vga
+Info: Revision = traffic_smart_vga
+Info (20032): Parallel compilation is enabled and will use up to 4 processors
+Info (119006): Selected device 5CSEMA5F31C6 for design "traffic_smart_vga"
+Info (21076): High junction temperature operating condition is not set. Assuming a default value of '85'.
+Info (21076): Low junction temperature operating condition is not set. Assuming a default value of '0'.
+Info (171003): Fitter is performing an Auto Fit compilation, which may decrease Fitter effort to reduce compilation time
+Info (176045): Design uses memory blocks. Violating setup or hold times of memory block address registers for either read or write operations could cause memory contents to be corrupted. Make sure that all memory block address registers meet the setup and hold time requirements.
+Info (184020): Starting Fitter periphery placement operations
+Info (11178): Promoted 1 clock (1 global)
+    Info (11162): pixel_pll:u_pixel_pll|altera_pll:altera_pll_i|outclk_wire[0]~CLKENA0 with 2117 fanout uses global clock CLKCTRL_G5
+Info (11191): Automatically promoted 1 clock (1 global)
+    Info (11162): CLOCK_50~inputCLKENA0 with 527 fanout uses global clock CLKCTRL_G7
+Info (184021): Fitter periphery placement operations ending: elapsed time is 00:00:00
+Info (332104): Reading SDC File: 'traffic_smart_vga.sdc'
+Info (332110): Deriving PLL clocks
+    Info (332110): create_generated_clock -source {u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin} -divide_by 5 -multiply_by 63 -duty_cycle 50.00 -name {u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]} {u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]}
+    Info (332110): create_generated_clock -source {u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0]} -divide_by 25 -duty_cycle 50.00 -name {u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk} {u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk}
+Info (332151): Clock uncertainty is not calculated until you update the timing netlist.
+Info (332097): The following timing edges are non-unate.  TimeQuest will assume pos-unate behavior for these edges in the clock network.
+    Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL  from: refclkin  to: fbclk
+    Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER  from: vco0ph[0]  to: divclk
+    Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT  from: clkin[0]  to: clkout
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
+Info (332129): Detected timing requirements -- optimizing circuit to achieve only the specified requirements
+Info (332111): Found 4 clocks
+    Info (332111):   Period   Clock Name
+    Info (332111): ======== ============
+    Info (332111):   20.000     CLOCK_50
+    Info (332111):    1.587 u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]
+    Info (332111):   39.682 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk
+    Info (332111):   39.682 VGA_DAC_CLOCK
+Info (176233): Starting register packing
+Info (176235): Finished register packing
+    Extra Info (176219): No registers were packed into other blocks
+Info (11798): Fitter preparation operations ending: elapsed time is 00:00:14
+Info (170189): Fitter placement preparation operations beginning
+Info (14951): The Fitter is using Advanced Physical Optimization.
+Info (170190): Fitter placement preparation operations ending: elapsed time is 00:00:17
+Info (170191): Fitter placement operations beginning
+Info (170137): Fitter placement was successful
+Info (170192): Fitter placement operations ending: elapsed time is 00:00:13
+Info (170193): Fitter routing operations beginning
+Info (170195): Router estimated average interconnect usage is 5% of the available device resources
+    Info (170196): Router estimated peak interconnect usage is 26% of the available device resources in the region that extends from location X22_Y23 to location X32_Y34
+Info (170199): The Fitter performed an Auto Fit compilation.  Optimizations were skipped to reduce compilation time.
+    Info (170201): Optimizations that may affect the design's routability were skipped
+    Info (170200): Optimizations that may affect the design's timing were skipped
+Info (170194): Fitter routing operations ending: elapsed time is 00:00:17
+Info (11888): Total time spent on timing analysis during the Fitter is 15.89 seconds.
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (11801): Fitter post-fit operations ending: elapsed time is 00:00:18
+Info (144001): Generated suppressed messages file D:/EDA-work/traffic_smart_github_v4/output_files/traffic_smart_vga.fit.smsg
+Info: Quartus Prime Fitter was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 6809 megabytes
+    Info: Processing ended: Mon Dec 07 20:23:56 2026
+    Info: Elapsed time: 00:02:05
+    Info: Total CPU time (on all processors): 00:05:45
+Info: *******************************************************************
+Info: Running Quartus Prime Assembler
+    Info: Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
+    Info: Processing started: Mon Dec 07 20:23:57 2026
+Info: Command: quartus_asm --read_settings_files=off --write_settings_files=off traffic_smart_vga -c traffic_smart_vga
+Info (115030): Assembler is generating device programming files
+Info: Quartus Prime Assembler was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 4940 megabytes
+    Info: Processing ended: Mon Dec 07 20:24:06 2026
+    Info: Elapsed time: 00:00:09
+    Info: Total CPU time (on all processors): 00:00:09
+Info (293026): Skipped module Power Analyzer due to the assignment FLOW_ENABLE_POWER_ANALYZER
+Info: *******************************************************************
+Info: Running Quartus Prime TimeQuest Timing Analyzer
+    Info: Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
+    Info: Processing started: Mon Dec 07 20:24:07 2026
+Info: Command: quartus_sta traffic_smart_vga -c traffic_smart_vga
+Info: qsta_default_script.tcl version: #3
+Info (20032): Parallel compilation is enabled and will use up to 4 processors
+Info (21076): High junction temperature operating condition is not set. Assuming a default value of '85'.
+Info (21076): Low junction temperature operating condition is not set. Assuming a default value of '0'.
+Info (332104): Reading SDC File: 'traffic_smart_vga.sdc'
+Info (332110): Deriving PLL clocks
+    Info (332110): create_generated_clock -source {u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin} -divide_by 5 -multiply_by 63 -duty_cycle 50.00 -name {u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]} {u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]}
+    Info (332110): create_generated_clock -source {u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0]} -divide_by 25 -duty_cycle 50.00 -name {u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk} {u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk}
+Info (332151): Clock uncertainty is not calculated until you update the timing netlist.
+Info (332097): The following timing edges are non-unate.  TimeQuest will assume pos-unate behavior for these edges in the clock network.
+    Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL  from: refclkin  to: fbclk
+    Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER  from: vco0ph[0]  to: divclk
+    Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT  from: clkin[0]  to: clkout
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow 1100mV 85C Model
+Info (332146): Worst-case setup slack is 1.234
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     1.234               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     6.594               0.000 VGA_DAC_CLOCK 
+    Info (332119):    11.298               0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.344
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.344               0.000 CLOCK_50 
+    Info (332119):     0.347               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):    21.976               0.000 VGA_DAC_CLOCK 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 0.793
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.793               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0] 
+    Info (332119):     9.211               0.000 CLOCK_50 
+    Info (332119):    18.591               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+Info (332114): Report Metastability: Found 28 synchronizer chains.
+    Info (332114): Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+    Info (332114): Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+
+    Info (332114): Number of Synchronizer Chains Found: 28
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.571
+    Info (332114): Worst Case Available Settling Time: 33.838 ns
+    Info (332114): Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
+    Info (332114):   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 79.4
+    Info (332114): Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
+    Info (332114):   - Under typical conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 17.8
+Info: Analyzing Slow 1100mV 0C Model
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (332097): The following timing edges are non-unate.  TimeQuest will assume pos-unate behavior for these edges in the clock network.
+    Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL  from: refclkin  to: fbclk
+    Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER  from: vco0ph[0]  to: divclk
+    Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT  from: clkin[0]  to: clkout
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
+Info (332146): Worst-case setup slack is 1.568
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     1.568               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     7.637               0.000 VGA_DAC_CLOCK 
+    Info (332119):    11.261               0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.311
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.311               0.000 CLOCK_50 
+    Info (332119):     0.327               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):    21.051               0.000 VGA_DAC_CLOCK 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 0.793
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.793               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0] 
+    Info (332119):     9.276               0.000 CLOCK_50 
+    Info (332119):    18.577               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+Info (332114): Report Metastability: Found 28 synchronizer chains.
+    Info (332114): Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+    Info (332114): Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+
+    Info (332114): Number of Synchronizer Chains Found: 28
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.571
+    Info (332114): Worst Case Available Settling Time: 33.866 ns
+    Info (332114): Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
+    Info (332114):   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 5.2
+    Info (332114): Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
+    Info (332114):   - Under typical conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 17.8
+Info: Analyzing Fast 1100mV 85C Model
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (332097): The following timing edges are non-unate.  TimeQuest will assume pos-unate behavior for these edges in the clock network.
+    Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL  from: refclkin  to: fbclk
+    Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER  from: vco0ph[0]  to: divclk
+    Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT  from: clkin[0]  to: clkout
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
+Info (332146): Worst-case setup slack is 9.001
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     9.001               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     9.565               0.000 VGA_DAC_CLOCK 
+    Info (332119):    14.768               0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.178
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.178               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     0.180               0.000 CLOCK_50 
+    Info (332119):    21.032               0.000 VGA_DAC_CLOCK 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 0.793
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.793               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0] 
+    Info (332119):     9.095               0.000 CLOCK_50 
+    Info (332119):    18.715               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+Info (332114): Report Metastability: Found 28 synchronizer chains.
+    Info (332114): Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+    Info (332114): Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+
+    Info (332114): Number of Synchronizer Chains Found: 28
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.571
+    Info (332114): Worst Case Available Settling Time: 36.672 ns
+    Info (332114): Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
+    Info (332114):   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 79.4
+    Info (332114): Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
+    Info (332114):   - Under typical conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 17.8
+Info: Analyzing Fast 1100mV 0C Model
+Info (332097): The following timing edges are non-unate.  TimeQuest will assume pos-unate behavior for these edges in the clock network.
+    Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL  from: refclkin  to: fbclk
+    Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER  from: vco0ph[0]  to: divclk
+    Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT  from: clkin[0]  to: clkout
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
+Info (332146): Worst-case setup slack is 10.028
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    10.028               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):    10.800               0.000 VGA_DAC_CLOCK 
+    Info (332119):    15.204               0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.168
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.168               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     0.171               0.000 CLOCK_50 
+    Info (332119):    20.226               0.000 VGA_DAC_CLOCK 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 0.793
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.793               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0] 
+    Info (332119):     9.062               0.000 CLOCK_50 
+    Info (332119):    18.719               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+Info (332114): Report Metastability: Found 28 synchronizer chains.
+    Info (332114): Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+    Info (332114): Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+
+    Info (332114): Number of Synchronizer Chains Found: 28
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.571
+    Info (332114): Worst Case Available Settling Time: 36.891 ns
+    Info (332114): Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
+    Info (332114):   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 5.2
+    Info (332114): Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
+    Info (332114):   - Under typical conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 17.8
+Info (332101): Design is fully constrained for setup requirements
+Info (332101): Design is fully constrained for hold requirements
+Info: Quartus Prime TimeQuest Timing Analyzer was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 5334 megabytes
+    Info: Processing ended: Mon Dec 07 20:24:21 2026
+    Info: Elapsed time: 00:00:14
+    Info: Total CPU time (on all processors): 00:00:30
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 125 warnings
+Info (23030): Evaluation of Tcl script d:/1z_2026eda/quartus/common/tcl/internal/qsh_flow.tcl was successful
+Info: Quartus Prime Shell was successful. 0 errors, 125 warnings
+    Info: Peak virtual memory: 4610 megabytes
+    Info: Processing ended: Mon Dec 07 20:24:21 2026
+    Info: Elapsed time: 00:03:33
+    Info: Total CPU time (on all processors): 00:00:02

@@ -1,0 +1,99 @@
+# do scripts/run_scene_motion.do
+# Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
+# vmap motion_work motion_work 
+# Modifying modelsim.ini
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 20:15:31 on Dec 07,2026
+# vlog -work motion_work rtl/traffic_scene.v 
+# -- Compiling module traffic_scene
+# 
+# Top level modules:
+# 	traffic_scene
+# End time: 20:15:31 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 20:15:31 on Dec 07,2026
+# vlog -sv -work motion_work tb/traffic_scene_motion_tb.sv 
+# -- Compiling module traffic_scene_motion_tb
+# 
+# Top level modules:
+# 	traffic_scene_motion_tb
+# End time: 20:15:31 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -onfinish exit motion_work.traffic_scene_motion_tb 
+# Start time: 20:15:31 on Dec 07,2026
+# Loading sv_std.std
+# Loading motion_work.traffic_scene_motion_tb
+# Loading motion_work.traffic_scene
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase0_f0.ppm scenario=0 frame=0
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase0_f15.ppm scenario=0 frame=15
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase0_f57.ppm scenario=0 frame=57
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase0_f165.ppm scenario=0 frame=165
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase0_f269.ppm scenario=0 frame=269
+# VEHICLE_MOTION_PASS phase=0 departed_ew=3 departed_ns=0
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase1_f0.ppm scenario=1 frame=0
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase1_f15.ppm scenario=1 frame=15
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase1_f54.ppm scenario=1 frame=54
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase1_f55.ppm scenario=1 frame=55
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase1_f56.ppm scenario=1 frame=56
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase1_f57.ppm scenario=1 frame=57
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase1_f58.ppm scenario=1 frame=58
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase1_f59.ppm scenario=1 frame=59
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase1_f60.ppm scenario=1 frame=60
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase1_f165.ppm scenario=1 frame=165
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase1_f269.ppm scenario=1 frame=269
+# VEHICLE_MOTION_PASS phase=1 departed_ew=3 departed_ns=0
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase2_f0.ppm scenario=2 frame=0
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase2_f15.ppm scenario=2 frame=15
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase2_f57.ppm scenario=2 frame=57
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase2_f165.ppm scenario=2 frame=165
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase2_f269.ppm scenario=2 frame=269
+# VEHICLE_MOTION_PASS phase=2 departed_ew=0 departed_ns=3
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase3_f0.ppm scenario=3 frame=0
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase3_f15.ppm scenario=3 frame=15
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase3_f54.ppm scenario=3 frame=54
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase3_f55.ppm scenario=3 frame=55
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase3_f56.ppm scenario=3 frame=56
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase3_f57.ppm scenario=3 frame=57
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase3_f58.ppm scenario=3 frame=58
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase3_f59.ppm scenario=3 frame=59
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase3_f60.ppm scenario=3 frame=60
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase3_f165.ppm scenario=3 frame=165
+# MOTION_FRAME evidence/revision_20261207_175328/motion/vehicle_phase3_f269.ppm scenario=3 frame=269
+# VEHICLE_MOTION_PASS phase=3 departed_ew=0 departed_ns=3
+# MOTION_FRAME evidence/revision_20261207_175328/motion/pedestrian_axis0_f1.ppm scenario=4 frame=1
+# MOTION_FRAME evidence/revision_20261207_175328/motion/pedestrian_axis0_f10.ppm scenario=4 frame=10
+# MOTION_FRAME evidence/revision_20261207_175328/motion/pedestrian_axis0_f71.ppm scenario=4 frame=71
+# MOTION_FRAME evidence/revision_20261207_175328/motion/pedestrian_axis0_f72.ppm scenario=4 frame=72
+# MOTION_FRAME evidence/revision_20261207_175328/motion/pedestrian_axis0_f73.ppm scenario=4 frame=73
+# MOTION_FRAME evidence/revision_20261207_175328/motion/pedestrian_axis0_f136.ppm scenario=4 frame=136
+# MOTION_FRAME evidence/revision_20261207_175328/motion/pedestrian_axis0_f141.ppm scenario=4 frame=141
+# MOTION_FRAME evidence/revision_20261207_175328/motion/pedestrian_axis0_f275.ppm scenario=4 frame=275
+# PEDESTRIAN_MOTION_PASS axis=0
+# MOTION_FRAME evidence/revision_20261207_175328/motion/pedestrian_axis1_f1.ppm scenario=5 frame=1
+# MOTION_FRAME evidence/revision_20261207_175328/motion/pedestrian_axis1_f10.ppm scenario=5 frame=10
+# MOTION_FRAME evidence/revision_20261207_175328/motion/pedestrian_axis1_f71.ppm scenario=5 frame=71
+# MOTION_FRAME evidence/revision_20261207_175328/motion/pedestrian_axis1_f72.ppm scenario=5 frame=72
+# MOTION_FRAME evidence/revision_20261207_175328/motion/pedestrian_axis1_f73.ppm scenario=5 frame=73
+# MOTION_FRAME evidence/revision_20261207_175328/motion/pedestrian_axis1_f136.ppm scenario=5 frame=136
+# MOTION_FRAME evidence/revision_20261207_175328/motion/pedestrian_axis1_f141.ppm scenario=5 frame=141
+# MOTION_FRAME evidence/revision_20261207_175328/motion/pedestrian_axis1_f275.ppm scenario=5 frame=275
+# PEDESTRIAN_MOTION_PASS axis=1
+# MOTION_FRAME evidence/revision_20261207_175328/motion/ui_group0_f0.ppm scenario=7 frame=0
+# MOTION_FRAME evidence/revision_20261207_175328/motion/ui_group1_f0.ppm scenario=8 frame=0
+# MOTION_FRAME evidence/revision_20261207_175328/motion/ui_group2_f0.ppm scenario=9 frame=0
+# MOTION_FRAME evidence/revision_20261207_175328/motion/ui_group3_f0.ppm scenario=10 frame=0
+# MOTION_FRAME evidence/revision_20261207_175328/motion/ui_group4_f0.ppm scenario=11 frame=0
+# MOTION_FRAME evidence/revision_20261207_175328/motion/ui_group5_f0.ppm scenario=12 frame=0
+# MOTION_FRAME evidence/revision_20261207_175328/motion/single_waiting_route_f0.ppm scenario=13 frame=0
+# MOTION_FRAME evidence/revision_20261207_175328/motion/single_waiting_route_f1.ppm scenario=13 frame=1
+# MOTION_FRAME evidence/revision_20261207_175328/motion/single_waiting_route_f119.ppm scenario=13 frame=119
+# MOTION_FRAME evidence/revision_20261207_175328/motion/single_waiting_route_f120.ppm scenario=13 frame=120
+# MOTION_FRAME evidence/revision_20261207_175328/motion/single_waiting_route_f180.ppm scenario=13 frame=180
+# MOTION_FRAME evidence/revision_20261207_175328/motion/single_waiting_route_f369.ppm scenario=13 frame=369
+# WAITING_ROUTE_PERSISTENCE_PASS frames=370 departures=1
+# TRAFFIC_SCENE_MOTION_PASS checks=4456 collision_pairs=3192 raster_frames=60 continuous_frames=2116
+# ** Note: $finish    : tb/traffic_scene_motion_tb.sv(260)
+#    Time: 743370400 ns  Iteration: 1  Instance: /traffic_scene_motion_tb
+# End time: 20:19:15 on Dec 07,2026, Elapsed time: 0:03:44
+# Errors: 0, Warnings: 0
