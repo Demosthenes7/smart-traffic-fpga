@@ -173,6 +173,11 @@ module traffic_scene (
     reg [1:0]  manual_is_left_lat;
     reg [1:0]  manual_ew_str_rr, manual_ns_str_rr;
     reg        manual_ew_lft_rr, manual_ns_lft_rr;
+    reg [3:0]  prev_depart_tog;
+    reg [2:0]  dep_credit [0:3];
+    reg [3:0]  dep_granted;
+    reg [1:0]  dep_rr_ew_str, dep_rr_ns_str;
+    reg        dep_rr_ew_lft, dep_rr_ns_lft;
 
     // 72 vehicles: index = lane * 6 + slot (lane 0..11, slot 0..5)
     reg        car_active [0:71];
@@ -215,7 +220,8 @@ module traffic_scene (
     reg [1:0]  u_rank;
     reg [2:0]  u_target;
     reg [5:0]  u_qminus;
-    reg        u_green, u_is_left, u_manual_here;
+    reg [1:0]  u_mvt;
+    reg        u_green, u_is_left, u_manual_here, u_is_dep_lane, u_release_now;
     reg [2:0]  u_wait_cnt;
     reg signed [11:0] u_ahead_d, u_min_d, u_rear_d, u_spawn, u_max_d, u_next_d;
     reg [2:0]  u_rear_slot;
@@ -238,21 +244,21 @@ module traffic_scene (
         else if (u_idx < 7'd66) begin u_lane = 4'd10; u_slot = u_idx - 7'd60; u_base = 7'd60; end
         else                    begin u_lane = 4'd11; u_slot = u_idx - 7'd66; u_base = 7'd66; end
 
-        // Map lane to exact movement queue, round-robin rank, green bit
+        // Map lane to exact movement queue, round-robin rank, green bit, movement index
         u_is_left = (u_lane == 4'd0 || u_lane == 4'd3 || u_lane == 4'd6 || u_lane == 4'd9);
         case (u_lane)
-            4'd0:  begin u_q = q_ew_lft; u_rank = 2'd0; u_green = veh_green[1]; end
-            4'd1:  begin u_q = q_ew_str; u_rank = 2'd0; u_green = veh_green[0]; end
-            4'd2:  begin u_q = q_ew_str; u_rank = 2'd2; u_green = veh_green[0]; end
-            4'd3:  begin u_q = q_ew_lft; u_rank = 2'd1; u_green = veh_green[1]; end
-            4'd4:  begin u_q = q_ew_str; u_rank = 2'd1; u_green = veh_green[0]; end
-            4'd5:  begin u_q = q_ew_str; u_rank = 2'd3; u_green = veh_green[0]; end
-            4'd6:  begin u_q = q_ns_lft; u_rank = 2'd0; u_green = veh_green[3]; end
-            4'd7:  begin u_q = q_ns_str; u_rank = 2'd0; u_green = veh_green[2]; end
-            4'd8:  begin u_q = q_ns_str; u_rank = 2'd2; u_green = veh_green[2]; end
-            4'd9:  begin u_q = q_ns_lft; u_rank = 2'd1; u_green = veh_green[3]; end
-            4'd10: begin u_q = q_ns_str; u_rank = 2'd1; u_green = veh_green[2]; end
-            default: begin u_q = q_ns_str; u_rank = 2'd3; u_green = veh_green[2]; end
+            4'd0:  begin u_q = q_ew_lft; u_rank = 2'd0; u_green = veh_green[1]; u_mvt = 2'd1; end
+            4'd1:  begin u_q = q_ew_str; u_rank = 2'd0; u_green = veh_green[0]; u_mvt = 2'd0; end
+            4'd2:  begin u_q = q_ew_str; u_rank = 2'd2; u_green = veh_green[0]; u_mvt = 2'd0; end
+            4'd3:  begin u_q = q_ew_lft; u_rank = 2'd1; u_green = veh_green[1]; u_mvt = 2'd1; end
+            4'd4:  begin u_q = q_ew_str; u_rank = 2'd1; u_green = veh_green[0]; u_mvt = 2'd0; end
+            4'd5:  begin u_q = q_ew_str; u_rank = 2'd3; u_green = veh_green[0]; u_mvt = 2'd0; end
+            4'd6:  begin u_q = q_ns_lft; u_rank = 2'd0; u_green = veh_green[3]; u_mvt = 2'd3; end
+            4'd7:  begin u_q = q_ns_str; u_rank = 2'd0; u_green = veh_green[2]; u_mvt = 2'd2; end
+            4'd8:  begin u_q = q_ns_str; u_rank = 2'd2; u_green = veh_green[2]; u_mvt = 2'd2; end
+            4'd9:  begin u_q = q_ns_lft; u_rank = 2'd1; u_green = veh_green[3]; u_mvt = 2'd3; end
+            4'd10: begin u_q = q_ns_str; u_rank = 2'd1; u_green = veh_green[2]; u_mvt = 2'd2; end
+            default: begin u_q = q_ns_str; u_rank = 2'd3; u_green = veh_green[2]; u_mvt = 2'd2; end
         endcase
 
         u_qminus = 6'd0;
@@ -326,8 +332,20 @@ module traffic_scene (
             end
         end
 
+        // Exact 1:1 backend depart_toggle release gating:
+        // Prefer the lane whose queue target just decremented (u_wait_cnt > u_target),
+        // or the round-robin lane when mock/static queues match u_target.
+        case (u_mvt)
+            2'd0: u_is_dep_lane = (u_wait_cnt > u_target) || (u_rank == dep_rr_ew_str);
+            2'd1: u_is_dep_lane = (u_wait_cnt > u_target) || (u_rank[0] == dep_rr_ew_lft);
+            2'd2: u_is_dep_lane = (u_wait_cnt > u_target) || (u_rank == dep_rr_ns_str);
+            default: u_is_dep_lane = (u_wait_cnt > u_target) || (u_rank[0] == dep_rr_ns_lft);
+        endcase
+        u_release_now = u_green && (stage != 3'd3) && (dep_credit[u_mvt] != 3'd0) && !dep_granted[u_mvt] &&
+                        u_is_dep_lane && (car_d[u_idx] <= 12'sd0) && (car_d[u_idx] >= -12'sd4) && (u_ahead_d > 12'sd0);
+
         u_max_d = u_ahead_d - 12'sd46;
-        if (car_d[u_idx] <= 12'sd0 && !u_green) begin
+        if (car_d[u_idx] <= 12'sd0 && !u_release_now) begin
             if (u_max_d > 12'sd0) u_max_d = 12'sd0;
         end
         u_next_d = car_d[u_idx] + 12'sd4;
@@ -453,6 +471,16 @@ module traffic_scene (
             manual_ns_str_rr  <= 2'd0;
             manual_ew_lft_rr  <= 1'b0;
             manual_ns_lft_rr  <= 1'b0;
+            prev_depart_tog   <= depart_toggle;
+            dep_credit[0]     <= 3'd0;
+            dep_credit[1]     <= 3'd0;
+            dep_credit[2]     <= 3'd0;
+            dep_credit[3]     <= 3'd0;
+            dep_granted       <= 4'd0;
+            dep_rr_ew_str     <= 2'd0;
+            dep_rr_ns_str     <= 2'd0;
+            dep_rr_ew_lft     <= 1'b0;
+            dep_rr_ns_lft     <= 1'b0;
             bar_fill_w        <= 10'd1000;
             div_rem           <= 17'd0;
             div_quot          <= 10'd0;
@@ -501,8 +529,14 @@ module traffic_scene (
             //    and BCD readouts (x = 0..12)
             // -----------------------------------------------------------------
             if (x == 11'd0) begin
-                // Detect KEY3 instant arrival edge
-                if (seeded) begin
+                // Detect KEY3 instant arrival edge & backend 1:1 depart_toggle credits
+                if (stage == 3'd3) begin
+                    manual_pending <= 2'd0;
+                    dep_credit[0]  <= 3'd0;
+                    dep_credit[1]  <= 3'd0;
+                    dep_credit[2]  <= 3'd0;
+                    dep_credit[3]  <= 3'd0;
+                end else if (seeded) begin
                     if (manual_arr_toggle[0] != prev_manual_tog[0]) begin
                         manual_pending[0]     <= 1'b1;
                         manual_is_left_lat[0] <= manual_lane_is_left[0];
@@ -511,8 +545,23 @@ module traffic_scene (
                         manual_pending[1]     <= 1'b1;
                         manual_is_left_lat[1] <= manual_lane_is_left[1];
                     end
+                    // Accumulate 1:1 departure credits from backend depart_toggle[3:0]
+                    if (!veh_green[0]) dep_credit[0] <= 3'd0;
+                    else if (depart_toggle[0] != prev_depart_tog[0] && dep_credit[0] < 3'd7)
+                        dep_credit[0] <= dep_credit[0] + 3'd1;
+                    if (!veh_green[1]) dep_credit[1] <= 3'd0;
+                    else if (depart_toggle[1] != prev_depart_tog[1] && dep_credit[1] < 3'd7)
+                        dep_credit[1] <= dep_credit[1] + 3'd1;
+                    if (!veh_green[2]) dep_credit[2] <= 3'd0;
+                    else if (depart_toggle[2] != prev_depart_tog[2] && dep_credit[2] < 3'd7)
+                        dep_credit[2] <= dep_credit[2] + 3'd1;
+                    if (!veh_green[3]) dep_credit[3] <= 3'd0;
+                    else if (depart_toggle[3] != prev_depart_tog[3] && dep_credit[3] < 3'd7)
+                        dep_credit[3] <= dep_credit[3] + 3'd1;
                 end
                 prev_manual_tog <= manual_arr_toggle;
+                prev_depart_tog <= depart_toggle;
+                dep_granted     <= 4'd0;
 
                 // Setup 10-step restoring divider for (1000 * countdown) / phase_total
                 // 1000 * countdown = (countdown << 10) - (countdown << 4) - (countdown << 3)
@@ -590,10 +639,20 @@ module traffic_scene (
                             car_brake[u_idx]  <= 1'b0;
                         end else if (u_next_d >= u_max_d) begin
                             car_d[u_idx]     <= u_max_d;
-                            car_brake[u_idx] <= 1'b1;
+                            car_brake[u_idx] <= !u_green;
                         end else begin
                             car_d[u_idx]     <= u_next_d;
                             car_brake[u_idx] <= 1'b0;
+                            if (u_release_now) begin
+                                dep_credit[u_mvt]  <= dep_credit[u_mvt] - 3'd1;
+                                dep_granted[u_mvt] <= 1'b1;
+                                case (u_mvt)
+                                    2'd0: dep_rr_ew_str <= dep_rr_ew_str + 2'd1;
+                                    2'd1: dep_rr_ew_lft <= ~dep_rr_ew_lft;
+                                    2'd2: dep_rr_ns_str <= dep_rr_ns_str + 2'd1;
+                                    default: dep_rr_ns_lft <= ~dep_rr_ns_lft;
+                                endcase
+                            end
                         end
                         if (car_d[u_idx] > 12'sd0 && u_next_d < 12'sd760)
                             day_clear_now <= 1'b0;
@@ -617,6 +676,13 @@ module traffic_scene (
                         end
                     end
                 end
+            end
+            // Rotate round-robin departure selector if a credit was not served on an empty lane
+            else if (x == 11'd88) begin
+                if (dep_credit[0] != 3'd0 && !dep_granted[0]) dep_rr_ew_str <= dep_rr_ew_str + 2'd1;
+                if (dep_credit[1] != 3'd0 && !dep_granted[1]) dep_rr_ew_lft <= ~dep_rr_ew_lft;
+                if (dep_credit[2] != 3'd0 && !dep_granted[2]) dep_rr_ns_str <= dep_rr_ns_str + 2'd1;
+                if (dep_credit[3] != 3'd0 && !dep_granted[3]) dep_rr_ns_lft <= ~dep_rr_ns_lft;
             end
             // -----------------------------------------------------------------
             // 3. Reset inbox index table (x = 95) & Project 72 cars (x = 96..167)
