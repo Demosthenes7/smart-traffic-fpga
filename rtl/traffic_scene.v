@@ -44,6 +44,8 @@ module traffic_scene (
     wire [5:0] q_ns_lft             = ext[47:42];
     wire [1:0] manual_lane_is_left  = ext[49:48];
     wire [3:0] depart_toggle        = ext[53:50];
+    wire       ai_active            = ext[54]; // SW[9] && SW[3] && ENABLE_AI
+    wire       ai_nn_ready          = ext[55]; // AI NN 128s ready (LEDR[9])
 
     wire night_mode = (active_plan == 2'd2) || (stage == 3'd3);
 
@@ -2179,12 +2181,20 @@ module traffic_scene (
                     p_is_bdr = (px_s2 == 12'sd232 || px_s2 == 12'sd331 || y_s2 == 11'd348 || y_s2 == 11'd385);
                 end
             end else if (y_s2 >= 11'd396 && y_s2 <= 11'd433) begin
-                if (px_s2 >= 12'sd20 && px_s2 <= 12'sd171) begin
+                if (px_s2 >= 12'sd20 && px_s2 <= 12'sd119) begin
+                    // Layer 1: Fixed timing (SW[9] == 0)
                     p_in_pill = 1'b1; p_act = !adaptive; p_fill = 24'h2c485e; p_bdr = 24'h8ab4cc;
-                    p_is_bdr = (px_s2 == 12'sd20 || px_s2 == 12'sd171 || y_s2 == 11'd396 || y_s2 == 11'd433);
-                end else if (px_s2 >= 12'sd178 && px_s2 <= 12'sd331) begin
-                    p_in_pill = 1'b1; p_act = adaptive; p_fill = 24'h15547a; p_bdr = 24'h55ccff;
-                    p_is_bdr = (px_s2 == 12'sd178 || px_s2 == 12'sd331 || y_s2 == 11'd396 || y_s2 == 11'd433);
+                    p_is_bdr = (px_s2 == 12'sd20 || px_s2 == 12'sd119 || y_s2 == 11'd396 || y_s2 == 11'd433);
+                end else if (px_s2 >= 12'sd126 && px_s2 <= 12'sd225) begin
+                    // Layer 2: Pure-logic adaptive (SW[9] == 1, SW[3] == 0)
+                    p_in_pill = 1'b1; p_act = adaptive && !ai_active; p_fill = 24'h15547a; p_bdr = 24'h55ccff;
+                    p_is_bdr = (px_s2 == 12'sd126 || px_s2 == 12'sd225 || y_s2 == 11'd396 || y_s2 == 11'd433);
+                end else if (px_s2 >= 12'sd232 && px_s2 <= 12'sd331) begin
+                    // Layer 3: AI V4 + MPC adaptive (SW[9] == 1, SW[3] == 1; cyan warm-up -> violet NN ready!)
+                    p_in_pill = 1'b1; p_act = adaptive && ai_active;
+                    p_fill = ai_nn_ready ? 24'h4e2478 : 24'h18586e;
+                    p_bdr  = ai_nn_ready ? 24'hc47eff : 24'h4ee2ff;
+                    p_is_bdr = (px_s2 == 12'sd232 || px_s2 == 12'sd331 || y_s2 == 11'd396 || y_s2 == 11'd433);
                 end
             end else if (y_s2 >= 11'd444 && y_s2 <= 11'd481) begin
                 if (px_s2 >= 12'sd20 && px_s2 <= 12'sd119) begin

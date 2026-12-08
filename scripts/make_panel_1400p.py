@@ -54,8 +54,8 @@ for (x0, x1), label in zip([(34, 122), (128, 216), (232, 331)], ["南北直", "�
 draw.text((22, 320), "配时方案 / 控制模式", font=font_sec, fill=235)
 for (x0, x1), label in zip([(20, 119), (126, 225), (232, 331)], ["高峰", "平峰", "夜间"]):
     center_text(x0, 348, x1, 385, label, font_pill)
-center_text(20,  396, 171, 433, "固定配时", font_pill)
-center_text(178, 396, 331, 433, "自适应",   font_pill)
+for (x0, x1), label in zip([(20, 119), (126, 225), (232, 331)], ["固定配时", "纯逻辑", "AI 自适应"]):
+    center_text(x0, 396, x1, 433, label, font_pill)
 for (x0, x1), label in zip([(20, 119), (126, 225), (232, 331)], ["普通", "一般优先", "紧急优先"]):
     center_text(x0, 444, x1, 481, label, font_pill)
 
@@ -82,9 +82,9 @@ for (x0, x1), label in zip([(20, 119), (126, 225), (232, 331)], ["南北行人",
     center_text(x0, 864, x1, 899, label, font_pill)
 
 # Card 5: Legend & key hints (px 12..337, py 928..1038)
-draw.text((24, 937),  "KEY1 优先请求   KEY2 行人请求", font=font_tiny, fill=230)
-draw.text((24, 961),  "KEY3 手动加车（SW3 选方向）",  font=font_tiny, fill=230)
-draw.text((24, 985),  "SW1:0 方案  SW6:5/8:7 车流档位", font=font_tiny, fill=230)
+draw.text((24, 937),  "KEY1 优先   KEY2 行人   KEY3 加车", font=font_tiny, fill=230)
+draw.text((24, 961),  "SW2 选方向   SW4 紧急   SW3 开AI",  font=font_tiny, fill=230)
+draw.text((24, 985),  "SW9 自适应   SW1:0 方案   SW8:5 车流", font=font_tiny, fill=230)
 draw.text((24, 1009), "斑马线亮绿 = 行人放行（绿闪清场）", font=font_tiny, fill=245)
 
 # Quantize grayscale mask to 2-bit alpha (0..3)
