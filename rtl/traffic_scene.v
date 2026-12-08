@@ -341,8 +341,10 @@ module traffic_scene (
             2'd2: u_is_dep_lane = (u_wait_cnt > u_target) || (u_rank == dep_rr_ns_str);
             default: u_is_dep_lane = (u_wait_cnt > u_target) || (u_rank[0] == dep_rr_ns_lft);
         endcase
+        // Strict crossing invariant: only consume credit when car_d in [-3..0] and u_ahead_d > 50,
+        // guaranteeing u_next_d in [+1..+4] < u_max_d (strictly crosses stop line d > 0!).
         u_release_now = u_green && (stage != 3'd3) && (dep_credit[u_mvt] != 3'd0) && !dep_granted[u_mvt] &&
-                        u_is_dep_lane && (car_d[u_idx] <= 12'sd0) && (car_d[u_idx] >= -12'sd4) && (u_ahead_d > 12'sd0);
+                        u_is_dep_lane && (car_d[u_idx] <= 12'sd0) && (car_d[u_idx] > -12'sd4) && (u_ahead_d > 12'sd50);
 
         u_max_d = u_ahead_d - 12'sd46;
         if (car_d[u_idx] <= 12'sd0 && !u_release_now) begin
