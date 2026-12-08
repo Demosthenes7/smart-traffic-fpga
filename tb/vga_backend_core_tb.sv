@@ -121,7 +121,9 @@ module vga_backend_core_tb;
  .pending_ped(frozen_pending_ped),
  .elapsed(frozen_elapsed)
  );
- integer checks=0,scenarios=0,seconds_run=0,i,j,guard,fd,target,r,p,q,period,den,num,expected;
+ integer checks=0,scenarios=0,seconds_run=0,i,j,guard,fd,target,r,p,q,expected,period,num,den,straight_floor;
+ integer gradient_cases=0,gradient_seconds=0,gradient_q,gradient_expected;
+ integer observed_gradient[0:3][0:3];
  reg [2:0] previous_stage=7,previous_phase=7;
  reg [5:0] previous_count=0;
  reg previous_reset=1;
@@ -152,6 +154,17 @@ module vga_backend_core_tb;
  task await_phase(input integer p,input integer st);
  begin guard=0;while(!(phase_id==p&&stage==st)&&guard<500)begin second;guard=guard+1;end
  check(guard<500,"phase watchdog");end endtask
+ // Exercise the externally visible phase, not just the budget function.
+ task hold_locked_green(input integer phase_expected,budget_expected);
+ begin
+  check(stage==0&&phase_id==phase_expected&&elapsed==0,"gradient must observe a real phase-entry boundary");
+  for(integer remaining=budget_expected;remaining>=1;remaining=remaining-1)begin
+   check(stage==0&&phase_id==phase_expected&&countdown==remaining&&phase_total==budget_expected&&dut.green_budget==budget_expected,
+         "phase_total and actual countdown must retain the complete phase-entry budget");
+   second;
+  end
+  check(stage==1&&countdown==3&&phase_total==3,"gradient green expires after its exact budget into yellow3");
+ end endtask
  task pedestrian(input [1:0] mask);
  begin @(negedge clk);ped_req=mask;clocks(1);@(negedge clk);ped_req=0;clocks(2);end endtask
  task priority_event(input [3:0] mask);
@@ -205,7 +218,7 @@ module vga_backend_core_tb;
   await_phase(2,0);check(countdown==20&&ped_green==2&&ped_countdown==18,"NS parallel green20");
   await_phase(3,0);check(countdown==15&&ped_green==0,"NS left15");await_phase(0,0);
 
-  reset_case("symmetric fixed plans and exact per-movement net-clearance vector oracle");
+  reset_case("symmetric fixed plans and mild net-clearance/headroom/floor vector oracle");
   for(p=0;p<4;p=p+1)begin
    check(dut.vga_normal_budget(0,p,0,0,0)==(p[0]?15:20),"peak symmetric20/15");
    check(dut.vga_normal_budget(1,p,0,0,0)==15,"offpeak all15");
@@ -213,11 +226,80 @@ module vga_backend_core_tb;
     period=(r==1)?6:(r==2)?3:(r==3)?2:0;
     if(period==0)expected=p[0]?q:((q+1)/2);
     else begin num=q*3*period;den=p[0]?(3*period-1):(6*period-2);expected=(num+den-1)/den;end
+    if(!p[0])begin
+     expected=expected+q/4;
+     straight_floor=(r==3)?20:(r==2)?17:15;
+     if(expected<straight_floor)expected=straight_floor;
+    end
     if(expected<15)expected=15;if(expected>45)expected=45;
-    check(dut.vga_normal_budget(0,p,1,q,r)==expected,"q0..63 rates0..3 exact net-clearance formula");
+    check(dut.vga_normal_budget(0,p,1,q,r)==expected,"q0..63 rates0..3 exact mild net-clearance plus straight headroom/floor");
+    check(dut.vga_normal_budget(1,p,1,q,r)==expected,"adaptive formula is independent of fixed-plan base");
    end
   end
   plan_req=1;second;check(countdown==15&&phase_total==15,"offpeak actual entry15");
+  // Four operating points are observed at actual entry for every movement.
+  // Huge unrelated movement queues prove the policy does not use axis totals.
+  for(p=0;p<4;p=p+1)for(r=0;r<4;r=r+1)begin
+   reset_case("actual phase-entry stop/low/mid/high movement gradient and locked countdown");
+   @(negedge clk);adapt_enable=1;
+   q_ew_str=63;q_ew_lft=63;q_ns_str=63;q_ns_lft=63;
+   arr_rate_ew=3;arr_rate_ns=3;
+   gradient_q=p[0]?(3*r):(6*r);
+   case(p)
+    0:begin q_ew_str=gradient_q;arr_rate_ew=r;end
+    1:begin q_ew_lft=gradient_q;arr_rate_ew=r;end
+    2:begin q_ns_str=gradient_q;arr_rate_ns=r;end
+    3:begin q_ns_lft=gradient_q;arr_rate_ns=r;end
+   endcase
+   queue_ew={2'd0,q_ew_str}+{2'd0,q_ew_lft};queue_ns={2'd0,q_ns_str}+{2'd0,q_ns_lft};
+   flow_ew=1;flow_ns=1;
+   gradient_expected=p[0]?15:((r==3)?20:((r==2)?17:15));
+   await_phase(p,0);
+   check(countdown==gradient_expected&&phase_total==gradient_expected,"actual mild stop/low/mid/high gradient entry seconds");
+   observed_gradient[p][r]=countdown;
+   $display("ADAPTIVE_GRADIENT phase=%0d band=%0d queued=%0d entry_countdown=%0d phase_total=%0d expected=%0d",p,r,gradient_q,countdown,phase_total,gradient_expected);
+   // Change the active movement demand and rate after entry. All subsequent
+   // publications must still use the already latched budget for this green.
+   @(negedge clk);
+   case(p)
+    0:begin q_ew_str=(gradient_q==0)?63:0;arr_rate_ew=(r==3)?0:3;end
+    1:begin q_ew_lft=(gradient_q==0)?63:0;arr_rate_ew=(r==3)?0:3;end
+    2:begin q_ns_str=(gradient_q==0)?63:0;arr_rate_ns=(r==3)?0:3;end
+    3:begin q_ns_lft=(gradient_q==0)?63:0;arr_rate_ns=(r==3)?0:3;end
+   endcase
+   queue_ew={2'd0,q_ew_str}+{2'd0,q_ew_lft};queue_ns={2'd0,q_ns_str}+{2'd0,q_ns_lft};
+   hold_locked_green(p,gradient_expected);
+   gradient_cases=gradient_cases+1;gradient_seconds=gradient_seconds+seconds_run;
+  end
+
+  for(p=0;p<4;p=p+1)begin
+   if(!p[0])begin
+    check(observed_gradient[p][0]==15&&observed_gradient[p][1]==15&&observed_gradient[p][2]==17&&observed_gradient[p][3]==20,
+          "both straight movements must expose stop15 low15 mid17 high20");
+    check(observed_gradient[p][1]<observed_gradient[p][2]&&observed_gradient[p][2]<observed_gradient[p][3],
+          "actual low straight entry must be shorter than mid and mid shorter than high");
+   end else check(observed_gradient[p][0]==15&&observed_gradient[p][1]==15&&observed_gradient[p][2]==15&&observed_gradient[p][3]==15,
+                  "ordinary left gradients retain compact15s actual entries");
+  end
+
+  reset_case("odd straight queue uses ceil plus headroom and real entry locks23 seconds");
+  @(negedge clk);adapt_enable=1;q_ew_str=31;arr_rate_ew=0;queue_ew=31;flow_ew=0;
+  second;check(countdown==23&&phase_total==23,"ceil(31/2)=16 plus floor(31/4)=7 produces23 seconds");
+  @(negedge clk);q_ew_str=63;arr_rate_ew=3;queue_ew=63;
+  hold_locked_green(0,23);
+
+  reset_case("actual straight high-queue budget saturates45 and remains locked");
+  @(negedge clk);adapt_enable=1;q_ew_str=63;queue_ew=63;arr_rate_ew=0;
+  second;check(countdown==45&&phase_total==45,"ceil(63/2)+floor(63/4)=47 saturates at45 without arrival-band contribution");
+  @(negedge clk);q_ew_str=0;queue_ew=0;
+  hold_locked_green(0,45);
+
+  reset_case("actual left high-queue budget saturates45 and remains locked");
+  @(negedge clk);adapt_enable=1;q_ew_lft=63;queue_ew=63;arr_rate_ew=0;
+  await_phase(1,0);check(countdown==45&&phase_total==45,"left63 net-clearance saturates at45 without arrival-band contribution");
+  @(negedge clk);q_ew_lft=0;queue_ew=0;
+  hold_locked_green(1,45);
+
   reset_case("phase-entry adaptive latch and SW9 next normal phase");
   q_ew_str=60;arr_rate_ew=3;queue_ew=80;flow_ew=3;second;check(dut.green_budget==20,"adaptive off entry20");
   seconds(5);adapt_enable=1;q_ew_str=63;q_ew_lft=63;queue_ew=120;flow_ew=3;seconds(5);
@@ -291,7 +373,9 @@ module vga_backend_core_tb;
    clocks(1);
   end
   @(negedge clk);sec_tick=0;stats_valid=0;priority_req=0;ped_req=0;
-  $fclose(fd);$display("VGA_BACKEND_CORE_PASS checks=%0d scenarios=%0d legacy_compare_clocks=all phase_total_and_tail=PASS",checks,scenarios);$finish;
+  $fclose(fd);
+  $display("VGA_ADAPTIVE_GRADIENT_PASS actual_phase_cases=%0d summed_logical_seconds=%0d straight_seconds=15/15/17/20 left_seconds=15/15/15/15 low_lt_mid_lt_high=PASS",gradient_cases,gradient_seconds);
+  $display("VGA_BACKEND_CORE_PASS checks=%0d scenarios=%0d legacy_compare_clocks=all phase_total_and_tail=PASS",checks,scenarios);$finish;
  end
  initial begin #1000000;$fatal(1,"backend core test watchdog");end
 endmodule

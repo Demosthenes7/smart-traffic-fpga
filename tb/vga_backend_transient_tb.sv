@@ -40,6 +40,10 @@ module vga_backend_transient_tb;
       if(pre_tick)case_seconds++;
       live_q[0]=dut.q_ew_str;live_q[1]=dut.q_ew_lft;live_q[2]=dut.q_ns_str;live_q[3]=dut.q_ns_lft;
       check(dut.queue_ew==live_q[0]+live_q[1] && dut.queue_ns==live_q[2]+live_q[3],"real queue aggregate identity");
+      // Zero rejected arrivals is mandatory for the entire monitored run,
+      // including warmup before event_second is set, not just the final CSV.
+      check(dut.g_vga_statistics.u_vga_stats.overflow_count===16'd0,
+        "single-shot priority/pedestrian transient must not reject any arrival, including warmup");
       check(video_ext[63:54]==0 && video_ext[5:0]>=1 && dut.countdown<=video_ext[5:0],"reserved bits and phase-total contract");
       check($countones(dut.veh_green)<=1 && (dut.ped_flash & ~dut.ped_green)==0,"interlocked lamp/flash outputs");
       if(dut.stage==0 && dut.phase_id<4)begin

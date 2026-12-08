@@ -211,9 +211,9 @@ module smart_traffic_core #(
     endfunction
 
 `ifdef TRAFFIC_VGA
-    // VGA has symmetric fixed plans and a movement-specific net-clearance
-    // budget. Unlike the frozen AI policy, no aggregate-axis queue or base
-    // extension is added. Constant denominators avoid a run-time divider.
+    // VGA keeps movement-specific net clearance. Straight phases add modest
+    // queue headroom with 15/17/20-second low/medium/high floors; left phases
+    // stay compact. All adaptive budgets remain bounded independently of AI.
     function [5:0] vga_normal_budget;
         input [1:0] plan;
         input [1:0] phase;
@@ -221,6 +221,7 @@ module smart_traffic_core #(
         input [5:0] queued;
         input [1:0] rate;
         integer value;
+        integer straight_floor;
         begin
             if(plan==0)
                 value=phase[0] ? VGA_PEAK_LEFT_SEC : VGA_PEAK_STRAIGHT_SEC;
@@ -242,6 +243,11 @@ module smart_traffic_core #(
                         value=(queued*(3*VGA_HIGH_PERIOD_SEC)+(6*VGA_HIGH_PERIOD_SEC-3))/(6*VGA_HIGH_PERIOD_SEC-2);
                     default: value=phase[0] ? queued : ((queued+1)>>1);
                 endcase
+                if(!phase[0]) begin
+                    value=value+(queued>>2);
+                    straight_floor=MIN_GREEN_SEC+((rate==3)?5:((rate==2)?2:0));
+                    if(value<straight_floor) value=straight_floor;
+                end
             end
             vga_normal_budget=bounded_vehicle_time(value);
         end
