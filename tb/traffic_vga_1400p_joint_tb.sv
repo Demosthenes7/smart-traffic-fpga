@@ -1,22 +1,28 @@
 `timescale 1ns/1fs
 `default_nettype none
-// Actual backend + actual frontend, asynchronous physical clock periods.
-// Only FE scan coordinates are accelerated. No backend/status/CDC bus is forced.
+// Actual AI-enabled backend + actual frontend. Only scan coordinates are
+// accelerated; backend state, timebase enables and both CDC payloads are real.
+// The system period is scaled to keep CLK_HZ=2000 and 60 fast physics frames
+// per logical second. Dedicated video/CDC benches retain physical 101/50MHz.
+// No raster dump is allowed until real MA8/128-sample NN and budget adoption
+// have already been observed on the business trace in one reset epoch.
 module traffic_vga_1400p_joint_tb;
   reg sys_clk=0,pixel_clk=0,video_reset=1;
-  always #10 sys_clk=~sys_clk;
-  always #4.950495 pixel_clk=~pixel_clk;
+  localparam integer SIM_CLK_HZ=2000,FAST_FRAME_CYCLES=1136,VBLANK_WAIT_CYCLES=180;
+  localparam realtime PIXEL_HALF_NS=4.950495;
+  localparam realtime SYS_HALF_NS=FAST_FRAME_CYCLES*(2.0*PIXEL_HALF_NS)*60.0/(2.0*SIM_CLK_HZ);
+  always #(SYS_HALF_NS) sys_clk=~sys_clk;
+  always #(PIXEL_HALF_NS) pixel_clk=~pixel_clk;
   reg [3:0] KEY=14;reg [9:0] SW=0;
   wire [9:0] LEDR;wire [6:0] HEX0,HEX1,HEX2,HEX3,HEX4,HEX5;
   wire [68:0] live_status;wire [63:0] live_ext;
   wire [23:0] dac_rgb;wire dac_blank_n,hsync,vsync_n;
-  // One fast physics frame is235 pixel clocks =2326.732650ns.
-  // round(60 * frame_period /20ns) =6980 system clocks/logical second.
-  // This preserves about60 animation frames/logic-second with the real
-  //50MHz/101MHz clocks and the DUT's own timebase (no forced clock enables).
-  localparam integer SIM_CLK_HZ=6980;
+  // 267 pixels *9.900990ns =2643.564330ns per fast frame.
+  // 2000 system cycles *79.3069299ns =60 fast frames/logical second.
+  // 48 VBLANK pixels cover the two system synchronizers + source capture and
+  // two pixel ack stages at every asynchronous phase. Physics is still216 clocks.
   localparam integer KEY_STABLE_CLOCKS=(35*SIM_CLK_HZ+999)/1000;
-  traffic_smart #(.CLK_HZ(SIM_CLK_HZ),.ENABLE_AI(0),.VGA_MODE(1)) backend(
+  traffic_smart #(.CLK_HZ(SIM_CLK_HZ),.ENABLE_AI(1),.VGA_MODE(1)) backend(
     .CLOCK_50(sys_clk),.KEY(KEY),.SW(SW),.LEDR(LEDR),
     .HEX0(HEX0),.HEX1(HEX1),.HEX2(HEX2),.HEX3(HEX3),.HEX4(HEX4),.HEX5(HEX5),
     .video_status(live_status),.video_ext(live_ext));
@@ -36,6 +42,13 @@ module traffic_vga_1400p_joint_tb;
   integer backend_tokens[0:3],held_tokens[0:3],seen_tokens[0:3],crossed[0:3],baseline[0:3];
   integer crossing_this_frame[0:3];
   reg ledger_valid=0,ledger_epoch=0;
+  integer ai_trace,sys_cycles=0,stats_samples=0,ma8_first_sample=-1,nn_first_sample=-1;
+  integer nn_first_second=-1,nn_start_cycle=-1,nn_publications=0,nn_latency_cycles=0;
+  integer ma8_budget_changes=0,nn_budget_changes=0,mpc_publications=0;
+  integer fixed_entries=0,logic_entries=0,ai_entries=0,timing_samples=0;
+  integer frames_at_last_second=0,min_frames_per_second=1000,max_frames_per_second=0;
+  reg ma8_seen=0,nn_seen=0,logic_seen=0,evidence_allowed=0;
+
   reg [3:0] seen_depart=0;
   reg previous_active[0:71];integer previous_d[0:71],prior_frame_d[0:71];
   reg [132:0] packet;
@@ -98,6 +111,101 @@ module traffic_vga_1400p_joint_tb;
       if(backend.q_ns_lft>0)backend_queue_seen[3]=1;
     end
   end
+  // Observe all three runtime layers and actual sequential budget changes.
+  // These counters are passive metadata; they never drive DUT enables/state.
+  always @(posedge sys_clk)begin : ai_observer
+    reg rst_before,tick_before,stats_before,busy_before,runtime_before,adapt_before;
+    reg use_budget_before;
+    reg [2:0] stage_before,phase_before;
+    reg [1:0] level_before,source_before,use_phase_before;
+    reg [5:0] budget_before,use_value_before;
+    reg ready_before;
+    integer frame_delta,expected_budget;
+    rst_before=backend.rst;tick_before=backend.sec_tick;stats_before=backend.stats_valid;
+    busy_before=backend.predictor_busy;runtime_before=backend.ai_runtime_en;
+    adapt_before=backend.sw_sync[9];stage_before=backend.stage;phase_before=backend.phase_id;
+    level_before=backend.service_level;source_before=backend.control_forecast_source;
+    ready_before=backend.prediction_ready;budget_before=backend.u_core.green_budget;
+    use_budget_before=backend.u_core.use_adaptive_budget;
+    use_phase_before=backend.u_core.use_budget_phase;use_value_before=backend.u_core.use_budget_value;
+    #0.002;
+    if(rst_before)begin
+      sys_cycles=0;stats_samples=0;ma8_first_sample=-1;nn_first_sample=-1;
+      nn_first_second=-1;nn_start_cycle=-1;nn_publications=0;nn_latency_cycles=0;
+      ma8_budget_changes=0;nn_budget_changes=0;mpc_publications=0;
+      fixed_entries=0;logic_entries=0;ai_entries=0;timing_samples=0;
+      frames_at_last_second=0;min_frames_per_second=1000;max_frames_per_second=0;
+      ma8_seen=0;nn_seen=0;logic_seen=0;
+    end else begin
+      sys_cycles++;
+      if(stats_before)stats_samples++;
+      check(live_ext[63:56]==0,"new interface reserved high eight bits");
+      check(live_ext[54]===(backend.ai_runtime_en && backend.sw_sync[9]),"runtime AI active bit54");
+      check(live_ext[55]===(backend.ai_runtime_en && backend.sw_sync[9] && backend.prediction_ready),"qualified NN-ready bit55");
+      check(LEDR[9]===((backend.ai_runtime_en && backend.sw_sync[9] && backend.prediction_ready)?1'b1:backend.heartbeat),"NN-ready/heartbeat LED9 mapping");
+      check(live_ext[23]==0,"three runtime layers must use one reset epoch");
+      check(backend.phase_total>=1 && backend.countdown<=backend.phase_total,"real backend phase_total bound");
+      check($countones(backend.veh_green)<=1 && (backend.ped_flash & ~backend.ped_green)==0,"three-layer safety lamps and pedestrian flash");
+      if(backend.stage==0 && backend.phase_id<4)
+        check(backend.phase_total==backend.u_core.green_budget,"phase_total must follow accepted budget in the same cycle");
+      if(!backend.ai_runtime_en)begin
+        check(!backend.core_mpc_budget_valid && !backend.core_mpc_budget_available,"runtime-off planner qualification leaked to core");
+        check(!backend.g_mpc.u_planner.start,"runtime-off planner was started");
+      end
+      if(stats_samples<128)check(!backend.prediction_ready,"NN became ready before128 real published samples");
+      if(backend.control_prediction_ready && backend.control_forecast_source==2)begin
+        check(stats_samples>=8 && stats_samples<128 && !backend.prediction_ready,"MA8 qualification must precede actual NN");
+        if(!ma8_seen)begin
+          ma8_seen=1;ma8_first_sample=stats_samples;
+          check(ma8_first_sample==8,"MA8 did not qualify on actual eighth sample");
+          $display("JOINT_REAL_MA8_PASS samples=%0d backend_second=%0d",stats_samples,backend_seconds);
+        end
+      end
+      if(!busy_before && backend.predictor_busy)begin
+        check(stats_samples>=128,"NN inference started before its128-sample history");nn_start_cycle=sys_cycles;
+      end
+      if(backend.prediction_valid && backend.prediction_ready)begin
+        nn_publications++;nn_latency_cycles=sys_cycles-nn_start_cycle;
+        check(nn_start_cycle>=0 && nn_latency_cycles==1054 && nn_latency_cycles<SIM_CLK_HZ,"real NN inference must take1054 clocks and finish before next second");
+        if(!nn_seen)begin
+          nn_seen=1;nn_first_sample=stats_samples;nn_first_second=backend_seconds;
+          check(nn_first_sample==128 && nn_first_second>=128,"first NN qualification did not follow real128s history");
+          $display("JOINT_REAL_NN_PASS samples=%0d backend_second=%0d inference_clocks=%0d",stats_samples,backend_seconds,nn_latency_cycles);
+        end
+      end
+      if(backend.mpc_budget_valid)mpc_publications++;
+      if(stage_before==0 && backend.stage==0 && phase_before==backend.phase_id && level_before==0 && backend.service_level==0 && budget_before!=backend.u_core.green_budget)begin
+        check(runtime_before && adapt_before && use_budget_before && use_phase_before==phase_before[1:0],"active green budget changed without a runtime-qualified matching planner result");
+        expected_budget=(use_value_before<15)?15:((use_value_before>45)?45:use_value_before);
+        check(backend.u_core.green_budget==expected_budget,"published planner budget was not actually adopted");
+        if(source_before==2 && !ready_before)ma8_budget_changes++;
+        if(source_before==0 && ready_before)nn_budget_changes++;
+        $display("JOINT_REAL_MPC_ADOPT second=%0d phase=%0d elapsed=%0d old=%0d new=%0d source=%0d NNready=%0d",backend_seconds,backend.phase_id,backend.elapsed,budget_before,backend.u_core.green_budget,source_before,ready_before);
+      end
+      if(backend.stage==0 && backend.phase_id<4 && backend.service_level==0 && (stage_before!=0 || phase_before!=backend.phase_id))begin
+        if(!backend.sw_sync[9])begin
+          fixed_entries++;expected_budget=backend.phase_id[0]?15:20;
+          check(backend.u_core.green_budget==expected_budget,"fixed peak phase differs from selected fixed table");
+        end else if(!backend.ai_runtime_en)begin
+          logic_entries++;
+          if(backend.phase_id==2 && backend.arr_rate_ns==2)begin
+            check(backend.u_core.green_budget==17,"controlled mid-flow logic phase did not use its17s floor");logic_seen=1;
+          end
+        end else ai_entries++;
+      end
+      if(tick_before && !render_only)begin
+        if(backend_seconds>=2)begin
+          frame_delta=frames-frames_at_last_second;
+          check(frame_delta>=59 && frame_delta<=61,"simulation scale must preserve60 physical animation updates per logical second");
+          if(frame_delta<min_frames_per_second)min_frames_per_second=frame_delta;
+          if(frame_delta>max_frames_per_second)max_frames_per_second=frame_delta;
+          timing_samples++;
+        end
+        frames_at_last_second=frames;
+      end
+      if(tick_before)$fwrite(ai_trace,"%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d\n",backend_seconds,stats_samples,backend.sw_sync[9],backend.ai_runtime_en,live_ext[54],live_ext[55],backend.prediction_ready,backend.predictor_busy,backend.control_forecast_source,backend.control_prediction_ready,backend.control_valid_samples,backend.mpc_budget_valid,backend.core_mpc_budget_available,backend.mpc_budget,backend.mpc_budget_phase,backend.phase_id,backend.stage,backend.elapsed,backend.countdown,backend.phase_total,ma8_budget_changes,nn_budget_changes);
+    end
+  end
   // Every pixel-domain update must be exactly the real held source bus, or
   // retain the previous whole frame while its ack is pending.
   always @(posedge pixel_clk)begin : frame_observer
@@ -115,10 +223,10 @@ module traffic_vga_1400p_joint_tb;
     integer object_id,old_d,old_credit,m;
     reg grant;
     object_id=0;old_d=0;old_credit=0;m=0;grant=0;
-    if(!video_reset && ty==1 && tx>=16 && tx<88)begin
-      object_id=tx-16;m=movement(object_id);
-      old_d=$signed(fe.u_scene.car_d[object_id]);old_credit=fe.u_scene.dep_credit[m];
-      grant=fe.u_scene.car_active[object_id] && fe.u_scene.u_release_now;
+    if(!video_reset && ty==1051 && tx>=16 && tx<592 && tx[2:0]==3'd7)begin
+      object_id=fe.u_scene.u_idx_r;m=movement(object_id);
+      old_d=$signed(fe.u_scene.cur_d_r);old_credit=fe.u_scene.dep_credit[m];
+      grant=fe.u_scene.cur_act_r && fe.u_scene.u_release_now;
     end
     #0.001;
     if(grant)begin
@@ -130,7 +238,9 @@ module traffic_vga_1400p_joint_tb;
     begin
       packet=fe.frame_snapshot;frame_ext=packet[132:69];
       {fr,fy,fg,fp,fphase,fstage,fcount,fplan,fservice,fprio,fpped,fqew,fqns,ffew,ffns,fadapt}=packet[68:0];
-      check(frame_ext[63:54]==0 && frame_ext[5:0]>=1 && fcount<=frame_ext[5:0],"real frame phase_total/reserved fields");
+      check(frame_ext[63:56]==0 && frame_ext[5:0]>=1 && fcount<=frame_ext[5:0],"real frame phase_total/reserved fields");
+      check(!frame_ext[55] || frame_ext[54],"captured NN-ready cannot exist outside active AI layer");
+      if(!fadapt)check(!frame_ext[54] && !frame_ext[55],"fixed frame carries AI-layer flags");
       check(fqew=={2'd0,frame_ext[29:24]}+{2'd0,frame_ext[35:30]} &&
             fqns=={2'd0,frame_ext[41:36]}+{2'd0,frame_ext[47:42]},"four-class frame aggregates remain exact");
       if(!ledger_valid || frame_ext[23]!=ledger_epoch)begin
@@ -156,6 +266,8 @@ module traffic_vga_1400p_joint_tb;
     integer m,population,expected_credit;
     begin
       check(fe.frame_snapshot===packet,"frame changed in active physics scan without VBLANK");
+      check(fe.u_scene.bar_fill_w>=0 && fe.u_scene.bar_fill_w<=1000,"three-layer frame progress bar is out of range");
+      if(fstage==0 && fcount==frame_ext[5:0])check(fe.u_scene.bar_fill_w==1000,"three-layer full phase must show100 percent bar");
       for(integer n=0;n<72;n++)begin
         m=movement(n);prior_frame_d[n]=previous_d[n];
         if(fe.u_scene.car_active[n])frontend_class_seen[m]=1;
@@ -205,10 +317,12 @@ module traffic_vga_1400p_joint_tb;
     begin
       @(negedge pixel_clk);tx=0;ty=1050;
       @(negedge pixel_clk);tx=1399;ty=1049;
-      repeat(16)@(negedge pixel_clk);
+      repeat(VBLANK_WAIT_CYCLES)@(negedge pixel_clk);
       check(fe.ack_sync[1]==fe.request,"real VBLANK request did not complete");
       decode_packet();
-      for(integer px=0;px<216;px++)begin @(negedge pixel_clk);tx=px;ty=1;end
+      for(integer px=0;px<=592;px++)begin @(negedge pixel_clk);tx=px;ty=1051;end
+      for(integer px=0;px<=291;px++)begin @(negedge pixel_clk);tx=px;ty=1052;end
+      for(integer px=0;px<=67;px++)begin @(negedge pixel_clk);tx=px;ty=1053;end
       @(posedge pixel_clk);#0.001;check_physics();frames++;
       @(negedge pixel_clk);tx=1399;ty=1049;
     end
@@ -225,7 +339,7 @@ module traffic_vga_1400p_joint_tb;
   task manual_car(input integer direction);
     integer target_frame;
     begin
-      @(negedge sys_clk);SW[3]=direction;sys_clocks(4);KEY[3]=0;sys_clocks(KEY_STABLE_CLOCKS);KEY[3]=1;sys_clocks(KEY_STABLE_CLOCKS);
+      @(negedge sys_clk);SW[2]=direction;sys_clocks(4);KEY[3]=0;sys_clocks(KEY_STABLE_CLOCKS);KEY[3]=1;sys_clocks(KEY_STABLE_CLOCKS);
       target_frame=frames+2;while(frames<target_frame)@(negedge pixel_clk);
     end
   endtask
@@ -233,13 +347,14 @@ module traffic_vga_1400p_joint_tb;
     reg [132:0] captured;
     integer image;
     begin
+      check(evidence_allowed && nn_seen && nn_first_sample==128 && nn_budget_changes>0,"raster export cannot substitute for real128s observation and NN planner adoption");
       captured=fe.frame_snapshot;image=$fopen(path,"wb");check(image!=0,"cannot open joint P6 output");
       $fwrite(image,"P6\n1400 1050\n255\n");
       for(integer ry=0;ry<1050;ry++)begin
-        for(integer rx=0;rx<1403;rx++)begin
+        for(integer rx=0;rx<1406;rx++)begin
           @(negedge pixel_clk);tx=(rx<1400)?rx:1399;ty=ry;
           @(posedge pixel_clk);#0.001;
-          if(rx>=3)$fwrite(image,"%c%c%c",fe.u_scene.rgb[23:16],fe.u_scene.rgb[15:8],fe.u_scene.rgb[7:0]);
+          if(rx>=6)$fwrite(image,"%c%c%c",fe.u_scene.rgb[23:16],fe.u_scene.rgb[15:8],fe.u_scene.rgb[7:0]);
         end
         check(fe.frame_snapshot===captured,"visible-only raster altered its real captured frame");
       end
@@ -250,6 +365,10 @@ module traffic_vga_1400p_joint_tb;
     one_ew_mode=$test$plusargs("ONE_EW");
     trace=$fopen(one_ew_mode?"joint-one-ew-frames.csv":"joint-frames.csv","w");
     events=$fopen(one_ew_mode?"joint-one-ew-events.csv":"joint-events.csv","w");
+    ai_trace=$fopen(one_ew_mode?"joint-one-ew-ai-seconds.csv":"joint-ai-seconds.csv","w");
+    check(ai_trace!=0,"cannot open three-layer machine-readable trace");
+    $fwrite(ai_trace,"second,samples,SW9,SW3_runtime,ext54_active,ext55_nn_ready,raw_nn_ready,nn_busy,forecast_source,forecast_ready,valid_samples,mpc_valid,core_mpc_available,mpc_budget,mpc_phase,phase,stage,elapsed,countdown,phase_total,ma8_budget_changes,nn_budget_changes\n");
+    $display("JOINT_TIME_SCALE CLK_HZ=%0d sys_period_ns=%0.9f pixel_period_ns=%0.9f fastframe_pixels=%0d nominal_frames_per_second=60",SIM_CLK_HZ,2.0*SYS_HALF_NS,2.0*PIXEL_HALF_NS,FAST_FRAME_CYCLES);
     for(integer n=0;n<4;n++)begin backend_tokens[n]=0;held_tokens[n]=0;seen_tokens[n]=0;crossed[n]=0;baseline[n]=0;end
     for(integer n=0;n<72;n++)begin previous_active[n]=0;previous_d[n]=0;end
     sys_clocks(5);KEY=15;repeat(5)@(negedge pixel_clk);video_reset=0;
@@ -263,30 +382,54 @@ module traffic_vga_1400p_joint_tb;
       check(manual_commands==1 && backend_tokens[0]==1 && seen_tokens[0]==1 && crossed[0]==1 && fe.u_scene.dep_credit[0]==0 && !one_ew_mismatch_seen,"one actual EW departure token failed to produce one crossing during the entire green");
       completed=1;$display("JOINT_ONE_EW_PASS");$finish;
     end
-    @(negedge sys_clk);SW[6:5]=1;SW[8:7]=1;
+    @(negedge sys_clk);SW[6:5]=3;SW[8:7]=2;
     repeat(3)manual_car(0);repeat(3)manual_car(1);
     while(backend_queue_seen!=15 || frontend_class_seen!=15)@(negedge pixel_clk);
-    check(manual_commands>=6,"real debounced KEY3 commands missing");
-    while(!(yellow_seen && allred_after_green && left_seen && ns_seen))@(negedge pixel_clk);
+    check(manual_commands>=6,"real debounced SW2-selected KEY3 commands missing");
+    while(backend_seconds<10 || !ma8_seen)@(negedge sys_clk);
+    check(!SW[9] && !SW[3] && fixed_entries>=1 && !live_ext[54] && !live_ext[55],"layer1 fixed and real MA8 qualification");
+    @(negedge sys_clk);SW[9]=1;SW[3]=0;
+    while(!logic_seen)@(negedge sys_clk);
+    check(!backend.ai_runtime_en && !live_ext[54] && !live_ext[55],"layer2 is logic-only despite real model history");
+    $display("JOINT_LAYER2_PASS second=%0d phase=%0d actual_budget=%0d",backend_seconds,backend.phase_id,backend.u_core.green_budget);
+    @(negedge sys_clk);SW[3]=1;
+    while(ma8_budget_changes==0)@(negedge sys_clk);
+    check(!nn_seen,"bootstrap budget-change case must occur before first NN publication");
+    while(!nn_seen)@(negedge sys_clk);
+    check(ma8_first_sample==8 && nn_first_sample==128 && nn_latency_cycles==1054,"real model qualification sequence");
+    // Switching runtime off preserves history. Wait for the next logic straight
+    // budget, then demand a real NN-sourced planner change in this same epoch.
+    @(negedge sys_clk);SW[3]=0;
+    while(backend.ai_runtime_en)@(negedge sys_clk);
+    while(!(backend.stage==0 && backend.service_level==0 && !backend.phase_id[0] && backend.elapsed==0 && backend.u_core.green_budget>15))@(negedge sys_clk);
+    sys_clocks(10);
+    check(!backend.core_mpc_budget_available,"logic re-entry retained a qualified AI budget");
+    @(negedge sys_clk);SW[3]=1;
+    while(nn_budget_changes==0)@(negedge sys_clk);
+    while(!(live_ext[54] && live_ext[55] && LEDR[9]))@(negedge sys_clk);
+    check(timing_samples>128 && min_frames_per_second>=59 && max_frames_per_second<=61,"logical-second animation cadence not proven");
+    check(yellow_seen && allred_after_green && left_seen && ns_seen,"three-layer run omitted real safety transitions/four movements");
+    $display("JOINT_THREE_LAYER_BUSINESS_PASS first_MA8_sample=%0d first_NN_sample=%0d first_NN_second=%0d NN_cycles=%0d MA8_budget_changes=%0d NN_budget_changes=%0d FPS_min=%0d FPS_max=%0d epoch=%0d",ma8_first_sample,nn_first_sample,nn_first_second,nn_latency_cycles,ma8_budget_changes,nn_budget_changes,min_frames_per_second,max_frames_per_second,live_ext[23]);
     @(negedge sys_clk);SW[1:0]=2;
     while(!(night_steps_seen==63 && night_wrap_seen))@(negedge pixel_clk);
     manual_car(0);manual_car(1);
     repeat(3)begin integer target;target=frames+1;while(frames<target)@(negedge pixel_clk);end
     check(maximum_night_entities<=1 && captures>100,"full real night loop and coherent handshakes missing");
-    // Evidence is last. Clocks keep running while visible-only coordinates hold
-    // the naturally captured real frame; no backend or CDC payload is forced.
-    render_only=1;
+    // Business verification is complete before ALL raster exports. A visible
+    // raster is a frozen, naturally captured real frame; clocks keep running.
+    evidence_allowed=1;render_only=1;
     while(!(fe.u_scene.night_active && fe.u_scene.night_sx>100 && fe.u_scene.night_sx<950 && fe.u_scene.night_sy>80 && fe.u_scene.night_sy<1000))@(negedge pixel_clk);
     pause_request=1;wait(pause_ack);dump_frame("evidence/1400p/joint-night-showcase.ppm");pause_request=0;wait(!pause_ack);
-    @(negedge sys_clk);KEY=14;SW=0;sys_clocks(50);KEY=15;
-    while(backend.rst!==0)@(negedge sys_clk);
-    repeat(3)manual_car(1);
-    while(!(fe.u_scene.stage==0 && fe.u_scene.phase_id==0 && fe.u_scene.ped_green[0] && fe.u_scene.countdown==fe.u_scene.phase_total && active_cars()>0))@(negedge pixel_clk);
+    @(negedge sys_clk);SW[1:0]=1;SW[9]=1;SW[3]=1;
+    while(!(fe.u_scene.stage==0 && !fe.u_scene.phase_id[0] && fe.frame_ext[54] && fe.frame_ext[55] && active_cars()>0))@(negedge pixel_clk);
+    pause_request=1;wait(pause_ack);dump_frame("evidence/1400p/joint-ai-layer3.ppm");pause_request=0;wait(!pause_ack);
+    @(negedge sys_clk);SW[3]=0;
+    while(!(fe.u_scene.stage==0 && !fe.u_scene.phase_id[0] && fe.u_scene.ped_green!=0 && fe.u_scene.countdown==fe.u_scene.phase_total && !fe.frame_ext[54] && !fe.frame_ext[55] && active_cars()>0))@(negedge pixel_clk);
     pause_request=1;wait(pause_ack);dump_frame("evidence/1400p/joint-day-concurrent.ppm");
-    $fclose(trace);$fclose(events);completed=1;
-    $display("TRAFFIC_VGA_1400P_JOINT_PASS checks=%0d frames=%0d captures=%0d night_steps=%b max_night_entities=%0d",checks,frames,captures,night_steps_seen,maximum_night_entities);
+    $fclose(trace);$fclose(events);$fclose(ai_trace);completed=1;
+    $display("TRAFFIC_VGA_1400P_JOINT_PASS checks=%0d frames=%0d captures=%0d night_steps=%b max_night_entities=%0d layers=3 MA8_sample=%0d NN_sample=%0d NN_cycles=%0d actual_MA8_changes=%0d actual_NN_changes=%0d",checks,frames,captures,night_steps_seen,maximum_night_entities,ma8_first_sample,nn_first_sample,nn_latency_cycles,ma8_budget_changes,nn_budget_changes);
     $finish;
   end
-  initial begin #100000000;$fatal(1,"joint watchdog frame=%0d backend_second=%0d",frames,backend_seconds);end
+  initial begin #400000000;$fatal(1,"joint watchdog frame=%0d backend_second=%0d",frames,backend_seconds);end
 endmodule
 `default_nettype wire

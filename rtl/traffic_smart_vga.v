@@ -61,7 +61,7 @@ module vga_frontend_1400p (
         .rgb    (pixel_rgb)
     );
 
-    vga_1400x1050_rb #(.PIPE_LATENCY(4)) u_video (
+    vga_1400x1050_rb #(.PIPE_LATENCY(7)) u_video (
         .pixel_clk   (pixel_clk),
         .reset       (video_reset),
         .pixel_rgb   (pixel_rgb),
@@ -86,8 +86,8 @@ module traffic_smart_vga (
     wire [68:0] live_status;
     wire [63:0] live_ext;
 
-    // Pure-logic VGA integration wrapper.
-    traffic_smart #(.ENABLE_AI(0), .VGA_MODE(1)) u_traffic (
+    // Single-bitstream VGA with fixed, pure-logic adaptive and runtime AI layers.
+    traffic_smart #(.ENABLE_AI(1), .VGA_MODE(1)) u_traffic (
         .CLOCK_50(CLOCK_50), .KEY(KEY), .SW(SW), .LEDR(LEDR),
         .HEX0(HEX0), .HEX1(HEX1), .HEX2(HEX2),
         .HEX3(HEX3), .HEX4(HEX4), .HEX5(HEX5),
@@ -95,14 +95,16 @@ module traffic_smart_vga (
     );
 
     wire pixel_clk;
+    wire vga_dac_clk;
     wire pll_locked;
     reg [7:0] pll_startup_reset = 8'hff;
     always @(posedge CLOCK_50)
         pll_startup_reset <= {pll_startup_reset[6:0], 1'b0};
 
-    // Note: pixel_pll must be configured to 101.000 MHz (1400x1050 CVT-RB) at hardware integration.
+    // 101.000 MHz (1400x1050 CVT-RB): outclk_0 internal logic, outclk_1 (-619 ps) ADV7123 DAC clock.
     pixel_pll u_pixel_pll (
-        .refclk(CLOCK_50), .rst(pll_startup_reset[7]), .outclk_0(pixel_clk),
+        .refclk(CLOCK_50), .rst(pll_startup_reset[7]),
+        .outclk_0(pixel_clk), .outclk_1(vga_dac_clk),
         .locked(pll_locked)
     );
 
@@ -128,7 +130,7 @@ module traffic_smart_vga (
         .vsync_n     (VGA_VS)
     );
 
-    assign VGA_CLK    = pixel_clk;
+    assign VGA_CLK    = vga_dac_clk;
     assign VGA_SYNC_N = 1'b0;
 endmodule
 

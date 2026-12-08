@@ -72,7 +72,8 @@ module smart_traffic_core #(
     output reg [1:0] veh_cd_valid,
     output reg ped_cd_valid,
     output reg [1:0] ped_flash,
-    output reg [5:0] ped_countdown
+    output reg [5:0] ped_countdown,
+    output reg [3:0] vga_service_green
 `endif
 );
     localparam [2:0] GREEN=3'd0, YELLOW=3'd1, ALL_RED=3'd2,
@@ -107,6 +108,20 @@ module smart_traffic_core #(
     reg [1:0] requested_plan;
     reg finish_green;
     integer remaining;
+    wire accepting_mpc_now=(VGA_MODE!=0 && PREDICTION_MODE==5 &&
+        stage==GREEN && phase_id<3'd4 && service_level==NORMAL && use_adapt &&
+        use_adaptive_budget && use_budget_phase==phase_id[1:0]);
+`ifdef TRAFFIC_VGA
+    reg mpc_phase_active;
+    // A proposal changes the active VGA budget. Keep its admission contract
+    // until this green actually ends, even if runtime/adaptive is switched off.
+    always @(posedge clk) begin
+        if(rst || VGA_MODE==0 || stage!=GREEN || phase_id>=3'd4 ||
+           stage_n!=GREEN || phase_n!=phase_id)
+            mpc_phase_active<=1'b0;
+        else if(accepting_mpc_now) mpc_phase_active<=1'b1;
+    end
+`endif
 
     function [1:0] normalize_plan;
         input [1:0] value;
@@ -211,6 +226,44 @@ module smart_traffic_core #(
     endfunction
 
 `ifdef TRAFFIC_VGA
+    // Compile-time constant-folded 64-entry clearance LUT: zero runtime dividers,
+    // 100% bit-exact to (queued * 3*P + ...) / (3*P - 1) for any period parameter.
+    function [5:0] vga_clear_lut;
+        input [5:0] q;
+        input [1:0] r;
+        input       is_left;
+        integer i, num, den, res;
+        begin
+            vga_clear_lut = 6'd0;
+            for (i = 0; i < 64; i = i + 1) begin
+                if (q == i[5:0]) begin
+                    case (r)
+                        2'd1: begin
+                            num = is_left ? (i*(3*VGA_LOW_PERIOD_SEC)+(3*VGA_LOW_PERIOD_SEC-2))
+                                          : (i*(3*VGA_LOW_PERIOD_SEC)+(6*VGA_LOW_PERIOD_SEC-3));
+                            den = is_left ? (3*VGA_LOW_PERIOD_SEC-1) : (6*VGA_LOW_PERIOD_SEC-2);
+                            res = num / den;
+                        end
+                        2'd2: begin
+                            num = is_left ? (i*(3*VGA_MEDIUM_PERIOD_SEC)+(3*VGA_MEDIUM_PERIOD_SEC-2))
+                                          : (i*(3*VGA_MEDIUM_PERIOD_SEC)+(6*VGA_MEDIUM_PERIOD_SEC-3));
+                            den = is_left ? (3*VGA_MEDIUM_PERIOD_SEC-1) : (6*VGA_MEDIUM_PERIOD_SEC-2);
+                            res = num / den;
+                        end
+                        2'd3: begin
+                            num = is_left ? (i*(3*VGA_HIGH_PERIOD_SEC)+(3*VGA_HIGH_PERIOD_SEC-2))
+                                          : (i*(3*VGA_HIGH_PERIOD_SEC)+(6*VGA_HIGH_PERIOD_SEC-3));
+                            den = is_left ? (3*VGA_HIGH_PERIOD_SEC-1) : (6*VGA_HIGH_PERIOD_SEC-2);
+                            res = num / den;
+                        end
+                        default: res = is_left ? i : ((i + 1) >> 1);
+                    endcase
+                    vga_clear_lut = (res > 63) ? 6'd63 : res[5:0];
+                end
+            end
+        end
+    endfunction
+
     // VGA keeps movement-specific net clearance. Straight phases add modest
     // queue headroom with 15/17/20-second low/medium/high floors; left phases
     // stay compact. All adaptive budgets remain bounded independently of AI.
@@ -228,21 +281,7 @@ module smart_traffic_core #(
             else
                 value=phase[0] ? VGA_OFFPEAK_LEFT_SEC : VGA_OFFPEAK_STRAIGHT_SEC;
             if(adaptive) begin
-                case(rate)
-                    2'd1: if(phase[0])
-                        value=(queued*(3*VGA_LOW_PERIOD_SEC)+(3*VGA_LOW_PERIOD_SEC-2))/(3*VGA_LOW_PERIOD_SEC-1);
-                    else
-                        value=(queued*(3*VGA_LOW_PERIOD_SEC)+(6*VGA_LOW_PERIOD_SEC-3))/(6*VGA_LOW_PERIOD_SEC-2);
-                    2'd2: if(phase[0])
-                        value=(queued*(3*VGA_MEDIUM_PERIOD_SEC)+(3*VGA_MEDIUM_PERIOD_SEC-2))/(3*VGA_MEDIUM_PERIOD_SEC-1);
-                    else
-                        value=(queued*(3*VGA_MEDIUM_PERIOD_SEC)+(6*VGA_MEDIUM_PERIOD_SEC-3))/(6*VGA_MEDIUM_PERIOD_SEC-2);
-                    2'd3: if(phase[0])
-                        value=(queued*(3*VGA_HIGH_PERIOD_SEC)+(3*VGA_HIGH_PERIOD_SEC-2))/(3*VGA_HIGH_PERIOD_SEC-1);
-                    else
-                        value=(queued*(3*VGA_HIGH_PERIOD_SEC)+(6*VGA_HIGH_PERIOD_SEC-3))/(6*VGA_HIGH_PERIOD_SEC-2);
-                    default: value=phase[0] ? queued : ((queued+1)>>1);
-                endcase
+                value = vga_clear_lut(queued, rate, phase[0]);
                 if(!phase[0]) begin
                     value=value+(queued>>2);
                     straight_floor=MIN_GREEN_SEC+((rate==3)?5:((rate==2)?2:0));
@@ -377,6 +416,13 @@ module smart_traffic_core #(
                     budget_n=bounded_vehicle_time(MAX_GREEN_SEC);
             end
         end
+
+        // Only the runtime-qualified MODE5 planner can revise a VGA normal
+        // green. Pure-logic VGA keeps its entry latch and the legacy branch
+        // above retains its original policy. green_budget's existing register
+        // drives phase_total combinationally in the output block below.
+        if(accepting_mpc_now)
+            budget_n=bounded_vehicle_time(use_budget_value);
 
         if(sec_tick) begin
             case(stage)
@@ -572,6 +618,12 @@ module smart_traffic_core #(
         else if(remaining > 63) countdown=63;
         else countdown=remaining[5:0];
 `ifdef TRAFFIC_VGA
+        // Never issue a new VGA queue-service departure token on the exact closing
+        // edge that leaves GREEN (into YELLOW/NIGHT), keeping 1:1 stop-line animation
+        // conservation exact across Fixed, Pure-Logic, and AI+MPC modes.
+        vga_service_green=veh_green;
+        if(VGA_MODE!=0 && stage==GREEN && !(stage_n==GREEN && phase_n==phase_id))
+            vga_service_green=0;
         phase_total=1; veh_cd_valid=0; ped_cd_valid=0;
         ped_flash=0; ped_countdown=0;
         case(stage)

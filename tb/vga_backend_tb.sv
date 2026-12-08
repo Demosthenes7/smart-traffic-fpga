@@ -26,7 +26,7 @@ module vga_backend_tb;
   endfunction
   always @(posedge CLOCK_50)begin
     pre_stage=dut.stage;pre_green=dut.veh_green;pre_toggle=dut.depart_toggle;
-    pre_sec=dut.sec_tick;pre_half=dut.half_tick;pre_manual=dut.arrival_pulse;pre_dir=dut.sw_sync[3];pre_reset=dut.rst;
+    pre_sec=dut.sec_tick;pre_half=dut.half_tick;pre_manual=dut.arrival_pulse;pre_dir=dut.sw_sync[2];pre_reset=dut.rst;
     pre_q[0]=dut.q_ew_str;pre_q[1]=dut.q_ew_lft;pre_q[2]=dut.q_ns_str;pre_q[3]=dut.q_ns_lft;
     pre_axis[0]=dut.queue_ew;pre_axis[1]=dut.queue_ns;
     rate[0]=dut.arr_rate_ew;rate[1]=dut.arr_rate_ns;
@@ -106,7 +106,7 @@ module vga_backend_tb;
   task press(input integer key);begin @(negedge CLOCK_50);KEY[key]=0;clocks(7);KEY[key]=1;clocks(7);end endtask
   task reset_board(input integer plan,band);
     begin
-      monitoring=0;@(negedge CLOCK_50);KEY=14;SW=0;SW[1:0]=plan;SW[6:5]=band;SW[8:7]=band;
+      monitoring=0;@(negedge CLOCK_50);KEY=14;SW=0;SW[3]=0;SW[1:0]=plan;SW[6:5]=band;SW[8:7]=band;
       clocks(5);KEY=15;while(dut.rst!==0)@(negedge CLOCK_50);monitoring=1;
       auto_while_night_plan_seen=0;ped_auto_seen=0;
     end
@@ -116,7 +116,7 @@ module vga_backend_tb;
   endtask
   task manual_night(input integer axis);
     begin
-      SW[3]=axis;clocks(4);old_manual_toggle=dut.manual_arrival_toggle[axis];press(3);
+      SW[2]=axis;SW[3]=0;clocks(4);old_manual_toggle=dut.manual_arrival_toggle[axis];press(3);
       check(dut.stage==3 && (axis?dut.queue_ns:dut.queue_ew)==1,"KEY3 must remain an immediate night manual command");
       check(dut.manual_arrival_toggle[axis]===~old_manual_toggle && dut.flow_ew==0 && dut.flow_ns==0,"night manual metadata without flow leakage");
       wait_seconds(2);check(dut.queue_ew==0 && dut.queue_ns==0,"without new manual commands night returns to zero");
@@ -129,12 +129,12 @@ module vga_backend_tb;
     while((dut.stage==0 && dut.phase_id==0 && dut.countdown==1)!==1'b1)@(negedge CLOCK_50);
     SW[1:0]=2;
     while(dut.stage!=1)@(negedge CLOCK_50);
-    for(integer axis_seed=0;axis_seed<2;axis_seed++)begin SW[3]=axis_seed;clocks(4);repeat(6)press(3);end
+    for(integer axis_seed=0;axis_seed<2;axis_seed++)begin SW[2]=axis_seed;SW[3]=0;clocks(4);repeat(6)press(3);end
     check(dut.q_ew_str>0 && dut.q_ew_lft>0 && dut.q_ns_str>0 && dut.q_ns_lft>0,"daytime manual residuals must populate all four queues");
     // Last-second real KEY3 command publishes a nonzero old daytime window
     // on the same edge that changes the FSM to NIGHT; combinational mask wins.
     while((dut.stage==2 && dut.u_timebase.counter==HZ-5)!==1'b1)@(negedge CLOCK_50);
-    SW[3]=0;KEY[3]=0;clocks(7);KEY[3]=1;clocks(7);
+    SW[2]=0;SW[3]=0;KEY[3]=0;clocks(7);KEY[3]=1;clocks(7);
     check(dut.stage==3 && masked_entry_seen,"actual night-entry edge must mask a nonzero previous publication");
     SW[6:5]=3;SW[8:7]=3;
     wait_seconds(7);check(dut.queue_ew==0 && dut.queue_ns==0,"all residual movements drain to zero");

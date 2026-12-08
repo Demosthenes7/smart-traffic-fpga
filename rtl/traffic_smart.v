@@ -116,14 +116,22 @@ module traffic_smart #(
     // Auto-arrival tokens are combinationally present on exactly the same
     // sec_tick edge that the statistics block publishes. Do not register these
     // for another clock, which would put them into the wrong counting window.
+    // VGA SW3 selects the AI control layer. Manual arrivals and selected
+    // HEX5:4 diagnostics share SW2; the frozen legacy mapping remains SW3.
+    wire ai_runtime_en=(ENABLE_AI!=0) && ((VGA_MODE==0)?1'b1:sw_sync[3]);
+    wire manual_direction=(VGA_MODE!=0)?sw_sync[2]:sw_sync[3];
     wire [3:0] arrival_ew = (sec_tick ? {2'b00, sw_sync[6:5]} : 4'd0)
-                          + ((arrival_pulse && !sw_sync[3]) ? 4'd1 : 4'd0);
+                          + ((arrival_pulse && !manual_direction) ? 4'd1 : 4'd0);
     wire [3:0] arrival_ns = (sec_tick ? {2'b00, sw_sync[8:7]} : 4'd0)
-                          + ((arrival_pulse && sw_sync[3]) ? 4'd1 : 4'd0);
+                          + ((arrival_pulse && manual_direction) ? 4'd1 : 4'd0);
 
     wire [3:0] veh_red;
     wire [3:0] veh_yellow;
     wire [3:0] veh_green;
+    wire [3:0] vga_service_green;
+`ifndef TRAFFIC_VGA
+    assign vga_service_green=veh_green;
+`endif
     wire [1:0] ped_green;
     wire [2:0] phase_id;
     wire [2:0] stage;
@@ -138,6 +146,7 @@ module traffic_smart #(
     wire [7:0] flow_ew;
     wire [7:0] flow_ns;
     wire stats_valid;
+    wire prediction_valid, prediction_ready, predictor_busy;
     wire [5:0] q_ew_str,q_ew_lft,q_ns_str,q_ns_lft;
     wire [3:0] depart_toggle;
     wire [1:0] manual_lane_is_left,manual_arrival_toggle;
@@ -152,7 +161,7 @@ module traffic_smart #(
     // Frozen 64-bit backend/frontend contract, MSB to LSB. Legacy mode
     // publishes no extension state; its original 69-bit status is unchanged.
     assign video_ext=(VGA_MODE==0) ? 64'd0 :
-        {10'd0,depart_toggle,manual_lane_is_left,
+        {8'd0,(ai_runtime_en && sw_sync[9] && prediction_ready),(ai_runtime_en && sw_sync[9]),depart_toggle,manual_lane_is_left,
          q_ns_lft,q_ns_str,q_ew_lft,q_ew_str,ctrl_reset_epoch,
          arr_rate_ns,arr_rate_ew,manual_arrival_toggle,
          veh_cd_valid,ped_cd_valid,ped_flash,ped_countdown,phase_total};
@@ -180,7 +189,7 @@ module traffic_smart #(
             .MID_PERIOD_SEC(VGA_MEDIUM_PERIOD_SEC),.HIGH_PERIOD_SEC(VGA_HIGH_PERIOD_SEC)) u_vga_stats (
             .clk(CLOCK_50),.rst(rst),.sec_tick(sec_tick),.half_tick(half_tick),
             .arr_rate_ew(arr_rate_ew),.arr_rate_ns(arr_rate_ns),
-            .manual_pulse(arrival_pulse),.manual_dir(sw_sync[3]),.veh_green(veh_green),.stage(stage),
+            .manual_pulse(arrival_pulse),.manual_dir(manual_direction),.veh_green(vga_service_green),.stage(stage),
             .q_ew_str(q_ew_str),.q_ew_lft(q_ew_lft),.q_ns_str(q_ns_str),.q_ns_lft(q_ns_lft),
             .queue_ew(queue_ew),.queue_ns(queue_ns),.flow_ew(flow_ew),.flow_ns(flow_ns),
             .stats_valid(stats_valid),.depart_toggle(depart_toggle),
@@ -188,7 +197,6 @@ module traffic_smart #(
         );
     end endgenerate
 
-    wire prediction_valid, prediction_ready, predictor_busy;
     wire [7:0] predicted_ew, predicted_ns;
     wire [31:0] forecast_ew, forecast_ns;
     wire control_prediction_valid,control_prediction_ready;
@@ -244,8 +252,8 @@ module traffic_smart #(
 
     generate if(ENABLE_AI!=0 && AI_GENERATION>=3 && AI_MPC_ENABLE!=0) begin: g_mpc
         smart_green_mpc #(.HORIZON(AI_MPC_HORIZON),.TERMINAL_WEIGHT(AI_MPC_TERMINAL_WEIGHT),.LANES(8)) u_planner (
-            .clk(CLOCK_50),.rst(rst),.invalidate(stats_valid || !control_prediction_ready),
-            .start(control_prediction_valid && control_prediction_ready && stage==0 && phase_id<4 && service_level==0),
+            .clk(CLOCK_50),.rst(rst),.invalidate(stats_valid || !control_prediction_ready || !ai_runtime_en),
+            .start(ai_runtime_en && control_prediction_valid && control_prediction_ready && stage==0 && phase_id<4 && service_level==0),
             .phase(phase_id[1:0]),.elapsed(elapsed),.queue_ew(queue_ew),.queue_ns(queue_ns),
             .forecast_ew(control_forecast_ew),.forecast_ns(control_forecast_ns),
             .budget_valid(mpc_budget_valid),.budget_ready(mpc_budget_ready),
@@ -255,6 +263,12 @@ module traffic_smart #(
         assign mpc_budget_valid=0;assign mpc_budget_ready=0;assign mpc_budget=0;
         assign mpc_budget_phase=0;assign mpc_busy=0;
     end endgenerate
+
+    // Runtime-off cancels pending MPC work and prevents both fresh and held
+    // planner qualifications from reaching the VGA core. The NN publisher
+    // continues warming its real history in all three operator layers.
+    wire core_mpc_budget_valid=mpc_budget_valid && ai_runtime_en;
+    wire core_mpc_budget_available=mpc_budget_ready && ai_runtime_en;
 
     // V2 model and differential-forecast timing were frozen on independent
     // closed-loop validation; the ordinary safety state machine is shared.
@@ -273,7 +287,7 @@ module traffic_smart #(
         .prediction_valid(control_prediction_valid), .prediction_available(control_prediction_ready),
         .predicted_ew(control_forecast_ew[7:0]), .predicted_ns(control_forecast_ns[7:0]),
         .forecast_ew(control_forecast_ew),.forecast_ns(control_forecast_ns),
-        .adaptive_budget_valid(mpc_budget_valid),.adaptive_budget_available(mpc_budget_ready),
+        .adaptive_budget_valid(core_mpc_budget_valid),.adaptive_budget_available(core_mpc_budget_available),
         .adaptive_budget(mpc_budget),.adaptive_budget_phase(mpc_budget_phase),
         .veh_red(veh_red), .veh_yellow(veh_yellow), .veh_green(veh_green),
         .ped_green(ped_green), .phase_id(phase_id), .stage(stage),
@@ -284,7 +298,7 @@ module traffic_smart #(
         ,.q_ew_str(q_ew_str),.q_ew_lft(q_ew_lft),.q_ns_str(q_ns_str),.q_ns_lft(q_ns_lft),
         .arr_rate_ew(arr_rate_ew),.arr_rate_ns(arr_rate_ns),
         .phase_total(phase_total),.veh_cd_valid(veh_cd_valid),.ped_cd_valid(ped_cd_valid),
-        .ped_flash(ped_flash),.ped_countdown(ped_countdown)
+        .ped_flash(ped_flash),.ped_countdown(ped_countdown),.vga_service_green(vga_service_green)
 `endif
     );
 
@@ -299,7 +313,7 @@ module traffic_smart #(
     assign LEDR[6] = ped_green[1];
     assign LEDR[7] = (stage == 3'd0) && (service_level != 2'd0);
     assign LEDR[8] = (stage == 3'd3);
-    assign LEDR[9] = (ENABLE_AI!=0 && AI_GENERATION>=3 && sw_sync[9] && prediction_ready) ? 1'b1 : heartbeat;
+    assign LEDR[9] = (ai_runtime_en && AI_GENERATION>=3 && sw_sync[9] && prediction_ready) ? 1'b1 : heartbeat;
 
     wire [5:0] countdown_tens_full = countdown / 6'd10;
     wire [5:0] countdown_units_full = countdown % 6'd10;
@@ -311,23 +325,26 @@ module traffic_smart #(
     smart_hex7 u_hex1 (.value(countdown_tens), .segments_n(HEX1));
     smart_hex7 u_hex2 (.value({1'b0,phase_id}), .segments_n(HEX2));
     smart_hex7 u_hex3 (.value({2'b00,active_plan}), .segments_n(HEX3));
-    wire debug_forecast=(ENABLE_AI!=0 && AI_GENERATION>=3 && arrival_pressed);
-    wire [7:0] debug_rate_q4=sw_sync[3]?forecast_ns[31:24]:forecast_ew[31:24];
+    wire debug_forecast=(VGA_MODE!=0)?(ai_runtime_en && arrival_pressed):
+        (ENABLE_AI!=0 && AI_GENERATION>=3 && arrival_pressed);
+    wire [7:0] debug_rate_q4=manual_direction?forecast_ns[31:24]:forecast_ew[31:24];
     wire [6:0] normal_hex4,normal_hex5,forecast_hex4,forecast_hex5;
     smart_hex7 u_hex4 (.value(display_queue_ew), .segments_n(normal_hex4));
     smart_hex7 u_hex5 (.value(display_queue_ns), .segments_n(normal_hex5));
     smart_hex7 u_forecast_hex4 (.value(debug_rate_q4[3:0]),.segments_n(forecast_hex4));
     smart_hex7 u_forecast_hex5 (.value(debug_rate_q4[7:4]),.segments_n(forecast_hex5));
-    // VGA uses HEX5:4 as one complete hexadecimal queue byte. SW3 selects
-    // EW=0 / NS=1, matching the manual-arrival selector. Legacy AI retains
+    // VGA uses HEX5:4 as one complete hexadecimal queue byte. SW2 selects
+    // EW=0 / NS=1, matching the manual-arrival selector. With runtime AI on,
+    // held KEY3 shows the real NN forecast byte (or dashes before readiness).
+    // Legacy AI retains
     // one capped queue nibble per axis and its held-KEY3 forecast diagnostic.
-    wire [7:0] vga_display_queue=sw_sync[3]?queue_ns:queue_ew;
+    wire [7:0] vga_display_queue=sw_sync[2]?queue_ns:queue_ew;
     wire [6:0] vga_queue_hex4,vga_queue_hex5;
     smart_hex7 u_vga_queue_hex4(.value(vga_display_queue[3:0]),.segments_n(vga_queue_hex4));
     smart_hex7 u_vga_queue_hex5(.value(vga_display_queue[7:4]),.segments_n(vga_queue_hex5));
-    assign HEX4=(VGA_MODE!=0)?vga_queue_hex4:
+    assign HEX4=(VGA_MODE!=0)?(debug_forecast?(prediction_ready?forecast_hex4:7'h3f):vga_queue_hex4):
         (debug_forecast?(prediction_ready?forecast_hex4:7'h3f):normal_hex4);
-    assign HEX5=(VGA_MODE!=0)?vga_queue_hex5:
+    assign HEX5=(VGA_MODE!=0)?(debug_forecast?(prediction_ready?forecast_hex5:7'h3f):vga_queue_hex5):
         (debug_forecast?(prediction_ready?forecast_hex5:7'h3f):normal_hex5);
 endmodule
 

@@ -1,27 +1,26 @@
 create_clock -name CLOCK_50 -period 20.000 [get_ports {CLOCK_50}]
 derive_pll_clocks
-# TimeQuest has already resolved the actual C counter location when deriving clocks.
-set pixel_clock [get_clocks {*~PLL_OUTPUT_COUNTER|divclk}]
-set pixel_clock_pin [get_clock_info -targets $pixel_clock]
-if {[llength $pixel_clock_pin] != 1} {
-    error "Expected a single pixel PLL output counter for VGA_CLK"
+# TimeQuest resolves the actual C counter locations when deriving PLL clocks.
+# outclk_0 (general[0]) = 101 MHz internal pixel_clk; outclk_1 (general[1]) = 101 MHz (-619 ps) VGA_CLK.
+set dac_pll_clock [get_clocks {*general[1].gpll~PLL_OUTPUT_COUNTER|divclk}]
+set dac_pll_pin [get_clock_info -targets $dac_pll_clock]
+if {[llength $dac_pll_pin] != 1} {
+    error "Expected a single pixel PLL outclk_1 counter for VGA_CLK"
 }
-create_generated_clock -name VGA_DAC_CLOCK -source $pixel_clock_pin -divide_by 1 [get_ports {VGA_CLK}]
+create_generated_clock -name VGA_DAC_CLOCK -source $dac_pll_pin -divide_by 1 [get_ports {VGA_CLK}]
 derive_clock_uncertainty
 
-# Bundled-data handshake: the producer holds all bits until the next frame;
-# the ack traverses two pixel registers before the held bus is consumed.
-set_false_path -from [get_registers {*held_status*}] -to [get_registers {*frame_status*}]
-# Only the first stage samples an asynchronous toggle. The second stage
-# and all ordinary datapaths remain timed; these are not clock-wide cuts.
-set_false_path -from [get_registers {request}] -to [get_registers {request_sync[0]}]
-set_false_path -from [get_registers {ack}] -to [get_registers {ack_sync[0]}]
+# Atomic 133-bit VBLANK bundled-data handshake across CLOCK_50 -> pixel_clk:
+# held_snapshot is completely stable before ack traverses 2 pixel_clk sync FFs.
+set_false_path -from [get_registers {*u_fe|held_snapshot*}] -to [get_registers {*u_fe|frame_snapshot*}]
+# First stage of 2-FF asynchronous toggle synchronizers only (2nd stage & all datapaths stay timed).
+set_false_path -from [get_registers {*u_fe|request}] -to [get_registers {*u_fe|request_sync[0]}]
+set_false_path -from [get_registers {*u_fe|ack}] -to [get_registers {*u_fe|ack_sync[0]}]
 
 set_false_path -from [get_ports {SW[*] KEY[*]}]
 set_false_path -to [get_ports {LEDR[*] HEX0[*] HEX1[*] HEX2[*] HEX3[*] HEX4[*] HEX5[*]}]
 
-# The DAC samples RGB and blanking on the forwarded rising edge. Budget
-# 2 ns of setup and 3 ns of hold, including margin beyond the DAC specs.
+# ADV7123 DAC samples RGB and BLANK_N on the forwarded rising VGA_CLK edge.
 set dac_inputs [get_ports {VGA_R[*] VGA_G[*] VGA_B[*] VGA_BLANK_N}]
 set_output_delay -clock [get_clocks {VGA_DAC_CLOCK}] -max 2.000 $dac_inputs
 set_output_delay -clock [get_clocks {VGA_DAC_CLOCK}] -min -3.000 $dac_inputs

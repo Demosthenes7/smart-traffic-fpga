@@ -55,18 +55,48 @@ module traffic_scene_1400p_tb;
         end
     endfunction
 
-    // Fast physics step: clocks y == 1, x = 0..215 (216 cycles = 1 full physics frame!)
+    // Fast physics step: clocks VBLANK y = 1051..1053 (805 cycles = 1 full physics frame!)
     task step_frame;
         integer k;
         begin
-            y = 11'd1;
-            for (k = 0; k < 216; k = k + 1) begin
+            y = 11'd1051;
+            for (k = 0; k <= 592; k = k + 1) begin
+                x = k[10:0];
+                @(posedge clk);
+            end
+            y = 11'd1052;
+            for (k = 0; k <= 291; k = k + 1) begin
+                x = k[10:0];
+                @(posedge clk);
+            end
+            y = 11'd1053;
+            for (k = 0; k <= 67; k = k + 1) begin
                 x = k[10:0];
                 @(posedge clk);
             end
             y = 11'd0;
             x = 11'd0;
             @(posedge clk);
+        end
+    endtask
+
+    // Exact three-layer renderer contract. These border coordinates have
+    // alpha=0 in the frozen panel ROM, so active/inactive colors are exact.
+    task check_mode_borders;
+        input [23:0] fixed_expected, logic_expected, ai_expected;
+        reg [23:0] fixed_pixel, logic_pixel, ai_pixel;
+        begin
+            sample_pixel(11'd1070, 11'd410, fixed_pixel);
+            sample_pixel(11'd1176, 11'd410, logic_pixel);
+            sample_pixel(11'd1282, 11'd410, ai_pixel);
+            if (fixed_pixel !== fixed_expected || logic_pixel !== logic_expected || ai_pixel !== ai_expected) begin
+                $display("FAIL MODE: adaptive=%b active=%b ready=%b fixed=%h logic=%h ai=%h",
+                         status[0], ext[54], ext[55], fixed_pixel, logic_pixel, ai_pixel);
+                errs = errs + 1;
+            end else begin
+                $display("PASS MODE: adaptive=%b active=%b ready=%b fixed=%h logic=%h ai=%h",
+                         status[0], ext[54], ext[55], fixed_pixel, logic_pixel, ai_pixel);
+            end
         end
     endtask
 
@@ -78,7 +108,7 @@ module traffic_scene_1400p_tb;
         end
     endtask
 
-    // Sample single pixel cleanly accounting for exact 4-cycle pipeline latency
+    // Sample single pixel cleanly accounting for exact 7-cycle pipeline latency
     task sample_pixel;
         input  [10:0] sx;
         input  [10:0] sy;
@@ -86,11 +116,14 @@ module traffic_scene_1400p_tb;
         begin
             x = sx;
             y = sy;
-            @(posedge clk); // s1
+            @(posedge clk); // s0
             x = 11'd1399; y = 11'd1049;
+            @(posedge clk); // s1
             @(posedge clk); // s2
             @(posedge clk); // s3
-            @(posedge clk); // s4 -> rgb valid!
+            @(posedge clk); // s4
+            @(posedge clk); // s5
+            @(posedge clk); // s6 -> rgb valid!
             #1;
             col = rgb;
         end
@@ -144,18 +177,13 @@ module traffic_scene_1400p_tb;
                 $fwrite(fd, "P6\n1400 1050\n255\n");
                 for (ry = 0; ry < 1050; ry = ry + 1) begin
                     y = ry[10:0];
-                    for (rx = 0; rx < 1403; rx = rx + 1) begin
+                    for (rx = 0; rx < 1406; rx = rx + 1) begin
                         x = (rx < 1400) ? rx[10:0] : 11'd1399;
                         @(posedge clk);
                         #1;
-                        // Trace:
-                        // rx=0: posedge latches s1(0)
-                        // rx=1: posedge latches s2(0)
-                        // rx=2: posedge latches s3(0)
-                        // rx=3: posedge latches rgb(0) -> write pixel 0!
-                        // ...
-                        // rx=1402: posedge latches rgb(1399) -> write pixel 1399!
-                        if (rx >= 3) begin
+                        // Trace (7-stage pipeline):
+                        // rx=0..5 -> s0..s5(0); rx=6 -> rgb(0) -> write pixel 0!
+                        if (rx >= 6) begin
                             $fwrite(fd, "%c%c%c", rgb[23:16], rgb[15:8], rgb[7:0]);
                         end
                     end
@@ -441,6 +469,19 @@ module traffic_scene_1400p_tb;
         );
         step_frames(20);
         dump_frame_p6("evidence/1400p/1400p-all-red-pending.ppm");
+
+        // The original six scene captures above remain unchanged. Isolate
+        // dashboard-only mode selection here without changing any actor state.
+        status[0] = 1'b0; ext[54] = 1'b0; ext[55] = 1'b0;
+        check_mode_borders(24'h8ab4cc, 24'h2f475b, 24'h2f475b);
+        status[0] = 1'b1;
+        check_mode_borders(24'h2f475b, 24'h55ccff, 24'h2f475b);
+        ext[54] = 1'b1;
+        check_mode_borders(24'h2f475b, 24'h2f475b, 24'h4ee2ff);
+        ext[55] = 1'b1;
+        check_mode_borders(24'h2f475b, 24'h2f475b, 24'hc47eff);
+        ext[54] = 1'b0; // NN readiness alone must not select the AI layer.
+        check_mode_borders(24'h2f475b, 24'h55ccff, 24'h2f475b);
 
         if (errs == 0)
             $display("PASS: traffic_scene_1400p_tb (all assertions passed & 6 1400x1050 frames dumped)");

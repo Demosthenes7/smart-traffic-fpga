@@ -39,7 +39,7 @@ module vga_backend_top_tb;
   task reset_board;input [9:0] switches;
     begin
       before_epoch=dut.ctrl_reset_epoch;
-      @(negedge CLOCK_50);KEY=14;SW=switches;
+      @(negedge CLOCK_50);KEY=14;SW=switches;SW[3]=0;
       clocks(2);check(dut.ctrl_reset_epoch===~before_epoch,"reset assertion must flip epoch once");
       clocks(30);check(dut.ctrl_reset_epoch===~before_epoch,"held reset repeated epoch");
       @(negedge CLOCK_50);KEY=15;
@@ -59,7 +59,7 @@ module vga_backend_top_tb;
     integer old_events,old_total,old_str,old_left;
     reg old_toggle;
     begin
-      @(negedge CLOCK_50);SW[3]=direction;clocks(6);
+      @(negedge CLOCK_50);SW[2]=direction;SW[3]=0;clocks(6);
       old_events=manual_events;
       old_total=direction?dut.queue_ns:dut.queue_ew;
       old_str=direction?dut.q_ns_str:dut.q_ew_str;
@@ -174,6 +174,7 @@ module vga_backend_top_tb;
   end
 
   initial begin
+    SW[3]=0; // VGA pure-logic suite; SW3 selects the runtime AI layer.
     scenarios=scenarios+1;$display("BACKEND_TOP_SCENARIO power-up and frozen extension bit layout");
     clocks(8);check(!dut.rst&&dut.ctrl_reset_epoch==0,"initial power-up epoch must stay zero");
     @(negedge CLOCK_50);helper_reset=0;
@@ -229,9 +230,9 @@ module vga_backend_top_tb;
         default:begin hex_ew=5;hex_ns=11;end
       endcase
       for(hex_axis=0;hex_axis<2;hex_axis=hex_axis+1)begin
-        @(negedge CLOCK_50);SW[3]=hex_axis[0];clocks(6);
+        @(negedge CLOCK_50);SW[2]=hex_axis[0];SW[3]=0;clocks(6);
         selected_hex_queue=hex_axis?hex_ns:hex_ew;
-        check(HEX4===expected_hex(selected_hex_queue[3:0]) && HEX5===expected_hex(selected_hex_queue[7:4]),"VGA HEX5:4 must show full SW3-selected 8-bit queue");
+        check(HEX4===expected_hex(selected_hex_queue[3:0]) && HEX5===expected_hex(selected_hex_queue[7:4]),"VGA HEX5:4 must show full SW2-selected 8-bit queue");
         check(video_status[32:25]===hex_ew && video_status[24:17]===hex_ns,"screen status must retain both full queue values");
         check(old_hex4===expected_hex(hex_ew>15?15:hex_ew[3:0]) && old_hex5===expected_hex(hex_ns>15?15:hex_ns[3:0]),"legacy HEX4/5 per-axis saturation must remain unchanged");
         $display("BACKEND_QUEUE_HEX_PASS selector=%0d EW=%0d NS=%0d displayed=%h",hex_axis,hex_ew,hex_ns,selected_hex_queue);
