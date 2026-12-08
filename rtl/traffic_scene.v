@@ -51,7 +51,8 @@ module traffic_scene (
     // 350x1050 2-bit anti-aliased Chinese dashboard alpha ROM (~72 M10K)
     // -------------------------------------------------------------------------
     wire panel_en = (x >= 11'd1050) && (x < 11'd1400) && (y < 11'd1050);
-    wire [18:0] panel_addr = y * 19'd350 + (x - 11'd1050);
+    wire [18:0] y19 = {8'd0, y};
+    wire [18:0] panel_addr = (y19 << 8) + (y19 << 6) + (y19 << 5) - (y19 << 1) + {8'd0, (x - 11'd1050)};
     wire [1:0]  panel_alpha_s1;
 
 `ifdef FPGA_SYNTHESIS
@@ -1290,27 +1291,110 @@ module traffic_scene (
     wire ped_ew_bright = ped_green[0] && (!ped_flash[0] || frame_cnt[3]);
     wire ped_ns_bright = ped_green[1] && (!ped_flash[1] || frame_cnt[3]);
 
+    // Unsigned six-bit square: combinational LUT, no arithmetic multiplier.
+    function [11:0] sq6;
+        input [5:0] v;
+        begin
+            case (v)
+                6'd0: sq6 = 12'd0;
+                6'd1: sq6 = 12'd1;
+                6'd2: sq6 = 12'd4;
+                6'd3: sq6 = 12'd9;
+                6'd4: sq6 = 12'd16;
+                6'd5: sq6 = 12'd25;
+                6'd6: sq6 = 12'd36;
+                6'd7: sq6 = 12'd49;
+                6'd8: sq6 = 12'd64;
+                6'd9: sq6 = 12'd81;
+                6'd10: sq6 = 12'd100;
+                6'd11: sq6 = 12'd121;
+                6'd12: sq6 = 12'd144;
+                6'd13: sq6 = 12'd169;
+                6'd14: sq6 = 12'd196;
+                6'd15: sq6 = 12'd225;
+                6'd16: sq6 = 12'd256;
+                6'd17: sq6 = 12'd289;
+                6'd18: sq6 = 12'd324;
+                6'd19: sq6 = 12'd361;
+                6'd20: sq6 = 12'd400;
+                6'd21: sq6 = 12'd441;
+                6'd22: sq6 = 12'd484;
+                6'd23: sq6 = 12'd529;
+                6'd24: sq6 = 12'd576;
+                6'd25: sq6 = 12'd625;
+                6'd26: sq6 = 12'd676;
+                6'd27: sq6 = 12'd729;
+                6'd28: sq6 = 12'd784;
+                6'd29: sq6 = 12'd841;
+                6'd30: sq6 = 12'd900;
+                6'd31: sq6 = 12'd961;
+                6'd32: sq6 = 12'd1024;
+                6'd33: sq6 = 12'd1089;
+                6'd34: sq6 = 12'd1156;
+                6'd35: sq6 = 12'd1225;
+                6'd36: sq6 = 12'd1296;
+                6'd37: sq6 = 12'd1369;
+                6'd38: sq6 = 12'd1444;
+                6'd39: sq6 = 12'd1521;
+                6'd40: sq6 = 12'd1600;
+                6'd41: sq6 = 12'd1681;
+                6'd42: sq6 = 12'd1764;
+                6'd43: sq6 = 12'd1849;
+                6'd44: sq6 = 12'd1936;
+                6'd45: sq6 = 12'd2025;
+                6'd46: sq6 = 12'd2116;
+                6'd47: sq6 = 12'd2209;
+                6'd48: sq6 = 12'd2304;
+                6'd49: sq6 = 12'd2401;
+                6'd50: sq6 = 12'd2500;
+                6'd51: sq6 = 12'd2601;
+                6'd52: sq6 = 12'd2704;
+                6'd53: sq6 = 12'd2809;
+                6'd54: sq6 = 12'd2916;
+                6'd55: sq6 = 12'd3025;
+                6'd56: sq6 = 12'd3136;
+                6'd57: sq6 = 12'd3249;
+                6'd58: sq6 = 12'd3364;
+                6'd59: sq6 = 12'd3481;
+                6'd60: sq6 = 12'd3600;
+                6'd61: sq6 = 12'd3721;
+                6'd62: sq6 = 12'd3844;
+                6'd63: sq6 = 12'd3969;
+                default: sq6 = 12'd0;
+            endcase
+        end
+    endfunction
+
     // Tree helper (pure integer distance squared)
     function [1:0] tree_px; // 0=none, 1=shadow, 2=canopy, 3=lit
         input signed [11:0] px, py, tx, ty;
         input [5:0] r;
         reg signed [11:0] ux, uy, lx, ly, sx_t, sy_t;
+        reg signed [11:0] aux, auy, alx, aly, asx_t, asy_t;
         reg [23:0] d2, r2, l2, r2_lit, s2;
         begin
             ux = px - tx; uy = py - ty;
             lx = ux + 12'sd6; ly = uy + 12'sd6;
             sx_t = ux - 12'sd5; sy_t = uy - 12'sd6;
-            d2 = ux*ux + uy*uy;
-            r2 = r*r;
-            l2 = lx*lx + ly*ly;
-            r2_lit = (r*r) >> 1;
-            s2 = sx_t*sx_t + sy_t*sy_t;
-            if (d2 <= r2)
-                tree_px = (l2 <= r2_lit) ? 2'd3 : 2'd2;
-            else if (s2 <= r2)
-                tree_px = 2'd1;
-            else
+            aux = (ux < 0) ? -ux : ux; auy = (uy < 0) ? -uy : uy;
+            alx = (lx < 0) ? -lx : lx; aly = (ly < 0) ? -ly : ly;
+            asx_t = (sx_t < 0) ? -sx_t : sx_t;
+            asy_t = (sy_t < 0) ? -sy_t : sy_t;
+            if (aux > 12'sd36 || auy > 12'sd36)
                 tree_px = 2'd0;
+            else begin
+                d2 = {12'd0, sq6(aux[5:0])} + {12'd0, sq6(auy[5:0])};
+                r2 = {12'd0, sq6(r)};
+                l2 = {12'd0, sq6(alx[5:0])} + {12'd0, sq6(aly[5:0])};
+                r2_lit = r2 >> 1;
+                s2 = {12'd0, sq6(asx_t[5:0])} + {12'd0, sq6(asy_t[5:0])};
+                if (d2 <= r2)
+                    tree_px = (l2 <= r2_lit) ? 2'd3 : 2'd2;
+                else if (s2 <= r2)
+                    tree_px = 2'd1;
+                else
+                    tree_px = 2'd0;
+            end
         end
     endfunction
 
@@ -1325,7 +1409,7 @@ module traffic_scene (
                 // Straight arrow: shaft (-26..+8, |ay|<=3) + head (+8..+26)
                 road_arrow_px =
                     (ax >= -12'sd26 && ax <= 12'sd8 && aay <= 12'sd3) ||
-                    (ax > 12'sd8 && ax <= 12'sd26 && (aay * 12'sd2 <= (12'sd26 - ax) + 12'sd2));
+                    (ax > 12'sd8 && ax <= 12'sd26 && ((aay <<< 1) <= (12'sd26 - ax) + 12'sd2));
             end else begin
                 // Left-turn arrow: shaft (-26..+10, ay in +1..+7) + left bend (+4..+10, ay in -6..+4) + head pointing -ay
                 road_arrow_px =
@@ -1437,7 +1521,7 @@ module traffic_scene (
             if (adx1 > 12'sd132 && adx1 <= 12'sd156 && ady1 > 12'sd132 && ady1 <= 12'sd156) begin
                 cr_dx = 12'sd156 - adx1;
                 cr_dy = 12'sd156 - ady1;
-                cr_d2 = cr_dx*cr_dx + cr_dy*cr_dy;
+                cr_d2 = {12'd0, sq6(cr_dx[5:0])} + {12'd0, sq6(cr_dy[5:0])};
                 if (cr_d2 > 24'd576) in_road_w = 1'b1; // 24^2 = 576
             end
             in_sw_w = !in_road_w && ((adx1 <= 12'sd156) || (ady1 <= 12'sd156) ||
@@ -1723,7 +1807,7 @@ module traffic_scene (
     // 3B. Single 22x28 High-Contrast Articulated Pedestrian Sprite Decoder
     reg        ped_v_w;
     reg [23:0] ped_rgb_w;
-    reg signed [11:0] pdx2, pdy2, apdx2, apdy2;
+    reg signed [11:0] pdx2, pdy2, apdx2, apdy2, apdy_h;
     reg        p_step2;
     reg [23:0] p_coat2;
     reg [23:0] head_d2;
@@ -1736,7 +1820,11 @@ module traffic_scene (
         apdx2     = (pdx2 < 0) ? -pdx2 : pdx2;
         apdy2     = (pdy2 < 0) ? -pdy2 : pdy2;
         p_step2   = ped_walk_s2 && (frame_cnt[3] ^ ped_col_s2[0]);
-        head_d2   = pdx2*pdx2 + (pdy2 + 12'sd8)*(pdy2 + 12'sd8);
+        apdy_h    = (pdy2 + 12'sd8 < 0) ? -(pdy2 + 12'sd8) : (pdy2 + 12'sd8);
+        if (apdx2 <= 12'sd12 && apdy_h <= 12'sd12)
+            head_d2 = {12'd0, sq6(apdx2[5:0])} + {12'd0, sq6(apdy_h[5:0])};
+        else
+            head_d2 = 24'd999;
         case (ped_col_s2)
             2'd0: p_coat2 = 24'hffe45e;
             2'd1: p_coat2 = 24'hff6f88;
@@ -1792,7 +1880,7 @@ module traffic_scene (
     reg        ovl_v_w;
     reg [23:0] ovl_rgb_w;
     reg        sig_hit, sig_vert, sig_is_ew;
-    reg signed [11:0] slx, sly, lcx, lcy, adx2, ady2;
+    reg signed [11:0] slx, sly, lcx, lcy, alcx, alcy, adx2, ady2;
     reg [1:0]  sig_slot, sig_head_id;
     reg [23:0] lamp_d2;
     reg        lamp_on;
@@ -1808,6 +1896,7 @@ module traffic_scene (
         ady2        = (dy_s2 < 0) ? -dy_s2 : dy_s2;
         sig_hit     = 1'b0; sig_vert = 1'b0; sig_is_ew = 1'b0;
         slx = 12'sd0; sly = 12'sd0; lcx = 12'sd0; lcy = 12'sd0;
+        alcx = 12'sd0; alcy = 12'sd0;
         sig_slot = 2'd0; sig_head_id = 2'd0;
         lamp_d2 = 24'd0; lamp_on = 1'b0;
         cd_hit = 1'b0; cd_en = 1'b0; cbx = 12'sd0; cby = 12'sd0;
@@ -1844,7 +1933,12 @@ module traffic_scene (
                 else if (slx < 12'sd70) begin sig_slot = 2'd2; lcx = slx - 12'sd59; end
                 else                    begin sig_slot = 2'd3; lcx = slx - 12'sd81; end
                 lcy = sly - 12'sd13;
-                lamp_d2 = lcx*lcx + lcy*lcy;
+                alcx = (lcx < 0) ? -lcx : lcx;
+                alcy = (lcy < 0) ? -lcy : lcy;
+                if (alcx <= 12'sd12 && alcy <= 12'sd12)
+                    lamp_d2 = {12'd0, sq6(alcx[5:0])} + {12'd0, sq6(alcy[5:0])};
+                else
+                    lamp_d2 = 24'd999;
                 if (lamp_d2 <= 24'd64) begin // radius 8
                     case (sig_slot)
                         2'd0: lamp_on = sig_is_ew ? ((|veh_red[1:0]) && !(|veh_green[1:0]) && !(|veh_yellow[1:0]))
