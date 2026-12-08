@@ -229,7 +229,12 @@ module traffic_scene_1400p_tb;
             2'b00, 4'b0000
         );
 
-        step_frames(65);
+        // Drive 4 realistic 1:1 backend depart_toggle[0] pulses during EW_STR green
+        step_frames(10);
+        ext[50] = ~ext[50]; step_frames(15);
+        ext[50] = ~ext[50]; step_frames(15);
+        ext[50] = ~ext[50]; step_frames(15);
+        ext[50] = ~ext[50]; step_frames(10);
 
         // ASSERTION 1: Top bar at 100% fills right up to x=1029 (white leading cursor tip at 1026..1029)!
         sample_pixel(11'd1028, 11'd14, p1);
@@ -334,15 +339,13 @@ module traffic_scene_1400p_tb;
             6'd10, 6'd2, 6'd10, 6'd4,
             2'b00, 4'b0000
         );
-        step_frames(55);
+        // Drive 3 realistic 1:1 backend depart_toggle[2] pulses during NS_STR green
+        step_frames(10);
+        ext[52] = ~ext[52]; step_frames(15);
+        ext[52] = ~ext[52]; step_frames(15);
+        ext[52] = ~ext[52]; step_frames(15);
         // Enable ped_flash[1]=1 (flashing last 3s -> launch inhibit + speed-up!)
-        ext = make_ext(
-            6'd18, 6'd3, 2'b10, 1'b1,
-            2'b10, 2'b01, 2'b10, 2'b10,
-            1'b0,
-            6'd10, 6'd2, 6'd10, 6'd4,
-            2'b00, 4'b0000
-        );
+        ext[13:12] = 2'b10;
         step_frames(8);
 
         // ASSERTION 1b: Top bar shrunk leftward to 50% (x=520 gold transit fill, x=900 empty!)
