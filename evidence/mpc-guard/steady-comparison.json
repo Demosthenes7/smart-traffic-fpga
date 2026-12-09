@@ -1,0 +1,176 @@
+{
+  "test": "vga_mpc_steady_tb",
+  "design": "fresh RTL, frozen real weights_v4.hex, no forced DUT state",
+  "methodology": "Three parallel real backends; fixed/logic ENABLE_AI=0, AI ENABLE_AI=1. Runtime-off equivalence covered independently by vga_ai_runtime_tb and all-AI-enabled joint regression.",
+  "switches": "plan SW1:0=00, traffic SW8:5=1111; fixed SW9=0 SW3=0; logic SW9=1 SW3=0; AI SW9=1 SW3=1",
+  "traffic": "Normal unchanged high band: 1 vehicle/2s per axis, rotor 2 straight:1 left; service 2/s while eligible",
+  "warmup_seconds": 300,
+  "observation_seconds": 900,
+  "wall_seconds": 838,
+  "peak_measurement": "All system-clock edges, not only sampled seconds; steady interval from t=300s through t=1200s.",
+  "evidence_validation": "All three complete pass markers, all true JSON summaries, and 1200 consecutive rows/mode with 300 warmup + 900 steady seconds and exact final arrival/service conservation.",
+  "runner_note": "Initial full run completed every assertion with 0 Errors/0 Warnings; onfinish stop plus onbreak quit(1) misclassified normal $finish. Runner now uses onfinish exit. SummarizeExisting validates the original complete results without rerunning RTL.",
+  "modelsim_errors": 0,
+  "modelsim_warnings": 0,
+  "modes": [
+    {
+      "mode": "fixed",
+      "switches_hex": "1e0",
+      "compiled_ai": 0,
+      "clock_hz": 2000,
+      "warmup_seconds": 300,
+      "observation_seconds": 900,
+      "complete_steady_cycles": 9,
+      "warmup_peak_ew": 30,
+      "warmup_peak_ns": 31,
+      "steady_peak_ew": 30,
+      "steady_peak_ns": 31,
+      "steady_single_axis_peak": 31,
+      "steady_class_peak": [
+        22,
+        12,
+        23,
+        12
+      ],
+      "sudden_drop_count": 0,
+      "rejected": 0,
+      "green_min": 15,
+      "green_max": 20,
+      "steady_green_min": 15,
+      "steady_green_max": 20,
+      "nn_first_sample": -1,
+      "nn_first_second": -1,
+      "nn_latency_cycles": 0,
+      "nn_publications": 0,
+      "proposal_publications": 0,
+      "proposal_applies": 0,
+      "budget_changes": 0,
+      "steady_proposal_applies": 0,
+      "steady_budget_changes": 0,
+      "arrivals_axis": [
+        600,
+        600
+      ],
+      "departures_movement": [
+        380,
+        192,
+        394,
+        199
+      ],
+      "end_queues": [
+        20,
+        8,
+        6,
+        1
+      ],
+      "checks": 67621568,
+      "passed": true
+    },
+    {
+      "mode": "logic",
+      "switches_hex": "3e0",
+      "compiled_ai": 0,
+      "clock_hz": 2000,
+      "warmup_seconds": 300,
+      "observation_seconds": 900,
+      "complete_steady_cycles": 9,
+      "warmup_peak_ew": 30,
+      "warmup_peak_ns": 31,
+      "steady_peak_ew": 30,
+      "steady_peak_ns": 31,
+      "steady_single_axis_peak": 31,
+      "steady_class_peak": [
+        22,
+        12,
+        23,
+        12
+      ],
+      "sudden_drop_count": 0,
+      "rejected": 0,
+      "green_min": 15,
+      "green_max": 20,
+      "steady_green_min": 15,
+      "steady_green_max": 20,
+      "nn_first_sample": -1,
+      "nn_first_second": -1,
+      "nn_latency_cycles": 0,
+      "nn_publications": 0,
+      "proposal_publications": 0,
+      "proposal_applies": 0,
+      "budget_changes": 0,
+      "steady_proposal_applies": 0,
+      "steady_budget_changes": 0,
+      "arrivals_axis": [
+        600,
+        600
+      ],
+      "departures_movement": [
+        380,
+        192,
+        394,
+        199
+      ],
+      "end_queues": [
+        20,
+        8,
+        6,
+        1
+      ],
+      "checks": 67621568,
+      "passed": true
+    },
+    {
+      "mode": "ai",
+      "switches_hex": "3e8",
+      "compiled_ai": 1,
+      "clock_hz": 2000,
+      "warmup_seconds": 300,
+      "observation_seconds": 900,
+      "complete_steady_cycles": 10,
+      "warmup_peak_ew": 30,
+      "warmup_peak_ns": 29,
+      "steady_peak_ew": 30,
+      "steady_peak_ns": 29,
+      "steady_single_axis_peak": 30,
+      "steady_class_peak": [
+        22,
+        12,
+        22,
+        12
+      ],
+      "sudden_drop_count": 0,
+      "rejected": 0,
+      "green_min": 15,
+      "green_max": 18,
+      "steady_green_min": 15,
+      "steady_green_max": 18,
+      "nn_first_sample": 128,
+      "nn_first_second": 128,
+      "nn_latency_cycles": 1054,
+      "nn_publications": 1072,
+      "proposal_publications": 960,
+      "proposal_applies": 960,
+      "budget_changes": 350,
+      "steady_proposal_applies": 724,
+      "steady_budget_changes": 264,
+      "arrivals_axis": [
+        600,
+        600
+      ],
+      "departures_movement": [
+        388,
+        197,
+        400,
+        190
+      ],
+      "end_queues": [
+        12,
+        3,
+        0,
+        10
+      ],
+      "checks": 72858234,
+      "passed": true
+    }
+  ]
+}

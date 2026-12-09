@@ -1,5 +1,5 @@
 Assembler report for traffic_smart_vga
-Wed Dec 09 17:22:36 2026
+Wed Dec 09 21:31:16 2026
 Quartus Prime Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
 
 
@@ -37,7 +37,7 @@ refer to the applicable agreement for further details.
 +---------------------------------------------------------------+
 ; Assembler Summary                                             ;
 +-----------------------+---------------------------------------+
-; Assembler Status      ; Successful - Wed Dec 09 17:22:36 2026 ;
+; Assembler Status      ; Successful - Wed Dec 09 21:31:16 2026 ;
 ; Revision Name         ; traffic_smart_vga                     ;
 ; Top-level Entity Name ; traffic_smart_vga                     ;
 ; Family                ; Cyclone V                             ;
@@ -94,8 +94,8 @@ refer to the applicable agreement for further details.
 +----------------+--------------------------------------------------------------------------------------+
 ; Option         ; Setting                                                                              ;
 +----------------+--------------------------------------------------------------------------------------+
-; JTAG usercode  ; 0x08551AF8                                                                           ;
-; Checksum       ; 0x08551AF8                                                                           ;
+; JTAG usercode  ; 0x08517D27                                                                           ;
+; Checksum       ; 0x08517D27                                                                           ;
 +----------------+--------------------------------------------------------------------------------------+
 
 
@@ -118,13 +118,13 @@ Info: Running Quartus Prime Assembler
     Info: the sole purpose of programming logic devices manufactured by
     Info: Intel and sold by Intel or its authorized distributors.  Please
     Info: refer to the applicable agreement for further details.
-    Info: Processing started: Wed Dec 09 17:22:19 2026
+    Info: Processing started: Wed Dec 09 21:30:56 2026
 Info: Command: quartus_asm --read_settings_files=on --write_settings_files=off traffic_smart_vga -c traffic_smart_vga
 Info (115030): Assembler is generating device programming files
 Info: Quartus Prime Assembler was successful. 0 errors, 0 warnings
-    Info: Peak virtual memory: 5256 megabytes
-    Info: Processing ended: Wed Dec 09 17:22:37 2026
-    Info: Elapsed time: 00:00:18
-    Info: Total CPU time (on all processors): 00:00:17
+    Info: Peak virtual memory: 5253 megabytes
+    Info: Processing ended: Wed Dec 09 21:31:17 2026
+    Info: Elapsed time: 00:00:21
+    Info: Total CPU time (on all processors): 00:00:20
 
 

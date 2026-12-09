@@ -250,11 +250,20 @@ module traffic_smart #(
         assign control_forecast_source=0;assign control_valid_samples=0;
     end endgenerate
 
+    // VGA green demand is movement-specific; the opposing red axis keeps
+    // its full backlog. Frozen legacy MPC retains the aggregate-axis inputs.
+    wire [7:0] mpc_queue_ew = (VGA_MODE == 0) ? queue_ew :
+        (phase_id == 3'd0) ? {2'd0, q_ew_str} :
+        (phase_id == 3'd1) ? {2'd0, q_ew_lft} : queue_ew;
+    wire [7:0] mpc_queue_ns = (VGA_MODE == 0) ? queue_ns :
+        (phase_id == 3'd2) ? {2'd0, q_ns_str} :
+        (phase_id == 3'd3) ? {2'd0, q_ns_lft} : queue_ns;
+
     generate if(ENABLE_AI!=0 && AI_GENERATION>=3 && AI_MPC_ENABLE!=0) begin: g_mpc
         smart_green_mpc #(.HORIZON(AI_MPC_HORIZON),.TERMINAL_WEIGHT(AI_MPC_TERMINAL_WEIGHT),.LANES(8)) u_planner (
             .clk(CLOCK_50),.rst(rst),.invalidate(stats_valid || !control_prediction_ready || !ai_runtime_en),
             .start(ai_runtime_en && control_prediction_valid && control_prediction_ready && stage==0 && phase_id<4 && service_level==0),
-            .phase(phase_id[1:0]),.elapsed(elapsed),.queue_ew(queue_ew),.queue_ns(queue_ns),
+            .phase(phase_id[1:0]),.elapsed(elapsed),.queue_ew(mpc_queue_ew),.queue_ns(mpc_queue_ns),
             .forecast_ew(control_forecast_ew),.forecast_ns(control_forecast_ns),
             .budget_valid(mpc_budget_valid),.budget_ready(mpc_budget_ready),
             .budget(mpc_budget),.budget_phase(mpc_budget_phase),.busy(mpc_busy)

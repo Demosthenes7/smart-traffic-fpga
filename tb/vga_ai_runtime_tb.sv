@@ -23,6 +23,18 @@ module vga_ai_runtime_tb;
       12:hex7=7'h46;13:hex7=7'h21;14:hex7=7'h06;default:hex7=7'h0e;
     endcase end
   endfunction
+  function integer guarded_budget(input integer cur,spent,raw,active_q);
+    integer target,minimum,maximum;
+    begin
+      target=raw;minimum=(spent+6>15)?spent+6:15;if(minimum>45)minimum=45;
+      maximum=(active_q==0)?cur:45;
+      if(target<15)target=15;if(target>45)target=45;
+      if(target<minimum)target=minimum;if(target>maximum)target=maximum;
+      if(target<cur-4)target=cur-4;if(target>cur+4)target=cur+4;
+      if(target<minimum)target=minimum;if(target<15)target=15;if(target>45)target=45;
+      guarded_budget=(cur-spent<=6)?cur:target;
+    end
+  endfunction
   task check(input bit ok,input string label);
     begin checks++;if(!ok)$fatal(1,"AI_RUNTIME_FAIL scenario=%0d second=%0d stage=%0d phase=%0d budget=%0d: %s",scenarios,seconds_seen,dut.stage,dut.phase_id,dut.u_core.green_budget,label);end
   endtask
@@ -47,14 +59,16 @@ module vga_ai_runtime_tb;
     end
   endtask
   always @(posedge CLOCK_50)begin : monitor
-    reg accepted,reset_edge,tick_edge;
+    reg accepted,reset_edge,tick_edge,normal_before;
     reg [1:0] phase_edge;
-    integer proposed,budget_before;
+    integer proposed,budget_before,elapsed_before,expected;
     reset_edge=dut.rst;tick_edge=dut.sec_tick;phase_edge=dut.phase_id[1:0];budget_before=dut.u_core.green_budget;
+    elapsed_before=dut.elapsed;
     proposed=dut.u_core.use_budget_value;
-    if(proposed<15)proposed=15;if(proposed>45)proposed=45;
-    accepted=dut.stage==0 && dut.phase_id<4 && dut.service_level==0 && dut.u_core.use_adapt &&
-      dut.u_core.use_adaptive_budget && dut.u_core.use_budget_phase==phase_edge;
+    expected=guarded_budget(budget_before,elapsed_before,proposed,
+      (phase_edge==0)?dut.q_ew_str:((phase_edge==1)?dut.q_ew_lft:((phase_edge==2)?dut.q_ns_str:dut.q_ns_lft)));
+    accepted=dut.u_core.vga_apply_mpc_now;
+    normal_before=dut.stage==0 && dut.phase_id<4 && dut.service_level==0;
     if(!reset_edge && dut.arrival_pulse)manual_events++;
     #1;
     if(!reset_edge)begin
@@ -81,13 +95,17 @@ module vga_ai_runtime_tb;
           "without accepted AI budgets, ENABLE_AI1 has the same real traffic behavior as pure logic");
         if(!dut.debug_forecast)check({HEX5,HEX4,HEX3,HEX2,HEX1,HEX0}==={ref_h5,ref_h4,ref_h3,ref_h2,ref_h1,ref_h0},"pure-logic display behavior differs while runtime/fixed masks MPC");
       end
-      if(accepted && dut.stage==0 && dut.phase_id[1:0]==phase_edge)begin
-        qualified_mpc_events++;
-        check(dut.u_core.green_budget==proposed && dut.phase_total==proposed,"qualified same-phase MPC must actually update green_budget and phase_total on this clock");
-        if(proposed>budget_before)begin
-          lift_events++;
-          $display("AI_RUNTIME_MPC_LIFT second=%0d phase=%0d before=%0d after=%0d countdown=%0d phase_total=%0d real_mpc=%0d",seconds_seen,dut.phase_id,budget_before,dut.u_core.green_budget,dut.countdown,dut.phase_total,dut.mpc_budget);
-        end
+      if(normal_before && dut.stage==0 && dut.service_level==0 && dut.phase_id[1:0]==phase_edge)begin
+        if(accepted)begin
+          qualified_mpc_events++;
+          check(dut.u_core.green_budget==expected && dut.phase_total==expected,"single actual MPC adoption follows independent step/empty/floor/lock reference");
+          if(expected>budget_before)begin
+            lift_events++;
+            $display("AI_RUNTIME_MPC_LIFT second=%0d phase=%0d before=%0d after=%0d countdown=%0d phase_total=%0d real_mpc=%0d",seconds_seen,dut.phase_id,budget_before,dut.u_core.green_budget,dut.countdown,dut.phase_total,dut.mpc_budget);
+          end
+        end else check(dut.u_core.green_budget==budget_before,"held cached proposal cannot perform another budget step");
+        if(budget_before-elapsed_before<=6)check(dut.u_core.green_budget==budget_before,"real planner cannot rewrite last six seconds");
+        check(dut.countdown>0 && dut.countdown+5>=budget_before-elapsed_before,"normal green stays nonzero and countdown drops at most five per edge");
       end
     end
   end

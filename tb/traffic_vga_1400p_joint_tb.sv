@@ -72,6 +72,19 @@ module traffic_vga_1400p_joint_tb;
     integer n;
     begin active_peds=0;for(n=0;n<32;n++)if(fe.u_scene.ped_state[n]!=0)active_peds++;end
   endfunction
+  // Test-side arithmetic reference, independent of all DUT guard functions.
+  function integer guarded_budget(input integer cur,spent,raw,active_q);
+    integer target,minimum,maximum;
+    begin
+      target=raw;minimum=(spent+6>15)?spent+6:15;if(minimum>45)minimum=45;
+      maximum=(active_q==0)?cur:45;
+      if(target<15)target=15;if(target>45)target=45;
+      if(target<minimum)target=minimum;if(target>maximum)target=maximum;
+      if(target<cur-4)target=cur-4;if(target>cur+4)target=cur+4;
+      if(target<minimum)target=minimum;if(target<15)target=15;if(target>45)target=45;
+      guarded_budget=(cur-spent<=6)?cur:target;
+    end
+  endfunction
   task check(input bit ok,input string message);
     begin checks++;if(!ok)begin
       $display("JOINT_FAIL frame=%0d backend_second=%0d snapshot=%034h: %s",frames,backend_seconds,fe.frame_snapshot,message);
@@ -116,12 +129,12 @@ module traffic_vga_1400p_joint_tb;
   // These counters are passive metadata; they never drive DUT enables/state.
   always @(posedge sys_clk)begin : ai_observer
     reg rst_before,tick_before,stats_before,busy_before,runtime_before,adapt_before;
-    reg use_budget_before;
+    reg use_budget_before,apply_before,normal_unrequested_before;
     reg [2:0] stage_before,phase_before;
     reg [1:0] level_before,source_before,use_phase_before;
     reg [5:0] budget_before,use_value_before;
     reg ready_before;
-    integer frame_delta,expected_budget;
+    integer frame_delta,expected_budget,elapsed_before,countdown_before,active_q_before;
     rst_before=backend.rst;tick_before=backend.sec_tick;stats_before=backend.stats_valid;
     busy_before=backend.predictor_busy;runtime_before=backend.ai_runtime_en;
     adapt_before=backend.sw_sync[9];stage_before=backend.stage;phase_before=backend.phase_id;
@@ -129,6 +142,15 @@ module traffic_vga_1400p_joint_tb;
     ready_before=backend.prediction_ready;budget_before=backend.u_core.green_budget;
     use_budget_before=backend.u_core.use_adaptive_budget;
     use_phase_before=backend.u_core.use_budget_phase;use_value_before=backend.u_core.use_budget_value;
+    apply_before=backend.u_core.vga_apply_mpc_now;
+    elapsed_before=backend.elapsed;countdown_before=backend.countdown;
+    case(phase_before[1:0])
+      0:active_q_before=backend.q_ew_str;1:active_q_before=backend.q_ew_lft;
+      2:active_q_before=backend.q_ns_str;default:active_q_before=backend.q_ns_lft;
+    endcase
+    expected_budget=guarded_budget(budget_before,elapsed_before,use_value_before,active_q_before);
+    normal_unrequested_before=stage_before==0 && phase_before<4 && level_before==0 &&
+      backend.pending_priority==0 && backend.priority_req==0 && backend.pending_ped==0 && backend.ped_req==0;
     #0.002;
     if(rst_before)begin
       sys_cycles=0;stats_samples=0;ma8_first_sample=-1;nn_first_sample=-1;
@@ -147,8 +169,10 @@ module traffic_vga_1400p_joint_tb;
       check(live_ext[23]==0,"three runtime layers must use one reset epoch");
       check(backend.phase_total>=1 && backend.countdown<=backend.phase_total,"real backend phase_total bound");
       check($countones(backend.veh_green)<=1 && (backend.ped_flash & ~backend.ped_green)==0,"three-layer safety lamps and pedestrian flash");
-      if(backend.stage==0 && backend.phase_id<4)
+      if(backend.stage==0 && backend.phase_id<4)begin
         check(backend.phase_total==backend.u_core.green_budget,"phase_total must follow accepted budget in the same cycle");
+        check(backend.countdown>0,"ordinary GREEN cannot publish zero countdown");
+      end
       if(!backend.ai_runtime_en)begin
         check(!backend.core_mpc_budget_valid && !backend.core_mpc_budget_available,"runtime-off planner qualification leaked to core");
         check(!backend.g_mpc.u_planner.start,"runtime-off planner was started");
@@ -175,13 +199,21 @@ module traffic_vga_1400p_joint_tb;
         end
       end
       if(backend.mpc_budget_valid)mpc_publications++;
-      if(stage_before==0 && backend.stage==0 && phase_before==backend.phase_id && level_before==0 && backend.service_level==0 && budget_before!=backend.u_core.green_budget)begin
-        check(runtime_before && adapt_before && use_budget_before && use_phase_before==phase_before[1:0],"active green budget changed without a runtime-qualified matching planner result");
-        expected_budget=(use_value_before<15)?15:((use_value_before>45)?45:use_value_before);
-        check(backend.u_core.green_budget==expected_budget,"published planner budget was not actually adopted");
-        if(source_before==2 && !ready_before)ma8_budget_changes++;
-        if(source_before==0 && ready_before)nn_budget_changes++;
-        $display("JOINT_REAL_MPC_ADOPT second=%0d phase=%0d elapsed=%0d old=%0d new=%0d source=%0d NNready=%0d",backend_seconds,backend.phase_id,backend.elapsed,budget_before,backend.u_core.green_budget,source_before,ready_before);
+      if(stage_before==0 && backend.stage==0 && phase_before==backend.phase_id && phase_before<4 && level_before==0 && backend.service_level==0)begin
+        if(apply_before)begin
+          check(runtime_before && adapt_before && use_budget_before && use_phase_before==phase_before[1:0],"actual MPC application lacks runtime-qualified matching planner result");
+          check(backend.u_core.green_budget==expected_budget,"actual planner adoption differs from independent four-guard reference");
+          if(budget_before!=backend.u_core.green_budget)begin
+            if(source_before==2 && !ready_before)ma8_budget_changes++;
+            if(source_before==0 && ready_before)nn_budget_changes++;
+            $display("JOINT_REAL_MPC_ADOPT second=%0d phase=%0d elapsed=%0d old=%0d new=%0d raw=%0d own_q=%0d source=%0d NNready=%0d",backend_seconds,backend.phase_id,backend.elapsed,budget_before,backend.u_core.green_budget,use_value_before,active_q_before,source_before,ready_before);
+          end
+        end else check(backend.u_core.green_budget==budget_before,"cached accepting level cannot repeat a budget step");
+        if(normal_unrequested_before)begin
+          if(countdown_before<=6)check(backend.u_core.green_budget==budget_before,"MPC rewrote normal green during the final six seconds");
+          check(backend.countdown+5>=countdown_before,"normal green countdown dropped more than four budget seconds plus one true second");
+          check(backend.countdown>0,"normal GREEN countdown abruptly became zero");
+        end
       end
       if(backend.stage==0 && backend.phase_id<4 && backend.service_level==0 && (stage_before!=0 || phase_before!=backend.phase_id))begin
         if(!backend.sw_sync[9])begin

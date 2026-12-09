@@ -1,0 +1,1103 @@
+{
+  "baseline_commit": "18db29f",
+  "implementation_seed": 3,
+  "implementation_selection": {
+    "selected_seed": 3,
+    "selected": {
+      "seed": 3,
+      "all_corners_positive_TNS0": true,
+      "pixel_setup_worst_ns": 0.783,
+      "worst_setup_ns": 0.448,
+      "worst_hold_ns": 0.166,
+      "worst_pulse_ns": 0.495
+    },
+    "attempts": [
+      {
+        "seed": 3,
+        "all_corners_positive_TNS0": true,
+        "pixel_setup_worst_ns": 0.783,
+        "worst_setup_ns": 0.448,
+        "worst_hold_ns": 0.166,
+        "worst_pulse_ns": 0.495
+      },
+      {
+        "seed": 4,
+        "all_corners_positive_TNS0": true,
+        "pixel_setup_worst_ns": 0.635,
+        "worst_setup_ns": 0.516,
+        "worst_hold_ns": 0.137,
+        "worst_pulse_ns": 0.495
+      }
+    ],
+    "further_seed_search": false
+  },
+  "change": "Active-movement planner queues; one adoption per MPC publication; step<=4, final6 lock, elapsed+6 floor and empty-lane no-extension",
+  "frozen_files_exact_content_unchanged": [
+    "rtl/traffic_scene.v",
+    "rtl/vga_queue_stats.v",
+    "rtl/smart_green_mpc.v",
+    "rtl/smart_flow_predictor_v3.v",
+    "rtl/smart_forecast_bootstrap_v4.v",
+    "ai/model/weights_v4.hex",
+    "ip/pixel_pll/pixel_pll.v",
+    "traffic_smart_vga.qsf",
+    "traffic_smart_vga.sdc"
+  ],
+  "model_and_frontend_frozen": true,
+  "pipeline_latency": 7,
+  "frontend_fitter_dsp": [
+    {
+      "entity": "vga_frontend_1400p",
+      "dsp": 0
+    },
+    {
+      "entity": "traffic_scene",
+      "dsp": 0
+    }
+  ],
+  "content_audit": {
+    "status": "pass_read_only_content_audit",
+    "audit_utc": "2026-12-09T13:30:08.602174+00:00",
+    "workspace": "D:\\EDA-work\\traffic_smart_1400p_allinone",
+    "branch": "feat/vga-1400p-allinone",
+    "baseline": "18db29f",
+    "request_attachment_read": "C:\\Users\\YonglinBao\\.codex\\attachments\\f315e7e8-e71a-45a0-89b8-fcf115eb57f6\\已粘贴的文本.txt",
+    "checks": {
+      "active_movement_queue_mux": {
+        "pass": true,
+        "refs": [
+          "rtl/traffic_smart.v:255",
+          "rtl/traffic_smart.v:266"
+        ],
+        "detail": "VGA active axis selects phase-specific six-bit movement; opposing axis remains aggregate; MODE0 passes aggregate queues."
+      },
+      "predictor_and_bootstrap_inputs_unchanged": {
+        "pass": true,
+        "refs": [
+          "rtl/traffic_smart.v:213",
+          "rtl/traffic_smart.v:240"
+        ]
+      },
+      "one_publication_one_step": {
+        "pass": true,
+        "refs": [
+          "rtl/smart_traffic_core.v:129",
+          "rtl/smart_traffic_core.v:138",
+          "rtl/smart_traffic_core.v:492"
+        ],
+        "detail": "Publication pulse allows one guarded adoption; applied flag blocks held cache until invalidation, next fresh publication, or phase/reset boundary."
+      },
+      "four_guards": {
+        "pass": true,
+        "refs": [
+          "rtl/smart_traffic_core.v:115",
+          "rtl/smart_traffic_core.v:260"
+        ],
+        "detail": "6-second lock; max(MIN_GREEN_SEC,elapsed+6) floor; active_q0 forbids extension; +/-4 per publication; 15..45 bound."
+      },
+      "non_TRAFFIC_VGA_core_preprocessed_tokens_equal": true,
+      "mode0_and_pure_logic_unchanged": {
+        "pass": true,
+        "refs": [
+          "rtl/smart_traffic_core.v:111",
+          "rtl/smart_traffic_core.v:465",
+          "rtl/smart_traffic_core.v:597"
+        ],
+        "detail": "Guard only reachable for VGA_MODE!=0/PREDICTION_MODE5, normal same-phase matching runtime-qualified MPC; legacy core block and pure-logic entry budgeting untouched."
+      },
+      "testbench_review": [
+        {
+          "file": "tb/vga_mpc_admission_tb.sv",
+          "baseline_check_calls": 42,
+          "current_check_calls": 58,
+          "refs": [
+            130,
+            211,
+            247,
+            271,
+            280,
+            290,
+            310,
+            325,
+            334,
+            346
+          ],
+          "result": "All 1:1 ledgers, safety, priority, pedestrian, legacy/pure-logic, runtime withdrawal and night tests retained; obsolete direct45->15 expectation replaced by protected41 outcome and added pulse/hold, floor, lock, empty-flow tests."
+        },
+        {
+          "file": "tb/traffic_vga_1400p_joint_tb.sv",
+          "baseline_check_calls": 58,
+          "current_check_calls": 63,
+          "refs": [
+            75,
+            169,
+            202,
+            216
+          ],
+          "result": "Existing scenarios/CDC/object conservation/safety remain; adoption formula aligned and same-green final-six, max5 drop and positive countdown assertions added."
+        },
+        {
+          "file": "tb/vga_ai_runtime_tb.sv",
+          "baseline_check_calls": 30,
+          "current_check_calls": 33,
+          "refs": [
+            26,
+            93,
+            98,
+            112,
+            153,
+            156
+          ],
+          "result": "Real-NN readiness, fixed/runtime gating, manual input, equivalence and lift scenarios preserved; stale repeated-adoption expectation replaced by guarded pulse and cache-hold checks."
+        },
+        {
+          "file": "tb/vga_mpc_guard_tb.sv",
+          "new": true,
+          "refs": [
+            69,
+            74,
+            95
+          ],
+          "result": "New exhaustive arithmetic against independent test formula and clocked single-pulse/24-cycle cache checks; legacy unguarded45->15 and pure-logic stability explicitly checked; no internal force."
+        },
+        {
+          "file": "tb/vga_mpc_steady_tb.sv",
+          "new": true,
+          "refs": [
+            17,
+            96,
+            113,
+            135,
+            159,
+            174,
+            205
+          ],
+          "result": "New identical-high-band three-mode comparison with per-cycle/cumulative conservation, guard and timing assertions; true frozen NN sample128 readiness and1054-cycle latency required; fixed/logic compile NN out and runtime-off equivalence is independently retained in existing runtime/joint TBs; no force."
+        }
+      ],
+      "assertions_relaxed_to_pass": false,
+      "frozen_files": [
+        {
+          "file": "rtl/traffic_scene.v",
+          "git_diff_empty": true,
+          "direct_bytes_equal": true,
+          "bytes": 144018
+        },
+        {
+          "file": "rtl/vga_queue_stats.v",
+          "git_diff_empty": true,
+          "direct_bytes_equal": true,
+          "bytes": 8954
+        },
+        {
+          "file": "rtl/smart_green_mpc.v",
+          "git_diff_empty": true,
+          "direct_bytes_equal": true,
+          "bytes": 8718
+        },
+        {
+          "file": "rtl/smart_flow_predictor_v3.v",
+          "git_diff_empty": true,
+          "direct_bytes_equal": true,
+          "bytes": 9238
+        },
+        {
+          "file": "rtl/smart_forecast_bootstrap_v4.v",
+          "git_diff_empty": true,
+          "direct_bytes_equal": true,
+          "bytes": 2793
+        },
+        {
+          "file": "ai/model/weights_v4.hex",
+          "git_diff_empty": true,
+          "direct_bytes_equal": true,
+          "bytes": 198790
+        },
+        {
+          "file": "ip/pixel_pll/pixel_pll.v",
+          "git_diff_empty": true,
+          "direct_bytes_equal": true,
+          "bytes": 2199
+        },
+        {
+          "file": "traffic_smart_vga.qsf",
+          "git_diff_empty": true,
+          "direct_bytes_equal": true,
+          "bytes": 2142
+        },
+        {
+          "file": "traffic_smart_vga.sdc",
+          "git_diff_empty": true,
+          "direct_bytes_equal": true,
+          "bytes": 1741
+        }
+      ],
+      "frontend_executable_multiplication": [
+        {
+          "file": "rtl/traffic_scene.v",
+          "executable_multiplication_count": 0,
+          "locations": []
+        },
+        {
+          "file": "rtl/traffic_smart_vga.v",
+          "executable_multiplication_count": 0,
+          "locations": []
+        },
+        {
+          "file": "rtl/vga_video.v",
+          "executable_multiplication_count": 0,
+          "locations": []
+        }
+      ],
+      "git_diff_check_pass": true
+    },
+    "findings": [],
+    "execution_scope": "Read-only source and testbench audit only. No Quartus, ModelSim, board operations, or Git writes. This result does not attest completion of currently running build/STA/regressions."
+  },
+  "six_scene_frame_pixel_comparison": [
+    {
+      "frame": "1400p-all-red-pending",
+      "different_pixels": 0,
+      "total_pixels": 1470000
+    },
+    {
+      "frame": "1400p-ew-left-turn-yellow",
+      "different_pixels": 0,
+      "total_pixels": 1470000
+    },
+    {
+      "frame": "1400p-ew-straight-ped-concurrent",
+      "different_pixels": 0,
+      "total_pixels": 1470000
+    },
+    {
+      "frame": "1400p-night-car",
+      "different_pixels": 0,
+      "total_pixels": 1470000
+    },
+    {
+      "frame": "1400p-night-ped",
+      "different_pixels": 0,
+      "total_pixels": 1470000
+    },
+    {
+      "frame": "1400p-ns-straight-ped-flash",
+      "different_pixels": 0,
+      "total_pixels": 1470000
+    }
+  ],
+  "simulation_configuration_count": 18,
+  "modelsim_errors": 0,
+  "modelsim_warnings": 0,
+  "backend": {
+    "status": "pass",
+    "compiles": [
+      {
+        "name": "compile_left160_vga",
+        "pass": true,
+        "exit": 0,
+        "seconds": 2.07,
+        "errors": 0,
+        "warnings": 0,
+        "markers": [],
+        "failure_lines": [],
+        "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\backend\\compile_left160_vga\\run.log"
+      },
+      {
+        "name": "compile_left160_legacy",
+        "pass": true,
+        "exit": 0,
+        "seconds": 1.02,
+        "errors": 0,
+        "warnings": 0,
+        "markers": [],
+        "failure_lines": [],
+        "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\backend\\compile_left160_legacy\\run.log"
+      }
+    ],
+    "tests": [
+      {
+        "name": "vga_queue_stats_tb",
+        "pass": true,
+        "exit": 0,
+        "seconds": 67.5,
+        "errors": 0,
+        "warnings": 0,
+        "markers": [
+          "# QUEUE_STATS_CASE_PASS id=1 periods=2/4/1 capacity=7 scenarios=15 checks=33569 cycles=3722 randomized_cycles=2500",
+          "# QUEUE_STATS_CASE_PASS id=0 periods=6/3/2 capacity=63 scenarios=15 checks=36595 cycles=4058 randomized_cycles=2500",
+          "# VGA_QUEUE_STATS_PASS default_and_parameterized_cases=2"
+        ],
+        "failure_lines": [],
+        "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\backend\\vga_queue_stats_tb\\run.log"
+      },
+      {
+        "name": "vga_backend_core_tb",
+        "pass": true,
+        "exit": 0,
+        "seconds": 67.54,
+        "errors": 0,
+        "warnings": 0,
+        "markers": [
+          "# VGA_ADAPTIVE_GRADIENT_PASS actual_phase_cases=16 summed_logical_seconds=1390 straight_seconds=15/15/17/20 left_seconds=15/15/15/15 low_lt_mid_lt_high=PASS",
+          "# VGA_BACKEND_CORE_PASS checks=107340 scenarios=29 legacy_compare_clocks=all phase_total_and_tail=PASS"
+        ],
+        "failure_lines": [],
+        "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\backend\\vga_backend_core_tb\\run.log"
+      },
+      {
+        "name": "vga_backend_tb",
+        "pass": true,
+        "exit": 0,
+        "seconds": 1.96,
+        "errors": 0,
+        "warnings": 0,
+        "markers": [
+          "# NIGHT_CASE_PASS residual_drain,entry_mask,long_idle,manual drain_events=15 half_checks=71",
+          "# NIGHT_CASE_PASS KEY1 low6s normal arrival resume and night return",
+          "# NIGHT_CASE_PASS KEY2 independent8s,mid3s restore,night return",
+          "# NIGHT_CASE_PASS plan exit,high2s restore,normal4flow queues",
+          "# VGA_BACKEND_NIGHT_PASS cases=4 checks=141166 exits=3 independent_starts=1 entry_nonzero_mask=1 real_half_no_drain_checks=90"
+        ],
+        "failure_lines": [],
+        "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\backend\\vga_backend_tb\\run.log"
+      },
+      {
+        "name": "vga_backend_top_tb",
+        "pass": true,
+        "exit": 0,
+        "seconds": 2.77,
+        "errors": 0,
+        "warnings": 0,
+        "markers": [
+          "# BACKEND_QUEUE_HEX_PASS selector=0 EW=16 NS=36 displayed=10",
+          "# BACKEND_QUEUE_HEX_PASS selector=1 EW=16 NS=36 displayed=24",
+          "# BACKEND_QUEUE_HEX_PASS selector=0 EW=36 NS=126 displayed=24",
+          "# BACKEND_QUEUE_HEX_PASS selector=1 EW=36 NS=126 displayed=7e",
+          "# BACKEND_QUEUE_HEX_PASS selector=0 EW=126 NS=16 displayed=7e",
+          "# BACKEND_QUEUE_HEX_PASS selector=1 EW=126 NS=16 displayed=10",
+          "# BACKEND_QUEUE_HEX_PASS selector=0 EW=5 NS=11 displayed=05",
+          "# BACKEND_QUEUE_HEX_PASS selector=1 EW=5 NS=11 displayed=0b",
+          "# VGA_BACKEND_TOP_PASS checks=858315 scenarios=8 manual_events=6 ped_events=2"
+        ],
+        "failure_lines": [],
+        "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\backend\\vga_backend_top_tb\\run.log"
+      },
+      {
+        "name": "vga_backend_transient_tb",
+        "pass": true,
+        "exit": 0,
+        "seconds": 22.91,
+        "errors": 0,
+        "warnings": 0,
+        "markers": [
+          "# TRANSIENT_CASE_PASS id=1 request=ew_urgent adaptive=0 event_s=326 phase=3 post600s axis_peak=31/40 class_peak=23/15/29/15 exceed_axis/str/left=1/1/1 overflow=0",
+          "# TRANSIENT_CASE_PASS id=2 request=ns_general adaptive=0 event_s=345 phase=0 post600s axis_peak=42/30 class_peak=34/17/22/17 exceed_axis/str/left=1/1/1 overflow=0",
+          "# TRANSIENT_CASE_PASS id=3 request=dual_ped adaptive=0 event_s=326 phase=3 post600s axis_peak=38/31 class_peak=30/19/23/19 exceed_axis/str/left=1/1/1 overflow=0",
+          "# TRANSIENT_CASE_PASS id=4 request=ew_urgent adaptive=1 event_s=326 phase=3 post600s axis_peak=32/40 class_peak=24/15/29/16 exceed_axis/str/left=1/1/1 overflow=0",
+          "# TRANSIENT_CASE_PASS id=5 request=ns_general adaptive=1 event_s=345 phase=0 post600s axis_peak=42/34 class_peak=34/17/24/17 exceed_axis/str/left=1/1/1 overflow=0",
+          "# TRANSIENT_CASE_PASS id=6 request=dual_ped adaptive=1 event_s=326 phase=3 post600s axis_peak=38/33 class_peak=30/19/24/19 exceed_axis/str/left=1/1/1 overflow=0",
+          "# VGA_BACKEND_TRANSIENT_PASS cases=6 warmup_at_least=300 post_seconds_each=600 checks=5948453; capacity limits reported as observations"
+        ],
+        "failure_lines": [],
+        "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\backend\\vga_backend_transient_tb\\run.log"
+      },
+      {
+        "name": "smart_support_tb",
+        "pass": true,
+        "exit": 0,
+        "seconds": 1.04,
+        "errors": 0,
+        "warnings": 0,
+        "markers": [
+          "# SMART_SUPPORT_PASS checks=37 scenarios=5"
+        ],
+        "failure_lines": [],
+        "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\backend\\smart_support_tb\\run.log"
+      },
+      {
+        "name": "smart_traffic_core_tb",
+        "pass": true,
+        "exit": 0,
+        "seconds": 1.26,
+        "errors": 0,
+        "warnings": 0,
+        "markers": [
+          "# SMART_TRAFFIC_CORE_PASS checks=71041 scenarios=14 green_visits=145 yellow_checks=124 clearance_checks=176 random_seed=5eed1234"
+        ],
+        "failure_lines": [],
+        "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\backend\\smart_traffic_core_tb\\run.log"
+      },
+      {
+        "name": "traffic_smart_board_tb",
+        "pass": true,
+        "exit": 0,
+        "seconds": 92.9,
+        "errors": 0,
+        "warnings": 0,
+        "markers": [
+          "# TRAFFIC_SMART_BOARD_PASS checks=4798968 scenarios=5 CLK_HZ=2000 debounce_cycles=40 AI_INPUTS=128"
+        ],
+        "failure_lines": [],
+        "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\backend\\traffic_smart_board_tb\\run.log"
+      },
+      {
+        "name": "vga_backend_capacity_tb",
+        "pass": true,
+        "exit": 0,
+        "seconds": 530.32,
+        "errors": 0,
+        "warnings": 0,
+        "markers": [
+          "# CAPACITY_CASE_PASS id=1 pressure=0 plan=0 rates=0/0 adapt=0 seconds=3600 axis_peak=0/0 class_peak=0/0/0/0 end=0/0 budget_max=20 overflow=0",
+          "# CAPACITY_CASE_PASS id=2 pressure=0 plan=0 rates=0/0 adapt=1 seconds=3600 axis_peak=0/0 class_peak=0/0/0/0 end=0/0 budget_max=15 overflow=0",
+          "# CAPACITY_CASE_PASS id=3 pressure=0 plan=0 rates=1/1 adapt=0 seconds=3600 axis_peak=10/11 class_peak=8/4/8/4 end=8/2 budget_max=20 overflow=0",
+          "# CAPACITY_CASE_PASS id=4 pressure=0 plan=0 rates=1/1 adapt=1 seconds=3600 axis_peak=10/10 class_peak=8/4/8/4 end=3/8 budget_max=15 overflow=0",
+          "# CAPACITY_CASE_PASS id=5 pressure=0 plan=0 rates=2/2 adapt=0 seconds=3600 axis_peak=21/21 class_peak=16/8/16/8 end=16/3 budget_max=20 overflow=0",
+          "# CAPACITY_CASE_PASS id=6 pressure=0 plan=0 rates=2/2 adapt=1 seconds=3600 axis_peak=20/20 class_peak=15/8/15/8 end=19/6 budget_max=17 overflow=0",
+          "# CAPACITY_CASE_PASS id=7 pressure=0 plan=0 rates=3/3 adapt=0 seconds=3600 axis_peak=30/31 class_peak=22/12/23/12 end=24/5 budget_max=20 overflow=0",
+          "# CAPACITY_CASE_PASS id=8 pressure=0 plan=0 rates=3/3 adapt=1 seconds=3600 axis_peak=30/31 class_peak=22/12/23/12 end=24/5 budget_max=20 overflow=0",
+          "# CAPACITY_CASE_PASS id=9 pressure=0 plan=1 rates=0/0 adapt=0 seconds=3600 axis_peak=0/0 class_peak=0/0/0/0 end=0/0 budget_max=15 overflow=0",
+          "# CAPACITY_CASE_PASS id=10 pressure=0 plan=1 rates=0/0 adapt=1 seconds=3600 axis_peak=0/0 class_peak=0/0/0/0 end=0/0 budget_max=15 overflow=0",
+          "# CAPACITY_CASE_PASS id=11 pressure=0 plan=1 rates=1/1 adapt=0 seconds=3600 axis_peak=10/10 class_peak=8/4/8/4 end=3/8 budget_max=15 overflow=0",
+          "# CAPACITY_CASE_PASS id=12 pressure=0 plan=1 rates=1/1 adapt=1 seconds=3600 axis_peak=10/10 class_peak=8/4/8/4 end=3/8 budget_max=15 overflow=0",
+          "# CAPACITY_CASE_PASS id=13 pressure=0 plan=1 rates=2/2 adapt=0 seconds=3600 axis_peak=19/19 class_peak=14/7/14/7 end=4/15 budget_max=15 overflow=0",
+          "# CAPACITY_CASE_PASS id=14 pressure=0 plan=1 rates=2/2 adapt=1 seconds=3600 axis_peak=20/20 class_peak=15/8/15/8 end=19/6 budget_max=17 overflow=0",
+          "# CAPACITY_CASE_PASS id=15 pressure=0 plan=1 rates=3/3 adapt=0 seconds=3600 axis_peak=28/28 class_peak=21/11/21/11 end=5/23 budget_max=15 overflow=0",
+          "# CAPACITY_CASE_PASS id=16 pressure=0 plan=1 rates=3/3 adapt=1 seconds=3600 axis_peak=30/31 class_peak=22/12/23/12 end=24/5 budget_max=20 overflow=0",
+          "# CAPACITY_CASE_PASS id=17 pressure=0 plan=0 rates=1/3 adapt=1 seconds=3600 axis_peak=10/28 class_peak=7/4/21/12 end=3/27 budget_max=20 overflow=0",
+          "# CAPACITY_CASE_PASS id=18 pressure=0 plan=0 rates=3/1 adapt=1 seconds=3600 axis_peak=28/10 class_peak=21/11/8/4 end=6/9 budget_max=20 overflow=0",
+          "# CAPACITY_CASE_PASS id=19 pressure=0 plan=0 rates=0/3 adapt=1 seconds=3600 axis_peak=0/28 class_peak=0/0/21/12 end=0/27 budget_max=20 overflow=0",
+          "# CAPACITY_CASE_PASS id=20 pressure=0 plan=0 rates=3/0 adapt=1 seconds=3600 axis_peak=28/0 class_peak=21/11/0/0 end=6/0 budget_max=20 overflow=0",
+          "# CAPACITY_CASE_PASS id=21 pressure=0 plan=1 rates=1/3 adapt=1 seconds=3600 axis_peak=10/28 class_peak=7/4/21/12 end=3/27 budget_max=20 overflow=0",
+          "# CAPACITY_CASE_PASS id=22 pressure=0 plan=1 rates=3/1 adapt=1 seconds=3600 axis_peak=28/10 class_peak=21/11/8/4 end=6/9 budget_max=20 overflow=0",
+          "# CAPACITY_CASE_PASS id=23 pressure=0 plan=1 rates=0/3 adapt=1 seconds=3600 axis_peak=0/28 class_peak=0/0/21/12 end=0/27 budget_max=20 overflow=0",
+          "# CAPACITY_CASE_PASS id=24 pressure=0 plan=1 rates=3/0 adapt=1 seconds=3600 axis_peak=28/0 class_peak=21/11/0/0 end=6/0 budget_max=20 overflow=0",
+          "# CAPACITY_CASE_PASS id=25 pressure=1 plan=2 rates=3/3 adapt=1 seconds=3600 axis_peak=0/0 class_peak=0/0/0/0 end=0/0 budget_max=0 overflow=0",
+          "# VGA_BACKEND_CAPACITY_PASS normal_cases=24 pressure_cases=1 logical_seconds_each=3600 total_seconds=90000 checks=134010423 CLK_HZ=100"
+        ],
+        "failure_lines": [],
+        "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\backend\\vga_backend_capacity_tb\\run.log"
+      }
+    ]
+  },
+  "guard_tests": {
+    "status": "short_tests_passed",
+    "completed": true,
+    "files": [
+      "tb/vga_mpc_admission_tb.sv",
+      "tb/vga_ai_runtime_tb.sv",
+      "tb/traffic_vga_1400p_joint_tb.sv",
+      "tb/vga_mpc_guard_tb.sv"
+    ],
+    "compile": {
+      "errors": 0,
+      "log": "compile-final.log",
+      "warnings": 0
+    },
+    "admission": {
+      "pass": true,
+      "errors": 0,
+      "scenarios": 12,
+      "checks": 48013,
+      "guarded_applies": 52,
+      "cache_hold_checks": 1248,
+      "cycles": 4869,
+      "warnings": 0
+    },
+    "guard": {
+      "checks": 396890,
+      "arithmetic_cases": 126976,
+      "warnings": 0,
+      "pass": true,
+      "publications": 3,
+      "errors": 0,
+      "held_cache_checks": 72
+    },
+    "runtime": {
+      "errors": 0,
+      "pass": true,
+      "scenarios": 4,
+      "real_nn_history": 128,
+      "checks": 4104346,
+      "logical_seconds": 192,
+      "actual_raw_proposal": 33,
+      "actual_budget_before": 15,
+      "warnings": 0,
+      "actual_budget_after": 19
+    },
+    "joint": {
+      "flow_and_business_cases": "unchanged",
+      "compile_pass": true,
+      "assertions": "independent guard reference plus apply-only adoption/cache immutability/final6 lock/drop<=5/GREEN nonzero",
+      "long_run": "PASS: full joint run and +ONE_EW, recorded below in frontend_and_joint"
+    },
+    "initial_snapshot": "initial",
+    "initial_gate_logs": [
+      "initial/gate-initial-admission.log",
+      "initial/gate-initial-guard.log"
+    ],
+    "timestamp": "2026-12-09T21:14:13.5665047+08:00"
+  },
+  "frontend_and_joint": {
+    "status": "pass",
+    "compile": {
+      "name": "compile",
+      "pass": true,
+      "exit": 0,
+      "seconds": 0.92,
+      "errors": 0,
+      "warnings": 0,
+      "markers": [],
+      "failure_lines": [],
+      "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\views\\compile\\run.log"
+    },
+    "tests": [
+      {
+        "name": "traffic_scene_1400p_tb",
+        "pass": true,
+        "exit": 0,
+        "seconds": 582.62,
+        "errors": 0,
+        "warnings": 0,
+        "markers": [
+          "# PASS A1: Top bar starts at far right (bar_fill_w=1000, tip=ffffff, fill=46eb94)",
+          "# PASS A3: KEY3 manual arrival instant spawn (34 -> 35 cars)",
+          "# PASS A2b: 2 left-turn vehicles smoothly completing R=160 arc through yellow",
+          "# PASS A1b: Top bar shrunk leftward to 50% (bar_fill_w=500, p520=ffd24c, p900=16232e)",
+          "# PASS A6: Night showcase visited all 6 steps (steps=111111) & wrapped cleanly with max_entities=1 <= 1",
+          "# PASS MODE: adaptive=0 active=0 ready=0 fixed=8ab4cc logic=2f475b ai=2f475b",
+          "# PASS MODE: adaptive=1 active=0 ready=0 fixed=2f475b logic=55ccff ai=2f475b",
+          "# PASS MODE: adaptive=1 active=1 ready=0 fixed=2f475b logic=2f475b ai=4ee2ff",
+          "# PASS MODE: adaptive=1 active=1 ready=1 fixed=2f475b logic=2f475b ai=c47eff",
+          "# PASS MODE: adaptive=1 active=0 ready=1 fixed=2f475b logic=55ccff ai=2f475b",
+          "# PASS: traffic_scene_1400p_tb (all assertions passed, 6 raster frames, real EW/NS left-turn geometry and lifecycle)"
+        ],
+        "failure_lines": [],
+        "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\views\\traffic_scene_1400p_tb\\run.log"
+      },
+      {
+        "name": "traffic_vga_1400p_joint_tb_one",
+        "pass": true,
+        "exit": 0,
+        "seconds": 74.99,
+        "errors": 0,
+        "warnings": 0,
+        "markers": [
+          "# JOINT_INITIAL_PASS count=20 total=20 bar=1000",
+          "# JOINT_REAL_MA8_PASS samples=8 backend_second=8",
+          "# JOINT_ONE_EW_PASS"
+        ],
+        "failure_lines": [],
+        "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\views\\traffic_vga_1400p_joint_tb_one\\run.log"
+      },
+      {
+        "name": "vga_video_1400p_tb",
+        "pass": true,
+        "exit": 0,
+        "seconds": 13.78,
+        "errors": 0,
+        "warnings": 0,
+        "markers": [
+          "# PASS: vga_video_1400p_tb (1400x1050 RB timing & 4-cycle pipeline alignment)"
+        ],
+        "failure_lines": [],
+        "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\views\\vga_video_1400p_tb\\run.log"
+      },
+      {
+        "name": "traffic_vga_cdc_tb",
+        "pass": true,
+        "exit": 0,
+        "seconds": 338.15,
+        "errors": 0,
+        "warnings": 0,
+        "markers": [
+          "# PASS: traffic_vga_cdc_tb (133-bit coherent status+ext CDC across 50MHz->101MHz, 4 updates, 0 tearing)"
+        ],
+        "failure_lines": [],
+        "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\views\\traffic_vga_cdc_tb\\run.log"
+      },
+      {
+        "name": "traffic_vga_1400p_joint_tb",
+        "pass": true,
+        "exit": 0,
+        "seconds": 1276.15,
+        "errors": 0,
+        "warnings": 0,
+        "markers": [
+          "# JOINT_INITIAL_PASS count=20 total=20 bar=1000",
+          "# JOINT_REAL_MA8_PASS samples=8 backend_second=8",
+          "# JOINT_LAYER2_PASS second=44 phase=2 actual_budget=17",
+          "# JOINT_REAL_NN_PASS samples=128 backend_second=128 inference_clocks=1054",
+          "# JOINT_THREE_LAYER_BUSINESS_PASS first_MA8_sample=8 first_NN_sample=128 first_NN_second=128 NN_cycles=1054 MA8_budget_changes=26 NN_budget_changes=1 FPS_min=60 FPS_max=60 epoch=0",
+          "# JOINT_LEFT_GEOMETRY_PASS axis=0 pair_checks=1020 simultaneous_arc_frames=426 min_distance2=6173 min_distance_px=78.568442",
+          "# JOINT_LEFT_GEOMETRY_PASS axis=1 pair_checks=564 simultaneous_arc_frames=186 min_distance2=6173 min_distance_px=78.568442",
+          "# TRAFFIC_VGA_1400P_JOINT_PASS checks=32483157 frames=16662 captures=16662 night_steps=111111 max_night_entities=1 layers=3 MA8_sample=8 NN_sample=128 NN_cycles=1054 actual_MA8_changes=26 actual_NN_changes=19"
+        ],
+        "failure_lines": [],
+        "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\views\\traffic_vga_1400p_joint_tb\\run.log"
+      }
+    ]
+  },
+  "steady_comparison": {
+    "test": "vga_mpc_steady_tb",
+    "design": "fresh RTL, frozen real weights_v4.hex, no forced DUT state",
+    "methodology": "Three parallel real backends; fixed/logic ENABLE_AI=0, AI ENABLE_AI=1. Runtime-off equivalence covered independently by vga_ai_runtime_tb and all-AI-enabled joint regression.",
+    "switches": "plan SW1:0=00, traffic SW8:5=1111; fixed SW9=0 SW3=0; logic SW9=1 SW3=0; AI SW9=1 SW3=1",
+    "traffic": "Normal unchanged high band: 1 vehicle/2s per axis, rotor 2 straight:1 left; service 2/s while eligible",
+    "warmup_seconds": 300,
+    "observation_seconds": 900,
+    "wall_seconds": 838,
+    "peak_measurement": "All system-clock edges, not only sampled seconds; steady interval from t=300s through t=1200s.",
+    "evidence_validation": "All three complete pass markers, all true JSON summaries, and 1200 consecutive rows/mode with 300 warmup + 900 steady seconds and exact final arrival/service conservation.",
+    "runner_note": "Initial full run completed every assertion with 0 Errors/0 Warnings; onfinish stop plus onbreak quit(1) misclassified normal $finish. Runner now uses onfinish exit. SummarizeExisting validates the original complete results without rerunning RTL.",
+    "modelsim_errors": 0,
+    "modelsim_warnings": 0,
+    "modes": [
+      {
+        "mode": "fixed",
+        "switches_hex": "1e0",
+        "compiled_ai": 0,
+        "clock_hz": 2000,
+        "warmup_seconds": 300,
+        "observation_seconds": 900,
+        "complete_steady_cycles": 9,
+        "warmup_peak_ew": 30,
+        "warmup_peak_ns": 31,
+        "steady_peak_ew": 30,
+        "steady_peak_ns": 31,
+        "steady_single_axis_peak": 31,
+        "steady_class_peak": [
+          22,
+          12,
+          23,
+          12
+        ],
+        "sudden_drop_count": 0,
+        "rejected": 0,
+        "green_min": 15,
+        "green_max": 20,
+        "steady_green_min": 15,
+        "steady_green_max": 20,
+        "nn_first_sample": -1,
+        "nn_first_second": -1,
+        "nn_latency_cycles": 0,
+        "nn_publications": 0,
+        "proposal_publications": 0,
+        "proposal_applies": 0,
+        "budget_changes": 0,
+        "steady_proposal_applies": 0,
+        "steady_budget_changes": 0,
+        "arrivals_axis": [
+          600,
+          600
+        ],
+        "departures_movement": [
+          380,
+          192,
+          394,
+          199
+        ],
+        "end_queues": [
+          20,
+          8,
+          6,
+          1
+        ],
+        "checks": 67621568,
+        "passed": true
+      },
+      {
+        "mode": "logic",
+        "switches_hex": "3e0",
+        "compiled_ai": 0,
+        "clock_hz": 2000,
+        "warmup_seconds": 300,
+        "observation_seconds": 900,
+        "complete_steady_cycles": 9,
+        "warmup_peak_ew": 30,
+        "warmup_peak_ns": 31,
+        "steady_peak_ew": 30,
+        "steady_peak_ns": 31,
+        "steady_single_axis_peak": 31,
+        "steady_class_peak": [
+          22,
+          12,
+          23,
+          12
+        ],
+        "sudden_drop_count": 0,
+        "rejected": 0,
+        "green_min": 15,
+        "green_max": 20,
+        "steady_green_min": 15,
+        "steady_green_max": 20,
+        "nn_first_sample": -1,
+        "nn_first_second": -1,
+        "nn_latency_cycles": 0,
+        "nn_publications": 0,
+        "proposal_publications": 0,
+        "proposal_applies": 0,
+        "budget_changes": 0,
+        "steady_proposal_applies": 0,
+        "steady_budget_changes": 0,
+        "arrivals_axis": [
+          600,
+          600
+        ],
+        "departures_movement": [
+          380,
+          192,
+          394,
+          199
+        ],
+        "end_queues": [
+          20,
+          8,
+          6,
+          1
+        ],
+        "checks": 67621568,
+        "passed": true
+      },
+      {
+        "mode": "ai",
+        "switches_hex": "3e8",
+        "compiled_ai": 1,
+        "clock_hz": 2000,
+        "warmup_seconds": 300,
+        "observation_seconds": 900,
+        "complete_steady_cycles": 10,
+        "warmup_peak_ew": 30,
+        "warmup_peak_ns": 29,
+        "steady_peak_ew": 30,
+        "steady_peak_ns": 29,
+        "steady_single_axis_peak": 30,
+        "steady_class_peak": [
+          22,
+          12,
+          22,
+          12
+        ],
+        "sudden_drop_count": 0,
+        "rejected": 0,
+        "green_min": 15,
+        "green_max": 18,
+        "steady_green_min": 15,
+        "steady_green_max": 18,
+        "nn_first_sample": 128,
+        "nn_first_second": 128,
+        "nn_latency_cycles": 1054,
+        "nn_publications": 1072,
+        "proposal_publications": 960,
+        "proposal_applies": 960,
+        "budget_changes": 350,
+        "steady_proposal_applies": 724,
+        "steady_budget_changes": 264,
+        "arrivals_axis": [
+          600,
+          600
+        ],
+        "departures_movement": [
+          388,
+          197,
+          400,
+          190
+        ],
+        "end_queues": [
+          12,
+          3,
+          0,
+          10
+        ],
+        "checks": 72858234,
+        "passed": true
+      }
+    ]
+  },
+  "timing": [
+    {
+      "type": "Slow 1100mV 85C Model Setup 'VGA_DAC_CLOCK'",
+      "slack": 0.448,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 85C Model Setup 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 0.876,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 85C Model Setup 'CLOCK_50'",
+      "slack": 2.672,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 85C Model Hold 'CLOCK_50'",
+      "slack": 0.305,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 85C Model Hold 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 0.362,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 85C Model Hold 'VGA_DAC_CLOCK'",
+      "slack": 1.332,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 85C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]'",
+      "slack": 0.495,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 85C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 3.713,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 85C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 4.777,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 85C Model Minimum Pulse Width 'CLOCK_50'",
+      "slack": 8.957,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Setup 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 0.783,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Setup 'VGA_DAC_CLOCK'",
+      "slack": 1.182,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Setup 'CLOCK_50'",
+      "slack": 2.688,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Hold 'CLOCK_50'",
+      "slack": 0.287,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Hold 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 0.325,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Hold 'VGA_DAC_CLOCK'",
+      "slack": 0.698,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]'",
+      "slack": 0.495,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 3.693,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 4.742,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Minimum Pulse Width 'CLOCK_50'",
+      "slack": 8.989,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Setup 'VGA_DAC_CLOCK'",
+      "slack": 2.334,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Setup 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 4.558,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Setup 'CLOCK_50'",
+      "slack": 9.887,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Hold 'CLOCK_50'",
+      "slack": 0.177,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Hold 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 0.177,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Hold 'VGA_DAC_CLOCK'",
+      "slack": 0.854,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]'",
+      "slack": 0.495,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 3.833,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 4.853,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Minimum Pulse Width 'CLOCK_50'",
+      "slack": 8.53,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Setup 'VGA_DAC_CLOCK'",
+      "slack": 2.986,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Setup 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 5.021,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Setup 'CLOCK_50'",
+      "slack": 10.91,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Hold 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 0.166,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Hold 'CLOCK_50'",
+      "slack": 0.167,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Hold 'VGA_DAC_CLOCK'",
+      "slack": 0.244,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]'",
+      "slack": 0.495,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 3.834,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 4.846,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Minimum Pulse Width 'CLOCK_50'",
+      "slack": 8.48,
+      "tns": 0.0
+    }
+  ],
+  "all_corners_positive_TNS0": true,
+  "pixel_setup_worst_ns": 0.783,
+  "worst_setup_ns": 0.448,
+  "worst_hold_ns": 0.166,
+  "worst_minimum_pulse_width_ns": 0.495,
+  "quartus": {
+    "map": {
+      "errors": 0,
+      "warnings": 49
+    },
+    "fit": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "asm": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "sta": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "fitter_summary": "Fitter Status : Successful - Wed Dec 09 21:30:46 2026\nQuartus Prime Version : 17.1.0 Build 590 10/25/2017 SJ Standard Edition\nRevision Name : traffic_smart_vga\nTop-level Entity Name : traffic_smart_vga\nFamily : Cyclone V\nDevice : 5CSEMA5F31C6\nTiming Models : Final\nLogic utilization (in ALMs) : 24,508 / 32,070 ( 76 % )\nTotal registers : 23602\nTotal pins : 96 / 457 ( 21 % )\nTotal virtual pins : 0\nTotal block memory bits : 1,526,040 / 4,065,280 ( 38 % )\nTotal RAM Blocks : 244 / 397 ( 61 % )\nTotal DSP Blocks : 87 / 87 ( 100 % )\nTotal HSSI RX PCSs : 0\nTotal HSSI PMA RX Deserializers : 0\nTotal HSSI TX PCSs : 0\nTotal HSSI PMA TX Serializers : 0\nTotal PLLs : 1 / 6 ( 17 % )\nTotal DLLs : 0 / 4 ( 0 % )\n",
+  "images": [
+    {
+      "path": "evidence/1400p/1400p-all-red-pending.png",
+      "width": 1400,
+      "height": 1050,
+      "origin": "direct RTL raster output; RGB content preserved"
+    },
+    {
+      "path": "evidence/1400p/1400p-ew-left-turn-yellow.png",
+      "width": 1400,
+      "height": 1050,
+      "origin": "direct RTL raster output; RGB content preserved"
+    },
+    {
+      "path": "evidence/1400p/1400p-ew-straight-ped-concurrent.png",
+      "width": 1400,
+      "height": 1050,
+      "origin": "direct RTL raster output; RGB content preserved"
+    },
+    {
+      "path": "evidence/1400p/1400p-night-car.png",
+      "width": 1400,
+      "height": 1050,
+      "origin": "direct RTL raster output; RGB content preserved"
+    },
+    {
+      "path": "evidence/1400p/1400p-night-ped.png",
+      "width": 1400,
+      "height": 1050,
+      "origin": "direct RTL raster output; RGB content preserved"
+    },
+    {
+      "path": "evidence/1400p/1400p-ns-straight-ped-flash.png",
+      "width": 1400,
+      "height": 1050,
+      "origin": "direct RTL raster output; RGB content preserved"
+    },
+    {
+      "path": "evidence/1400p/joint-ai-layer3.png",
+      "width": 1400,
+      "height": 1050,
+      "origin": "direct RTL raster output; RGB content preserved"
+    },
+    {
+      "path": "evidence/1400p/joint-day-concurrent.png",
+      "width": 1400,
+      "height": 1050,
+      "origin": "direct RTL raster output; RGB content preserved"
+    },
+    {
+      "path": "evidence/1400p/joint-night-showcase.png",
+      "width": 1400,
+      "height": 1050,
+      "origin": "direct RTL raster output; RGB content preserved"
+    }
+  ],
+  "sof": "D:\\EDA-work\\traffic_smart_1400p_allinone\\output_files\\traffic_smart_vga.sof",
+  "programming_log": "simulation/mpc_guard_20261209/programming.log",
+  "programming_order": "Local commit first, then JTAG programming; actual outcome recorded separately in programming_log"
+}

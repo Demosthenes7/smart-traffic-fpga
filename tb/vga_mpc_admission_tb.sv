@@ -23,7 +23,7 @@ module vga_mpc_admission_tb;
   wire [2:0] pure_stage,legacy_stage;
   wire [5:0] pure_elapsed,legacy_elapsed;
   reg completed=0;
-  integer checks=0,scenarios=0,cycles=0,blocked_edges=0,normal_edges=0;
+  integer checks=0,scenarios=0,cycles=0,blocked_edges=0,normal_edges=0,guard_applies=0,cache_checks=0;
   integer received[0:1],served[0:3],rotor[0:1],expected_q[0:3];
   reg [3:0] expected_depart=0;
   reg [1:0] expected_manual=0;
@@ -81,6 +81,22 @@ module vga_mpc_admission_tb;
   task check(input bit ok,input string label);
     begin checks++;if(!ok)$fatal(1,"MPC_ADMISSION_FAIL scenario=%0d cycle=%0d stage=%0d phase=%0d elapsed=%0d budget=%0d: %s",scenarios,cycles,stage,phase_id,elapsed,dut.green_budget,label);end
   endtask
+  // Independent test reference: constrain the desired remaining window, then
+  // the publication step. No DUT function or next-state signal is evaluated.
+  function integer guarded_budget(input integer cur,spent,raw,active_q);
+    integer target,minimum,maximum;
+    begin
+      target=raw;
+      minimum=(spent+6>15)?spent+6:15;if(minimum>45)minimum=45;
+      maximum=(active_q==0)?cur:45;
+      if(target<15)target=15;if(target>45)target=45;
+      if(target<minimum)target=minimum;if(target>maximum)target=maximum;
+      if(target<cur-4)target=cur-4;if(target>cur+4)target=cur+4;
+      if(target<minimum)target=minimum;
+      if(target<15)target=15;if(target>45)target=45;
+      guarded_budget=(cur-spent<=6)?cur:target;
+    end
+  endfunction
   task cycle(input bit tick,half,arrival,direction);
     begin
       @(negedge clk);sec_tick=tick;half_tick=half;manual_pulse=arrival;manual_dir=direction;
@@ -110,16 +126,31 @@ module vga_mpc_admission_tb;
     end
   endtask
   task accept_budget(input integer proposed);
+    integer old_budget,expected,old_applies;
     begin
       // Publication immediately after phase entry has already sampled the
       // previous adapt value. Publish one complete second before a proposal.
       if(!dut.use_adapt)second;
+      old_budget=dut.green_budget;old_applies=guard_applies;
+      expected=guarded_budget(old_budget,elapsed,proposed,
+        (phase_id==0)?q_ew_str:((phase_id==1)?q_ew_lft:((phase_id==2)?q_ns_str:q_ns_lft)));
       adaptive_budget_available=1;adaptive_budget_valid=1;
       adaptive_budget=proposed;adaptive_budget_phase=phase_id[1:0];
       cycle(0,0,0,0);
-      check(dut.mpc_phase_active && dut.green_budget==((proposed<15)?15:((proposed>45)?45:proposed)),"ordinary MODE5 proposal actually accepted and bounded");
-      adaptive_budget_valid=0;cycle(0,0,0,0);
+      check(dut.mpc_phase_active && dut.green_budget==expected && guard_applies==old_applies+1,
+        "one fresh MODE5 pulse performs exactly one independently guarded adoption");
+      adaptive_budget_valid=0;
+      repeat(24)begin
+        cycle(0,0,0,0);cache_checks++;
+        check(adaptive_budget_available && dut.adaptive_budget_seen && dut.accepting_mpc_now &&
+          !dut.vga_apply_mpc_now && dut.green_budget==expected && guard_applies==old_applies+1,
+          "held available/seen cache cannot repeat a step after valid drops");
+      end
+      $display("MPC_ADMISSION_GUARD phase=%0d elapsed=%0d old=%0d raw=%0d new=%0d remaining=%0d held_cycles=24",phase_id,elapsed,old_budget,proposed,dut.green_budget,countdown);
     end
+  endtask
+  task extend_to_45;
+    begin while(dut.green_budget<45)accept_budget(45);end
   endtask
   task reach_elapsed(input integer target);
     begin
@@ -179,7 +210,13 @@ module vga_mpc_admission_tb;
   // nothing is deleted or deferred in the expected ledger.
   always @(posedge clk)begin : ledger
     integer lane,axis;
-    bit departed;
+    integer old_budget,old_elapsed,old_phase,expected;
+    bit departed,apply_before,normal_before;
+    old_budget=dut.green_budget;old_elapsed=elapsed;old_phase=phase_id;
+    apply_before=dut.vga_apply_mpc_now;
+    normal_before=stage==0 && phase_id<4 && service_level==0;
+    expected=guarded_budget(old_budget,old_elapsed,dut.use_budget_value,
+      (phase_id==0)?q_ew_str:((phase_id==1)?q_ew_lft:((phase_id==2)?q_ns_str:q_ns_lft)));
     cycles++;
     if(rst)begin
       for(lane=0;lane<4;lane++)begin expected_q[lane]=0;served[lane]=0;end
@@ -198,6 +235,15 @@ module vga_mpc_admission_tb;
       end
     end
     #1;
+    if(!rst && normal_before && stage==0 && phase_id==old_phase && service_level==0)begin
+      if(apply_before)begin
+        guard_applies++;
+        check(dut.green_budget==expected,"actual adoption matches independent four-guard reference");
+      end else check(dut.green_budget==old_budget,"cached acceptance cannot change an active budget");
+      check(countdown>0,"ordinary GREEN cannot expose zero countdown");
+      check(countdown+5>=old_budget-old_elapsed,"one edge cannot remove more than four budget seconds plus one elapsed second");
+      if(old_budget-old_elapsed<=6)check(dut.green_budget==old_budget,"last six seconds lock the actual phase budget");
+    end
     check(q_ew_str==expected_q[0] && q_ew_lft==expected_q[1] && q_ns_str==expected_q[2] && q_ns_lft==expected_q[3],"four-movement arrival/service ledger");
     check(queue_ew==received[0]-served[0]-served[1] && queue_ns==received[1]-served[2]-served[3],"all actual arrivals remain queued or served");
     check(depart_toggle===expected_depart && manual_arrival_toggle===expected_manual,"no fabricated or discarded event toggle");
@@ -212,17 +258,17 @@ module vga_mpc_admission_tb;
   end
 
   initial begin
-    reset_case("MPC45 to15 shortening blocks terminal token, retains coincident manual arrival");
-    accept_budget(45);reach_elapsed(13);accept_budget(15);
-    check(countdown==2 && phase_total==15,"same-phase shortened total");
-    reach_elapsed(14);terminal(1,1,"shortened MPC green ends at15 with no extra service");clearance;
+    reset_case("MPC45 to15 at elapsed13 smoothly shortens to41, retaining terminal arrival");
+    extend_to_45;reach_elapsed(13);accept_budget(15);
+    check(countdown==28 && phase_total==41,"45 to15 proposal at elapsed13 adopts41 with28 real seconds remaining");
+    reach_elapsed(40);terminal(1,1,"guarded MPC green ends at41 with no extra service");clearance;
     check(phase_id==1 && service_level==0,"ordinary ring proceeds to EW left");
     left_two_per_second(1);
     while(!(stage==0 && phase_id==3))second;
     left_two_per_second(3);
 
     reset_case("urgent request terminates accepted MPC green at minimum");
-    accept_budget(45);reach_elapsed(14);
+    extend_to_45;reach_elapsed(14);
     priority_req=8;cycle(0,0,0,0);priority_req=0;
     terminal(1,0,"urgent pending ends accepted green without terminal departure");clearance;
     check(phase_id==2 && service_level==2 && countdown==15,"urgent target retains original fifteen-second hold");
@@ -231,19 +277,43 @@ module vga_mpc_admission_tb;
     @(posedge clk);#2;check(stage==1,"urgent hold finishes into original yellow");
 
     reset_case("pedestrian request terminates accepted MPC green at minimum");
-    accept_budget(45);reach_elapsed(14);ped_req=2;cycle(0,0,0,0);ped_req=0;
+    extend_to_45;reach_elapsed(14);ped_req=2;cycle(0,0,0,0);ped_req=0;
     terminal(1,0,"opposing pedestrian pending ends accepted green without terminal departure");clearance;
     check(phase_id==2 && service_level==0 && ped_green==2,"pedestrian arbitration keeps real parallel target");
 
     reset_case("MPC upper bound remains45 seconds");
-    accept_budget(63);reach_elapsed(44);
+    while(dut.green_budget<45)accept_budget(63);reach_elapsed(44);
     terminal(1,0,"bounded45 ends on time without a new token");
 
-    reset_case("first MPC acceptance coincides with phase ending");
+    reset_case("first MPC pulse at remaining6 and remaining5 locks the existing budget");
     reach_elapsed(14);
     check(!dut.mpc_phase_active && countdown==6,"no previous MPC ownership and old remaining is six");
+    accept_budget(15);check(countdown==6 && phase_total==20,"remaining6 rejects shortening");
+    second;accept_budget(45);check(countdown==5 && phase_total==20,"remaining5 rejects extension");
+    reach_elapsed(19);
     adaptive_budget_available=1;adaptive_budget_valid=1;adaptive_budget=15;adaptive_budget_phase=0;
-    terminal(1,1,"accept_now blocks first accepted proposal on its own terminal edge");
+    terminal(1,1,"locked MPC proposal on original terminal edge does not issue a departure");
+
+    reset_case("repeated fresh shortening respects elapsed+6 floor and locks that final window");
+    extend_to_45;reach_elapsed(30);
+    accept_budget(0);check(phase_total==41,"first lower-bound proposal is one minus4 step");
+    accept_budget(0);check(phase_total==37,"next fresh pulse may take one further minus4 step");
+    accept_budget(0);check(phase_total==36 && countdown==6,"shortening stops exactly at elapsed+6");
+    accept_budget(45);check(phase_total==36,"six-second lock wins over positive proposal");
+    second;accept_budget(45);check(countdown==5 && phase_total==36,"five-second lock preserves natural countdown");
+    reach_elapsed(35);terminal(1,0,"six-second protected window reaches its real terminal edge");
+
+    reset_case("empty straight movement with nonempty same-axis left cannot extend");
+    while(dut.green_budget<44)accept_budget(45);
+    repeat(30)begin cycle(0,1,0,0);second;end
+    check(q_ew_str==0 && q_ew_lft>0 && phase_total==44 && countdown>6,"actual service empties straight while left residents remain");
+    accept_budget(63);check(phase_total==44,"same-axis left queue cannot permit empty straight extension");
+    begin : empty_natural_countdown
+      integer before_count;
+      before_count=countdown;second;
+      check(countdown==before_count-1 && phase_total==44,"empty-movement guard does not pause the true second countdown");
+    end
+    reach_elapsed(43);terminal(1,0,"empty straight completes without a phantom departure");
 
     reset_case("runtime withdrawal cannot clear an already accepted stage");
     accept_budget(20);reach_elapsed(12);
@@ -288,7 +358,7 @@ module vga_mpc_admission_tb;
       check(queue_ew==ew_before-2 && queue_ns==ns_before-2,"night still drains each nonempty movement via stats.stage");
     end
     completed=1;
-    $display("VGA_MPC_ADMISSION_PASS scenarios=%0d checks=%0d cycles=%0d blocked_terminal_edges=%0d original_terminal_edges=%0d",scenarios,checks,cycles,blocked_edges,normal_edges);
+    $display("VGA_MPC_ADMISSION_PASS scenarios=%0d checks=%0d cycles=%0d blocked_terminal_edges=%0d original_terminal_edges=%0d guarded_applies=%0d cache_hold_checks=%0d",scenarios,checks,cycles,blocked_edges,normal_edges,guard_applies,cache_checks);
     $finish;
   end
   initial begin #1000000;$fatal(1,"MPC admission watchdog");end

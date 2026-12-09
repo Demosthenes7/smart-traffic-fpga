@@ -112,14 +112,43 @@ module smart_traffic_core #(
         stage==GREEN && phase_id<3'd4 && service_level==NORMAL && use_adapt &&
         use_adaptive_budget && use_budget_phase==phase_id[1:0]);
 `ifdef TRAFFIC_VGA
+    localparam integer VGA_MPC_LOCK_SEC = 6;
+    localparam integer VGA_MPC_MAX_STEP = 4;
+
+    reg [5:0] vga_active_mvt_q;
+    always @* begin
+        case(phase_id[1:0])
+            2'd0: vga_active_mvt_q=q_ew_str;
+            2'd1: vga_active_mvt_q=q_ew_lft;
+            2'd2: vga_active_mvt_q=q_ns_str;
+            default: vga_active_mvt_q=q_ns_lft;
+        endcase
+    end
+
     reg mpc_phase_active;
+    reg mpc_proposal_applied;
+    wire vga_mpc_fresh_valid=adaptive_budget_valid && adaptive_budget_available &&
+        !stats_valid && (adaptive_budget_phase==phase_id[1:0]);
+    wire vga_apply_mpc_now=accepting_mpc_now &&
+        (vga_mpc_fresh_valid || !mpc_proposal_applied);
     // A proposal changes the active VGA budget. Keep its admission contract
     // until this green actually ends, even if runtime/adaptive is switched off.
+    // The planner valid pulse publishes one proposal; its held cache must not
+    // repeat the four-second step on every 50 MHz clock.
     always @(posedge clk) begin
         if(rst || VGA_MODE==0 || stage!=GREEN || phase_id>=3'd4 ||
-           stage_n!=GREEN || phase_n!=phase_id)
+           stage_n!=GREEN || phase_n!=phase_id) begin
             mpc_phase_active<=1'b0;
-        else if(accepting_mpc_now) mpc_phase_active<=1'b1;
+            mpc_proposal_applied<=1'b0;
+        end else begin
+            if(accepting_mpc_now) mpc_phase_active<=1'b1;
+            if(stats_valid || !adaptive_budget_available)
+                mpc_proposal_applied<=1'b0;
+            else if(vga_mpc_fresh_valid)
+                mpc_proposal_applied<=vga_apply_mpc_now;
+            else if(vga_apply_mpc_now)
+                mpc_proposal_applied<=1'b1;
+        end
     end
 `endif
 
@@ -226,6 +255,46 @@ module smart_traffic_core #(
     endfunction
 
 `ifdef TRAFFIC_VGA
+    // Preserve the final six seconds, avoid extending an empty movement, and
+    // limit each newly published proposal to a single bounded adjustment.
+    function [5:0] vga_guarded_mpc_budget;
+        input [5:0] cur_budget;
+        input [5:0] cur_elapsed;
+        input [5:0] raw_proposed;
+        input [5:0] active_q;
+        integer cur_b, elap, prop, floor_b, ceil_b, tgt, lo, hi;
+        begin
+            cur_b=cur_budget;
+            elap=cur_elapsed;
+            if(cur_b <= elap+VGA_MPC_LOCK_SEC) begin
+                vga_guarded_mpc_budget=cur_budget;
+            end else begin
+                prop=raw_proposed;
+                if(prop < MIN_GREEN_SEC) prop=MIN_GREEN_SEC;
+                if(prop > MAX_GREEN_SEC) prop=MAX_GREEN_SEC;
+
+                floor_b=elap+VGA_MPC_LOCK_SEC;
+                if(floor_b < MIN_GREEN_SEC) floor_b=MIN_GREEN_SEC;
+                if(floor_b > MAX_GREEN_SEC) floor_b=MAX_GREEN_SEC;
+
+                ceil_b=(active_q==6'd0) ? cur_b : MAX_GREEN_SEC;
+                tgt=prop;
+                if(tgt < floor_b) tgt=floor_b;
+                if(tgt > ceil_b) tgt=ceil_b;
+
+                lo=cur_b-VGA_MPC_MAX_STEP;
+                hi=cur_b+VGA_MPC_MAX_STEP;
+                if(tgt < lo) tgt=lo;
+                if(tgt > hi) tgt=hi;
+
+                if(tgt < floor_b) tgt=floor_b;
+                if(tgt < MIN_GREEN_SEC) tgt=MIN_GREEN_SEC;
+                if(tgt > MAX_GREEN_SEC) tgt=MAX_GREEN_SEC;
+                vga_guarded_mpc_budget=tgt[5:0];
+            end
+        end
+    endfunction
+
     // Compile-time constant-folded 64-entry clearance LUT: zero runtime dividers,
     // Both movements use the requested conservative two-per-second clearance
     // table; is_left remains in the interface for the normal-budget caller.
@@ -419,8 +488,13 @@ module smart_traffic_core #(
         // green. Pure-logic VGA keeps its entry latch and the legacy branch
         // above retains its original policy. green_budget's existing register
         // drives phase_total combinationally in the output block below.
+`ifdef TRAFFIC_VGA
+        if(vga_apply_mpc_now)
+            budget_n=vga_guarded_mpc_budget(green_budget,elapsed,use_budget_value,vga_active_mvt_q);
+`else
         if(accepting_mpc_now)
             budget_n=bounded_vehicle_time(use_budget_value);
+`endif
 
         if(sec_tick) begin
             case(stage)
