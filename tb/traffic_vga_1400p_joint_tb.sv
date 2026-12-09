@@ -39,6 +39,7 @@ module traffic_vga_1400p_joint_tb;
   reg [5:0] night_steps_seen=0;reg night_wrap_seen=0,night_clean=0;
   reg [2:0] previous_night_step=0;
   integer maximum_night_entities=0;
+  integer left_pair_checks[0:1],left_arc_frames[0:1],left_min_distance2[0:1];
   integer backend_tokens[0:3],held_tokens[0:3],seen_tokens[0:3],crossed[0:3],baseline[0:3];
   integer crossing_this_frame[0:3];
   reg ledger_valid=0,ledger_epoch=0;
@@ -262,10 +263,42 @@ module traffic_vga_1400p_joint_tb;
       for(integer n=0;n<4;n++)crossing_this_frame[n]=0;
     end
   endtask
+  // Passive geometry observation from the actual scene projection cache.
+  // Check every lane0-vs3 / lane6-vs9 slot pair in the full car_in_box
+  // window, including asynchronously spaced real backend departure tokens.
+  task check_opposing_left_geometry;
+    integer axis,a,b,dx,dy,distance2;
+    reg simultaneous_arc;
+    begin
+      for(integer axis=0;axis<2;axis++)begin
+        simultaneous_arc=0;
+        for(integer sa=0;sa<6;sa++)begin
+          a=axis*36+sa;
+          for(integer sb=0;sb<6;sb++)begin
+            b=axis*36+18+sb;
+            if(fe.u_scene.car_active[a] && fe.u_scene.car_active[b] &&
+               fe.u_scene.car_in_box[a] && fe.u_scene.car_in_box[b])begin
+              dx=$signed(fe.u_scene.car_sx[a])-$signed(fe.u_scene.car_sx[b]);
+              dy=$signed(fe.u_scene.car_sy[a])-$signed(fe.u_scene.car_sy[b]);
+              distance2=dx*dx+dy*dy;
+              left_pair_checks[axis]++;
+              if(distance2<left_min_distance2[axis])left_min_distance2[axis]=distance2;
+              check(distance2>=2500,"actual opposing left-turn centers are less than50 pixels apart");
+              if($signed(fe.u_scene.car_d[a])>85 && $signed(fe.u_scene.car_d[a])<=336 &&
+                 $signed(fe.u_scene.car_d[b])>85 && $signed(fe.u_scene.car_d[b])<=336)
+                simultaneous_arc=1;
+            end
+          end
+        end
+        if(simultaneous_arc)left_arc_frames[axis]++;
+      end
+    end
+  endtask
   task check_physics;
     integer m,population,expected_credit;
     begin
       check(fe.frame_snapshot===packet,"frame changed in active physics scan without VBLANK");
+      check_opposing_left_geometry();
       check(fe.u_scene.bar_fill_w>=0 && fe.u_scene.bar_fill_w<=1000,"three-layer frame progress bar is out of range");
       if(fstage==0 && fcount==frame_ext[5:0])check(fe.u_scene.bar_fill_w==1000,"three-layer full phase must show100 percent bar");
       for(integer n=0;n<72;n++)begin
@@ -369,6 +402,9 @@ module traffic_vga_1400p_joint_tb;
     check(ai_trace!=0,"cannot open three-layer machine-readable trace");
     $fwrite(ai_trace,"second,samples,SW9,SW3_runtime,ext54_active,ext55_nn_ready,raw_nn_ready,nn_busy,forecast_source,forecast_ready,valid_samples,mpc_valid,core_mpc_available,mpc_budget,mpc_phase,phase,stage,elapsed,countdown,phase_total,ma8_budget_changes,nn_budget_changes\n");
     $display("JOINT_TIME_SCALE CLK_HZ=%0d sys_period_ns=%0.9f pixel_period_ns=%0.9f fastframe_pixels=%0d nominal_frames_per_second=60",SIM_CLK_HZ,2.0*SYS_HALF_NS,2.0*PIXEL_HALF_NS,FAST_FRAME_CYCLES);
+    for(integer axis=0;axis<2;axis++)begin
+      left_pair_checks[axis]=0;left_arc_frames[axis]=0;left_min_distance2[axis]=2147483647;
+    end
     for(integer n=0;n<4;n++)begin backend_tokens[n]=0;held_tokens[n]=0;seen_tokens[n]=0;crossed[n]=0;baseline[n]=0;end
     for(integer n=0;n<72;n++)begin previous_active[n]=0;previous_d[n]=0;end
     sys_clocks(5);KEY=15;repeat(5)@(negedge pixel_clk);video_reset=0;
@@ -426,6 +462,10 @@ module traffic_vga_1400p_joint_tb;
     @(negedge sys_clk);SW[3]=0;
     while(!(fe.u_scene.stage==0 && !fe.u_scene.phase_id[0] && fe.u_scene.ped_green!=0 && fe.u_scene.countdown==fe.u_scene.phase_total && !fe.frame_ext[54] && !fe.frame_ext[55] && active_cars()>0))@(negedge pixel_clk);
     pause_request=1;wait(pause_ack);dump_frame("evidence/1400p/joint-day-concurrent.ppm");
+    for(integer axis=0;axis<2;axis++)begin
+      check(left_pair_checks[axis]>0 && left_arc_frames[axis]>=20,"actual backend run omitted sustained simultaneous opposing left-turn arcs");
+      $display("JOINT_LEFT_GEOMETRY_PASS axis=%0d pair_checks=%0d simultaneous_arc_frames=%0d min_distance2=%0d min_distance_px=%0.6f",axis,left_pair_checks[axis],left_arc_frames[axis],left_min_distance2[axis],$sqrt(1.0*left_min_distance2[axis]));
+    end
     $fclose(trace);$fclose(events);$fclose(ai_trace);completed=1;
     $display("TRAFFIC_VGA_1400P_JOINT_PASS checks=%0d frames=%0d captures=%0d night_steps=%b max_night_entities=%0d layers=3 MA8_sample=%0d NN_sample=%0d NN_cycles=%0d actual_MA8_changes=%0d actual_NN_changes=%0d",checks,frames,captures,night_steps_seen,maximum_night_entities,ma8_first_sample,nn_first_sample,nn_latency_cycles,ma8_budget_changes,nn_budget_changes);
     $finish;

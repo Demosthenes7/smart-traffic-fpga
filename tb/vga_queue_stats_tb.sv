@@ -58,7 +58,7 @@ module queue_stats_case #(
         // Service only cars already resident before this clock's arrivals.
         for(lane=0;lane<4;lane++)if(q[lane]>0 &&
           ((stage==3 && sec_tick) || (stage!=3 && veh_green[lane] &&
-           ((lane%2==0 && (sec_tick||half_tick)) || (lane%2==1 && sec_tick)))))begin
+           (sec_tick||half_tick))))begin
             q[lane]--;serviced[lane]++;expected_depart[lane]=~expected_depart[lane];
         end
         for(axis=0;axis<2;axis++)begin
@@ -163,18 +163,21 @@ module queue_stats_case #(
     check(q_ew_str==2 && q_ew_lft==1 && manual_lane_is_left[0]==1,"coincident auto then manual must allocate manual to left rotor2");
     check(flow_ew==(2+((HIGH==1)?1:0)) && flow_ns==1,"publication edge includes both automatic and manual arrivals in its own window");
 
-    // 6. Four independent service flows; left ignores half ticks; straight
-    // uses second and half-second slots with two separately observable flips.
+    // 6. Four independent daytime service flows all use second and half-second
+    // slots, with one separately observable event flip for each resident car.
     reset_case(0,0);
     repeat(9)begin step(0,0,1,0,0,0,0);step(0,0,1,1,0,0,0);end
     old_depart=depart_toggle;
     step(1,0,0,0,0,0,1);check(q_ew_str==5 && q_ew_lft==3 && q_ns_str==6,"EW straight second does not touch other movements");
     check(depart_toggle==(old_depart^1),"first straight car flips its event bit");
     step(0,1,0,0,0,0,1);check(q_ew_str==4 && depart_toggle==old_depart,"half-second releases the second car as a second distinct flip");
-    step(0,1,0,0,0,0,2);check(q_ew_lft==3,"left turn cannot depart at half-second point");
-    step(1,0,0,0,0,0,2);check(q_ew_lft==2 && q_ew_str==4,"left second releases exactly its own car");
+    old_depart=depart_toggle;
+    step(0,1,0,0,0,0,2);check(q_ew_lft==2 && depart_toggle==(old_depart^2),"EW left half-second releases one resident and flips only its own event bit");
+    step(1,0,0,0,0,0,2);check(q_ew_lft==1 && q_ew_str==4 && depart_toggle==old_depart,"EW left second releases a second distinct resident and event flip");
     step(0,1,0,0,0,0,4);check(q_ns_str==5 && q_ns_lft==3,"NS straight half slot isolated");
     step(1,0,0,0,0,0,8);check(q_ns_lft==2 && q_ns_str==5,"NS left second isolated");
+    old_depart=depart_toggle;
+    step(0,1,0,0,0,0,8);check(q_ns_lft==1 && q_ns_str==5 && depart_toggle==(old_depart^8),"NS left half slot releases its own second resident and event flip");
     old_q0=q_ew_str;old_q1=q_ns_str;old_depart=depart_toggle;
     step(1,1,0,0,0,0,15);
     check(q_ew_str==old_q0-1 && q_ns_str==old_q1-1 && depart_toggle==(old_depart^15),"coincident sec/half coalesces into at most one departure per movement");

@@ -227,7 +227,8 @@ module smart_traffic_core #(
 
 `ifdef TRAFFIC_VGA
     // Compile-time constant-folded 64-entry clearance LUT: zero runtime dividers,
-    // 100% bit-exact to (queued * 3*P + ...) / (3*P - 1) for any period parameter.
+    // Both movements use the requested conservative two-per-second clearance
+    // table; is_left remains in the interface for the normal-budget caller.
     function [5:0] vga_clear_lut;
         input [5:0] q;
         input [1:0] r;
@@ -239,24 +240,21 @@ module smart_traffic_core #(
                 if (q == i[5:0]) begin
                     case (r)
                         2'd1: begin
-                            num = is_left ? (i*(3*VGA_LOW_PERIOD_SEC)+(3*VGA_LOW_PERIOD_SEC-2))
-                                          : (i*(3*VGA_LOW_PERIOD_SEC)+(6*VGA_LOW_PERIOD_SEC-3));
-                            den = is_left ? (3*VGA_LOW_PERIOD_SEC-1) : (6*VGA_LOW_PERIOD_SEC-2);
+                            num = i*(3*VGA_LOW_PERIOD_SEC)+(6*VGA_LOW_PERIOD_SEC-3);
+                            den = 6*VGA_LOW_PERIOD_SEC-2;
                             res = num / den;
                         end
                         2'd2: begin
-                            num = is_left ? (i*(3*VGA_MEDIUM_PERIOD_SEC)+(3*VGA_MEDIUM_PERIOD_SEC-2))
-                                          : (i*(3*VGA_MEDIUM_PERIOD_SEC)+(6*VGA_MEDIUM_PERIOD_SEC-3));
-                            den = is_left ? (3*VGA_MEDIUM_PERIOD_SEC-1) : (6*VGA_MEDIUM_PERIOD_SEC-2);
+                            num = i*(3*VGA_MEDIUM_PERIOD_SEC)+(6*VGA_MEDIUM_PERIOD_SEC-3);
+                            den = 6*VGA_MEDIUM_PERIOD_SEC-2;
                             res = num / den;
                         end
                         2'd3: begin
-                            num = is_left ? (i*(3*VGA_HIGH_PERIOD_SEC)+(3*VGA_HIGH_PERIOD_SEC-2))
-                                          : (i*(3*VGA_HIGH_PERIOD_SEC)+(6*VGA_HIGH_PERIOD_SEC-3));
-                            den = is_left ? (3*VGA_HIGH_PERIOD_SEC-1) : (6*VGA_HIGH_PERIOD_SEC-2);
+                            num = i*(3*VGA_HIGH_PERIOD_SEC)+(6*VGA_HIGH_PERIOD_SEC-3);
+                            den = 6*VGA_HIGH_PERIOD_SEC-2;
                             res = num / den;
                         end
-                        default: res = is_left ? i : ((i + 1) >> 1);
+                        default: res = (i + 1) >> 1;
                     endcase
                     vga_clear_lut = (res > 63) ? 6'd63 : res[5:0];
                 end

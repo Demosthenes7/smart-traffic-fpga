@@ -75,7 +75,7 @@ module vga_backend_core_tb;
  .q_ew_str(q_ew_str),.q_ew_lft(q_ew_lft),.q_ns_str(q_ns_str),.q_ns_lft(q_ns_lft),
  .arr_rate_ew(arr_rate_ew),.arr_rate_ns(arr_rate_ns),
  .phase_total(phase_total),.veh_cd_valid(veh_cd_valid),.ped_cd_valid(ped_cd_valid),
- .ped_flash(ped_flash),.ped_countdown(ped_countdown)
+ .ped_flash(ped_flash),.ped_countdown(ped_countdown),.vga_service_green()
  );
  smart_traffic_core #(.VGA_MODE(0),.PREDICTION_MODE(5),.PREDICTION_FRAC_BITS(4)) legacy(
  .clk(clk),.rst(rst),.sec_tick(sec_tick),.plan_req(plan_req),.adapt_enable(adapt_enable),
@@ -98,7 +98,7 @@ module vga_backend_core_tb;
  .pending_ped(legacy_pending_ped),
  .elapsed(legacy_elapsed),
  .q_ew_str(6'd0),.q_ew_lft(6'd0),.q_ns_str(6'd0),.q_ns_lft(6'd0),
- .arr_rate_ew(2'd0),.arr_rate_ns(2'd0),.phase_total(),.veh_cd_valid(),.ped_cd_valid(),.ped_flash(),.ped_countdown()
+ .arr_rate_ew(2'd0),.arr_rate_ns(2'd0),.phase_total(),.veh_cd_valid(),.ped_cd_valid(),.ped_flash(),.ped_countdown(),.vga_service_green()
  );
  smart_traffic_core_frozen #(.PREDICTION_MODE(5),.PREDICTION_FRAC_BITS(4)) frozen(
  .clk(clk),.rst(rst),.sec_tick(sec_tick),.plan_req(plan_req),.adapt_enable(adapt_enable),
@@ -224,8 +224,8 @@ module vga_backend_core_tb;
    check(dut.vga_normal_budget(1,p,0,0,0)==15,"offpeak all15");
    for(r=0;r<4;r=r+1)for(q=0;q<64;q=q+1)begin
     period=(r==1)?6:(r==2)?3:(r==3)?2:0;
-    if(period==0)expected=p[0]?q:((q+1)/2);
-    else begin num=q*3*period;den=p[0]?(3*period-1):(6*period-2);expected=(num+den-1)/den;end
+    if(period==0)expected=(q+1)/2;
+    else begin num=q*(3*period)+(6*period-3);den=6*period-2;expected=num/den;end
     if(!p[0])begin
      expected=expected+q/4;
      straight_floor=(r==3)?20:(r==2)?17:15;
@@ -294,18 +294,18 @@ module vga_backend_core_tb;
   @(negedge clk);q_ew_str=0;queue_ew=0;
   hold_locked_green(0,45);
 
-  reset_case("actual left high-queue budget saturates45 and remains locked");
+  reset_case("actual left high-queue two-per-second budget is32 and remains locked");
   @(negedge clk);adapt_enable=1;q_ew_lft=63;queue_ew=63;arr_rate_ew=0;
-  await_phase(1,0);check(countdown==45&&phase_total==45,"left63 net-clearance saturates at45 without arrival-band contribution");
+  await_phase(1,0);check(countdown==32&&phase_total==32,"left ceil(63/2)=32 without straight headroom or arrival-band contribution");
   @(negedge clk);q_ew_lft=0;queue_ew=0;
-  hold_locked_green(1,45);
+  hold_locked_green(1,32);
 
   reset_case("phase-entry adaptive latch and SW9 next normal phase");
   q_ew_str=60;arr_rate_ew=3;queue_ew=80;flow_ew=3;second;check(dut.green_budget==20,"adaptive off entry20");
   seconds(5);adapt_enable=1;q_ew_str=63;q_ew_lft=63;queue_ew=120;flow_ew=3;seconds(5);
   check(countdown==10&&dut.green_budget==20,"SW9/demand cannot jump or repeat active countdown");
-  await_phase(1,0);check(countdown==45&&phase_total==45,"next left applies bounded45 adaptive budget");
-  adapt_enable=0;seconds(5);check(countdown==40,"SW9 off does not shrink green");await_phase(2,0);check(countdown==20,"SW9 off applies next normal entry");
+  await_phase(1,0);check(countdown==38&&phase_total==38,"next left applies conservative high-rate ceil(63*6/10)=38 adaptive budget");
+  adapt_enable=0;seconds(5);check(countdown==33,"SW9 off does not shrink green");await_phase(2,0);check(countdown==20,"SW9 off applies next normal entry");
 
   reset_case("current steady request immediately served, other direction waits minimum");
   second;pedestrian(1);check(pending_ped==0,"EW key served by current steady EW parallel green");

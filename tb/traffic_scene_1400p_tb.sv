@@ -24,6 +24,21 @@ module traffic_scene_1400p_tb;
 
     integer errs = 0;
 
+    // Actual cached projection observations. These values are produced by the
+    // RTL serial y=1052 scan, not by a software trajectory reconstruction.
+    integer geometry_frame = 0;
+    integer geometry_pair_checks[0:1];
+    integer geometry_arc_frames[0:1];
+    integer geometry_min_d2[0:1];
+    integer geometry_min_frame[0:1];
+    integer geometry_min_i[0:1], geometry_min_j[0:1];
+    integer geometry_starts[0:1], geometry_completions[0:1];
+    integer geometry_pairs_file, geometry_actors_file, geometry_json_file;
+    reg geometry_prev_active[0:71], geometry_launched[0:71];
+    integer geometry_prev_d[0:71], geometry_prev_x[0:71], geometry_prev_y[0:71];
+    reg [5:0] geometry_milestones[0:71];
+
+
     // Pack helpers matching frozen 69+64-bit contract
     function [68:0] make_status;
         input [3:0] vr, vy, vg;
@@ -55,28 +70,24 @@ module traffic_scene_1400p_tb;
         end
     endfunction
 
-    // Fast physics step: clocks VBLANK y = 1051..1053 (805 cycles = 1 full physics frame!)
+    // One complete real serial VBLANK physics/projection update. Inputs change
+    // on falling edges, and assertions read after the final nonblocking commit.
     task step_frame;
         integer k;
         begin
-            y = 11'd1051;
             for (k = 0; k <= 592; k = k + 1) begin
-                x = k[10:0];
-                @(posedge clk);
+                @(negedge clk); y = 11'd1051; x = k[10:0];
             end
-            y = 11'd1052;
             for (k = 0; k <= 291; k = k + 1) begin
-                x = k[10:0];
-                @(posedge clk);
+                @(negedge clk); y = 11'd1052; x = k[10:0];
             end
-            y = 11'd1053;
             for (k = 0; k <= 67; k = k + 1) begin
-                x = k[10:0];
-                @(posedge clk);
+                @(negedge clk); y = 11'd1053; x = k[10:0];
             end
-            y = 11'd0;
-            x = 11'd0;
-            @(posedge clk);
+            @(negedge clk); y = 11'd0; x = 11'd0;
+            @(posedge clk); #1;
+            geometry_frame = geometry_frame + 1;
+            check_geometry_frame();
         end
     endtask
 
@@ -114,9 +125,11 @@ module traffic_scene_1400p_tb;
         input  [10:0] sy;
         output [23:0] col;
         begin
+            @(negedge clk);
             x = sx;
             y = sy;
             @(posedge clk); // s0
+            @(negedge clk);
             x = 11'd1399; y = 11'd1049;
             @(posedge clk); // s1
             @(posedge clk); // s2
@@ -213,15 +226,211 @@ module traffic_scene_1400p_tb;
         end
     endfunction
 
+
+    task check_geometry_frame;
+        integer axis, ia, ib, a, b, dx, dy, d2, cache_id;
+        reg both_on_arc;
+        begin
+            // This uses the full RTL car_in_box window (+/-200 px), which
+            // includes the required intersection window (+/-175 px).
+            for (axis = 0; axis < 2; axis = axis + 1) begin
+                both_on_arc = 1'b0;
+                for (ia = 0; ia < 6; ia = ia + 1) begin
+                    a = axis * 36 + ia;
+                    for (ib = 0; ib < 6; ib = ib + 1) begin
+                        b = axis * 36 + 18 + ib;
+                        if (dut.car_active[a] && dut.car_active[b] &&
+                            dut.car_in_box[a] && dut.car_in_box[b]) begin
+                            dx = $signed(dut.car_sx[a]) - $signed(dut.car_sx[b]);
+                            dy = $signed(dut.car_sy[a]) - $signed(dut.car_sy[b]);
+                            d2 = dx * dx + dy * dy;
+                            geometry_pair_checks[axis] = geometry_pair_checks[axis] + 1;
+                            if (d2 < geometry_min_d2[axis]) begin
+                                geometry_min_d2[axis] = d2;
+                                geometry_min_frame[axis] = geometry_frame;
+                                geometry_min_i[axis] = a; geometry_min_j[axis] = b;
+                            end
+                            if ($signed(dut.car_d[a]) > 85 && $signed(dut.car_d[a]) <= 336 &&
+                                $signed(dut.car_d[b]) > 85 && $signed(dut.car_d[b]) <= 336)
+                                both_on_arc = 1'b1;
+                            $fwrite(geometry_pairs_file,"%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d\n",
+                                geometry_frame,axis,a,b,$signed(dut.car_d[a]),$signed(dut.car_d[b]),
+                                $signed(dut.car_sx[a]),$signed(dut.car_sy[a]),
+                                $signed(dut.car_sx[b]),$signed(dut.car_sy[b]),d2);
+                            if (d2 < 2500) begin
+                                $display("FAIL GEO_PAIR frame=%0d axis=%0d ids=%0d/%0d d=%0d/%0d xy=%0d,%0d/%0d,%0d distance2=%0d < 2500",
+                                    geometry_frame,axis,a,b,$signed(dut.car_d[a]),$signed(dut.car_d[b]),
+                                    $signed(dut.car_sx[a]),$signed(dut.car_sy[a]),
+                                    $signed(dut.car_sx[b]),$signed(dut.car_sy[b]),d2);
+                                errs = errs + 1;
+                            end
+                        end
+                    end
+                end
+                if (both_on_arc) geometry_arc_frames[axis] = geometry_arc_frames[axis] + 1;
+            end
+            // Check the renderer's copied inbox metadata against the per-object
+            // projection cache, preserving the frozen capacity of 16 entries.
+            if (dut.inbox_cnt > 16) begin
+                $display("FAIL GEO_CACHE frame=%0d inbox_cnt=%0d",geometry_frame,dut.inbox_cnt);
+                errs = errs + 1;
+            end
+            for (ia = 0; ia < 16; ia = ia + 1) begin
+                if (dut.inbox_v[ia]) begin
+                    cache_id = dut.inbox_lane[ia] * 6 + dut.inbox_slot[ia];
+                    if (cache_id >= 72 || !dut.car_active[cache_id] || !dut.car_in_box[cache_id] ||
+                        dut.inbox_sx[ia] !== dut.car_sx[cache_id] ||
+                        dut.inbox_sy[ia] !== dut.car_sy[cache_id] ||
+                        dut.inbox_rot[ia] !== dut.car_rot[cache_id]) begin
+                        $display("FAIL GEO_CACHE frame=%0d entry=%0d object=%0d",geometry_frame,ia,cache_id);
+                        errs = errs + 1;
+                    end
+                end
+            end
+            for (ia = 0; ia < 72; ia = ia + 1)
+                if (dut.car_active[ia] && $signed(dut.car_d[ia]) >= 760) begin
+                    $display("FAIL GEO_LIFETIME frame=%0d active object=%0d d=%0d >=760",geometry_frame,ia,$signed(dut.car_d[ia]));
+                    errs = errs + 1;
+                end
+        end
+    endtask
+
+    // Start from a real red queue, deliver one movement departure token every
+    // 30 animation frames (daytime 2/s), then allow yellow/all-red clearance.
+    // No RTL state, enables, car arrays or projection registers are forced.
+    task run_left_geometry;
+        input integer axis;
+        integer f, n, id, base, remain, d, dx, dy, dep_bit;
+        reg [3:0] green_mask, yellow_mask;
+        reg off_map;
+        begin
+            base = axis * 36;
+            dep_bit = (axis == 0) ? 51 : 53;
+            green_mask = (axis == 0) ? 4'b0010 : 4'b1000;
+            @(negedge clk); reset = 1'b1;
+            repeat (4) @(negedge clk);
+            reset = 1'b0;
+            status = make_status(4'b1111,4'b0000,4'b0000,2'b00,
+                (axis == 0) ? 3'd1 : 3'd3,3'd2,6'd1,2'd1,2'd0,4'd0,2'd0,
+                (axis == 0) ? 8'd12 : 8'd0,(axis == 1) ? 8'd12 : 8'd0,8'd0,8'd0,1'b0);
+            ext = make_ext(6'd1,6'd0,2'd0,1'b0,2'd0,2'd0,2'd0,2'd0,1'b0,
+                6'd0,(axis == 0) ? 6'd12 : 6'd0,6'd0,(axis == 1) ? 6'd12 : 6'd0,2'd0,4'd0);
+            step_frames(2);
+            for (n = 0; n < 72; n = n + 1) begin
+                geometry_prev_active[n] = dut.car_active[n];
+                geometry_prev_d[n] = $signed(dut.car_d[n]);
+                geometry_prev_x[n] = $signed(dut.car_sx[n]);
+                geometry_prev_y[n] = $signed(dut.car_sy[n]);
+                geometry_launched[n] = 1'b0;
+                geometry_milestones[n] = (dut.car_active[n] && $signed(dut.car_d[n]) <= 0) ? 6'b000001 : 6'b000000;
+            end
+            $display("GEO_SEQUENCE_BEGIN axis=%0d frame=%0d real_red_queue=%0d",axis,geometry_frame,count_active_cars());
+            for (f = 1; f <= 620; f = f + 1) begin
+                remain = (f <= 360) ? 12 - (f / 30) : 0;
+                if (f <= 360) begin
+                    status = make_status(~green_mask,4'd0,green_mask,2'd0,
+                        (axis == 0) ? 3'd1 : 3'd3,3'd0,6'd15,2'd1,2'd0,4'd0,2'd0,
+                        (axis == 0) ? remain[7:0] : 8'd0,(axis == 1) ? remain[7:0] : 8'd0,8'd0,8'd0,1'b0);
+                    if ((f % 30) == 0) ext[dep_bit] = ~ext[dep_bit];
+                end else begin
+                    yellow_mask = (f <= 400) ? green_mask : 4'd0;
+                    status = make_status(~yellow_mask,yellow_mask,4'd0,2'd0,
+                        (axis == 0) ? 3'd1 : 3'd3,(f <= 400) ? 3'd1 : 3'd2,6'd1,
+                        2'd1,2'd0,4'd0,2'd0,8'd0,8'd0,8'd0,8'd0,1'b0);
+                end
+                ext[5:0] = (f <= 360) ? 6'd15 : 6'd1;
+                ext[35:30] = (axis == 0) ? remain[5:0] : 6'd0;
+                ext[47:42] = (axis == 1) ? remain[5:0] : 6'd0;
+                step_frame();
+                for (n = 0; n < 12; n = n + 1) begin
+                    id = base + ((n < 6) ? n : n + 12);
+                    d = $signed(dut.car_d[id]);
+                    if (dut.car_active[id]) begin
+                        if (d <= 0 && !geometry_launched[id]) geometry_milestones[id] = 6'b000001;
+                        if (geometry_prev_active[id] && geometry_prev_d[id] <= 0 && d > 0) begin
+                            geometry_launched[id] = 1'b1;
+                            geometry_starts[axis] = geometry_starts[axis] + 1;
+                            if (f > 360 || !dut.veh_green[(axis == 0) ? 1 : 3]) begin
+                                $display("FAIL GEO_GRANT axis=%0d frame=%0d id=%0d",axis,geometry_frame,id);
+                                errs = errs + 1;
+                            end
+                        end
+                        if (geometry_launched[id]) begin
+                            if (d > 0 && d <= 85) geometry_milestones[id][1] = 1'b1;
+                            if (d > 85 && d <= 101) geometry_milestones[id][2] = 1'b1;
+                            if (d >= 202 && d <= 218) geometry_milestones[id][3] = 1'b1;
+                            if (d >= 320 && d <= 336) geometry_milestones[id][4] = 1'b1;
+                            if (d > 336) geometry_milestones[id][5] = 1'b1;
+                            if (geometry_prev_active[id] && geometry_prev_d[id] > 0) begin
+                                dx = $signed(dut.car_sx[id]) - geometry_prev_x[id];
+                                dy = $signed(dut.car_sy[id]) - geometry_prev_y[id];
+                                if (d < geometry_prev_d[id] || d > geometry_prev_d[id] + 4 ||
+                                    dx < -9 || dx > 9 || dy < -9 || dy > 9) begin
+                                    $display("FAIL GEO_CONTINUITY axis=%0d frame=%0d id=%0d d=%0d->%0d delta_xy=%0d,%0d",
+                                        axis,geometry_frame,id,geometry_prev_d[id],d,dx,dy);
+                                    errs = errs + 1;
+                                end
+                            end
+                        end
+                    end else if (geometry_launched[id]) begin
+                        // Full car sprite (18 px half-length) must have left
+                        // x=0..1049/y=28..1049 before the d>=760 retirement.
+                        case (id / 6)
+                            0: off_map = (geometry_prev_y[id] + 18 < 28);
+                            3: off_map = (geometry_prev_y[id] - 18 >= 1050);
+                            6: off_map = (geometry_prev_x[id] - 18 >= 1050);
+                            default: off_map = (geometry_prev_x[id] + 18 < 0);
+                        endcase
+                        if (geometry_prev_d[id] < 756 || geometry_milestones[id] != 6'b111111 || !off_map) begin
+                            $display("FAIL GEO_EXIT axis=%0d frame=%0d id=%0d last_d=%0d stages=%b off_map=%b",
+                                axis,geometry_frame,id,geometry_prev_d[id],geometry_milestones[id],off_map);
+                            errs = errs + 1;
+                        end else begin
+                            geometry_completions[axis] = geometry_completions[axis] + 1;
+                            $display("GEO_COMPLETE axis=%0d frame=%0d id=%0d last_d=%0d stages=%b off_map=%b",
+                                axis,geometry_frame,id,geometry_prev_d[id],geometry_milestones[id],off_map);
+                        end
+                        geometry_launched[id] = 1'b0;
+                    end
+                    $fwrite(geometry_actors_file,"%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%b\n",
+                        geometry_frame,axis,f,id,dut.car_active[id],d,$signed(dut.car_sx[id]),
+                        $signed(dut.car_sy[id]),dut.car_in_box[id],geometry_milestones[id]);
+                    geometry_prev_active[id] = dut.car_active[id];
+                    geometry_prev_d[id] = d;
+                    geometry_prev_x[id] = $signed(dut.car_sx[id]);
+                    geometry_prev_y[id] = $signed(dut.car_sy[id]);
+                end
+            end
+            if (geometry_starts[axis] != 12 || geometry_completions[axis] != 12 || geometry_arc_frames[axis] < 20) begin
+                $display("FAIL GEO_COVERAGE axis=%0d starts=%0d completed=%0d simultaneous_arc_frames=%0d",
+                    axis,geometry_starts[axis],geometry_completions[axis],geometry_arc_frames[axis]);
+                errs = errs + 1;
+            end
+            $display("GEO_ACTUAL_FRAMES axis=%0d pair_checks=%0d simultaneous_arc_frames=%0d starts=%0d completed=%0d min_distance2=%0d min_distance_px=%0.6f frame=%0d ids=%0d/%0d",
+                axis,geometry_pair_checks[axis],geometry_arc_frames[axis],geometry_starts[axis],geometry_completions[axis],
+                geometry_min_d2[axis],$sqrt(1.0*geometry_min_d2[axis]),geometry_min_frame[axis],geometry_min_i[axis],geometry_min_j[axis]);
+        end
+    endtask
+
     reg [23:0] p1, p2, p3;
     integer c_before, c_after, nf, night_entities, max_night_entities;
     reg [5:0] night_steps_seen;
     integer mid_box_cars;
 
     initial begin
+        geometry_pairs_file = $fopen("geometry-pairs.csv","w");
+        geometry_actors_file = $fopen("geometry-actors.csv","w");
+        if (geometry_pairs_file == 0 || geometry_actors_file == 0) $fatal(1,"cannot open geometry traces");
+        $fwrite(geometry_pairs_file,"frame,axis,id_a,id_b,d_a,d_b,x_a,y_a,x_b,y_b,distance2\n");
+        $fwrite(geometry_actors_file,"frame,axis,sequence_frame,id,active,d,x,y,in_box,milestones\n");
+        for (integer ga=0; ga<2; ga=ga+1) begin
+            geometry_pair_checks[ga]=0; geometry_arc_frames[ga]=0; geometry_min_d2[ga]=2147483647;
+            geometry_min_frame[ga]=-1; geometry_min_i[ga]=-1; geometry_min_j[ga]=-1;
+            geometry_starts[ga]=0; geometry_completions[ga]=0;
+        end
         // Reset DUT
         reset = 1'b1;
-        repeat (6) @(posedge clk);
+        repeat (6) @(negedge clk);
         reset = 1'b0;
 
         // =====================================================================
@@ -304,9 +513,9 @@ module traffic_scene_1400p_tb;
         dump_frame_p6("evidence/1400p/1400p-ew-straight-ped-concurrent.ppm");
 
         // =====================================================================
-        // FRAME 2: EW Left-Turn on Yellow (Smooth R=56 Arc, Zero Vanishing!)
+        // FRAME 2: EW Left-Turn on Yellow (Smooth R=160 Arc, Zero Vanishing!)
         // =====================================================================
-        // First run green left-turn so cars enter the R=56 arc
+        // First run green left-turn so cars enter the R=160 arc
         status = make_status(
             4'b1101, 4'b0000, 4'b0010, // EW_LFT green
             2'b00, 3'd1, 3'd0, 6'd10,
@@ -322,7 +531,7 @@ module traffic_scene_1400p_tb;
         );
         step_frames(12);
 
-        // Switch to Yellow stage=1 and step 6 frames -> mid-arc cars (at 45 deg!) MUST stay active!
+        // Switch to Yellow stage=1 and step 6 frames -> mid-arc cars (on the continuous arc!) MUST stay active!
         status = make_status(
             4'b1101, 4'b0010, 4'b0000, // EW_LFT yellow
             2'b00, 3'd1, 3'd1, 6'd2,   // stage=1 (YELLOW), cd=2/3
@@ -346,7 +555,7 @@ module traffic_scene_1400p_tb;
             $display("FAIL A2b: Left-turn cars vanished on yellow!");
             errs = errs + 1;
         end else begin
-            $display("PASS A2b: %0d left-turn vehicles smoothly completing R=56 arc through yellow", mid_box_cars);
+            $display("PASS A2b: %0d left-turn vehicles smoothly completing R=160 arc through yellow", mid_box_cars);
         end
 
         dump_frame_p6("evidence/1400p/1400p-ew-left-turn-yellow.ppm");
@@ -483,8 +692,17 @@ module traffic_scene_1400p_tb;
         ext[54] = 1'b0; // NN readiness alone must not select the AI layer.
         check_mode_borders(24'h2f475b, 24'h55ccff, 24'h2f475b);
 
+        run_left_geometry(0);
+        run_left_geometry(1);
+        $fclose(geometry_pairs_file); $fclose(geometry_actors_file);
+        geometry_json_file = $fopen("geometry-result.json","w");
+        $fwrite(geometry_json_file,"{\"errors\":%0d,\"physics_frames\":%0d,\"threshold_distance2\":2500,\"ew_pair_checks\":%0d,\"ns_pair_checks\":%0d,\"ew_min_distance2\":%0d,\"ns_min_distance2\":%0d,\"ew_simultaneous_arc_frames\":%0d,\"ns_simultaneous_arc_frames\":%0d,\"ew_starts\":%0d,\"ns_starts\":%0d,\"ew_completed\":%0d,\"ns_completed\":%0d}\n",
+            errs,geometry_frame,geometry_pair_checks[0],geometry_pair_checks[1],geometry_min_d2[0],geometry_min_d2[1],
+            geometry_arc_frames[0],geometry_arc_frames[1],geometry_starts[0],geometry_starts[1],geometry_completions[0],geometry_completions[1]);
+        $fclose(geometry_json_file);
+
         if (errs == 0)
-            $display("PASS: traffic_scene_1400p_tb (all assertions passed & 6 1400x1050 frames dumped)");
+            $display("PASS: traffic_scene_1400p_tb (all assertions passed, 6 raster frames, real EW/NS left-turn geometry and lifecycle)");
         else
             $display("FAIL: traffic_scene_1400p_tb had %0d errors", errs);
         $finish;

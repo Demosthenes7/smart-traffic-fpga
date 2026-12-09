@@ -158,6 +158,21 @@ module vga_mpc_admission_tb;
       second;check(stage==0 && elapsed==0 && !dut.mpc_phase_active,"next green starts without stale ownership");
     end
   endtask
+  task left_two_per_second(input integer lane);
+    integer resident_before;
+    reg [3:0] token_before;
+    begin
+      check(stage==0 && phase_id==lane && lane[0] && elapsed==0,"left rate test starts at a real left green entry");
+      resident_before=(lane==1)?q_ew_lft:q_ns_lft;token_before=depart_toggle;
+      cycle(0,1,0,0);
+      check(((lane==1)?q_ew_lft:q_ns_lft)==resident_before-1 &&
+            depart_toggle==(token_before^(4'b1<<lane)),"real left half-second admits exactly one resident and one event flip");
+      second;
+      check(((lane==1)?q_ew_lft:q_ns_lft)==resident_before-2 && depart_toggle==token_before,
+            "real left second admits the second resident with its distinct event flip");
+      $display("MPC_ADMISSION_LEFT_RATE phase=%0d residents_before=%0d after_half_and_sec=%0d departures=2",lane,resident_before,(lane==1)?q_ew_lft:q_ns_lft);
+    end
+  endtask
 
   // Independent conservation ledger for actual manual arrivals and emitted
   // services. It also checks the exact token result on the blocked edge;
@@ -173,7 +188,7 @@ module vga_mpc_admission_tb;
     end else begin
       for(lane=0;lane<4;lane++)begin
         departed=expected_q[lane]>0 && ((stage==3 && sec_tick) ||
-          (stage!=3 && vga_service_green[lane] && (sec_tick || (lane%2==0 && half_tick))));
+          (stage!=3 && vga_service_green[lane] && (sec_tick || half_tick)));
         if(departed)begin expected_q[lane]--;served[lane]++;expected_depart[lane]=~expected_depart[lane];end
       end
       if(manual_pulse)begin
@@ -202,6 +217,9 @@ module vga_mpc_admission_tb;
     check(countdown==2 && phase_total==15,"same-phase shortened total");
     reach_elapsed(14);terminal(1,1,"shortened MPC green ends at15 with no extra service");clearance;
     check(phase_id==1 && service_level==0,"ordinary ring proceeds to EW left");
+    left_two_per_second(1);
+    while(!(stage==0 && phase_id==3))second;
+    left_two_per_second(3);
 
     reset_case("urgent request terminates accepted MPC green at minimum");
     accept_budget(45);reach_elapsed(14);
@@ -261,7 +279,12 @@ module vga_mpc_admission_tb;
     second;check(stage==3 && vga_service_green==0,"night has no green permit");
     begin : night_check
       integer ew_before,ns_before;
-      ew_before=queue_ew;ns_before=queue_ns;second;
+      reg [3:0] token_before;
+      ew_before=queue_ew;ns_before=queue_ns;token_before=depart_toggle;
+      cycle(0,1,0,0);
+      check(queue_ew==ew_before && queue_ns==ns_before && depart_toggle==token_before,
+            "night half-second cannot drain any resident or emit a departure token");
+      second;
       check(queue_ew==ew_before-2 && queue_ns==ns_before-2,"night still drains each nonempty movement via stats.stage");
     end
     completed=1;

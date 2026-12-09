@@ -1,5 +1,5 @@
 TimeQuest Timing Analyzer report for traffic_smart_vga
-Wed Dec 02 09:24:05 2026
+Wed Dec 09 17:23:14 2026
 Quartus Prime Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
 
 
@@ -59,12 +59,12 @@ Quartus Prime Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
 ; Legal Notice ;
 ----------------
 Copyright (C) 2017  Intel Corporation. All rights reserved.
-Your use of Intel Corporation's design tools, logic functions
-and other software and tools, and its AMPP partner logic
-functions, and any output files from any of the foregoing
-(including device programming or simulation files), and any
-associated documentation or information are expressly subject
-to the terms and conditions of the Intel Program License
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
 Subscription Agreement, the Intel Quartus Prime License Agreement,
 the Intel FPGA IP License Agreement, or other applicable license
 agreement, including, without limitation, that your use is for
@@ -93,17 +93,17 @@ refer to the applicable agreement for further details.
 +----------------------------+-------------+
 ; Processors                 ; Number      ;
 +----------------------------+-------------+
-; Number detected on machine ; 16          ;
+; Number detected on machine ; 20          ;
 ; Maximum allowed            ; 4           ;
 ;                            ;             ;
-; Average used               ; 2.23        ;
+; Average used               ; 2.76        ;
 ; Maximum used               ; 4           ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processor 2            ;  41.4%      ;
-;     Processor 3            ;  41.1%      ;
-;     Processor 4            ;  40.9%      ;
+;     Processor 2            ;  59.0%      ;
+;     Processor 3            ;  58.7%      ;
+;     Processor 4            ;  58.7%      ;
 +----------------------------+-------------+
 
 
@@ -112,20 +112,21 @@ refer to the applicable agreement for further details.
 +-----------------------+--------+--------------------------+
 ; SDC File Path         ; Status ; Read at                  ;
 +-----------------------+--------+--------------------------+
-; traffic_smart_vga.sdc ; OK     ; Wed Dec 02 09:23:55 2026 ;
+; traffic_smart_vga.sdc ; OK     ; Wed Dec 09 17:22:43 2026 ;
 +-----------------------+--------+--------------------------+
 
 
-+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Clocks                                                                                                                                                                                                                                                                                                                                                                                                                                  ;
-+--------------------------------------------------------------------+-----------+--------+------------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------------------------------------------------------------------+-----------------------------------------------------------------------+------------------------------------------------------------------------+
-; Clock Name                                                         ; Type      ; Period ; Frequency  ; Rise  ; Fall   ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master                                                             ; Source                                                                ; Targets                                                                ;
-+--------------------------------------------------------------------+-----------+--------+------------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------------------------------------------------------------------+-----------------------------------------------------------------------+------------------------------------------------------------------------+
-; CLOCK_50                                                           ; Base      ; 20.000 ; 50.0 MHz   ; 0.000 ; 10.000 ;            ;           ;             ;       ;        ;           ;            ;          ;                                                                    ;                                                                       ; { CLOCK_50 }                                                           ;
-; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; Generated ; 1.587  ; 630.12 MHz ; 0.000 ; 0.793  ; 50.00      ; 5         ; 63          ;       ;        ;           ;            ; false    ; CLOCK_50                                                           ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ; { u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0] }   ;
-; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; Generated ; 39.682 ; 25.2 MHz   ; 0.000 ; 19.841 ; 50.00      ; 25        ; 1           ;       ;        ;           ;            ; false    ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ; { u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk } ;
-; VGA_DAC_CLOCK                                                      ; Generated ; 39.682 ; 25.2 MHz   ; 0.000 ; 19.841 ;            ; 1         ; 1           ;       ;        ;           ;            ; false    ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ; { VGA_CLK }                                                            ;
-+--------------------------------------------------------------------+-----------+--------+------------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------------------------------------------------------------------+-----------------------------------------------------------------------+------------------------------------------------------------------------+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                                                                                                                                                                                                                                                                                   ;
++--------------------------------------------------------------------+-----------+--------+------------+--------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------------------------------------------------------------------+-----------------------------------------------------------------------+------------------------------------------------------------------------+
+; Clock Name                                                         ; Type      ; Period ; Frequency  ; Rise   ; Fall   ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master                                                             ; Source                                                                ; Targets                                                                ;
++--------------------------------------------------------------------+-----------+--------+------------+--------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------------------------------------------------------------------+-----------------------------------------------------------------------+------------------------------------------------------------------------+
+; CLOCK_50                                                           ; Base      ; 20.000 ; 50.0 MHz   ; 0.000  ; 10.000 ;            ;           ;             ;       ;        ;           ;            ;          ;                                                                    ;                                                                       ; { CLOCK_50 }                                                           ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; Generated ; 0.990  ; 1010.1 MHz ; 0.000  ; 0.495  ; 50.00      ; 5         ; 101         ;       ;        ;           ;            ; false    ; CLOCK_50                                                           ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ; { u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0] }   ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; Generated ; 9.900  ; 101.01 MHz ; 0.000  ; 4.950  ; 50.00      ; 10        ; 1           ;       ;        ;           ;            ; false    ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ; { u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk } ;
+; u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk ; Generated ; 9.900  ; 101.01 MHz ; -0.619 ; 4.331  ; 50.00      ; 10        ; 1           ; -22.5 ;        ;           ;            ; false    ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ; { u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk } ;
+; VGA_DAC_CLOCK                                                      ; Generated ; 9.900  ; 101.01 MHz ; 9.281  ; 14.231 ;            ; 1         ; 1           ;       ;        ;           ;            ; false    ; u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk ; u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk    ; { VGA_CLK }                                                            ;
++--------------------------------------------------------------------+-----------+--------+------------+--------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------------------------------------------------------------------+-----------------------------------------------------------------------+------------------------------------------------------------------------+
 
 
 +---------------------------------------------------------------------------------------------------------+
@@ -133,8 +134,8 @@ refer to the applicable agreement for further details.
 +-----------+-----------------+--------------------------------------------------------------------+------+
 ; Fmax      ; Restricted Fmax ; Clock Name                                                         ; Note ;
 +-----------+-----------------+--------------------------------------------------------------------+------+
-; 28.79 MHz ; 28.79 MHz       ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;      ;
-; 88.65 MHz ; 88.65 MHz       ; CLOCK_50                                                           ;      ;
+; 68.53 MHz ; 68.53 MHz       ; CLOCK_50                                                           ;      ;
+; 111.3 MHz ; 111.3 MHz       ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;      ;
 +-----------+-----------------+--------------------------------------------------------------------+------+
 This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
 
@@ -150,21 +151,21 @@ HTML report is unavailable in plain text report export.
 +--------------------------------------------------------------------+-------+---------------+
 ; Clock                                                              ; Slack ; End Point TNS ;
 +--------------------------------------------------------------------+-------+---------------+
-; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 2.474 ; 0.000         ;
-; VGA_DAC_CLOCK                                                      ; 5.116 ; 0.000         ;
-; CLOCK_50                                                           ; 8.720 ; 0.000         ;
+; VGA_DAC_CLOCK                                                      ; 0.446 ; 0.000         ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.915 ; 0.000         ;
+; CLOCK_50                                                           ; 5.407 ; 0.000         ;
 +--------------------------------------------------------------------+-------+---------------+
 
 
-+---------------------------------------------------------------------------------------------+
-; Slow 1100mV 85C Model Hold Summary                                                          ;
-+--------------------------------------------------------------------+--------+---------------+
-; Clock                                                              ; Slack  ; End Point TNS ;
-+--------------------------------------------------------------------+--------+---------------+
-; CLOCK_50                                                           ; 0.351  ; 0.000         ;
-; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.425  ; 0.000         ;
-; VGA_DAC_CLOCK                                                      ; 22.325 ; 0.000         ;
-+--------------------------------------------------------------------+--------+---------------+
++--------------------------------------------------------------------------------------------+
+; Slow 1100mV 85C Model Hold Summary                                                         ;
++--------------------------------------------------------------------+-------+---------------+
+; Clock                                                              ; Slack ; End Point TNS ;
++--------------------------------------------------------------------+-------+---------------+
+; CLOCK_50                                                           ; 0.299 ; 0.000         ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.330 ; 0.000         ;
+; VGA_DAC_CLOCK                                                      ; 1.332 ; 0.000         ;
++--------------------------------------------------------------------+-------+---------------+
 
 
 ------------------------------------------
@@ -179,15 +180,16 @@ No paths to report.
 No paths to report.
 
 
-+---------------------------------------------------------------------------------------------+
-; Slow 1100mV 85C Model Minimum Pulse Width Summary                                           ;
-+--------------------------------------------------------------------+--------+---------------+
-; Clock                                                              ; Slack  ; End Point TNS ;
-+--------------------------------------------------------------------+--------+---------------+
-; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; 0.793  ; 0.000         ;
-; CLOCK_50                                                           ; 9.214  ; 0.000         ;
-; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 18.595 ; 0.000         ;
-+--------------------------------------------------------------------+--------+---------------+
++--------------------------------------------------------------------------------------------+
+; Slow 1100mV 85C Model Minimum Pulse Width Summary                                          ;
++--------------------------------------------------------------------+-------+---------------+
+; Clock                                                              ; Slack ; End Point TNS ;
++--------------------------------------------------------------------+-------+---------------+
+; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; 0.495 ; 0.000         ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 3.712 ; 0.000         ;
+; u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk ; 4.777 ; 0.000         ;
+; CLOCK_50                                                           ; 8.957 ; 0.000         ;
++--------------------------------------------------------------------+-------+---------------+
 
 
 -----------------------------------------------
@@ -196,10 +198,10 @@ No paths to report.
 Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
 Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
 
-Number of Synchronizer Chains Found: 16
+Number of Synchronizer Chains Found: 17
 Shortest Synchronizer Chain: 2 Registers
-Fraction of Chains for which MTBFs Could Not be Calculated: 0.000
-Worst Case Available Settling Time: 31.300 ns
+Fraction of Chains for which MTBFs Could Not be Calculated: 0.059
+Worst Case Available Settling Time: 15.286 ns
 
 Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 79.4
@@ -208,14 +210,14 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 
 
 
-+---------------------------------------------------------------------------------------------------------+
-; Slow 1100mV 0C Model Fmax Summary                                                                       ;
-+-----------+-----------------+--------------------------------------------------------------------+------+
-; Fmax      ; Restricted Fmax ; Clock Name                                                         ; Note ;
-+-----------+-----------------+--------------------------------------------------------------------+------+
-; 28.27 MHz ; 28.27 MHz       ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;      ;
-; 88.68 MHz ; 88.68 MHz       ; CLOCK_50                                                           ;      ;
-+-----------+-----------------+--------------------------------------------------------------------+------+
++----------------------------------------------------------------------------------------------------------+
+; Slow 1100mV 0C Model Fmax Summary                                                                        ;
++------------+-----------------+--------------------------------------------------------------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name                                                         ; Note ;
++------------+-----------------+--------------------------------------------------------------------+------+
+; 67.93 MHz  ; 67.93 MHz       ; CLOCK_50                                                           ;      ;
+; 111.22 MHz ; 111.22 MHz      ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;      ;
++------------+-----------------+--------------------------------------------------------------------+------+
 This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
 
 
@@ -224,21 +226,21 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +--------------------------------------------------------------------+-------+---------------+
 ; Clock                                                              ; Slack ; End Point TNS ;
 +--------------------------------------------------------------------+-------+---------------+
-; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 2.156 ; 0.000         ;
-; VGA_DAC_CLOCK                                                      ; 6.207 ; 0.000         ;
-; CLOCK_50                                                           ; 8.724 ; 0.000         ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.909 ; 0.000         ;
+; VGA_DAC_CLOCK                                                      ; 1.182 ; 0.000         ;
+; CLOCK_50                                                           ; 5.278 ; 0.000         ;
 +--------------------------------------------------------------------+-------+---------------+
 
 
-+---------------------------------------------------------------------------------------------+
-; Slow 1100mV 0C Model Hold Summary                                                           ;
-+--------------------------------------------------------------------+--------+---------------+
-; Clock                                                              ; Slack  ; End Point TNS ;
-+--------------------------------------------------------------------+--------+---------------+
-; CLOCK_50                                                           ; 0.322  ; 0.000         ;
-; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.398  ; 0.000         ;
-; VGA_DAC_CLOCK                                                      ; 21.355 ; 0.000         ;
-+--------------------------------------------------------------------+--------+---------------+
++--------------------------------------------------------------------------------------------+
+; Slow 1100mV 0C Model Hold Summary                                                          ;
++--------------------------------------------------------------------+-------+---------------+
+; Clock                                                              ; Slack ; End Point TNS ;
++--------------------------------------------------------------------+-------+---------------+
+; CLOCK_50                                                           ; 0.279 ; 0.000         ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.283 ; 0.000         ;
+; VGA_DAC_CLOCK                                                      ; 0.698 ; 0.000         ;
++--------------------------------------------------------------------+-------+---------------+
 
 
 -----------------------------------------
@@ -253,15 +255,16 @@ No paths to report.
 No paths to report.
 
 
-+---------------------------------------------------------------------------------------------+
-; Slow 1100mV 0C Model Minimum Pulse Width Summary                                            ;
-+--------------------------------------------------------------------+--------+---------------+
-; Clock                                                              ; Slack  ; End Point TNS ;
-+--------------------------------------------------------------------+--------+---------------+
-; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; 0.793  ; 0.000         ;
-; CLOCK_50                                                           ; 9.278  ; 0.000         ;
-; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 18.573 ; 0.000         ;
-+--------------------------------------------------------------------+--------+---------------+
++--------------------------------------------------------------------------------------------+
+; Slow 1100mV 0C Model Minimum Pulse Width Summary                                           ;
++--------------------------------------------------------------------+-------+---------------+
+; Clock                                                              ; Slack ; End Point TNS ;
++--------------------------------------------------------------------+-------+---------------+
+; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; 0.495 ; 0.000         ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 3.693 ; 0.000         ;
+; u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk ; 4.742 ; 0.000         ;
+; CLOCK_50                                                           ; 8.989 ; 0.000         ;
++--------------------------------------------------------------------+-------+---------------+
 
 
 ----------------------------------------------
@@ -270,10 +273,10 @@ No paths to report.
 Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
 Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
 
-Number of Synchronizer Chains Found: 16
+Number of Synchronizer Chains Found: 17
 Shortest Synchronizer Chain: 2 Registers
-Fraction of Chains for which MTBFs Could Not be Calculated: 0.000
-Worst Case Available Settling Time: 31.324 ns
+Fraction of Chains for which MTBFs Could Not be Calculated: 0.059
+Worst Case Available Settling Time: 15.475 ns
 
 Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 5.2
@@ -287,21 +290,21 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 +--------------------------------------------------------------------+--------+---------------+
 ; Clock                                                              ; Slack  ; End Point TNS ;
 +--------------------------------------------------------------------+--------+---------------+
-; VGA_DAC_CLOCK                                                      ; 8.595  ; 0.000         ;
-; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 10.036 ; 0.000         ;
-; CLOCK_50                                                           ; 13.316 ; 0.000         ;
+; VGA_DAC_CLOCK                                                      ; 2.334  ; 0.000         ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 4.431  ; 0.000         ;
+; CLOCK_50                                                           ; 10.358 ; 0.000         ;
 +--------------------------------------------------------------------+--------+---------------+
 
 
-+---------------------------------------------------------------------------------------------+
-; Fast 1100mV 85C Model Hold Summary                                                          ;
-+--------------------------------------------------------------------+--------+---------------+
-; Clock                                                              ; Slack  ; End Point TNS ;
-+--------------------------------------------------------------------+--------+---------------+
-; CLOCK_50                                                           ; 0.182  ; 0.000         ;
-; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.234  ; 0.000         ;
-; VGA_DAC_CLOCK                                                      ; 21.241 ; 0.000         ;
-+--------------------------------------------------------------------+--------+---------------+
++--------------------------------------------------------------------------------------------+
+; Fast 1100mV 85C Model Hold Summary                                                         ;
++--------------------------------------------------------------------+-------+---------------+
+; Clock                                                              ; Slack ; End Point TNS ;
++--------------------------------------------------------------------+-------+---------------+
+; CLOCK_50                                                           ; 0.175 ; 0.000         ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.178 ; 0.000         ;
+; VGA_DAC_CLOCK                                                      ; 0.854 ; 0.000         ;
++--------------------------------------------------------------------+-------+---------------+
 
 
 ------------------------------------------
@@ -316,15 +319,16 @@ No paths to report.
 No paths to report.
 
 
-+---------------------------------------------------------------------------------------------+
-; Fast 1100mV 85C Model Minimum Pulse Width Summary                                           ;
-+--------------------------------------------------------------------+--------+---------------+
-; Clock                                                              ; Slack  ; End Point TNS ;
-+--------------------------------------------------------------------+--------+---------------+
-; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; 0.793  ; 0.000         ;
-; CLOCK_50                                                           ; 9.097  ; 0.000         ;
-; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 18.715 ; 0.000         ;
-+--------------------------------------------------------------------+--------+---------------+
++--------------------------------------------------------------------------------------------+
+; Fast 1100mV 85C Model Minimum Pulse Width Summary                                          ;
++--------------------------------------------------------------------+-------+---------------+
+; Clock                                                              ; Slack ; End Point TNS ;
++--------------------------------------------------------------------+-------+---------------+
+; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; 0.495 ; 0.000         ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 3.833 ; 0.000         ;
+; u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk ; 4.853 ; 0.000         ;
+; CLOCK_50                                                           ; 8.530 ; 0.000         ;
++--------------------------------------------------------------------+-------+---------------+
 
 
 -----------------------------------------------
@@ -333,10 +337,10 @@ No paths to report.
 Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
 Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
 
-Number of Synchronizer Chains Found: 16
+Number of Synchronizer Chains Found: 17
 Shortest Synchronizer Chain: 2 Registers
-Fraction of Chains for which MTBFs Could Not be Calculated: 0.000
-Worst Case Available Settling Time: 35.115 ns
+Fraction of Chains for which MTBFs Could Not be Calculated: 0.059
+Worst Case Available Settling Time: 17.031 ns
 
 Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 79.4
@@ -350,21 +354,21 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 +--------------------------------------------------------------------+--------+---------------+
 ; Clock                                                              ; Slack  ; End Point TNS ;
 +--------------------------------------------------------------------+--------+---------------+
-; VGA_DAC_CLOCK                                                      ; 9.954  ; 0.000         ;
-; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 10.618 ; 0.000         ;
-; CLOCK_50                                                           ; 13.933 ; 0.000         ;
+; VGA_DAC_CLOCK                                                      ; 2.986  ; 0.000         ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 5.001  ; 0.000         ;
+; CLOCK_50                                                           ; 11.315 ; 0.000         ;
 +--------------------------------------------------------------------+--------+---------------+
 
 
-+---------------------------------------------------------------------------------------------+
-; Fast 1100mV 0C Model Hold Summary                                                           ;
-+--------------------------------------------------------------------+--------+---------------+
-; Clock                                                              ; Slack  ; End Point TNS ;
-+--------------------------------------------------------------------+--------+---------------+
-; CLOCK_50                                                           ; 0.174  ; 0.000         ;
-; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.207  ; 0.000         ;
-; VGA_DAC_CLOCK                                                      ; 20.393 ; 0.000         ;
-+--------------------------------------------------------------------+--------+---------------+
++--------------------------------------------------------------------------------------------+
+; Fast 1100mV 0C Model Hold Summary                                                          ;
++--------------------------------------------------------------------+-------+---------------+
+; Clock                                                              ; Slack ; End Point TNS ;
++--------------------------------------------------------------------+-------+---------------+
+; CLOCK_50                                                           ; 0.151 ; 0.000         ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.169 ; 0.000         ;
+; VGA_DAC_CLOCK                                                      ; 0.245 ; 0.000         ;
++--------------------------------------------------------------------+-------+---------------+
 
 
 -----------------------------------------
@@ -379,15 +383,16 @@ No paths to report.
 No paths to report.
 
 
-+---------------------------------------------------------------------------------------------+
-; Fast 1100mV 0C Model Minimum Pulse Width Summary                                            ;
-+--------------------------------------------------------------------+--------+---------------+
-; Clock                                                              ; Slack  ; End Point TNS ;
-+--------------------------------------------------------------------+--------+---------------+
-; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; 0.793  ; 0.000         ;
-; CLOCK_50                                                           ; 9.063  ; 0.000         ;
-; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 18.718 ; 0.000         ;
-+--------------------------------------------------------------------+--------+---------------+
++--------------------------------------------------------------------------------------------+
+; Fast 1100mV 0C Model Minimum Pulse Width Summary                                           ;
++--------------------------------------------------------------------+-------+---------------+
+; Clock                                                              ; Slack ; End Point TNS ;
++--------------------------------------------------------------------+-------+---------------+
+; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; 0.495 ; 0.000         ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 3.833 ; 0.000         ;
+; u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk ; 4.846 ; 0.000         ;
+; CLOCK_50                                                           ; 8.480 ; 0.000         ;
++--------------------------------------------------------------------+-------+---------------+
 
 
 ----------------------------------------------
@@ -396,10 +401,10 @@ No paths to report.
 Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
 Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
 
-Number of Synchronizer Chains Found: 16
+Number of Synchronizer Chains Found: 17
 Shortest Synchronizer Chain: 2 Registers
-Fraction of Chains for which MTBFs Could Not be Calculated: 0.000
-Worst Case Available Settling Time: 35.476 ns
+Fraction of Chains for which MTBFs Could Not be Calculated: 0.059
+Worst Case Available Settling Time: 17.285 ns
 
 Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 5.2
@@ -408,22 +413,24 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 
 
 
-+---------------------------------------------------------------------------------------------------------------------------------+
-; Multicorner Timing Analysis Summary                                                                                             ;
-+---------------------------------------------------------------------+-------+--------+----------+---------+---------------------+
-; Clock                                                               ; Setup ; Hold   ; Recovery ; Removal ; Minimum Pulse Width ;
-+---------------------------------------------------------------------+-------+--------+----------+---------+---------------------+
-; Worst-case Slack                                                    ; 2.156 ; 0.174  ; N/A      ; N/A     ; 0.793               ;
-;  CLOCK_50                                                           ; 8.720 ; 0.174  ; N/A      ; N/A     ; 9.063               ;
-;  VGA_DAC_CLOCK                                                      ; 5.116 ; 20.393 ; N/A      ; N/A     ; N/A                 ;
-;  u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; N/A   ; N/A    ; N/A      ; N/A     ; 0.793               ;
-;  u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 2.156 ; 0.207  ; N/A      ; N/A     ; 18.573              ;
-; Design-wide TNS                                                     ; 0.0   ; 0.0    ; 0.0      ; 0.0     ; 0.0                 ;
-;  CLOCK_50                                                           ; 0.000 ; 0.000  ; N/A      ; N/A     ; 0.000               ;
-;  VGA_DAC_CLOCK                                                      ; 0.000 ; 0.000  ; N/A      ; N/A     ; N/A                 ;
-;  u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; N/A   ; N/A    ; N/A      ; N/A     ; 0.000               ;
-;  u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.000 ; 0.000  ; N/A      ; N/A     ; 0.000               ;
-+---------------------------------------------------------------------+-------+--------+----------+---------+---------------------+
++--------------------------------------------------------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                                                                            ;
++---------------------------------------------------------------------+-------+-------+----------+---------+---------------------+
+; Clock                                                               ; Setup ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++---------------------------------------------------------------------+-------+-------+----------+---------+---------------------+
+; Worst-case Slack                                                    ; 0.446 ; 0.151 ; N/A      ; N/A     ; 0.495               ;
+;  CLOCK_50                                                           ; 5.278 ; 0.151 ; N/A      ; N/A     ; 8.480               ;
+;  VGA_DAC_CLOCK                                                      ; 0.446 ; 0.245 ; N/A      ; N/A     ; N/A                 ;
+;  u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; N/A   ; N/A   ; N/A      ; N/A     ; 0.495               ;
+;  u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.909 ; 0.169 ; N/A      ; N/A     ; 3.693               ;
+;  u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk ; N/A   ; N/A   ; N/A      ; N/A     ; 4.742               ;
+; Design-wide TNS                                                     ; 0.0   ; 0.0   ; 0.0      ; 0.0     ; 0.0                 ;
+;  CLOCK_50                                                           ; 0.000 ; 0.000 ; N/A      ; N/A     ; 0.000               ;
+;  VGA_DAC_CLOCK                                                      ; 0.000 ; 0.000 ; N/A      ; N/A     ; N/A                 ;
+;  u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; N/A   ; N/A   ; N/A      ; N/A     ; 0.000               ;
+;  u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.000 ; 0.000 ; N/A      ; N/A     ; 0.000               ;
+;  u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk ; N/A   ; N/A   ; N/A      ; N/A     ; 0.000               ;
++---------------------------------------------------------------------+-------+-------+----------+---------+---------------------+
 
 
 +----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -463,7 +470,6 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 ; HEX2[5]     ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
 ; HEX2[6]     ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
 ; HEX3[0]     ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
-; HEX3[1]     ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
 ; HEX3[2]     ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
 ; HEX3[3]     ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
 ; HEX3[4]     ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
@@ -483,6 +489,9 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 ; HEX5[4]     ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
 ; HEX5[5]     ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
 ; HEX5[6]     ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; VGA_HS      ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; VGA_VS      ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; VGA_CLK     ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
 ; VGA_R[0]    ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
 ; VGA_R[1]    ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
 ; VGA_R[2]    ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
@@ -507,10 +516,8 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 ; VGA_B[5]    ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
 ; VGA_B[6]    ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
 ; VGA_B[7]    ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
-; VGA_CLK     ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
 ; VGA_BLANK_N ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
-; VGA_HS      ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
-; VGA_VS      ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; HEX3[1]     ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
 ; VGA_SYNC_N  ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
 +-------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
 
@@ -522,19 +529,19 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 +----------+--------------+-----------------+-----------------+
 ; CLOCK_50 ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
 ; KEY[0]   ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; SW[3]    ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; SW[9]    ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
 ; SW[2]    ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; SW[4]    ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
 ; SW[0]    ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
 ; SW[1]    ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
-; SW[4]    ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
-; SW[9]    ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; KEY[3]   ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; SW[6]    ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; SW[5]    ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; SW[8]    ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; SW[7]    ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
 ; KEY[2]   ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
 ; KEY[1]   ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
-; SW[5]    ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
-; SW[3]    ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
-; SW[6]    ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
-; SW[7]    ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
-; SW[8]    ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
-; KEY[3]   ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
 +----------+--------------+-----------------+-----------------+
 
 
@@ -575,7 +582,6 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 ; HEX2[5]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.3e-07 V                    ; 3.08 V              ; 6.3e-07 V           ; 0.072 V                              ; 0.093 V                              ; 3.12e-09 s                  ; 2.23e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.3e-07 V                   ; 3.08 V             ; 6.3e-07 V          ; 0.072 V                             ; 0.093 V                             ; 3.12e-09 s                 ; 2.23e-09 s                 ; Yes                       ; Yes                       ;
 ; HEX2[6]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.3e-07 V                    ; 3.08 V              ; 6.3e-07 V           ; 0.072 V                              ; 0.093 V                              ; 3.12e-09 s                  ; 2.23e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.3e-07 V                   ; 3.08 V             ; 6.3e-07 V          ; 0.072 V                             ; 0.093 V                             ; 3.12e-09 s                 ; 2.23e-09 s                 ; Yes                       ; Yes                       ;
 ; HEX3[0]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.53e-07 V                   ; 3.08 V              ; 6.53e-07 V          ; 0.082 V                              ; 0.163 V                              ; 3.18e-09 s                  ; 2.31e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.53e-07 V                  ; 3.08 V             ; 6.53e-07 V         ; 0.082 V                             ; 0.163 V                             ; 3.18e-09 s                 ; 2.31e-09 s                 ; Yes                       ; Yes                       ;
-; HEX3[1]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.12e-07 V                   ; 3.08 V              ; 5.12e-07 V          ; 0.082 V                              ; 0.123 V                              ; 2.95e-09 s                  ; 2.27e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 5.12e-07 V                  ; 3.08 V             ; 5.12e-07 V         ; 0.082 V                             ; 0.123 V                             ; 2.95e-09 s                 ; 2.27e-09 s                 ; Yes                       ; Yes                       ;
 ; HEX3[2]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.53e-07 V                   ; 3.08 V              ; 6.53e-07 V          ; 0.082 V                              ; 0.163 V                              ; 3.18e-09 s                  ; 2.31e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.53e-07 V                  ; 3.08 V             ; 6.53e-07 V         ; 0.082 V                             ; 0.163 V                             ; 3.18e-09 s                 ; 2.31e-09 s                 ; Yes                       ; Yes                       ;
 ; HEX3[3]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.12e-07 V                   ; 3.08 V              ; 5.12e-07 V          ; 0.082 V                              ; 0.123 V                              ; 2.95e-09 s                  ; 2.27e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 5.12e-07 V                  ; 3.08 V             ; 5.12e-07 V         ; 0.082 V                             ; 0.123 V                             ; 2.95e-09 s                 ; 2.27e-09 s                 ; Yes                       ; Yes                       ;
 ; HEX3[4]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.3e-07 V                    ; 3.08 V              ; 6.3e-07 V           ; 0.072 V                              ; 0.093 V                              ; 3.12e-09 s                  ; 2.23e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.3e-07 V                   ; 3.08 V             ; 6.3e-07 V          ; 0.072 V                             ; 0.093 V                             ; 3.12e-09 s                 ; 2.23e-09 s                 ; Yes                       ; Yes                       ;
@@ -595,6 +601,9 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 ; HEX5[4]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.3e-07 V                    ; 3.08 V              ; 6.3e-07 V           ; 0.072 V                              ; 0.093 V                              ; 3.12e-09 s                  ; 2.23e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.3e-07 V                   ; 3.08 V             ; 6.3e-07 V          ; 0.072 V                             ; 0.093 V                             ; 3.12e-09 s                 ; 2.23e-09 s                 ; Yes                       ; Yes                       ;
 ; HEX5[5]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.53e-07 V                   ; 3.08 V              ; 6.53e-07 V          ; 0.082 V                              ; 0.163 V                              ; 3.18e-09 s                  ; 2.31e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.53e-07 V                  ; 3.08 V             ; 6.53e-07 V         ; 0.082 V                             ; 0.163 V                             ; 3.18e-09 s                 ; 2.31e-09 s                 ; Yes                       ; Yes                       ;
 ; HEX5[6]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.3e-07 V                    ; 3.08 V              ; 6.3e-07 V           ; 0.072 V                              ; 0.093 V                              ; 3.12e-09 s                  ; 2.23e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.3e-07 V                   ; 3.08 V             ; 6.3e-07 V          ; 0.072 V                             ; 0.093 V                             ; 3.12e-09 s                 ; 2.23e-09 s                 ; Yes                       ; Yes                       ;
+; VGA_HS      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.3e-07 V                    ; 3.08 V              ; 6.3e-07 V           ; 0.072 V                              ; 0.093 V                              ; 3.12e-09 s                  ; 2.23e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.3e-07 V                   ; 3.08 V             ; 6.3e-07 V          ; 0.072 V                             ; 0.093 V                             ; 3.12e-09 s                 ; 2.23e-09 s                 ; Yes                       ; Yes                       ;
+; VGA_VS      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.53e-07 V                   ; 3.08 V              ; 6.53e-07 V          ; 0.082 V                              ; 0.163 V                              ; 3.18e-09 s                  ; 2.31e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.53e-07 V                  ; 3.08 V             ; 6.53e-07 V         ; 0.082 V                             ; 0.163 V                             ; 3.18e-09 s                 ; 2.31e-09 s                 ; Yes                       ; Yes                       ;
+; VGA_CLK     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 4.38e-07 V                   ; 3.12 V              ; -0.0661 V           ; 0.14 V                               ; 0.141 V                              ; 5.5e-10 s                   ; 2.56e-10 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 4.38e-07 V                  ; 3.12 V             ; -0.0661 V          ; 0.14 V                              ; 0.141 V                             ; 5.5e-10 s                  ; 2.56e-10 s                 ; Yes                       ; Yes                       ;
 ; VGA_R[0]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.3e-07 V                    ; 3.08 V              ; 6.3e-07 V           ; 0.072 V                              ; 0.093 V                              ; 3.12e-09 s                  ; 2.23e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.3e-07 V                   ; 3.08 V             ; 6.3e-07 V          ; 0.072 V                             ; 0.093 V                             ; 3.12e-09 s                 ; 2.23e-09 s                 ; Yes                       ; Yes                       ;
 ; VGA_R[1]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.53e-07 V                   ; 3.08 V              ; 6.53e-07 V          ; 0.082 V                              ; 0.163 V                              ; 3.18e-09 s                  ; 2.31e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.53e-07 V                  ; 3.08 V             ; 6.53e-07 V         ; 0.082 V                             ; 0.163 V                             ; 3.18e-09 s                 ; 2.31e-09 s                 ; Yes                       ; Yes                       ;
 ; VGA_R[2]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.12e-07 V                   ; 3.08 V              ; 5.12e-07 V          ; 0.082 V                              ; 0.123 V                              ; 2.95e-09 s                  ; 2.27e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 5.12e-07 V                  ; 3.08 V             ; 5.12e-07 V         ; 0.082 V                             ; 0.123 V                             ; 2.95e-09 s                 ; 2.27e-09 s                 ; Yes                       ; Yes                       ;
@@ -619,10 +628,8 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 ; VGA_B[5]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.53e-07 V                   ; 3.08 V              ; 6.53e-07 V          ; 0.082 V                              ; 0.163 V                              ; 3.18e-09 s                  ; 2.31e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.53e-07 V                  ; 3.08 V             ; 6.53e-07 V         ; 0.082 V                             ; 0.163 V                             ; 3.18e-09 s                 ; 2.31e-09 s                 ; Yes                       ; Yes                       ;
 ; VGA_B[6]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.12e-07 V                   ; 3.08 V              ; 5.12e-07 V          ; 0.082 V                              ; 0.123 V                              ; 2.95e-09 s                  ; 2.27e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 5.12e-07 V                  ; 3.08 V             ; 5.12e-07 V         ; 0.082 V                             ; 0.123 V                             ; 2.95e-09 s                 ; 2.27e-09 s                 ; Yes                       ; Yes                       ;
 ; VGA_B[7]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.12e-07 V                   ; 3.08 V              ; 5.12e-07 V          ; 0.082 V                              ; 0.123 V                              ; 2.95e-09 s                  ; 2.27e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 5.12e-07 V                  ; 3.08 V             ; 5.12e-07 V         ; 0.082 V                             ; 0.123 V                             ; 2.95e-09 s                 ; 2.27e-09 s                 ; Yes                       ; Yes                       ;
-; VGA_CLK     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 4.38e-07 V                   ; 3.12 V              ; -0.0661 V           ; 0.14 V                               ; 0.141 V                              ; 5.5e-10 s                   ; 2.56e-10 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 4.38e-07 V                  ; 3.12 V             ; -0.0661 V          ; 0.14 V                              ; 0.141 V                             ; 5.5e-10 s                  ; 2.56e-10 s                 ; Yes                       ; Yes                       ;
 ; VGA_BLANK_N ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.12e-07 V                   ; 3.08 V              ; 5.12e-07 V          ; 0.082 V                              ; 0.123 V                              ; 2.95e-09 s                  ; 2.27e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 5.12e-07 V                  ; 3.08 V             ; 5.12e-07 V         ; 0.082 V                             ; 0.123 V                             ; 2.95e-09 s                 ; 2.27e-09 s                 ; Yes                       ; Yes                       ;
-; VGA_HS      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.3e-07 V                    ; 3.08 V              ; 6.3e-07 V           ; 0.072 V                              ; 0.093 V                              ; 3.12e-09 s                  ; 2.23e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.3e-07 V                   ; 3.08 V             ; 6.3e-07 V          ; 0.072 V                             ; 0.093 V                             ; 3.12e-09 s                 ; 2.23e-09 s                 ; Yes                       ; Yes                       ;
-; VGA_VS      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.53e-07 V                   ; 3.08 V              ; 6.53e-07 V          ; 0.082 V                              ; 0.163 V                              ; 3.18e-09 s                  ; 2.31e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.53e-07 V                  ; 3.08 V             ; 6.53e-07 V         ; 0.082 V                             ; 0.163 V                             ; 3.18e-09 s                 ; 2.31e-09 s                 ; Yes                       ; Yes                       ;
+; HEX3[1]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.12e-07 V                   ; 3.08 V              ; 5.12e-07 V          ; 0.082 V                              ; 0.123 V                              ; 2.95e-09 s                  ; 2.27e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 5.12e-07 V                  ; 3.08 V             ; 5.12e-07 V         ; 0.082 V                             ; 0.123 V                             ; 2.95e-09 s                 ; 2.27e-09 s                 ; Yes                       ; Yes                       ;
 ; VGA_SYNC_N  ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.3e-07 V                    ; 3.08 V              ; 6.3e-07 V           ; 0.072 V                              ; 0.093 V                              ; 3.12e-09 s                  ; 2.23e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.3e-07 V                   ; 3.08 V             ; 6.3e-07 V          ; 0.072 V                             ; 0.093 V                             ; 3.12e-09 s                 ; 2.23e-09 s                 ; Yes                       ; Yes                       ;
 +-------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
 
@@ -664,7 +671,6 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 ; HEX2[5]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.28e-05 V                   ; 3.08 V              ; 5.28e-05 V          ; 0.474 V                              ; 0.896 V                              ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.28e-05 V                  ; 3.08 V             ; 5.28e-05 V         ; 0.474 V                             ; 0.896 V                             ; -                          ; -                          ; Yes                       ; Yes                       ;
 ; HEX2[6]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.28e-05 V                   ; 3.08 V              ; 5.28e-05 V          ; 0.474 V                              ; 0.896 V                              ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.28e-05 V                  ; 3.08 V             ; 5.28e-05 V         ; 0.474 V                             ; 0.896 V                             ; -                          ; -                          ; Yes                       ; Yes                       ;
 ; HEX3[0]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.44e-05 V                   ; 3.08 V              ; 5.44e-05 V          ; 0.504 V                              ; 1.04 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.44e-05 V                  ; 3.08 V             ; 5.44e-05 V         ; 0.504 V                             ; 1.04 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
-; HEX3[1]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 4.5e-05 V                    ; 3.08 V              ; 4.5e-05 V           ; 0.508 V                              ; 0.97 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 4.5e-05 V                   ; 3.08 V             ; 4.5e-05 V          ; 0.508 V                             ; 0.97 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
 ; HEX3[2]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.44e-05 V                   ; 3.08 V              ; 5.44e-05 V          ; 0.504 V                              ; 1.04 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.44e-05 V                  ; 3.08 V             ; 5.44e-05 V         ; 0.504 V                             ; 1.04 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
 ; HEX3[3]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 4.5e-05 V                    ; 3.08 V              ; 4.5e-05 V           ; 0.508 V                              ; 0.97 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 4.5e-05 V                   ; 3.08 V             ; 4.5e-05 V          ; 0.508 V                             ; 0.97 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
 ; HEX3[4]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.28e-05 V                   ; 3.08 V              ; 5.28e-05 V          ; 0.474 V                              ; 0.896 V                              ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.28e-05 V                  ; 3.08 V             ; 5.28e-05 V         ; 0.474 V                             ; 0.896 V                             ; -                          ; -                          ; Yes                       ; Yes                       ;
@@ -684,6 +690,9 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 ; HEX5[4]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.28e-05 V                   ; 3.08 V              ; 5.28e-05 V          ; 0.474 V                              ; 0.896 V                              ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.28e-05 V                  ; 3.08 V             ; 5.28e-05 V         ; 0.474 V                             ; 0.896 V                             ; -                          ; -                          ; Yes                       ; Yes                       ;
 ; HEX5[5]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.44e-05 V                   ; 3.08 V              ; 5.44e-05 V          ; 0.504 V                              ; 1.04 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.44e-05 V                  ; 3.08 V             ; 5.44e-05 V         ; 0.504 V                             ; 1.04 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
 ; HEX5[6]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.28e-05 V                   ; 3.08 V              ; 5.28e-05 V          ; 0.474 V                              ; 0.896 V                              ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.28e-05 V                  ; 3.08 V             ; 5.28e-05 V         ; 0.474 V                             ; 0.896 V                             ; -                          ; -                          ; Yes                       ; Yes                       ;
+; VGA_HS      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.28e-05 V                   ; 3.08 V              ; 5.28e-05 V          ; 0.474 V                              ; 0.896 V                              ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.28e-05 V                  ; 3.08 V             ; 5.28e-05 V         ; 0.474 V                             ; 0.896 V                             ; -                          ; -                          ; Yes                       ; Yes                       ;
+; VGA_VS      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.44e-05 V                   ; 3.08 V              ; 5.44e-05 V          ; 0.504 V                              ; 1.04 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.44e-05 V                  ; 3.08 V             ; 5.44e-05 V         ; 0.504 V                             ; 1.04 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
+; VGA_CLK     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 4.26e-05 V                   ; 3.13 V              ; -0.0431 V           ; 0.233 V                              ; 0.077 V                              ; 6.06e-10 s                  ; 3.02e-10 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 4.26e-05 V                  ; 3.13 V             ; -0.0431 V          ; 0.233 V                             ; 0.077 V                             ; 6.06e-10 s                 ; 3.02e-10 s                 ; Yes                       ; Yes                       ;
 ; VGA_R[0]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.28e-05 V                   ; 3.08 V              ; 5.28e-05 V          ; 0.474 V                              ; 0.896 V                              ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.28e-05 V                  ; 3.08 V             ; 5.28e-05 V         ; 0.474 V                             ; 0.896 V                             ; -                          ; -                          ; Yes                       ; Yes                       ;
 ; VGA_R[1]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.44e-05 V                   ; 3.08 V              ; 5.44e-05 V          ; 0.504 V                              ; 1.04 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.44e-05 V                  ; 3.08 V             ; 5.44e-05 V         ; 0.504 V                             ; 1.04 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
 ; VGA_R[2]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 4.5e-05 V                    ; 3.08 V              ; 4.5e-05 V           ; 0.508 V                              ; 0.97 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 4.5e-05 V                   ; 3.08 V             ; 4.5e-05 V          ; 0.508 V                             ; 0.97 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
@@ -708,10 +717,8 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 ; VGA_B[5]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.44e-05 V                   ; 3.08 V              ; 5.44e-05 V          ; 0.504 V                              ; 1.04 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.44e-05 V                  ; 3.08 V             ; 5.44e-05 V         ; 0.504 V                             ; 1.04 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
 ; VGA_B[6]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 4.5e-05 V                    ; 3.08 V              ; 4.5e-05 V           ; 0.508 V                              ; 0.97 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 4.5e-05 V                   ; 3.08 V             ; 4.5e-05 V          ; 0.508 V                             ; 0.97 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
 ; VGA_B[7]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 4.5e-05 V                    ; 3.08 V              ; 4.5e-05 V           ; 0.508 V                              ; 0.97 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 4.5e-05 V                   ; 3.08 V             ; 4.5e-05 V          ; 0.508 V                             ; 0.97 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
-; VGA_CLK     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 4.26e-05 V                   ; 3.13 V              ; -0.0431 V           ; 0.233 V                              ; 0.077 V                              ; 6.06e-10 s                  ; 3.02e-10 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 4.26e-05 V                  ; 3.13 V             ; -0.0431 V          ; 0.233 V                             ; 0.077 V                             ; 6.06e-10 s                 ; 3.02e-10 s                 ; Yes                       ; Yes                       ;
 ; VGA_BLANK_N ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 4.5e-05 V                    ; 3.08 V              ; 4.5e-05 V           ; 0.508 V                              ; 0.97 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 4.5e-05 V                   ; 3.08 V             ; 4.5e-05 V          ; 0.508 V                             ; 0.97 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
-; VGA_HS      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.28e-05 V                   ; 3.08 V              ; 5.28e-05 V          ; 0.474 V                              ; 0.896 V                              ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.28e-05 V                  ; 3.08 V             ; 5.28e-05 V         ; 0.474 V                             ; 0.896 V                             ; -                          ; -                          ; Yes                       ; Yes                       ;
-; VGA_VS      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.44e-05 V                   ; 3.08 V              ; 5.44e-05 V          ; 0.504 V                              ; 1.04 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.44e-05 V                  ; 3.08 V             ; 5.44e-05 V         ; 0.504 V                             ; 1.04 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
+; HEX3[1]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 4.5e-05 V                    ; 3.08 V              ; 4.5e-05 V           ; 0.508 V                              ; 0.97 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 4.5e-05 V                   ; 3.08 V             ; 4.5e-05 V          ; 0.508 V                             ; 0.97 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
 ; VGA_SYNC_N  ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.28e-05 V                   ; 3.08 V              ; 5.28e-05 V          ; 0.474 V                              ; 0.896 V                              ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.28e-05 V                  ; 3.08 V             ; 5.28e-05 V         ; 0.474 V                             ; 0.896 V                             ; -                          ; -                          ; Yes                       ; Yes                       ;
 +-------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
 
@@ -753,7 +760,6 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 ; HEX2[5]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 8.87e-06 V                   ; 3.63 V              ; 8.87e-06 V          ; 0.023 V                              ; 0.008 V                              ; 3.15e-09 s                  ; 1.72e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 8.87e-06 V                  ; 3.63 V             ; 8.87e-06 V         ; 0.023 V                             ; 0.008 V                             ; 3.15e-09 s                 ; 1.72e-09 s                 ; Yes                       ; Yes                       ;
 ; HEX2[6]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 8.87e-06 V                   ; 3.63 V              ; 8.87e-06 V          ; 0.023 V                              ; 0.008 V                              ; 3.15e-09 s                  ; 1.72e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 8.87e-06 V                  ; 3.63 V             ; 8.87e-06 V         ; 0.023 V                             ; 0.008 V                             ; 3.15e-09 s                 ; 1.72e-09 s                 ; Yes                       ; Yes                       ;
 ; HEX3[0]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 9.2e-06 V                    ; 3.63 V              ; 9.2e-06 V           ; 0.028 V                              ; 0.005 V                              ; 3.21e-09 s                  ; 1.79e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 9.2e-06 V                   ; 3.63 V             ; 9.2e-06 V          ; 0.028 V                             ; 0.005 V                             ; 3.21e-09 s                 ; 1.79e-09 s                 ; Yes                       ; Yes                       ;
-; HEX3[1]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 7.09e-06 V                   ; 3.63 V              ; 7.09e-06 V          ; 0.027 V                              ; 0.004 V                              ; 2.97e-09 s                  ; 1.75e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 7.09e-06 V                  ; 3.63 V             ; 7.09e-06 V         ; 0.027 V                             ; 0.004 V                             ; 2.97e-09 s                 ; 1.75e-09 s                 ; Yes                       ; Yes                       ;
 ; HEX3[2]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 9.2e-06 V                    ; 3.63 V              ; 9.2e-06 V           ; 0.028 V                              ; 0.005 V                              ; 3.21e-09 s                  ; 1.79e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 9.2e-06 V                   ; 3.63 V             ; 9.2e-06 V          ; 0.028 V                             ; 0.005 V                             ; 3.21e-09 s                 ; 1.79e-09 s                 ; Yes                       ; Yes                       ;
 ; HEX3[3]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 7.09e-06 V                   ; 3.63 V              ; 7.09e-06 V          ; 0.027 V                              ; 0.004 V                              ; 2.97e-09 s                  ; 1.75e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 7.09e-06 V                  ; 3.63 V             ; 7.09e-06 V         ; 0.027 V                             ; 0.004 V                             ; 2.97e-09 s                 ; 1.75e-09 s                 ; Yes                       ; Yes                       ;
 ; HEX3[4]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 8.87e-06 V                   ; 3.63 V              ; 8.87e-06 V          ; 0.023 V                              ; 0.007 V                              ; 3.15e-09 s                  ; 1.72e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 8.87e-06 V                  ; 3.63 V             ; 8.87e-06 V         ; 0.023 V                             ; 0.007 V                             ; 3.15e-09 s                 ; 1.72e-09 s                 ; Yes                       ; Yes                       ;
@@ -773,6 +779,9 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 ; HEX5[4]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 8.87e-06 V                   ; 3.63 V              ; 8.87e-06 V          ; 0.023 V                              ; 0.008 V                              ; 3.15e-09 s                  ; 1.72e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 8.87e-06 V                  ; 3.63 V             ; 8.87e-06 V         ; 0.023 V                             ; 0.008 V                             ; 3.15e-09 s                 ; 1.72e-09 s                 ; Yes                       ; Yes                       ;
 ; HEX5[5]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 9.2e-06 V                    ; 3.63 V              ; 9.2e-06 V           ; 0.028 V                              ; 0.005 V                              ; 3.21e-09 s                  ; 1.79e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 9.2e-06 V                   ; 3.63 V             ; 9.2e-06 V          ; 0.028 V                             ; 0.005 V                             ; 3.21e-09 s                 ; 1.79e-09 s                 ; Yes                       ; Yes                       ;
 ; HEX5[6]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 8.87e-06 V                   ; 3.63 V              ; 8.87e-06 V          ; 0.023 V                              ; 0.007 V                              ; 3.15e-09 s                  ; 1.72e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 8.87e-06 V                  ; 3.63 V             ; 8.87e-06 V         ; 0.023 V                             ; 0.007 V                             ; 3.15e-09 s                 ; 1.72e-09 s                 ; Yes                       ; Yes                       ;
+; VGA_HS      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 8.87e-06 V                   ; 3.63 V              ; 8.87e-06 V          ; 0.023 V                              ; 0.008 V                              ; 3.15e-09 s                  ; 1.72e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 8.87e-06 V                  ; 3.63 V             ; 8.87e-06 V         ; 0.023 V                             ; 0.008 V                             ; 3.15e-09 s                 ; 1.72e-09 s                 ; Yes                       ; Yes                       ;
+; VGA_VS      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 9.2e-06 V                    ; 3.63 V              ; 9.2e-06 V           ; 0.028 V                              ; 0.005 V                              ; 3.21e-09 s                  ; 1.79e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 9.2e-06 V                   ; 3.63 V             ; 9.2e-06 V          ; 0.028 V                             ; 0.005 V                             ; 3.21e-09 s                 ; 1.79e-09 s                 ; Yes                       ; Yes                       ;
+; VGA_CLK     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 6.12e-06 V                   ; 3.71 V              ; -0.152 V            ; 0.32 V                               ; 0.198 V                              ; 4.05e-10 s                  ; 2.6e-10 s                   ; Yes                        ; No                         ; 3.63 V                      ; 6.12e-06 V                  ; 3.71 V             ; -0.152 V           ; 0.32 V                              ; 0.198 V                             ; 4.05e-10 s                 ; 2.6e-10 s                  ; Yes                       ; No                        ;
 ; VGA_R[0]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 8.87e-06 V                   ; 3.63 V              ; 8.87e-06 V          ; 0.023 V                              ; 0.008 V                              ; 3.15e-09 s                  ; 1.72e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 8.87e-06 V                  ; 3.63 V             ; 8.87e-06 V         ; 0.023 V                             ; 0.008 V                             ; 3.15e-09 s                 ; 1.72e-09 s                 ; Yes                       ; Yes                       ;
 ; VGA_R[1]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 9.2e-06 V                    ; 3.63 V              ; 9.2e-06 V           ; 0.028 V                              ; 0.005 V                              ; 3.21e-09 s                  ; 1.79e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 9.2e-06 V                   ; 3.63 V             ; 9.2e-06 V          ; 0.028 V                             ; 0.005 V                             ; 3.21e-09 s                 ; 1.79e-09 s                 ; Yes                       ; Yes                       ;
 ; VGA_R[2]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 7.09e-06 V                   ; 3.63 V              ; 7.09e-06 V          ; 0.027 V                              ; 0.004 V                              ; 2.97e-09 s                  ; 1.75e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 7.09e-06 V                  ; 3.63 V             ; 7.09e-06 V         ; 0.027 V                             ; 0.004 V                             ; 2.97e-09 s                 ; 1.75e-09 s                 ; Yes                       ; Yes                       ;
@@ -797,10 +806,8 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 ; VGA_B[5]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 9.2e-06 V                    ; 3.63 V              ; 9.2e-06 V           ; 0.028 V                              ; 0.005 V                              ; 3.21e-09 s                  ; 1.79e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 9.2e-06 V                   ; 3.63 V             ; 9.2e-06 V          ; 0.028 V                             ; 0.005 V                             ; 3.21e-09 s                 ; 1.79e-09 s                 ; Yes                       ; Yes                       ;
 ; VGA_B[6]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 7.09e-06 V                   ; 3.63 V              ; 7.09e-06 V          ; 0.027 V                              ; 0.004 V                              ; 2.97e-09 s                  ; 1.75e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 7.09e-06 V                  ; 3.63 V             ; 7.09e-06 V         ; 0.027 V                             ; 0.004 V                             ; 2.97e-09 s                 ; 1.75e-09 s                 ; Yes                       ; Yes                       ;
 ; VGA_B[7]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 7.09e-06 V                   ; 3.63 V              ; 7.09e-06 V          ; 0.027 V                              ; 0.004 V                              ; 2.97e-09 s                  ; 1.75e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 7.09e-06 V                  ; 3.63 V             ; 7.09e-06 V         ; 0.027 V                             ; 0.004 V                             ; 2.97e-09 s                 ; 1.75e-09 s                 ; Yes                       ; Yes                       ;
-; VGA_CLK     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 6.12e-06 V                   ; 3.71 V              ; -0.152 V            ; 0.32 V                               ; 0.198 V                              ; 4.05e-10 s                  ; 2.6e-10 s                   ; Yes                        ; No                         ; 3.63 V                      ; 6.12e-06 V                  ; 3.71 V             ; -0.152 V           ; 0.32 V                              ; 0.198 V                             ; 4.05e-10 s                 ; 2.6e-10 s                  ; Yes                       ; No                        ;
 ; VGA_BLANK_N ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 7.09e-06 V                   ; 3.63 V              ; 7.09e-06 V          ; 0.027 V                              ; 0.004 V                              ; 2.97e-09 s                  ; 1.75e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 7.09e-06 V                  ; 3.63 V             ; 7.09e-06 V         ; 0.027 V                             ; 0.004 V                             ; 2.97e-09 s                 ; 1.75e-09 s                 ; Yes                       ; Yes                       ;
-; VGA_HS      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 8.87e-06 V                   ; 3.63 V              ; 8.87e-06 V          ; 0.023 V                              ; 0.008 V                              ; 3.15e-09 s                  ; 1.72e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 8.87e-06 V                  ; 3.63 V             ; 8.87e-06 V         ; 0.023 V                             ; 0.008 V                             ; 3.15e-09 s                 ; 1.72e-09 s                 ; Yes                       ; Yes                       ;
-; VGA_VS      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 9.2e-06 V                    ; 3.63 V              ; 9.2e-06 V           ; 0.028 V                              ; 0.005 V                              ; 3.21e-09 s                  ; 1.79e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 9.2e-06 V                   ; 3.63 V             ; 9.2e-06 V          ; 0.028 V                             ; 0.005 V                             ; 3.21e-09 s                 ; 1.79e-09 s                 ; Yes                       ; Yes                       ;
+; HEX3[1]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 7.09e-06 V                   ; 3.63 V              ; 7.09e-06 V          ; 0.027 V                              ; 0.004 V                              ; 2.97e-09 s                  ; 1.75e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 7.09e-06 V                  ; 3.63 V             ; 7.09e-06 V         ; 0.027 V                             ; 0.004 V                             ; 2.97e-09 s                 ; 1.75e-09 s                 ; Yes                       ; Yes                       ;
 ; VGA_SYNC_N  ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 8.87e-06 V                   ; 3.63 V              ; 8.87e-06 V          ; 0.023 V                              ; 0.007 V                              ; 3.15e-09 s                  ; 1.72e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 8.87e-06 V                  ; 3.63 V             ; 8.87e-06 V         ; 0.023 V                             ; 0.007 V                             ; 3.15e-09 s                 ; 1.72e-09 s                 ; Yes                       ; Yes                       ;
 +-------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
 
@@ -842,7 +849,6 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 ; HEX2[5]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000375 V                   ; 3.63 V              ; 0.000375 V          ; 0.297 V                              ; 0.036 V                              ; 3.74e-09 s                  ; 2.17e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000375 V                  ; 3.63 V             ; 0.000375 V         ; 0.297 V                             ; 0.036 V                             ; 3.74e-09 s                 ; 2.17e-09 s                 ; Yes                       ; Yes                       ;
 ; HEX2[6]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000375 V                   ; 3.63 V              ; 0.000375 V          ; 0.297 V                              ; 0.036 V                              ; 3.74e-09 s                  ; 2.17e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000375 V                  ; 3.63 V             ; 0.000375 V         ; 0.297 V                             ; 0.036 V                             ; 3.74e-09 s                 ; 2.17e-09 s                 ; Yes                       ; Yes                       ;
 ; HEX3[0]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000387 V                   ; 3.63 V              ; 0.000387 V          ; 0.319 V                              ; 0.056 V                              ; 3.8e-09 s                   ; 2.25e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000387 V                  ; 3.63 V             ; 0.000387 V         ; 0.319 V                             ; 0.056 V                             ; 3.8e-09 s                  ; 2.25e-09 s                 ; Yes                       ; Yes                       ;
-; HEX3[1]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000314 V                   ; 3.63 V              ; 0.000314 V          ; 0.319 V                              ; 0.04 V                               ; 3.57e-09 s                  ; 2.2e-09 s                   ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000314 V                  ; 3.63 V             ; 0.000314 V         ; 0.319 V                             ; 0.04 V                              ; 3.57e-09 s                 ; 2.2e-09 s                  ; Yes                       ; Yes                       ;
 ; HEX3[2]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000387 V                   ; 3.63 V              ; 0.000387 V          ; 0.319 V                              ; 0.056 V                              ; 3.8e-09 s                   ; 2.25e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000387 V                  ; 3.63 V             ; 0.000387 V         ; 0.319 V                             ; 0.056 V                             ; 3.8e-09 s                  ; 2.25e-09 s                 ; Yes                       ; Yes                       ;
 ; HEX3[3]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000314 V                   ; 3.63 V              ; 0.000314 V          ; 0.319 V                              ; 0.04 V                               ; 3.57e-09 s                  ; 2.2e-09 s                   ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000314 V                  ; 3.63 V             ; 0.000314 V         ; 0.319 V                             ; 0.04 V                              ; 3.57e-09 s                 ; 2.2e-09 s                  ; Yes                       ; Yes                       ;
 ; HEX3[4]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000375 V                   ; 3.63 V              ; 0.000375 V          ; 0.297 V                              ; 0.036 V                              ; 3.74e-09 s                  ; 2.17e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000375 V                  ; 3.63 V             ; 0.000375 V         ; 0.297 V                             ; 0.036 V                             ; 3.74e-09 s                 ; 2.17e-09 s                 ; Yes                       ; Yes                       ;
@@ -862,6 +868,9 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 ; HEX5[4]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000375 V                   ; 3.63 V              ; 0.000375 V          ; 0.297 V                              ; 0.036 V                              ; 3.74e-09 s                  ; 2.17e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000375 V                  ; 3.63 V             ; 0.000375 V         ; 0.297 V                             ; 0.036 V                             ; 3.74e-09 s                 ; 2.17e-09 s                 ; Yes                       ; Yes                       ;
 ; HEX5[5]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000387 V                   ; 3.63 V              ; 0.000387 V          ; 0.319 V                              ; 0.056 V                              ; 3.8e-09 s                   ; 2.25e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000387 V                  ; 3.63 V             ; 0.000387 V         ; 0.319 V                             ; 0.056 V                             ; 3.8e-09 s                  ; 2.25e-09 s                 ; Yes                       ; Yes                       ;
 ; HEX5[6]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000375 V                   ; 3.63 V              ; 0.000375 V          ; 0.297 V                              ; 0.036 V                              ; 3.74e-09 s                  ; 2.17e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000375 V                  ; 3.63 V             ; 0.000375 V         ; 0.297 V                             ; 0.036 V                             ; 3.74e-09 s                 ; 2.17e-09 s                 ; Yes                       ; Yes                       ;
+; VGA_HS      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000375 V                   ; 3.63 V              ; 0.000375 V          ; 0.297 V                              ; 0.036 V                              ; 3.74e-09 s                  ; 2.17e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000375 V                  ; 3.63 V             ; 0.000375 V         ; 0.297 V                             ; 0.036 V                             ; 3.74e-09 s                 ; 2.17e-09 s                 ; Yes                       ; Yes                       ;
+; VGA_VS      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000387 V                   ; 3.63 V              ; 0.000387 V          ; 0.319 V                              ; 0.056 V                              ; 3.8e-09 s                   ; 2.25e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000387 V                  ; 3.63 V             ; 0.000387 V         ; 0.319 V                             ; 0.056 V                             ; 3.8e-09 s                  ; 2.25e-09 s                 ; Yes                       ; Yes                       ;
+; VGA_CLK     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000303 V                   ; 3.7 V               ; -0.0525 V           ; 0.193 V                              ; 0.152 V                              ; 5.69e-10 s                  ; 2.77e-10 s                  ; No                         ; Yes                        ; 3.63 V                      ; 0.000303 V                  ; 3.7 V              ; -0.0525 V          ; 0.193 V                             ; 0.152 V                             ; 5.69e-10 s                 ; 2.77e-10 s                 ; No                        ; Yes                       ;
 ; VGA_R[0]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000375 V                   ; 3.63 V              ; 0.000375 V          ; 0.297 V                              ; 0.036 V                              ; 3.74e-09 s                  ; 2.17e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000375 V                  ; 3.63 V             ; 0.000375 V         ; 0.297 V                             ; 0.036 V                             ; 3.74e-09 s                 ; 2.17e-09 s                 ; Yes                       ; Yes                       ;
 ; VGA_R[1]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000387 V                   ; 3.63 V              ; 0.000387 V          ; 0.319 V                              ; 0.056 V                              ; 3.8e-09 s                   ; 2.25e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000387 V                  ; 3.63 V             ; 0.000387 V         ; 0.319 V                             ; 0.056 V                             ; 3.8e-09 s                  ; 2.25e-09 s                 ; Yes                       ; Yes                       ;
 ; VGA_R[2]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000314 V                   ; 3.63 V              ; 0.000314 V          ; 0.319 V                              ; 0.04 V                               ; 3.57e-09 s                  ; 2.2e-09 s                   ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000314 V                  ; 3.63 V             ; 0.000314 V         ; 0.319 V                             ; 0.04 V                              ; 3.57e-09 s                 ; 2.2e-09 s                  ; Yes                       ; Yes                       ;
@@ -886,39 +895,37 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 ; VGA_B[5]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000387 V                   ; 3.63 V              ; 0.000387 V          ; 0.319 V                              ; 0.056 V                              ; 3.8e-09 s                   ; 2.25e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000387 V                  ; 3.63 V             ; 0.000387 V         ; 0.319 V                             ; 0.056 V                             ; 3.8e-09 s                  ; 2.25e-09 s                 ; Yes                       ; Yes                       ;
 ; VGA_B[6]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000314 V                   ; 3.63 V              ; 0.000314 V          ; 0.319 V                              ; 0.04 V                               ; 3.57e-09 s                  ; 2.2e-09 s                   ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000314 V                  ; 3.63 V             ; 0.000314 V         ; 0.319 V                             ; 0.04 V                              ; 3.57e-09 s                 ; 2.2e-09 s                  ; Yes                       ; Yes                       ;
 ; VGA_B[7]    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000314 V                   ; 3.63 V              ; 0.000314 V          ; 0.319 V                              ; 0.04 V                               ; 3.57e-09 s                  ; 2.2e-09 s                   ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000314 V                  ; 3.63 V             ; 0.000314 V         ; 0.319 V                             ; 0.04 V                              ; 3.57e-09 s                 ; 2.2e-09 s                  ; Yes                       ; Yes                       ;
-; VGA_CLK     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000303 V                   ; 3.7 V               ; -0.0525 V           ; 0.193 V                              ; 0.152 V                              ; 5.69e-10 s                  ; 2.77e-10 s                  ; No                         ; Yes                        ; 3.63 V                      ; 0.000303 V                  ; 3.7 V              ; -0.0525 V          ; 0.193 V                             ; 0.152 V                             ; 5.69e-10 s                 ; 2.77e-10 s                 ; No                        ; Yes                       ;
 ; VGA_BLANK_N ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000314 V                   ; 3.63 V              ; 0.000314 V          ; 0.319 V                              ; 0.04 V                               ; 3.57e-09 s                  ; 2.2e-09 s                   ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000314 V                  ; 3.63 V             ; 0.000314 V         ; 0.319 V                             ; 0.04 V                              ; 3.57e-09 s                 ; 2.2e-09 s                  ; Yes                       ; Yes                       ;
-; VGA_HS      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000375 V                   ; 3.63 V              ; 0.000375 V          ; 0.297 V                              ; 0.036 V                              ; 3.74e-09 s                  ; 2.17e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000375 V                  ; 3.63 V             ; 0.000375 V         ; 0.297 V                             ; 0.036 V                             ; 3.74e-09 s                 ; 2.17e-09 s                 ; Yes                       ; Yes                       ;
-; VGA_VS      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000387 V                   ; 3.63 V              ; 0.000387 V          ; 0.319 V                              ; 0.056 V                              ; 3.8e-09 s                   ; 2.25e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000387 V                  ; 3.63 V             ; 0.000387 V         ; 0.319 V                             ; 0.056 V                             ; 3.8e-09 s                  ; 2.25e-09 s                 ; Yes                       ; Yes                       ;
+; HEX3[1]     ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000314 V                   ; 3.63 V              ; 0.000314 V          ; 0.319 V                              ; 0.04 V                               ; 3.57e-09 s                  ; 2.2e-09 s                   ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000314 V                  ; 3.63 V             ; 0.000314 V         ; 0.319 V                             ; 0.04 V                              ; 3.57e-09 s                 ; 2.2e-09 s                  ; Yes                       ; Yes                       ;
 ; VGA_SYNC_N  ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000375 V                   ; 3.63 V              ; 0.000375 V          ; 0.297 V                              ; 0.036 V                              ; 3.74e-09 s                  ; 2.17e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000375 V                  ; 3.63 V             ; 0.000375 V         ; 0.297 V                             ; 0.036 V                             ; 3.74e-09 s                 ; 2.17e-09 s                 ; Yes                       ; Yes                       ;
 +-------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
 
 
-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Setup Transfers                                                                                                                                                                           ;
-+--------------------------------------------------------------------+--------------------------------------------------------------------+----------+----------+------------+--------------+
-; From Clock                                                         ; To Clock                                                           ; RR Paths ; FR Paths ; RF Paths   ; FF Paths     ;
-+--------------------------------------------------------------------+--------------------------------------------------------------------+----------+----------+------------+--------------+
-; CLOCK_50                                                           ; CLOCK_50                                                           ; 542753   ; 0        ; 0          ; 0            ;
-; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; CLOCK_50                                                           ; 1        ; 0        ; 0          ; 0            ;
-; CLOCK_50                                                           ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 48       ; 0        ; 0          ; 0            ;
-; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 240      ; 1108928  ; 1715097793 ; > 2147483647 ;
-; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; VGA_DAC_CLOCK                                                      ; 0        ; 25       ; 0          ; 0            ;
-+--------------------------------------------------------------------+--------------------------------------------------------------------+----------+----------+------------+--------------+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Setup Transfers                                                                                                                                                                      ;
++--------------------------------------------------------------------+--------------------------------------------------------------------+-----------+----------+----------+----------+
+; From Clock                                                         ; To Clock                                                           ; RR Paths  ; FR Paths ; RF Paths ; FF Paths ;
++--------------------------------------------------------------------+--------------------------------------------------------------------+-----------+----------+----------+----------+
+; CLOCK_50                                                           ; CLOCK_50                                                           ; 918905044 ; 0        ; 0        ; 0        ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; CLOCK_50                                                           ; 1         ; 0        ; 0        ; 0        ;
+; CLOCK_50                                                           ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 107       ; 0        ; 0        ; 0        ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 6396885   ; 0        ; 0        ; 0        ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; VGA_DAC_CLOCK                                                      ; 25        ; 0        ; 0        ; 0        ;
++--------------------------------------------------------------------+--------------------------------------------------------------------+-----------+----------+----------+----------+
 Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
 
 
-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Hold Transfers                                                                                                                                                                            ;
-+--------------------------------------------------------------------+--------------------------------------------------------------------+----------+----------+------------+--------------+
-; From Clock                                                         ; To Clock                                                           ; RR Paths ; FR Paths ; RF Paths   ; FF Paths     ;
-+--------------------------------------------------------------------+--------------------------------------------------------------------+----------+----------+------------+--------------+
-; CLOCK_50                                                           ; CLOCK_50                                                           ; 542753   ; 0        ; 0          ; 0            ;
-; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; CLOCK_50                                                           ; 1        ; 0        ; 0          ; 0            ;
-; CLOCK_50                                                           ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 48       ; 0        ; 0          ; 0            ;
-; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 240      ; 1108928  ; 1715097793 ; > 2147483647 ;
-; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; VGA_DAC_CLOCK                                                      ; 0        ; 25       ; 0          ; 0            ;
-+--------------------------------------------------------------------+--------------------------------------------------------------------+----------+----------+------------+--------------+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Hold Transfers                                                                                                                                                                       ;
++--------------------------------------------------------------------+--------------------------------------------------------------------+-----------+----------+----------+----------+
+; From Clock                                                         ; To Clock                                                           ; RR Paths  ; FR Paths ; RF Paths ; FF Paths ;
++--------------------------------------------------------------------+--------------------------------------------------------------------+-----------+----------+----------+----------+
+; CLOCK_50                                                           ; CLOCK_50                                                           ; 918905044 ; 0        ; 0        ; 0        ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; CLOCK_50                                                           ; 1         ; 0        ; 0        ; 0        ;
+; CLOCK_50                                                           ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 107       ; 0        ; 0        ; 0        ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 6396885   ; 0        ; 0        ; 0        ;
+; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; VGA_DAC_CLOCK                                                      ; 25        ; 0        ; 0        ; 0        ;
++--------------------------------------------------------------------+--------------------------------------------------------------------+-----------+----------+----------+----------+
 Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
 
 
@@ -957,6 +964,7 @@ No non-DPA dedicated SERDES Receiver circuitry present in device or used in desi
 ; VGA_CLK                                                            ; VGA_DAC_CLOCK                                                      ; Generated ; Constrained ;
 ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; Generated ; Constrained ;
 ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; Generated ; Constrained ;
+; u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk ; u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk ; Generated ; Constrained ;
 +--------------------------------------------------------------------+--------------------------------------------------------------------+-----------+-------------+
 
 
@@ -966,7 +974,20 @@ No non-DPA dedicated SERDES Receiver circuitry present in device or used in desi
 Info: *******************************************************************
 Info: Running Quartus Prime TimeQuest Timing Analyzer
     Info: Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
-    Info: Processing started: Wed Dec 02 09:23:52 2026
+    Info: Copyright (C) 2017  Intel Corporation. All rights reserved.
+    Info: Your use of Intel Corporation's design tools, logic functions 
+    Info: and other software and tools, and its AMPP partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Intel Program License 
+    Info: Subscription Agreement, the Intel Quartus Prime License Agreement,
+    Info: the Intel FPGA IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Intel and sold by Intel or its authorized distributors.  Please
+    Info: refer to the applicable agreement for further details.
+    Info: Processing started: Wed Dec 09 17:22:37 2026
 Info: Command: quartus_sta traffic_smart_vga -c traffic_smart_vga
 Info: qsta_default_script.tcl version: #3
 Info (20032): Parallel compilation is enabled and will use up to 4 processors
@@ -974,45 +995,48 @@ Info (21076): High junction temperature operating condition is not set. Assuming
 Info (21076): Low junction temperature operating condition is not set. Assuming a default value of '0'.
 Info (332104): Reading SDC File: 'traffic_smart_vga.sdc'
 Info (332110): Deriving PLL clocks
-    Info (332110): create_generated_clock -source {u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin} -divide_by 5 -multiply_by 63 -duty_cycle 50.00 -name {u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]} {u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]}
-    Info (332110): create_generated_clock -source {u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0]} -divide_by 25 -duty_cycle 50.00 -name {u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk} {u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk}
+    Info (332110): create_generated_clock -source {u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin} -divide_by 5 -multiply_by 101 -duty_cycle 50.00 -name {u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]} {u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]}
+    Info (332110): create_generated_clock -source {u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0]} -divide_by 10 -duty_cycle 50.00 -name {u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk} {u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk}
+    Info (332110): create_generated_clock -source {u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|vco0ph[0]} -divide_by 10 -phase -22.51 -duty_cycle 50.00 -name {u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk} {u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk}
 Info (332151): Clock uncertainty is not calculated until you update the timing netlist.
 Info (332097): The following timing edges are non-unate.  TimeQuest will assume pos-unate behavior for these edges in the clock network.
     Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL  from: refclkin  to: fbclk
     Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER  from: vco0ph[0]  to: divclk
     Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT  from: clkin[0]  to: clkout
+    Info (332098): Cell: u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER  from: vco0ph[0]  to: divclk
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
 Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
 Info: Analyzing Slow 1100mV 85C Model
-Info (332146): Worst-case setup slack is 2.474
-    Info (332119):     Slack       End Point TNS Clock
+Info (332146): Worst-case setup slack is 0.446
+    Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     2.474               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk
-    Info (332119):     5.116               0.000 VGA_DAC_CLOCK
-    Info (332119):     8.720               0.000 CLOCK_50
-Info (332146): Worst-case hold slack is 0.351
-    Info (332119):     Slack       End Point TNS Clock
+    Info (332119):     0.446               0.000 VGA_DAC_CLOCK 
+    Info (332119):     0.915               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     5.407               0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.299
+    Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.351               0.000 CLOCK_50
-    Info (332119):     0.425               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk
-    Info (332119):    22.325               0.000 VGA_DAC_CLOCK
+    Info (332119):     0.299               0.000 CLOCK_50 
+    Info (332119):     0.330               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     1.332               0.000 VGA_DAC_CLOCK 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
-Info (332146): Worst-case minimum pulse width slack is 0.793
-    Info (332119):     Slack       End Point TNS Clock
+Info (332146): Worst-case minimum pulse width slack is 0.495
+    Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.793               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]
-    Info (332119):     9.214               0.000 CLOCK_50
-    Info (332119):    18.595               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk
-Info (332114): Report Metastability: Found 16 synchronizer chains.
+    Info (332119):     0.495               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0] 
+    Info (332119):     3.712               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     4.777               0.000 u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     8.957               0.000 CLOCK_50 
+Info (332114): Report Metastability: Found 17 synchronizer chains.
     Info (332114): Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
     Info (332114): Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
 
-    Info (332114): Number of Synchronizer Chains Found: 16
+    Info (332114): Number of Synchronizer Chains Found: 17
     Info (332114): Shortest Synchronizer Chain: 2 Registers
-    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.000
-    Info (332114): Worst Case Available Settling Time: 31.300 ns
-    Info (332114):
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.059
+    Info (332114): Worst Case Available Settling Time: 15.286 ns
+    Info (332114): 
     Info (332114): Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
     Info (332114):   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 79.4
     Info (332114): Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
@@ -1024,36 +1048,38 @@ Info (332097): The following timing edges are non-unate.  TimeQuest will assume 
     Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL  from: refclkin  to: fbclk
     Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER  from: vco0ph[0]  to: divclk
     Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT  from: clkin[0]  to: clkout
+    Info (332098): Cell: u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER  from: vco0ph[0]  to: divclk
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
-Info (332146): Worst-case setup slack is 2.156
-    Info (332119):     Slack       End Point TNS Clock
+Info (332146): Worst-case setup slack is 0.909
+    Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     2.156               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk
-    Info (332119):     6.207               0.000 VGA_DAC_CLOCK
-    Info (332119):     8.724               0.000 CLOCK_50
-Info (332146): Worst-case hold slack is 0.322
-    Info (332119):     Slack       End Point TNS Clock
+    Info (332119):     0.909               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     1.182               0.000 VGA_DAC_CLOCK 
+    Info (332119):     5.278               0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.279
+    Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.322               0.000 CLOCK_50
-    Info (332119):     0.398               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk
-    Info (332119):    21.355               0.000 VGA_DAC_CLOCK
+    Info (332119):     0.279               0.000 CLOCK_50 
+    Info (332119):     0.283               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     0.698               0.000 VGA_DAC_CLOCK 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
-Info (332146): Worst-case minimum pulse width slack is 0.793
-    Info (332119):     Slack       End Point TNS Clock
+Info (332146): Worst-case minimum pulse width slack is 0.495
+    Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.793               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]
-    Info (332119):     9.278               0.000 CLOCK_50
-    Info (332119):    18.573               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk
-Info (332114): Report Metastability: Found 16 synchronizer chains.
+    Info (332119):     0.495               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0] 
+    Info (332119):     3.693               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     4.742               0.000 u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     8.989               0.000 CLOCK_50 
+Info (332114): Report Metastability: Found 17 synchronizer chains.
     Info (332114): Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
     Info (332114): Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
 
-    Info (332114): Number of Synchronizer Chains Found: 16
+    Info (332114): Number of Synchronizer Chains Found: 17
     Info (332114): Shortest Synchronizer Chain: 2 Registers
-    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.000
-    Info (332114): Worst Case Available Settling Time: 31.324 ns
-    Info (332114):
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.059
+    Info (332114): Worst Case Available Settling Time: 15.475 ns
+    Info (332114): 
     Info (332114): Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
     Info (332114):   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 5.2
     Info (332114): Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
@@ -1065,36 +1091,38 @@ Info (332097): The following timing edges are non-unate.  TimeQuest will assume 
     Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL  from: refclkin  to: fbclk
     Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER  from: vco0ph[0]  to: divclk
     Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT  from: clkin[0]  to: clkout
+    Info (332098): Cell: u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER  from: vco0ph[0]  to: divclk
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
-Info (332146): Worst-case setup slack is 8.595
-    Info (332119):     Slack       End Point TNS Clock
+Info (332146): Worst-case setup slack is 2.334
+    Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     8.595               0.000 VGA_DAC_CLOCK
-    Info (332119):    10.036               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk
-    Info (332119):    13.316               0.000 CLOCK_50
-Info (332146): Worst-case hold slack is 0.182
-    Info (332119):     Slack       End Point TNS Clock
+    Info (332119):     2.334               0.000 VGA_DAC_CLOCK 
+    Info (332119):     4.431               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):    10.358               0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.175
+    Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.182               0.000 CLOCK_50
-    Info (332119):     0.234               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk
-    Info (332119):    21.241               0.000 VGA_DAC_CLOCK
+    Info (332119):     0.175               0.000 CLOCK_50 
+    Info (332119):     0.178               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     0.854               0.000 VGA_DAC_CLOCK 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
-Info (332146): Worst-case minimum pulse width slack is 0.793
-    Info (332119):     Slack       End Point TNS Clock
+Info (332146): Worst-case minimum pulse width slack is 0.495
+    Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.793               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]
-    Info (332119):     9.097               0.000 CLOCK_50
-    Info (332119):    18.715               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk
-Info (332114): Report Metastability: Found 16 synchronizer chains.
+    Info (332119):     0.495               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0] 
+    Info (332119):     3.833               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     4.853               0.000 u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     8.530               0.000 CLOCK_50 
+Info (332114): Report Metastability: Found 17 synchronizer chains.
     Info (332114): Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
     Info (332114): Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
 
-    Info (332114): Number of Synchronizer Chains Found: 16
+    Info (332114): Number of Synchronizer Chains Found: 17
     Info (332114): Shortest Synchronizer Chain: 2 Registers
-    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.000
-    Info (332114): Worst Case Available Settling Time: 35.115 ns
-    Info (332114):
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.059
+    Info (332114): Worst Case Available Settling Time: 17.031 ns
+    Info (332114): 
     Info (332114): Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
     Info (332114):   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 79.4
     Info (332114): Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
@@ -1104,36 +1132,38 @@ Info (332097): The following timing edges are non-unate.  TimeQuest will assume 
     Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL  from: refclkin  to: fbclk
     Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER  from: vco0ph[0]  to: divclk
     Info (332098): Cell: u_pixel_pll|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT  from: clkin[0]  to: clkout
+    Info (332098): Cell: u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER  from: vco0ph[0]  to: divclk
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
-Info (332146): Worst-case setup slack is 9.954
-    Info (332119):     Slack       End Point TNS Clock
+Info (332146): Worst-case setup slack is 2.986
+    Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     9.954               0.000 VGA_DAC_CLOCK
-    Info (332119):    10.618               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk
-    Info (332119):    13.933               0.000 CLOCK_50
-Info (332146): Worst-case hold slack is 0.174
-    Info (332119):     Slack       End Point TNS Clock
+    Info (332119):     2.986               0.000 VGA_DAC_CLOCK 
+    Info (332119):     5.001               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):    11.315               0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.151
+    Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.174               0.000 CLOCK_50
-    Info (332119):     0.207               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk
-    Info (332119):    20.393               0.000 VGA_DAC_CLOCK
+    Info (332119):     0.151               0.000 CLOCK_50 
+    Info (332119):     0.169               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     0.245               0.000 VGA_DAC_CLOCK 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
-Info (332146): Worst-case minimum pulse width slack is 0.793
-    Info (332119):     Slack       End Point TNS Clock
+Info (332146): Worst-case minimum pulse width slack is 0.495
+    Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.793               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]
-    Info (332119):     9.063               0.000 CLOCK_50
-    Info (332119):    18.718               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk
-Info (332114): Report Metastability: Found 16 synchronizer chains.
+    Info (332119):     0.495               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0] 
+    Info (332119):     3.833               0.000 u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     4.846               0.000 u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     8.480               0.000 CLOCK_50 
+Info (332114): Report Metastability: Found 17 synchronizer chains.
     Info (332114): Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
     Info (332114): Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
 
-    Info (332114): Number of Synchronizer Chains Found: 16
+    Info (332114): Number of Synchronizer Chains Found: 17
     Info (332114): Shortest Synchronizer Chain: 2 Registers
-    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.000
-    Info (332114): Worst Case Available Settling Time: 35.476 ns
-    Info (332114):
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.059
+    Info (332114): Worst Case Available Settling Time: 17.285 ns
+    Info (332114): 
     Info (332114): Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
     Info (332114):   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 5.2
     Info (332114): Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
@@ -1141,7 +1171,9 @@ Info (332114): Report Metastability: Found 16 synchronizer chains.
 Info (332101): Design is fully constrained for setup requirements
 Info (332101): Design is fully constrained for hold requirements
 Info: Quartus Prime TimeQuest Timing Analyzer was successful. 0 errors, 0 warnings
-    Info: Peak virtual memory: 5252 megabytes
-    Info: Processing ended: Wed Dec 02 09:24:05 2026
-    Info: Elapsed time: 00:00:13
-    Info: Total CPU time (on all processors): 00:00:25
+    Info: Peak virtual memory: 6067 megabytes
+    Info: Processing ended: Wed Dec 09 17:23:14 2026
+    Info: Elapsed time: 00:00:37
+    Info: Total CPU time (on all processors): 00:01:35
+
+

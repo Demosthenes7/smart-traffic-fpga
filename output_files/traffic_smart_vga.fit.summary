@@ -1,17 +1,17 @@
-Fitter Status : Successful - Wed Dec 02 09:23:40 2026
+Fitter Status : Successful - Wed Dec 09 17:22:11 2026
 Quartus Prime Version : 17.1.0 Build 590 10/25/2017 SJ Standard Edition
 Revision Name : traffic_smart_vga
 Top-level Entity Name : traffic_smart_vga
 Family : Cyclone V
 Device : 5CSEMA5F31C6
 Timing Models : Final
-Logic utilization (in ALMs) : 1,480 / 32,070 ( 5 % )
-Total registers : 462
+Logic utilization (in ALMs) : 24,857 / 32,070 ( 78 % )
+Total registers : 24394
 Total pins : 96 / 457 ( 21 % )
 Total virtual pins : 0
-Total block memory bits : 2,923,200 / 4,065,280 ( 72 % )
-Total RAM Blocks : 362 / 397 ( 91 % )
-Total DSP Blocks : 0 / 87 ( 0 % )
+Total block memory bits : 1,526,040 / 4,065,280 ( 38 % )
+Total RAM Blocks : 244 / 397 ( 61 % )
+Total DSP Blocks : 87 / 87 ( 100 % )
 Total HSSI RX PCSs : 0
 Total HSSI PMA RX Deserializers : 0
 Total HSSI TX PCSs : 0

@@ -26,13 +26,16 @@ module vga_backend_tb;
   endfunction
   always @(posedge CLOCK_50)begin
     pre_stage=dut.stage;pre_green=dut.veh_green;pre_toggle=dut.depart_toggle;
+    // A terminal GREEN clock admits no new resident even while its old lamp
+    // is still green. Derive that edge from the actual next phase/stage.
+    if(pre_stage==0 && !(dut.u_core.stage_n==0 && dut.u_core.phase_n==dut.phase_id))pre_green=0;
     pre_sec=dut.sec_tick;pre_half=dut.half_tick;pre_manual=dut.arrival_pulse;pre_dir=dut.sw_sync[2];pre_reset=dut.rst;
     pre_q[0]=dut.q_ew_str;pre_q[1]=dut.q_ew_lft;pre_q[2]=dut.q_ns_str;pre_q[3]=dut.q_ns_lft;
     pre_axis[0]=dut.queue_ew;pre_axis[1]=dut.queue_ns;
     rate[0]=dut.arr_rate_ew;rate[1]=dut.arr_rate_ns;
     expected_depart=0;
     for(j=0;j<4;j++)expected_depart[j]=pre_q[j]>0 &&
-      ((pre_stage==3 && pre_sec) || (pre_stage!=3 && pre_green[j] && (pre_sec || (j%2==0 && pre_half))));
+      ((pre_stage==3 && pre_sec) || (pre_stage!=3 && pre_green[j] && (pre_sec || pre_half)));
     if(pre_reset)begin
       for(a=0;a<2;a++)begin age[a]=0;saved_rate[a]=0;window_ref[a]=0;published_ref[a]=0;auto_events[a]=0;end
       seconds=0;previous_stage=2;previous_phase=0;stage_started=0;exit_path=0;

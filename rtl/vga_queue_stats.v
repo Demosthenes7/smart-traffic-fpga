@@ -96,9 +96,9 @@ module vga_queue_stats #(
         // departure; a simultaneous new arrival waits for the next service slot.
         // OR prevents two flips/cancelled metadata if both enables coincide.
         departed[0]=(night?sec_tick:((sec_tick||half_tick)&&veh_green[0]))&&(q_ew_str!=0);
-        departed[1]=(night?sec_tick:(sec_tick&&veh_green[1]))&&(q_ew_lft!=0);
+        departed[1]=(night?sec_tick:((sec_tick||half_tick)&&veh_green[1]))&&(q_ew_lft!=0);
         departed[2]=(night?sec_tick:((sec_tick||half_tick)&&veh_green[2]))&&(q_ns_str!=0);
-        departed[3]=(night?sec_tick:(sec_tick&&veh_green[3]))&&(q_ns_lft!=0);
+        departed[3]=(night?sec_tick:((sec_tick||half_tick)&&veh_green[3]))&&(q_ns_lft!=0);
         ew_str_n=q_ew_str-departed[0];ew_lft_n=q_ew_lft-departed[1];
         ns_str_n=q_ns_str-departed[2];ns_lft_n=q_ns_lft-departed[3];
         depart_n=depart_toggle^departed;

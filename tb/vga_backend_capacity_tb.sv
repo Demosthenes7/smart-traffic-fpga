@@ -22,11 +22,12 @@ module vga_backend_capacity_tb;
   always @(posedge CLOCK_50)begin
     pre_second=dut.sec_tick;pre_half=dut.half_tick;
     pre_green=dut.veh_green;pre_toggle=dut.depart_toggle;
+    if(dut.stage==0 && !(dut.u_core.stage_n==0 && dut.u_core.phase_n==dut.phase_id))pre_green=0;
     pre_q[0]=dut.q_ew_str;pre_q[1]=dut.q_ew_lft;pre_q[2]=dut.q_ns_str;pre_q[3]=dut.q_ns_lft;
     expected_flip=0;
     for(integer j=0;j<4;j++)
       expected_flip[j]=pre_q[j]>0 && ((dut.stage==3 && pre_second) ||
-          (dut.stage!=3 && pre_green[j] && (pre_second || (j%2==0 && pre_half))));
+          (dut.stage!=3 && pre_green[j] && (pre_second || pre_half)));
     #1;
     if(monitoring && !dut.rst)begin
       case_cycles++;
