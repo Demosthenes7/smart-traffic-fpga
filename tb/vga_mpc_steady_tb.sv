@@ -10,8 +10,8 @@ module vga_mpc_steady_mode #(
   parameter integer WARMUP=300,
   parameter integer OBSERVE=900
 )(input wire clk,input wire [3:0] key,output reg done=0);
-  localparam [9:0] SWITCHES=(10'h1e0 | ((MODE==0)?10'h000:10'h200) |
-                            ((MODE==2)?10'h008:10'h000));
+  localparam [9:0] SWITCHES=(10'h0f0 | ((MODE==0)?10'h000:10'h200) |
+                            ((MODE==2)?10'h100:10'h000));
   wire [9:0] LEDR;wire [6:0] HEX0,HEX1,HEX2,HEX3,HEX4,HEX5;
   wire [68:0] video_status;wire [63:0] video_ext;
   traffic_smart #(.CLK_HZ(HZ),.ENABLE_AI((MODE==2)?1:0),.VGA_MODE(1)) dut(
@@ -42,7 +42,7 @@ module vga_mpc_steady_mode #(
   endtask
   initial begin
     mode_name=(MODE==0)?"fixed":((MODE==1)?"logic":"ai");
-    base_dir="simulation/mpc_guard_20261209/steady";
+    base_dir="simulation/switch_remap_20261210/ai_agent/steady";
     if($value$plusargs("OUTDIR=%s",base_dir))begin end
     trace_path={base_dir,"/",mode_name,"_seconds.csv"};
     summary_path={base_dir,"/",mode_name,"_summary.json"};
@@ -105,8 +105,8 @@ module vga_mpc_steady_mode #(
       check(dut.queue_ew==q_now[0]+q_now[1] && dut.queue_ns==q_now[2]+q_now[3],"aggregate queues are not exact movement sums");
       check(dut.g_vga_statistics.u_vga_stats.overflow_count==0 &&
             dut.g_vga_statistics.u_vga_stats.overflow_flags==0,"actual automatic traffic was rejected");
-      if(cycles>=6)check(dut.sw_sync[8:5]==4'b1111 && dut.sw_sync[1:0]==0 && dut.sw_sync[9]==(MODE!=0) &&
-            dut.sw_sync[3]==(MODE==2),"mode/traffic switches changed");
+      if(cycles>=6)check(dut.sw_sync[7:4]==4'b1111 && dut.sw_sync[1:0]==0 && dut.sw_sync[9]==(MODE!=0) &&
+            dut.sw_sync[8]==(MODE==2),"mode/traffic switches changed");
       for(j=0;j<4;j++)begin
         arrivals[j]+=n_arrivals[j];if(actual_depart[j])departures[j]++;
         check(q_now[j]>=0 && q_now[j]<=63,"six-bit movement queue range");

@@ -72,7 +72,7 @@ module vga_backend_capacity_tb;
     begin
       monitoring=0;
       @(negedge CLOCK_50);KEY=14;SW=0;
-      SW[1:0]=plan;SW[6:5]=rate_ew;SW[8:7]=rate_ns;SW[9]=adaptive;
+      SW[1:0]=plan;SW[5:4]=rate_ew;SW[7:6]=rate_ns;SW[9]=adaptive;
       repeat(5)@(negedge CLOCK_50);KEY=15;
       while(dut.rst!==0)@(negedge CLOCK_50);
       case_id++;plan_case=plan;rate_ew_case=rate_ew;rate_ns_case=rate_ns;adaptive_case=adaptive;

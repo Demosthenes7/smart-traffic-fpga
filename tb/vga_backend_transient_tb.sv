@@ -102,7 +102,7 @@ module vga_backend_transient_tb;
   task run_case(input integer kind,adaptive);
     begin
       monitoring=0;
-      @(negedge CLOCK_50);KEY=14;SW=0;SW[6:5]=3;SW[8:7]=3;SW[9]=adaptive;
+      @(negedge CLOCK_50);KEY=14;SW=0;SW[5:4]=3;SW[7:6]=3;SW[9]=adaptive;
       repeat(5)@(negedge CLOCK_50);KEY=15;
       while(dut.rst!==0)@(negedge CLOCK_50);
       case_id++;request_type=kind;adaptive_case=adaptive;case_seconds=0;event_second=-1;
@@ -120,10 +120,10 @@ module vga_backend_transient_tb;
       event_second=case_seconds;event_phase=dut.phase_id;
       case(kind)
         0:begin
-          request_name="ew_urgent";SW[4]=1;SW[2]=0;repeat(4)@(negedge CLOCK_50);press(1);
+          request_name="ew_urgent";SW[3]=1;SW[2]=0;repeat(4)@(negedge CLOCK_50);press(1);
         end
         1:begin
-          request_name="ns_general";SW[4]=0;SW[2]=1;repeat(4)@(negedge CLOCK_50);press(1);
+          request_name="ns_general";SW[3]=0;SW[2]=1;repeat(4)@(negedge CLOCK_50);press(1);
         end
         2:begin
           request_name="dual_ped";SW[2]=0;repeat(4)@(negedge CLOCK_50);press(2);

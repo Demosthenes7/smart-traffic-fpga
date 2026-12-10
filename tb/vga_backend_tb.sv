@@ -109,7 +109,7 @@ module vga_backend_tb;
   task press(input integer key);begin @(negedge CLOCK_50);KEY[key]=0;clocks(7);KEY[key]=1;clocks(7);end endtask
   task reset_board(input integer plan,band);
     begin
-      monitoring=0;@(negedge CLOCK_50);KEY=14;SW=0;SW[3]=0;SW[1:0]=plan;SW[6:5]=band;SW[8:7]=band;
+      monitoring=0;@(negedge CLOCK_50);KEY=14;SW=0;SW[8]=0;SW[1:0]=plan;SW[5:4]=band;SW[7:6]=band;
       clocks(5);KEY=15;while(dut.rst!==0)@(negedge CLOCK_50);monitoring=1;
       auto_while_night_plan_seen=0;ped_auto_seen=0;
     end
@@ -119,7 +119,7 @@ module vga_backend_tb;
   endtask
   task manual_night(input integer axis);
     begin
-      SW[2]=axis;SW[3]=0;clocks(4);old_manual_toggle=dut.manual_arrival_toggle[axis];press(3);
+      SW[2]=axis;SW[8]=0;clocks(4);old_manual_toggle=dut.manual_arrival_toggle[axis];press(3);
       check(dut.stage==3 && (axis?dut.queue_ns:dut.queue_ew)==1,"KEY3 must remain an immediate night manual command");
       check(dut.manual_arrival_toggle[axis]===~old_manual_toggle && dut.flow_ew==0 && dut.flow_ns==0,"night manual metadata without flow leakage");
       wait_seconds(2);check(dut.queue_ew==0 && dut.queue_ns==0,"without new manual commands night returns to zero");
@@ -132,21 +132,21 @@ module vga_backend_tb;
     while((dut.stage==0 && dut.phase_id==0 && dut.countdown==1)!==1'b1)@(negedge CLOCK_50);
     SW[1:0]=2;
     while(dut.stage!=1)@(negedge CLOCK_50);
-    for(integer axis_seed=0;axis_seed<2;axis_seed++)begin SW[2]=axis_seed;SW[3]=0;clocks(4);repeat(6)press(3);end
+    for(integer axis_seed=0;axis_seed<2;axis_seed++)begin SW[2]=axis_seed;SW[8]=0;clocks(4);repeat(6)press(3);end
     check(dut.q_ew_str>0 && dut.q_ew_lft>0 && dut.q_ns_str>0 && dut.q_ns_lft>0,"daytime manual residuals must populate all four queues");
     // Last-second real KEY3 command publishes a nonzero old daytime window
     // on the same edge that changes the FSM to NIGHT; combinational mask wins.
     while((dut.stage==2 && dut.u_timebase.counter==HZ-5)!==1'b1)@(negedge CLOCK_50);
-    SW[2]=0;SW[3]=0;KEY[3]=0;clocks(7);KEY[3]=1;clocks(7);
+    SW[2]=0;SW[8]=0;KEY[3]=0;clocks(7);KEY[3]=1;clocks(7);
     check(dut.stage==3 && masked_entry_seen,"actual night-entry edge must mask a nonzero previous publication");
-    SW[6:5]=3;SW[8:7]=3;
+    SW[5:4]=3;SW[7:6]=3;
     wait_seconds(7);check(dut.queue_ew==0 && dut.queue_ns==0,"all residual movements drain to zero");
     wait_seconds(60);check(dut.queue_ew==0 && dut.queue_ns==0 && dut.flow_ew==0 && dut.flow_ns==0,"high auto_ref band cannot grow a long-resident night queue");
     manual_night(0);manual_night(1);
     $display("NIGHT_CASE_PASS residual_drain,entry_mask,long_idle,manual drain_events=%0d half_checks=%0d",night_drain_events,night_half_checks);
 
     case_id=2;enter_empty_night(1);
-    SW[4]=1;SW[2]=0;clocks(4);press(1);
+    SW[3]=1;SW[2]=0;clocks(4);press(1);
     while((dut.stage==0 && dut.service_level==2 && dut.phase_id==0)!==1'b1)@(negedge CLOCK_50);
     check(dut.countdown==15 && dut.phase_total==15,"KEY1 urgent exits night to EW15");
     while(dut.stage!=3)@(negedge CLOCK_50);

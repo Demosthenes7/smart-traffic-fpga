@@ -1,0 +1,214 @@
+{
+  "test": "vga_mpc_steady_tb",
+  "design": "fresh RTL, frozen real weights_v4.hex, no forced DUT state",
+  "methodology": "Three parallel real backends; fixed/logic ENABLE_AI=0, AI ENABLE_AI=1. Runtime-off equivalence covered independently by vga_ai_runtime_tb and all-AI-enabled joint regression.",
+  "switches": "VGA plan SW1:0=00, direction SW2=0, urgent SW3=0; EW SW5:4=11, NS SW7:6=11; fixed 0x0f0 (SW9=0 SW8=0); logic 0x2f0 (SW9=1 SW8=0); AI 0x3f0 (SW9=1 SW8=1)",
+  "traffic": "Normal unchanged high band: 1 vehicle/2s per axis, rotor 2 straight:1 left; service 2/s while eligible",
+  "warmup_seconds": 300,
+  "observation_seconds": 900,
+  "wall_seconds": 307.355,
+  "peak_measurement": "All system-clock edges, not only sampled seconds; steady interval from t=300s through t=1200s.",
+  "evidence_validation": "All three complete pass markers, all true JSON summaries, and 1200 consecutive rows/mode with 300 warmup + 900 steady seconds and exact final arrival/service conservation.",
+  "runner_note": "New switch-remap run uses its own working directory, modelsim.ini, work library, weights copy, transcript and WLF; source assertions and 300+900-second experiment retained.",
+  "modelsim_errors": 0,
+  "modelsim_warnings": 0,
+  "modes": [
+    {
+      "mode": "fixed",
+      "switches_hex": "0f0",
+      "compiled_ai": 0,
+      "clock_hz": 2000,
+      "warmup_seconds": 300,
+      "observation_seconds": 900,
+      "complete_steady_cycles": 9,
+      "warmup_peak_ew": 30,
+      "warmup_peak_ns": 31,
+      "steady_peak_ew": 30,
+      "steady_peak_ns": 31,
+      "steady_single_axis_peak": 31,
+      "steady_class_peak": [
+        22,
+        12,
+        23,
+        12
+      ],
+      "sudden_drop_count": 0,
+      "rejected": 0,
+      "green_min": 15,
+      "green_max": 20,
+      "steady_green_min": 15,
+      "steady_green_max": 20,
+      "nn_first_sample": -1,
+      "nn_first_second": -1,
+      "nn_latency_cycles": 0,
+      "nn_publications": 0,
+      "proposal_publications": 0,
+      "proposal_applies": 0,
+      "budget_changes": 0,
+      "steady_proposal_applies": 0,
+      "steady_budget_changes": 0,
+      "arrivals_axis": [
+        600,
+        600
+      ],
+      "departures_movement": [
+        380,
+        192,
+        394,
+        199
+      ],
+      "end_queues": [
+        20,
+        8,
+        6,
+        1
+      ],
+      "checks": 67621568,
+      "passed": true
+    },
+    {
+      "mode": "logic",
+      "switches_hex": "2f0",
+      "compiled_ai": 0,
+      "clock_hz": 2000,
+      "warmup_seconds": 300,
+      "observation_seconds": 900,
+      "complete_steady_cycles": 9,
+      "warmup_peak_ew": 30,
+      "warmup_peak_ns": 31,
+      "steady_peak_ew": 30,
+      "steady_peak_ns": 31,
+      "steady_single_axis_peak": 31,
+      "steady_class_peak": [
+        22,
+        12,
+        23,
+        12
+      ],
+      "sudden_drop_count": 0,
+      "rejected": 0,
+      "green_min": 15,
+      "green_max": 20,
+      "steady_green_min": 15,
+      "steady_green_max": 20,
+      "nn_first_sample": -1,
+      "nn_first_second": -1,
+      "nn_latency_cycles": 0,
+      "nn_publications": 0,
+      "proposal_publications": 0,
+      "proposal_applies": 0,
+      "budget_changes": 0,
+      "steady_proposal_applies": 0,
+      "steady_budget_changes": 0,
+      "arrivals_axis": [
+        600,
+        600
+      ],
+      "departures_movement": [
+        380,
+        192,
+        394,
+        199
+      ],
+      "end_queues": [
+        20,
+        8,
+        6,
+        1
+      ],
+      "checks": 67621568,
+      "passed": true
+    },
+    {
+      "mode": "ai",
+      "switches_hex": "3f0",
+      "compiled_ai": 1,
+      "clock_hz": 2000,
+      "warmup_seconds": 300,
+      "observation_seconds": 900,
+      "complete_steady_cycles": 10,
+      "warmup_peak_ew": 30,
+      "warmup_peak_ns": 29,
+      "steady_peak_ew": 30,
+      "steady_peak_ns": 29,
+      "steady_single_axis_peak": 30,
+      "steady_class_peak": [
+        22,
+        12,
+        22,
+        12
+      ],
+      "sudden_drop_count": 0,
+      "rejected": 0,
+      "green_min": 15,
+      "green_max": 18,
+      "steady_green_min": 15,
+      "steady_green_max": 18,
+      "nn_first_sample": 128,
+      "nn_first_second": 128,
+      "nn_latency_cycles": 1054,
+      "nn_publications": 1072,
+      "proposal_publications": 960,
+      "proposal_applies": 960,
+      "budget_changes": 350,
+      "steady_proposal_applies": 724,
+      "steady_budget_changes": 264,
+      "arrivals_axis": [
+        600,
+        600
+      ],
+      "departures_movement": [
+        388,
+        197,
+        400,
+        190
+      ],
+      "end_queues": [
+        12,
+        3,
+        0,
+        10
+      ],
+      "checks": 72858234,
+      "passed": true
+    }
+  ],
+  "baseline_comparison": {
+    "kind": "Retained actual 20261209 complete old-mapping run, 300-second warmup + 900-second observation; compared directly to fresh remap run",
+    "matches": [
+      {
+        "mode": "fixed",
+        "old_switches_hex": "1e0",
+        "new_switches_hex": "0f0",
+        "equal_seconds": 1200,
+        "every_csv_value_equal_except_SW": true,
+        "every_summary_value_equal_except_switches_hex": true,
+        "baseline_csv": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\steady\\fixed_seconds.csv",
+        "baseline_summary": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\steady\\fixed_summary.json"
+      },
+      {
+        "mode": "logic",
+        "old_switches_hex": "3e0",
+        "new_switches_hex": "2f0",
+        "equal_seconds": 1200,
+        "every_csv_value_equal_except_SW": true,
+        "every_summary_value_equal_except_switches_hex": true,
+        "baseline_csv": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\steady\\logic_seconds.csv",
+        "baseline_summary": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\steady\\logic_summary.json"
+      },
+      {
+        "mode": "ai",
+        "old_switches_hex": "3e8",
+        "new_switches_hex": "3f0",
+        "equal_seconds": 1200,
+        "every_csv_value_equal_except_SW": true,
+        "every_summary_value_equal_except_switches_hex": true,
+        "baseline_csv": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\steady\\ai_seconds.csv",
+        "baseline_summary": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\mpc_guard_20261209\\steady\\ai_summary.json"
+      }
+    ],
+    "all_equal_except_switch_encoding": true
+  },
+  "source_comparison": "../source-comparison.json",
+  "scope": "VGA remap only; frozen NN weights/control/scene source content unchanged against task snapshot"
+}

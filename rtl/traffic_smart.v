@@ -108,17 +108,19 @@ module traffic_smart #(
         .pulse(arrival_pulse), .pressed(arrival_pressed)
     );
 
+    // VGA event attributes occupy SW3:2; frozen legacy urgency stays on SW4.
+    wire prio_urgent_sel = (VGA_MODE != 0) ? sw_sync[3] : sw_sync[4];
     wire [3:0] priority_req = priority_pulse ?
-        (sw_sync[4] ? (sw_sync[2] ? 4'b1000 : 4'b0100)
+        (prio_urgent_sel ? (sw_sync[2] ? 4'b1000 : 4'b0100)
                     : (sw_sync[2] ? 4'b0010 : 4'b0001)) : 4'b0000;
     wire [1:0] ped_req = ped_pulse ?
         (sw_sync[2] ? 2'b10 : 2'b01) : 2'b00;
     // Auto-arrival tokens are combinationally present on exactly the same
     // sec_tick edge that the statistics block publishes. Do not register these
     // for another clock, which would put them into the wrong counting window.
-    // VGA SW3 selects the AI control layer. Manual arrivals and selected
+    // VGA SW9:8 select the control layer; SW8 enables runtime AI. Manual arrivals and selected
     // HEX5:4 diagnostics share SW2; the frozen legacy mapping remains SW3.
-    wire ai_runtime_en=(ENABLE_AI!=0) && ((VGA_MODE==0)?1'b1:sw_sync[3]);
+    wire ai_runtime_en=(ENABLE_AI!=0) && ((VGA_MODE==0)?1'b1:sw_sync[8]);
     wire manual_direction=(VGA_MODE!=0)?sw_sync[2]:sw_sync[3];
     wire [3:0] arrival_ew = (sec_tick ? {2'b00, sw_sync[6:5]} : 4'd0)
                           + ((arrival_pulse && !manual_direction) ? 4'd1 : 4'd0);
@@ -150,7 +152,9 @@ module traffic_smart #(
     wire [5:0] q_ew_str,q_ew_lft,q_ns_str,q_ns_lft;
     wire [3:0] depart_toggle;
     wire [1:0] manual_lane_is_left,manual_arrival_toggle;
-    wire [1:0] arr_rate_ew=sw_sync[6:5],arr_rate_ns=sw_sync[8:7];
+    // Contiguous VGA traffic band: SW7:6 north-south, SW5:4 east-west.
+    wire [1:0] arr_rate_ew=(VGA_MODE!=0)?sw_sync[5:4]:sw_sync[6:5];
+    wire [1:0] arr_rate_ns=(VGA_MODE!=0)?sw_sync[7:6]:sw_sync[8:7];
 `ifdef TRAFFIC_VGA
     wire [5:0] phase_total,ped_countdown;
     wire [1:0] veh_cd_valid,ped_flash;

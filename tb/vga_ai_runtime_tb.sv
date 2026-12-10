@@ -51,11 +51,11 @@ module vga_ai_runtime_tb;
   endtask
   task manual_direction_case(input integer direction,input bit runtime);
     begin
-      @(negedge CLOCK_50);SW[2]=direction;SW[3]=runtime;clocks(6);
+      @(negedge CLOCK_50);SW[2]=direction;SW[8]=runtime;clocks(6);
       old_manual=manual_events;old_total=direction?dut.queue_ns:dut.queue_ew;
       press_car;
       check(manual_events==old_manual+1,"KEY3 must remain a one-shot actual arrival");
-      check((direction?dut.queue_ns:dut.queue_ew)==old_total+1,"VGA manual direction must follow SW2, independently of runtime SW3");
+      check((direction?dut.queue_ns:dut.queue_ew)==old_total+1,"VGA manual direction must follow SW2, independently of runtime SW8");
     end
   endtask
   always @(posedge CLOCK_50)begin : monitor
@@ -73,7 +73,7 @@ module vga_ai_runtime_tb;
     #1;
     if(!reset_edge)begin
       if(tick_edge)seconds_seen++;
-      check(dut.ai_runtime_en===((dut.ENABLE_AI!=0)&&dut.sw_sync[3]),"runtime qualifier must use synchronized SW3");
+      check(dut.ai_runtime_en===((dut.ENABLE_AI!=0)&&dut.sw_sync[8]),"runtime qualifier must use synchronized SW8");
       check(video_ext[63:56]==0 && video_ext[54]==(dut.ai_runtime_en&&dut.sw_sync[9]) &&
         video_ext[55]==(dut.ai_runtime_en&&dut.sw_sync[9]&&dut.prediction_ready),"runtime/NN-ready extension bits");
       check(LEDR[9]===((dut.ai_runtime_en&&dut.AI_GENERATION>=3&&dut.sw_sync[9]&&dut.prediction_ready)?1'b1:dut.heartbeat),"runtime-aware ready/heartbeat LED");
@@ -116,7 +116,7 @@ module vga_ai_runtime_tb;
     check(!dut.ai_runtime_en && video_ext[55:54]==0,"logic layer uses SW9 while runtime remains off");
     manual_direction_case(0,1);
     check(!dut.prediction_ready && video_ext[54] && !video_ext[55],"cold AI request must be distinct from neural readiness");
-    @(negedge CLOCK_50);SW[3]=0;SW[9]=0;clocks(6);
+    @(negedge CLOCK_50);SW[8]=0;SW[9]=0;clocks(6);
     check(!dut.ai_runtime_en && !dut.core_mpc_budget_available && video_ext[55:54]==0,"runtime turns off without changing manual direction");
 
     scenarios++;
@@ -138,7 +138,7 @@ module vga_ai_runtime_tb;
     // real planner can compute, but fixed timing must not accept its proposal.
     while((dut.stage==0 && dut.phase_id==2 && dut.elapsed==0)!==1'b1)@(negedge CLOCK_50);
     initial_budget=dut.u_core.green_budget;
-    @(negedge CLOCK_50);SW[3]=1;clocks(6);
+    @(negedge CLOCK_50);SW[8]=1;clocks(6);
     check(dut.ai_runtime_en && video_ext[55:54]==0,"AI runtime plus fixed timing is not AI adaptive control");
     waited=0;while(!dut.prediction_ready && waited<1800)begin @(negedge CLOCK_50);waited++;end
     check(dut.prediction_ready,"wait for the current real NN pass before ready-display checks");
@@ -153,7 +153,7 @@ module vga_ai_runtime_tb;
     check(lift_events>0 && qualified_mpc_events>0 && dut.phase_total>initial_budget,"actual real-MPC budget must lift the active VGA phase");
 
     scenarios++;
-    @(negedge CLOCK_50);SW[3]=0;clocks(6);off_budget=dut.u_core.green_budget;
+    @(negedge CLOCK_50);SW[8]=0;clocks(6);off_budget=dut.u_core.green_budget;
     check(!dut.core_mpc_budget_valid&&!dut.core_mpc_budget_available && video_ext[55:54]==0,"turning runtime back off masks all AI control qualification");
     clocks(100);
     check(dut.u_core.green_budget==off_budget && dut.control_valid_samples==128,"turning AI off preserves the current latched phase and qualified NN history");

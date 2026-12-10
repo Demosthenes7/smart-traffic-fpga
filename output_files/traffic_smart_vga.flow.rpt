@@ -1,5 +1,5 @@
 Flow report for traffic_smart_vga
-Wed Dec 09 21:32:04 2026
+Thu Dec 10 15:53:41 2026
 Quartus Prime Version 17.1.0 Build 590 10/25/2017 SJ Standard Edition
 
 
@@ -40,15 +40,15 @@ refer to the applicable agreement for further details.
 +-----------------------------------------------------------------------------------+
 ; Flow Summary                                                                      ;
 +---------------------------------+-------------------------------------------------+
-; Flow Status                     ; Successful - Wed Dec 09 21:31:16 2026           ;
+; Flow Status                     ; Successful - Thu Dec 10 15:52:41 2026           ;
 ; Quartus Prime Version           ; 17.1.0 Build 590 10/25/2017 SJ Standard Edition ;
 ; Revision Name                   ; traffic_smart_vga                               ;
 ; Top-level Entity Name           ; traffic_smart_vga                               ;
 ; Family                          ; Cyclone V                                       ;
 ; Device                          ; 5CSEMA5F31C6                                    ;
 ; Timing Models                   ; Final                                           ;
-; Logic utilization (in ALMs)     ; 24,508 / 32,070 ( 76 % )                        ;
-; Total registers                 ; 23602                                           ;
+; Logic utilization (in ALMs)     ; 24,524 / 32,070 ( 76 % )                        ;
+; Total registers                 ; 23749                                           ;
 ; Total pins                      ; 96 / 457 ( 21 % )                               ;
 ; Total virtual pins              ; 0                                               ;
 ; Total block memory bits         ; 1,526,040 / 4,065,280 ( 38 % )                  ;
@@ -67,31 +67,31 @@ refer to the applicable agreement for further details.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 12/09/2026 21:18:09 ;
+; Start date & time ; 12/10/2026 15:24:59 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; traffic_smart_vga   ;
 +-------------------+---------------------+
 
 
-+---------------------------------------------------------------------------------------------------------------+
-; Flow Non-Default Global Settings                                                                              ;
-+--------------------------------------+-----------------------------+---------------+-------------+------------+
-; Assignment Name                      ; Value                       ; Default Value ; Entity Name ; Section Id ;
-+--------------------------------------+-----------------------------+---------------+-------------+------------+
-; COMPILER_SIGNATURE_ID                ; 91754682011.179682228945088 ; --            ; --          ; --         ;
-; FITTER_EFFORT                        ; Standard Fit                ; Auto Fit      ; --          ; --         ;
-; MUX_RESTRUCTURE                      ; Off                         ; Auto          ; --          ; --         ;
-; NUM_PARALLEL_PROCESSORS              ; 4                           ; --            ; --          ; --         ;
-; OPTIMIZATION_MODE                    ; Aggressive Performance      ; Balanced      ; --          ; --         ;
-; OPTIMIZATION_TECHNIQUE               ; Speed                       ; Balanced      ; --          ; --         ;
-; PHYSICAL_SYNTHESIS_COMBO_LOGIC       ; On                          ; Off           ; --          ; --         ;
-; PHYSICAL_SYNTHESIS_REGISTER_RETIMING ; On                          ; Off           ; --          ; --         ;
-; PLACEMENT_EFFORT_MULTIPLIER          ; 4.0                         ; 1.0           ; --          ; --         ;
-; PROJECT_OUTPUT_DIRECTORY             ; output_files                ; --            ; --          ; --         ;
-; ROUTER_TIMING_OPTIMIZATION_LEVEL     ; MAXIMUM                     ; Normal        ; --          ; --         ;
-; VERILOG_MACRO                        ; TRAFFIC_VGA=1               ; --            ; --          ; --         ;
-; VERILOG_MACRO                        ; FPGA_SYNTHESIS=1            ; --            ; --          ; --         ;
-+--------------------------------------+-----------------------------+---------------+-------------+------------+
++-------------------------------------------------------------------------------------------------------------------+
+; Flow Non-Default Global Settings                                                                                  ;
++--------------------------------------+---------------------------------+---------------+-------------+------------+
+; Assignment Name                      ; Value                           ; Default Value ; Entity Name ; Section Id ;
++--------------------------------------+---------------------------------+---------------+-------------+------------+
+; COMPILER_SIGNATURE_ID                ; 255757341888330.179688749928864 ; --            ; --          ; --         ;
+; FITTER_EFFORT                        ; Standard Fit                    ; Auto Fit      ; --          ; --         ;
+; MUX_RESTRUCTURE                      ; Off                             ; Auto          ; --          ; --         ;
+; NUM_PARALLEL_PROCESSORS              ; 4                               ; --            ; --          ; --         ;
+; OPTIMIZATION_MODE                    ; Aggressive Performance          ; Balanced      ; --          ; --         ;
+; OPTIMIZATION_TECHNIQUE               ; Speed                           ; Balanced      ; --          ; --         ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC       ; On                              ; Off           ; --          ; --         ;
+; PHYSICAL_SYNTHESIS_REGISTER_RETIMING ; On                              ; Off           ; --          ; --         ;
+; PLACEMENT_EFFORT_MULTIPLIER          ; 4.0                             ; 1.0           ; --          ; --         ;
+; PROJECT_OUTPUT_DIRECTORY             ; output_files                    ; --            ; --          ; --         ;
+; ROUTER_TIMING_OPTIMIZATION_LEVEL     ; MAXIMUM                         ; Normal        ; --          ; --         ;
+; VERILOG_MACRO                        ; TRAFFIC_VGA=1                   ; --            ; --          ; --         ;
+; VERILOG_MACRO                        ; FPGA_SYNTHESIS=1                ; --            ; --          ; --         ;
++--------------------------------------+---------------------------------+---------------+-------------+------------+
 
 
 +-------------------------------------------------------------------------------------------------------------------------------+
@@ -99,11 +99,14 @@ refer to the applicable agreement for further details.
 +---------------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name               ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +---------------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis      ; 00:02:06     ; 1.8                     ; 5694 MB             ; 00:01:18                           ;
-; Fitter                    ; 00:10:26     ; 1.3                     ; 7945 MB             ; 00:24:02                           ;
-; Assembler                 ; 00:00:20     ; 1.0                     ; 5253 MB             ; 00:00:19                           ;
-; TimeQuest Timing Analyzer ; 00:00:47     ; 2.8                     ; 6058 MB             ; 00:02:03                           ;
-; Total                     ; 00:13:39     ; --                      ; --                  ; 00:27:42                           ;
+; Analysis & Synthesis      ; 00:02:15     ; 1.9                     ; 5697 MB             ; 00:01:14                           ;
+; Fitter                    ; 00:09:51     ; 1.3                     ; 7959 MB             ; 00:22:56                           ;
+; Assembler                 ; 00:00:26     ; 1.0                     ; 5254 MB             ; 00:00:23                           ;
+; TimeQuest Timing Analyzer ; 00:00:52     ; 2.8                     ; 6075 MB             ; 00:02:14                           ;
+; Fitter                    ; 00:12:33     ; 1.3                     ; 8089 MB             ; 00:27:46                           ;
+; Assembler                 ; 00:00:27     ; 1.0                     ; 5257 MB             ; 00:00:27                           ;
+; TimeQuest Timing Analyzer ; 00:00:59     ; 2.7                     ; 6068 MB             ; 00:02:26                           ;
+; Total                     ; 00:27:23     ; --                      ; --                  ; 00:57:26                           ;
 +---------------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 
@@ -116,6 +119,9 @@ refer to the applicable agreement for further details.
 ; Fitter                    ; LAPTOP-0H8KDLAM  ; Windows 10 ; 10.0       ; x86_64         ;
 ; Assembler                 ; LAPTOP-0H8KDLAM  ; Windows 10 ; 10.0       ; x86_64         ;
 ; TimeQuest Timing Analyzer ; LAPTOP-0H8KDLAM  ; Windows 10 ; 10.0       ; x86_64         ;
+; Fitter                    ; LAPTOP-0H8KDLAM  ; Windows 10 ; 10.0       ; x86_64         ;
+; Assembler                 ; LAPTOP-0H8KDLAM  ; Windows 10 ; 10.0       ; x86_64         ;
+; TimeQuest Timing Analyzer ; LAPTOP-0H8KDLAM  ; Windows 10 ; 10.0       ; x86_64         ;
 +---------------------------+------------------+------------+------------+----------------+
 
 
@@ -123,6 +129,9 @@ refer to the applicable agreement for further details.
 ; Flow Log ;
 ------------
 quartus_map --read_settings_files=on --write_settings_files=off traffic_smart_vga -c traffic_smart_vga
+quartus_fit --read_settings_files=on --write_settings_files=off --seed=3 traffic_smart_vga -c traffic_smart_vga
+quartus_asm --read_settings_files=on --write_settings_files=off traffic_smart_vga -c traffic_smart_vga
+quartus_sta traffic_smart_vga -c traffic_smart_vga
 quartus_fit --read_settings_files=on --write_settings_files=off --seed=3 traffic_smart_vga -c traffic_smart_vga
 quartus_asm --read_settings_files=on --write_settings_files=off traffic_smart_vga -c traffic_smart_vga
 quartus_sta traffic_smart_vga -c traffic_smart_vga

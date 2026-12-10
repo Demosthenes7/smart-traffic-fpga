@@ -432,7 +432,7 @@ module traffic_vga_1400p_joint_tb;
     events=$fopen(one_ew_mode?"joint-one-ew-events.csv":"joint-events.csv","w");
     ai_trace=$fopen(one_ew_mode?"joint-one-ew-ai-seconds.csv":"joint-ai-seconds.csv","w");
     check(ai_trace!=0,"cannot open three-layer machine-readable trace");
-    $fwrite(ai_trace,"second,samples,SW9,SW3_runtime,ext54_active,ext55_nn_ready,raw_nn_ready,nn_busy,forecast_source,forecast_ready,valid_samples,mpc_valid,core_mpc_available,mpc_budget,mpc_phase,phase,stage,elapsed,countdown,phase_total,ma8_budget_changes,nn_budget_changes\n");
+    $fwrite(ai_trace,"second,samples,SW9,SW8_runtime,ext54_active,ext55_nn_ready,raw_nn_ready,nn_busy,forecast_source,forecast_ready,valid_samples,mpc_valid,core_mpc_available,mpc_budget,mpc_phase,phase,stage,elapsed,countdown,phase_total,ma8_budget_changes,nn_budget_changes\n");
     $display("JOINT_TIME_SCALE CLK_HZ=%0d sys_period_ns=%0.9f pixel_period_ns=%0.9f fastframe_pixels=%0d nominal_frames_per_second=60",SIM_CLK_HZ,2.0*SYS_HALF_NS,2.0*PIXEL_HALF_NS,FAST_FRAME_CYCLES);
     for(integer axis=0;axis<2;axis++)begin
       left_pair_checks[axis]=0;left_arc_frames[axis]=0;left_min_distance2[axis]=2147483647;
@@ -450,29 +450,29 @@ module traffic_vga_1400p_joint_tb;
       check(manual_commands==1 && backend_tokens[0]==1 && seen_tokens[0]==1 && crossed[0]==1 && fe.u_scene.dep_credit[0]==0 && !one_ew_mismatch_seen,"one actual EW departure token failed to produce one crossing during the entire green");
       completed=1;$display("JOINT_ONE_EW_PASS");$finish;
     end
-    @(negedge sys_clk);SW[6:5]=3;SW[8:7]=2;
+    @(negedge sys_clk);SW[5:4]=3;SW[7:6]=2;
     repeat(3)manual_car(0);repeat(3)manual_car(1);
     while(backend_queue_seen!=15 || frontend_class_seen!=15)@(negedge pixel_clk);
     check(manual_commands>=6,"real debounced SW2-selected KEY3 commands missing");
     while(backend_seconds<10 || !ma8_seen)@(negedge sys_clk);
-    check(!SW[9] && !SW[3] && fixed_entries>=1 && !live_ext[54] && !live_ext[55],"layer1 fixed and real MA8 qualification");
-    @(negedge sys_clk);SW[9]=1;SW[3]=0;
+    check(!SW[9] && !SW[8] && fixed_entries>=1 && !live_ext[54] && !live_ext[55],"layer1 fixed and real MA8 qualification");
+    @(negedge sys_clk);SW[9]=1;SW[8]=0;
     while(!logic_seen)@(negedge sys_clk);
     check(!backend.ai_runtime_en && !live_ext[54] && !live_ext[55],"layer2 is logic-only despite real model history");
     $display("JOINT_LAYER2_PASS second=%0d phase=%0d actual_budget=%0d",backend_seconds,backend.phase_id,backend.u_core.green_budget);
-    @(negedge sys_clk);SW[3]=1;
+    @(negedge sys_clk);SW[8]=1;
     while(ma8_budget_changes==0)@(negedge sys_clk);
     check(!nn_seen,"bootstrap budget-change case must occur before first NN publication");
     while(!nn_seen)@(negedge sys_clk);
     check(ma8_first_sample==8 && nn_first_sample==128 && nn_latency_cycles==1054,"real model qualification sequence");
     // Switching runtime off preserves history. Wait for the next logic straight
     // budget, then demand a real NN-sourced planner change in this same epoch.
-    @(negedge sys_clk);SW[3]=0;
+    @(negedge sys_clk);SW[8]=0;
     while(backend.ai_runtime_en)@(negedge sys_clk);
     while(!(backend.stage==0 && backend.service_level==0 && !backend.phase_id[0] && backend.elapsed==0 && backend.u_core.green_budget>15))@(negedge sys_clk);
     sys_clocks(10);
     check(!backend.core_mpc_budget_available,"logic re-entry retained a qualified AI budget");
-    @(negedge sys_clk);SW[3]=1;
+    @(negedge sys_clk);SW[8]=1;
     while(nn_budget_changes==0)@(negedge sys_clk);
     while(!(live_ext[54] && live_ext[55] && LEDR[9]))@(negedge sys_clk);
     check(timing_samples>128 && min_frames_per_second>=59 && max_frames_per_second<=61,"logical-second animation cadence not proven");
@@ -488,10 +488,10 @@ module traffic_vga_1400p_joint_tb;
     evidence_allowed=1;render_only=1;
     while(!(fe.u_scene.night_active && fe.u_scene.night_sx>100 && fe.u_scene.night_sx<950 && fe.u_scene.night_sy>80 && fe.u_scene.night_sy<1000))@(negedge pixel_clk);
     pause_request=1;wait(pause_ack);dump_frame("evidence/1400p/joint-night-showcase.ppm");pause_request=0;wait(!pause_ack);
-    @(negedge sys_clk);SW[1:0]=1;SW[9]=1;SW[3]=1;
+    @(negedge sys_clk);SW[1:0]=1;SW[9]=1;SW[8]=1;
     while(!(fe.u_scene.stage==0 && !fe.u_scene.phase_id[0] && fe.frame_ext[54] && fe.frame_ext[55] && active_cars()>0))@(negedge pixel_clk);
     pause_request=1;wait(pause_ack);dump_frame("evidence/1400p/joint-ai-layer3.ppm");pause_request=0;wait(!pause_ack);
-    @(negedge sys_clk);SW[3]=0;
+    @(negedge sys_clk);SW[8]=0;
     while(!(fe.u_scene.stage==0 && !fe.u_scene.phase_id[0] && fe.u_scene.ped_green!=0 && fe.u_scene.countdown==fe.u_scene.phase_total && !fe.frame_ext[54] && !fe.frame_ext[55] && active_cars()>0))@(negedge pixel_clk);
     pause_request=1;wait(pause_ack);dump_frame("evidence/1400p/joint-day-concurrent.ppm");
     for(integer axis=0;axis<2;axis++)begin

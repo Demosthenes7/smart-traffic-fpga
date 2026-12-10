@@ -39,7 +39,7 @@ module vga_backend_top_tb;
   task reset_board;input [9:0] switches;
     begin
       before_epoch=dut.ctrl_reset_epoch;
-      @(negedge CLOCK_50);KEY=14;SW=switches;SW[3]=0;
+      @(negedge CLOCK_50);KEY=14;SW=switches;SW[8]=0;
       clocks(2);check(dut.ctrl_reset_epoch===~before_epoch,"reset assertion must flip epoch once");
       clocks(30);check(dut.ctrl_reset_epoch===~before_epoch,"held reset repeated epoch");
       @(negedge CLOCK_50);KEY=15;
@@ -59,7 +59,7 @@ module vga_backend_top_tb;
     integer old_events,old_total,old_str,old_left;
     reg old_toggle;
     begin
-      @(negedge CLOCK_50);SW[2]=direction;SW[3]=0;clocks(6);
+      @(negedge CLOCK_50);SW[2]=direction;SW[8]=0;clocks(6);
       old_events=manual_events;
       old_total=direction?dut.queue_ns:dut.queue_ew;
       old_str=direction?dut.q_ns_str:dut.q_ew_str;
@@ -160,7 +160,7 @@ module vga_backend_top_tb;
       check(video_status[32:25]==video_ext[29:24]+{2'd0,video_ext[35:30]},"EW aggregate queue contract");
       check(video_status[24:17]==video_ext[41:36]+{2'd0,video_ext[47:42]},"NS aggregate queue contract");
       check(video_ext[23]===dut.ctrl_reset_epoch,"epoch packing");
-      check(video_ext[22:21]===dut.sw_sync[8:7] && video_ext[20:19]===dut.sw_sync[6:5],"arrival-rate packing");
+      check(video_ext[22:21]===dut.sw_sync[7:6] && video_ext[20:19]===dut.sw_sync[5:4],"arrival-rate packing");
       check(!video_ext[14] ? video_ext[11:6]==0 && video_ext[13:12]==0 : video_ext[11:6]>0,"pedestrian valid/flash/count consistency");
       check((video_ext[13:12]&~dut.ped_green)==0,"pedestrian flash outside green");
       if(dut.stage==2 || dut.stage==3)check(video_ext[16:15]==0,"all-red/night fabricated vehicle countdown");
@@ -174,7 +174,7 @@ module vga_backend_top_tb;
   end
 
   initial begin
-    SW[3]=0; // VGA pure-logic suite; SW3 selects the runtime AI layer.
+    SW[8]=0; // VGA pure-logic suite; SW8 selects the runtime AI layer.
     scenarios=scenarios+1;$display("BACKEND_TOP_SCENARIO power-up and frozen extension bit layout");
     clocks(8);check(!dut.rst&&dut.ctrl_reset_epoch==0,"initial power-up epoch must stay zero");
     @(negedge CLOCK_50);helper_reset=0;
@@ -188,9 +188,9 @@ module vga_backend_top_tb;
     check(dut.stage==2,"KEY2 mapping case requires initial all-red");
     request_ped(1,120);request_ped(0,5);
     check(dut.pending_ped==3,"both unserved KEY2 directions must remain pending");
-    scenarios=scenarios+1;$display("BACKEND_TOP_SCENARIO original priority mapping and switch roles");
-    @(negedge CLOCK_50);SW[2]=0;SW[4]=1;KEY[1]=0;
-    clocks(55);check(priority_events==1&&dut.pending_priority[2],"KEY1 SW4 urgent/SW2 EW mapping");
+    scenarios=scenarios+1;$display("BACKEND_TOP_SCENARIO VGA priority mapping and switch roles");
+    @(negedge CLOCK_50);SW[2]=0;SW[3]=1;KEY[1]=0;
+    clocks(55);check(priority_events==1&&dut.pending_priority[2],"KEY1 SW3 urgent/SW2 EW mapping");
     @(negedge CLOCK_50);KEY[1]=1;clocks(50);
     scenarios=scenarios+1;$display("BACKEND_TOP_SCENARIO reset epoch once per held, two-cycle and brief reset");
     reset_board(1);
@@ -202,7 +202,7 @@ module vga_backend_top_tb;
     // Hold the core in all-red only for isolated arrival-period wiring checks.
     // NIGHT_FLASH now suppresses automatic arrivals and has its own real-FSM TB.
     force dut.u_core.stage=3'd2;
-    reset_board(10'd1 | (10'd1<<5) | (10'd2<<7));seconds_seen=0;
+    reset_board(10'd1 | (10'd1<<4) | (10'd2<<6));seconds_seen=0;
     for(secs=1;secs<=18;secs=secs+1)begin
       wait_publication();ew_total=secs/6;ns_total=secs/3;
       check(dut.queue_ew==ew_total&&dut.queue_ns==ns_total,"slow arrival period totals");
@@ -211,7 +211,7 @@ module vga_backend_top_tb;
       check(dut.flow_ew==(secs%6==0)&&dut.flow_ns==(secs%3==0),"clean one-second slow-rate flow windows");
     end
     scenarios=scenarios+1;$display("BACKEND_TOP_SCENARIO high rate and auto-off direction");
-    reset_board(10'd1 | (10'd3<<5));
+    reset_board(10'd1 | (10'd3<<4));
     for(secs=1;secs<=12;secs=secs+1)begin
       wait_publication();check(dut.queue_ew==secs/2&&dut.queue_ns==0,"high/off rate totals");
       check(dut.flow_ew==(secs%2==0)&&dut.flow_ns==0,"high/off flow windows");
@@ -230,7 +230,7 @@ module vga_backend_top_tb;
         default:begin hex_ew=5;hex_ns=11;end
       endcase
       for(hex_axis=0;hex_axis<2;hex_axis=hex_axis+1)begin
-        @(negedge CLOCK_50);SW[2]=hex_axis[0];SW[3]=0;clocks(6);
+        @(negedge CLOCK_50);SW[2]=hex_axis[0];SW[8]=0;clocks(6);
         selected_hex_queue=hex_axis?hex_ns:hex_ew;
         check(HEX4===expected_hex(selected_hex_queue[3:0]) && HEX5===expected_hex(selected_hex_queue[7:4]),"VGA HEX5:4 must show full SW2-selected 8-bit queue");
         check(video_status[32:25]===hex_ew && video_status[24:17]===hex_ns,"screen status must retain both full queue values");
