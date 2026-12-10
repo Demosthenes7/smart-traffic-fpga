@@ -18,7 +18,8 @@ module vga_backend_transient_tb;
   integer pre_q[0:3],green_started=0,stage_started=0;
   reg [3:0] pre_green,pre_toggle,expected_flip,actual_flip;
   reg [1:0] pre_pending;
-  reg pre_tick,pre_half;
+  reg pre_tick,pre_half,pre_can_preempt;
+  reg [1:0] pre_level;integer exit_min;
   reg [2:0] previous_stage=2,previous_phase=0;
   integer fd,trace,phases,r,a,k;
   string request_name;
@@ -28,7 +29,8 @@ module vga_backend_transient_tb;
   always @(posedge CLOCK_50)begin
     pre_green=dut.veh_green;pre_toggle=dut.depart_toggle;pre_tick=dut.sec_tick;pre_half=dut.half_tick;
     if(dut.stage==0 && !(dut.u_core.stage_n==0 && dut.u_core.phase_n==dut.phase_id))pre_green=0;
-    pre_pending=dut.pending_ped;
+    pre_pending=dut.pending_ped;pre_level=dut.service_level;
+    pre_can_preempt=(|dut.pending_priority)||(|dut.priority_req)||(|dut.pending_ped)||(|dut.ped_req);
     pre_q[0]=dut.q_ew_str;pre_q[1]=dut.q_ew_lft;pre_q[2]=dut.q_ns_str;pre_q[3]=dut.q_ns_lft;
     expected_flip=0;
     for(integer j=0;j<4;j++)expected_flip[j]=pre_green[j] && pre_q[j]>0 && (pre_tick || pre_half);
@@ -84,8 +86,13 @@ module vga_backend_transient_tb;
         end
       end
       if(dut.stage!=previous_stage || dut.phase_id!=previous_phase)begin
-        if(previous_stage==0 && previous_phase<4)
-          check(case_seconds-green_started>=15 && case_seconds-green_started<=45,"actual vehicle green duration outside15..45");
+        if(previous_stage==0 && previous_phase<4)begin
+          exit_min=15;
+          if(previous_phase[0] && pre_level==0)begin
+            if(pre_can_preempt)exit_min=5;else if(adaptive_case)exit_min=10;
+          end
+          check(case_seconds-green_started>=exit_min && case_seconds-green_started<=45,"actual green violates phase/service-specific minimum or45s maximum");
+        end
         if(previous_stage==1)check(case_seconds-stage_started==3,"yellow safety transition must last3s");
         if(previous_stage==2)check(case_seconds-stage_started>=1,"all-red safety clearance shorter than1s");
         if(dut.stage==0)green_started=case_seconds;

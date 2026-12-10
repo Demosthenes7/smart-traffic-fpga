@@ -35,7 +35,9 @@ module smart_traffic_core #(
     parameter integer VGA_OFFPEAK_LEFT_SEC = 15,
     parameter integer VGA_LOW_PERIOD_SEC = 6,
     parameter integer VGA_MEDIUM_PERIOD_SEC = 3,
-    parameter integer VGA_HIGH_PERIOD_SEC = 2
+    parameter integer VGA_HIGH_PERIOD_SEC = 2,
+    parameter integer VGA_LOGIC_LEFT_MIN_SEC = 10,
+    parameter integer VGA_AI_LEFT_MIN_SEC = 5
 )(
     input wire clk,
     input wire rst,
@@ -108,11 +110,13 @@ module smart_traffic_core #(
     reg [1:0] requested_plan;
     reg finish_green;
     integer remaining;
+    wire [5:0] cur_phase_min_green =
+        (VGA_MODE!=0 && phase_id<3'd4 && phase_id[0]) ?
+        VGA_AI_LEFT_MIN_SEC[5:0] : MIN_GREEN_SEC[5:0];
     wire accepting_mpc_now=(VGA_MODE!=0 && PREDICTION_MODE==5 &&
         stage==GREEN && phase_id<3'd4 && service_level==NORMAL && use_adapt &&
         use_adaptive_budget && use_budget_phase==phase_id[1:0]);
 `ifdef TRAFFIC_VGA
-    localparam integer VGA_MPC_LOCK_SEC = 6;
     localparam integer VGA_MPC_MAX_STEP = 4;
 
     reg [5:0] vga_active_mvt_q;
@@ -155,7 +159,7 @@ module smart_traffic_core #(
     function [1:0] normalize_plan;
         input [1:0] value;
         begin
-            if(value == 2'd3) normalize_plan=2'd1;
+            if(value == 2'd3) normalize_plan=(VGA_MODE!=0) ? 2'd0 : 2'd1;
             else normalize_plan=value;
         end
     endfunction
@@ -255,26 +259,29 @@ module smart_traffic_core #(
     endfunction
 
 `ifdef TRAFFIC_VGA
-    // Preserve the final six seconds, avoid extending an empty movement, and
-    // limit each newly published proposal to a single bounded adjustment.
+    // Preserve the final six straight / three left seconds, avoid extending
+    // an empty movement, and bound each newly published proposal once.
     function [5:0] vga_guarded_mpc_budget;
         input [5:0] cur_budget;
         input [5:0] cur_elapsed;
         input [5:0] raw_proposed;
         input [5:0] active_q;
-        integer cur_b, elap, prop, floor_b, ceil_b, tgt, lo, hi;
+        input is_left;
+        integer cur_b, elap, prop, floor_b, ceil_b, tgt, lo, hi, min_b, lock_s;
         begin
             cur_b=cur_budget;
             elap=cur_elapsed;
-            if(cur_b <= elap+VGA_MPC_LOCK_SEC) begin
+            min_b=is_left ? VGA_AI_LEFT_MIN_SEC : MIN_GREEN_SEC;
+            lock_s=is_left ? 3 : 6;
+            if(cur_b <= elap+lock_s) begin
                 vga_guarded_mpc_budget=cur_budget;
             end else begin
                 prop=raw_proposed;
-                if(prop < MIN_GREEN_SEC) prop=MIN_GREEN_SEC;
+                if(prop < min_b) prop=min_b;
                 if(prop > MAX_GREEN_SEC) prop=MAX_GREEN_SEC;
 
-                floor_b=elap+VGA_MPC_LOCK_SEC;
-                if(floor_b < MIN_GREEN_SEC) floor_b=MIN_GREEN_SEC;
+                floor_b=elap+lock_s;
+                if(floor_b < min_b) floor_b=min_b;
                 if(floor_b > MAX_GREEN_SEC) floor_b=MAX_GREEN_SEC;
 
                 ceil_b=(active_q==6'd0) ? cur_b : MAX_GREEN_SEC;
@@ -288,7 +295,7 @@ module smart_traffic_core #(
                 if(tgt > hi) tgt=hi;
 
                 if(tgt < floor_b) tgt=floor_b;
-                if(tgt < MIN_GREEN_SEC) tgt=MIN_GREEN_SEC;
+                if(tgt < min_b) tgt=min_b;
                 if(tgt > MAX_GREEN_SEC) tgt=MAX_GREEN_SEC;
                 vga_guarded_mpc_budget=tgt[5:0];
             end
@@ -331,8 +338,8 @@ module smart_traffic_core #(
         end
     endfunction
 
-    // VGA keeps movement-specific net clearance. Straight phases add modest
-    // queue headroom with 15/17/20-second low/medium/high floors; left phases
+    // VGA keeps movement-specific net clearance. Straight phases retain
+    // 15/17/20-second low/medium/high floors; left phases
     // stay compact. All adaptive budgets remain bounded independently of AI.
     function [5:0] vga_normal_budget;
         input [1:0] plan;
@@ -350,12 +357,13 @@ module smart_traffic_core #(
             if(adaptive) begin
                 value = vga_clear_lut(queued, rate, phase[0]);
                 if(!phase[0]) begin
-                    value=value+(queued>>2);
                     straight_floor=MIN_GREEN_SEC+((rate==3)?5:((rate==2)?2:0));
                     if(value<straight_floor) value=straight_floor;
-                end
+                end else if(value<VGA_LOGIC_LEFT_MIN_SEC) value=VGA_LOGIC_LEFT_MIN_SEC;
+                if(value>MAX_GREEN_SEC) value=MAX_GREEN_SEC;
             end
-            vga_normal_budget=bounded_vehicle_time(value);
+            if(adaptive && phase[0]) vga_normal_budget=value[5:0];
+            else vga_normal_budget=bounded_vehicle_time(value);
         end
     endfunction
 `endif
@@ -490,7 +498,7 @@ module smart_traffic_core #(
         // drives phase_total combinationally in the output block below.
 `ifdef TRAFFIC_VGA
         if(vga_apply_mpc_now)
-            budget_n=vga_guarded_mpc_budget(green_budget,elapsed,use_budget_value,vga_active_mvt_q);
+            budget_n=vga_guarded_mpc_budget(green_budget,elapsed,use_budget_value,vga_active_mvt_q,phase_id[0]);
 `else
         if(accepting_mpc_now)
             budget_n=bounded_vehicle_time(use_budget_value);
@@ -506,14 +514,14 @@ module smart_traffic_core #(
                         end else elapsed_n=elapsed+1'b1;
                     end else begin
                         finish_green=(elapsed+1 >= budget_n);
-                        if(service_level==NORMAL && elapsed+1 >= MIN_GREEN_SEC &&
+                        if(service_level==NORMAL && elapsed+1 >= cur_phase_min_green &&
                            ((prio_n != 0) || ((ped_n != 0) && !ped_block)))
                             finish_green=1'b1;
                         if(service_level==GENERAL && elapsed+1 >= MIN_GREEN_SEC &&
                            (prio_n[3:2] != 0)) finish_green=1'b1;
                         if(elapsed+1 >= MAX_GREEN_SEC) finish_green=1'b1;
                         // Even a shrunken adaptive target cannot violate minimum.
-                        if(finish_green && elapsed+1 >= MIN_GREEN_SEC) begin
+                        if(finish_green && elapsed+1 >= ((service_level==GENERAL) ? MIN_GREEN_SEC : cur_phase_min_green)) begin
                             stage_n=YELLOW; elapsed_n=0; yellow_all_n=0;
                         end else elapsed_n=elapsed+1'b1;
                     end

@@ -5,10 +5,12 @@ module vga_queue_stats #(
     parameter integer LOW_PERIOD_SEC = 6,
     parameter integer MID_PERIOD_SEC = 3,
     parameter integer HIGH_PERIOD_SEC = 2,
-    parameter integer QUEUE_MAX = 63
+    parameter integer QUEUE_MAX = 63,
+    parameter integer VGA_MANUAL_BURST = 1
 )(
     input wire clk,rst,sec_tick,half_tick,
     input wire [2:0] stage,
+    input wire [1:0] active_plan,
     input wire [1:0] arr_rate_ew,arr_rate_ns,
     input wire manual_pulse,manual_dir,
     input wire [3:0] veh_green,
@@ -35,6 +37,27 @@ module vga_queue_stats #(
     localparam integer MAX_PERIOD=(MAX_LM>HIGH_PERIOD)?MAX_LM:HIGH_PERIOD;
     localparam integer COUNTER_BITS=width_for(MAX_PERIOD);
     localparam integer QMAX=(QUEUE_MAX<1)?1:((QUEUE_MAX>63)?63:QUEUE_MAX);
+    // Parameter-only division is elaborated to constants. A batch consumes
+    // complete S,S,L triplets plus at most two entries of the shared rotor.
+    localparam integer MANUAL_BURST=(VGA_MANUAL_BURST<1)?1:VGA_MANUAL_BURST;
+    localparam integer BURST_TRIPLETS=MANUAL_BURST/3;
+    localparam integer BURST_REMAINDER=MANUAL_BURST%3;
+    function integer batch_left;
+        input [1:0] rr;
+        begin
+            batch_left=BURST_TRIPLETS;
+            if((BURST_REMAINDER==1 && rr==2) ||
+               (BURST_REMAINDER==2 && rr!=0))batch_left=batch_left+1;
+        end
+    endfunction
+    function [1:0] batch_next;
+        input [1:0] rr;
+        reg [2:0] advanced;
+        begin
+            advanced={1'b0,rr}+BURST_REMAINDER;
+            batch_next=(advanced>=3)?advanced-3:advanced;
+        end
+    endfunction
     function integer period_for;
         input [1:0] rate;
         begin case(rate)
@@ -55,6 +78,9 @@ module vga_queue_stats #(
     reg [7:0] window_ew,window_ns;
     reg [7:0] published_flow_ew,published_flow_ns;
     wire night=(stage==3'd3);
+    // Temporary priority/pedestrian service keeps its actual lamp permits;
+    // the latched night plan only inhibits fresh automatic arrivals.
+    wire auto_blocked=night || (active_plan==2'd2);
     // The stage is clocked by the safety FSM. Masking here makes flow zero
     // on the exact edge that enters night, even if the preceding non-night
     // publication contained arrivals. Stored history is cleared on night clocks.
@@ -70,7 +96,7 @@ module vga_queue_stats #(
     reg [1:0] manual_lane_n,manual_toggle_n;
     integer ew_str_n,ew_lft_n,ns_str_n,ns_lft_n;
     integer arrivals_ew,arrivals_ns,window_ew_n,window_ns_n;
-    integer period_ew,period_ns;
+    integer period_ew,period_ns,manual_left_count,manual_str_count;
     assign queue_ew={2'd0,q_ew_str}+{2'd0,q_ew_lft};
     assign queue_ns={2'd0,q_ns_str}+{2'd0,q_ns_lft};
 
@@ -80,13 +106,13 @@ module vga_queue_stats #(
         auto_ew=0;auto_ns=0;
         // A rate change clears that axis's divider. A coincident sec_tick is
         // not counted toward the new rate: its first full interval starts now.
-        if(night || arr_rate_ew!=saved_rate_ew)elapsed_ew_n=0;
+        if(auto_blocked || arr_rate_ew!=saved_rate_ew)elapsed_ew_n=0;
         else if(sec_tick)begin
             if(period_ew==0)elapsed_ew_n=0;
             else if(elapsed_ew>=period_ew-1)begin auto_ew=1;elapsed_ew_n=0;end
             else elapsed_ew_n=elapsed_ew+1'b1;
         end
-        if(night || arr_rate_ns!=saved_rate_ns)elapsed_ns_n=0;
+        if(auto_blocked || arr_rate_ns!=saved_rate_ns)elapsed_ns_n=0;
         else if(sec_tick)begin
             if(period_ns==0)elapsed_ns_n=0;
             else if(elapsed_ns>=period_ns-1)begin auto_ns=1;elapsed_ns_n=0;end
@@ -104,7 +130,7 @@ module vga_queue_stats #(
         depart_n=depart_toggle^departed;
         rr_ew_n=route_rr_ew;rr_ns_n=route_rr_ns;
         manual_lane_n=manual_lane_is_left;manual_toggle_n=manual_arrival_toggle;
-        arrivals_ew=0;arrivals_ns=0;
+        arrivals_ew=0;arrivals_ns=0;manual_left_count=0;manual_str_count=0;
         overflow_flags_n=overflow_flags;overflow_n=overflow_count;
         // Automatic and manual events share one 2 straight : 1 left rotor per
         // axis. A coincident automatic event is assigned before the manual one.
@@ -131,27 +157,37 @@ module vga_queue_stats #(
             rr_ns_n=rr_next(rr_ns_n);
         end
         if(manual_pulse)begin
+            // Metadata denotes one button event and its first route. The
+            // frontend reconstructs all new residents from real queue deltas.
             manual_toggle_n[manual_dir]=~manual_arrival_toggle[manual_dir];
             if(!manual_dir)begin
-                arrivals_ew=arrivals_ew+1;manual_lane_n[0]=(rr_ew_n==2);
-                if(rr_ew_n==2)begin
-                    if(ew_lft_n<QMAX)ew_lft_n=ew_lft_n+1;
-                    else begin overflow_flags_n[1]=1;overflow_n=overflow_n+1;end
-                end else begin
-                    if(ew_str_n<QMAX)ew_str_n=ew_str_n+1;
-                    else begin overflow_flags_n[0]=1;overflow_n=overflow_n+1;end
+                arrivals_ew=arrivals_ew+MANUAL_BURST;
+                manual_lane_n[0]=(rr_ew_n==2);
+                manual_left_count=batch_left(rr_ew_n);
+                manual_str_count=MANUAL_BURST-manual_left_count;
+                ew_str_n=ew_str_n+manual_str_count;
+                ew_lft_n=ew_lft_n+manual_left_count;
+                if(ew_str_n>QMAX)begin
+                    overflow_flags_n[0]=1;overflow_n=overflow_n+ew_str_n-QMAX;ew_str_n=QMAX;
                 end
-                rr_ew_n=rr_next(rr_ew_n);
+                if(ew_lft_n>QMAX)begin
+                    overflow_flags_n[1]=1;overflow_n=overflow_n+ew_lft_n-QMAX;ew_lft_n=QMAX;
+                end
+                rr_ew_n=batch_next(rr_ew_n);
             end else begin
-                arrivals_ns=arrivals_ns+1;manual_lane_n[1]=(rr_ns_n==2);
-                if(rr_ns_n==2)begin
-                    if(ns_lft_n<QMAX)ns_lft_n=ns_lft_n+1;
-                    else begin overflow_flags_n[3]=1;overflow_n=overflow_n+1;end
-                end else begin
-                    if(ns_str_n<QMAX)ns_str_n=ns_str_n+1;
-                    else begin overflow_flags_n[2]=1;overflow_n=overflow_n+1;end
+                arrivals_ns=arrivals_ns+MANUAL_BURST;
+                manual_lane_n[1]=(rr_ns_n==2);
+                manual_left_count=batch_left(rr_ns_n);
+                manual_str_count=MANUAL_BURST-manual_left_count;
+                ns_str_n=ns_str_n+manual_str_count;
+                ns_lft_n=ns_lft_n+manual_left_count;
+                if(ns_str_n>QMAX)begin
+                    overflow_flags_n[2]=1;overflow_n=overflow_n+ns_str_n-QMAX;ns_str_n=QMAX;
                 end
-                rr_ns_n=rr_next(rr_ns_n);
+                if(ns_lft_n>QMAX)begin
+                    overflow_flags_n[3]=1;overflow_n=overflow_n+ns_lft_n-QMAX;ns_lft_n=QMAX;
+                end
+                rr_ns_n=batch_next(rr_ns_n);
             end
         end
         window_ew_n=window_ew+arrivals_ew;window_ns_n=window_ns+arrivals_ns;

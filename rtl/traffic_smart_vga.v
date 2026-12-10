@@ -87,7 +87,7 @@ module traffic_smart_vga (
     wire [63:0] live_ext;
 
     // Single-bitstream VGA with fixed, pure-logic adaptive and runtime AI layers.
-    traffic_smart #(.ENABLE_AI(1), .VGA_MODE(1)) u_traffic (
+    traffic_smart #(.ENABLE_AI(1), .VGA_MODE(1), .VGA_MANUAL_BURST(10)) u_traffic (
         .CLOCK_50(CLOCK_50), .KEY(KEY), .SW(SW), .LEDR(LEDR),
         .HEX0(HEX0), .HEX1(HEX1), .HEX2(HEX2),
         .HEX3(HEX3), .HEX4(HEX4), .HEX5(HEX5),

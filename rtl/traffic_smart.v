@@ -22,7 +22,8 @@ module traffic_smart #(
     parameter integer VGA_MODE = 0,
     parameter integer VGA_LOW_PERIOD_SEC = 6,
     parameter integer VGA_MEDIUM_PERIOD_SEC = 3,
-    parameter integer VGA_HIGH_PERIOD_SEC = 2
+    parameter integer VGA_HIGH_PERIOD_SEC = 2,
+    parameter integer VGA_MANUAL_BURST = 1
 ) (
     input  wire CLOCK_50,
     input  wire [3:0] KEY,
@@ -76,17 +77,19 @@ module traffic_smart #(
         end
     end
 
-    wire sec_tick;
+    wire base_sec_tick,base_half_tick,base_quarter_tick;
+    wire fast_2x=(VGA_MODE!=0) && (sw_sync[1:0]==2'b11);
+    wire sec_tick=fast_2x?(base_sec_tick|base_half_tick):base_sec_tick;
+    wire half_tick=fast_2x?base_quarter_tick:base_half_tick;
     smart_timebase #(.CLK_HZ(CLK_HZ)) u_timebase (
-        .clk(CLOCK_50), .rst(rst), .sec_tick(sec_tick)
+        .clk(CLOCK_50), .rst(rst), .sec_tick(base_sec_tick)
     );
 
     // Same reset and same divisor as u_timebase: halfway and one-second
     // enables are registered on their respective counter boundaries. Neither
     // enable creates a clock; odd divisors use floor(CLK_HZ/2) for halfway.
-    wire half_tick;
     vga_half_second_enable #(.CLK_HZ(CLK_HZ)) u_half_timebase (
-        .clk(CLOCK_50),.rst(rst),.half_tick(half_tick)
+        .clk(CLOCK_50),.rst(rst),.half_tick(base_half_tick),.quarter_tick(base_quarter_tick)
     );
 
     wire priority_pulse;
@@ -165,7 +168,7 @@ module traffic_smart #(
     // Frozen 64-bit backend/frontend contract, MSB to LSB. Legacy mode
     // publishes no extension state; its original 69-bit status is unchanged.
     assign video_ext=(VGA_MODE==0) ? 64'd0 :
-        {8'd0,(ai_runtime_en && sw_sync[9] && prediction_ready),(ai_runtime_en && sw_sync[9]),depart_toggle,manual_lane_is_left,
+        {7'd0,fast_2x,(ai_runtime_en && sw_sync[9] && prediction_ready),(ai_runtime_en && sw_sync[9]),depart_toggle,manual_lane_is_left,
          q_ns_lft,q_ns_str,q_ew_lft,q_ew_str,ctrl_reset_epoch,
          arr_rate_ns,arr_rate_ew,manual_arrival_toggle,
          veh_cd_valid,ped_cd_valid,ped_flash,ped_countdown,phase_total};
@@ -190,10 +193,11 @@ module traffic_smart #(
         assign depart_toggle=0;assign manual_lane_is_left=0;assign manual_arrival_toggle=0;
     end else begin: g_vga_statistics
         vga_queue_stats #(.LOW_PERIOD_SEC(VGA_LOW_PERIOD_SEC),
-            .MID_PERIOD_SEC(VGA_MEDIUM_PERIOD_SEC),.HIGH_PERIOD_SEC(VGA_HIGH_PERIOD_SEC)) u_vga_stats (
+            .MID_PERIOD_SEC(VGA_MEDIUM_PERIOD_SEC),.HIGH_PERIOD_SEC(VGA_HIGH_PERIOD_SEC),
+            .VGA_MANUAL_BURST(VGA_MANUAL_BURST)) u_vga_stats (
             .clk(CLOCK_50),.rst(rst),.sec_tick(sec_tick),.half_tick(half_tick),
             .arr_rate_ew(arr_rate_ew),.arr_rate_ns(arr_rate_ns),
-            .manual_pulse(arrival_pulse),.manual_dir(manual_direction),.veh_green(vga_service_green),.stage(stage),
+            .manual_pulse(arrival_pulse),.manual_dir(manual_direction),.veh_green(vga_service_green),.stage(stage),.active_plan(active_plan),
             .q_ew_str(q_ew_str),.q_ew_lft(q_ew_lft),.q_ns_str(q_ns_str),.q_ns_lft(q_ns_lft),
             .queue_ew(queue_ew),.queue_ns(queue_ns),.flow_ew(flow_ew),.flow_ns(flow_ns),
             .stats_valid(stats_valid),.depart_toggle(depart_toggle),
@@ -201,6 +205,10 @@ module traffic_smart #(
         );
     end endgenerate
 
+    // The display/accounting flows remain exact. Only model inputs are bounded
+    // to its trained 0..15 domain so manual bursts cannot invalidate history.
+    wire [7:0] ai_flow_ew=(VGA_MODE!=0 && flow_ew>8'd15)?8'd15:flow_ew;
+    wire [7:0] ai_flow_ns=(VGA_MODE!=0 && flow_ns>8'd15)?8'd15:flow_ns;
     wire [7:0] predicted_ew, predicted_ns;
     wire [31:0] forecast_ew, forecast_ns;
     wire control_prediction_valid,control_prediction_ready;
@@ -214,7 +222,7 @@ module traffic_smart #(
       if(AI_GENERATION >= 3) begin: g_v3
         smart_flow_predictor_v3 #(.INPUTS(AI_INPUTS),.HIDDEN(AI_HIDDEN),.LANES(AI_LANES),
           .WEIGHTS_FILE((AI_GENERATION>=4)?"ai/model/weights_v4.hex":"ai/model/weights_v3.hex")) u_predictor (
-            .clk(CLOCK_50),.rst(rst),.stats_valid(stats_valid),.flow_ew(flow_ew),.flow_ns(flow_ns),
+            .clk(CLOCK_50),.rst(rst),.stats_valid(stats_valid),.flow_ew(ai_flow_ew),.flow_ns(ai_flow_ns),
             .prediction_valid(prediction_valid),.prediction_ready(prediction_ready),
             .predicted_ew(predicted_ew),.predicted_ns(predicted_ns),.busy(predictor_busy),
             .forecast_ew(forecast_ew),.forecast_ns(forecast_ns)
@@ -222,7 +230,7 @@ module traffic_smart #(
       end else begin: g_v2
         smart_flow_predictor u_predictor (
             .clk(CLOCK_50), .rst(rst), .stats_valid(stats_valid),
-            .flow_ew(flow_ew), .flow_ns(flow_ns),
+            .flow_ew(ai_flow_ew), .flow_ns(ai_flow_ns),
             .prediction_valid(prediction_valid), .prediction_ready(prediction_ready),
             .predicted_ew(predicted_ew), .predicted_ns(predicted_ns), .busy(predictor_busy)
         );
@@ -241,7 +249,7 @@ module traffic_smart #(
 
     generate if(ENABLE_AI!=0 && AI_GENERATION>=4) begin: g_bootstrap_v4
         smart_forecast_bootstrap_v4 publisher (
-            .clk(CLOCK_50),.rst(rst),.stats_valid(stats_valid),.flow_ew(flow_ew),.flow_ns(flow_ns),
+            .clk(CLOCK_50),.rst(rst),.stats_valid(stats_valid),.flow_ew(ai_flow_ew),.flow_ns(ai_flow_ns),
             .neural_busy(predictor_busy),.neural_valid(prediction_valid),.neural_ready(prediction_ready),
             .neural_forecast_ew(forecast_ew),.neural_forecast_ns(forecast_ns),
             .forecast_valid(control_prediction_valid),.forecast_ready(control_prediction_ready),
@@ -264,7 +272,8 @@ module traffic_smart #(
         (phase_id == 3'd3) ? {2'd0, q_ns_lft} : queue_ns;
 
     generate if(ENABLE_AI!=0 && AI_GENERATION>=3 && AI_MPC_ENABLE!=0) begin: g_mpc
-        smart_green_mpc #(.HORIZON(AI_MPC_HORIZON),.TERMINAL_WEIGHT(AI_MPC_TERMINAL_WEIGHT),.LANES(8)) u_planner (
+        smart_green_mpc #(.HORIZON(AI_MPC_HORIZON),.TERMINAL_WEIGHT(AI_MPC_TERMINAL_WEIGHT),.LANES(8),
+            .LEFT_MIN_GREEN((VGA_MODE!=0)?5:15)) u_planner (
             .clk(CLOCK_50),.rst(rst),.invalidate(stats_valid || !control_prediction_ready || !ai_runtime_en),
             .start(ai_runtime_en && control_prediction_valid && control_prediction_ready && stage==0 && phase_id<4 && service_level==0),
             .phase(phase_id[1:0]),.elapsed(elapsed),.queue_ew(mpc_queue_ew),.queue_ns(mpc_queue_ns),
@@ -369,7 +378,8 @@ module vga_half_second_enable #(
     parameter integer CLK_HZ=50000000
 )(
     input wire clk,rst,
-    output reg half_tick
+    output reg half_tick,
+    output reg quarter_tick
 );
     function integer count_width;
         input integer n;
@@ -382,12 +392,16 @@ module vga_half_second_enable #(
     endfunction
     localparam integer DIVISOR=(CLK_HZ<1)?1:CLK_HZ;
     localparam integer HALF_POINT=(DIVISOR>1)?DIVISOR/2:1;
+    localparam integer QUARTER_POINT=(DIVISOR>=4)?DIVISOR/4:1;
+    localparam integer THREE_QUARTER_POINT=(DIVISOR>=4)?(3*DIVISOR)/4:1;
     localparam integer WIDTH=count_width(DIVISOR);
     reg [WIDTH-1:0] counter;
     always @(posedge clk)begin
-        if(rst)begin counter<=0;half_tick<=0;end
+        if(rst)begin counter<=0;half_tick<=0;quarter_tick<=0;end
         else begin
             half_tick<=(DIVISOR>1 && counter==HALF_POINT-1);
+            quarter_tick<=(DIVISOR>=4 &&
+                (counter==QUARTER_POINT-1 || counter==THREE_QUARTER_POINT-1));
             if(counter==DIVISOR-1)counter<=0;
             else counter<=counter+1'b1;
         end

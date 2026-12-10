@@ -1,0 +1,2911 @@
+{
+  "baseline": "a1c37d1",
+  "scope": "final demo: 15/10/5 left minima, fast logical time, +10 manual cars, bounded model flows and night-plan auto suppression",
+  "fixed_budgets": {
+    "peak": [
+      20,
+      15,
+      20,
+      15
+    ],
+    "offpeak": [
+      15,
+      15,
+      15,
+      15
+    ]
+  },
+  "left_minimum_seconds": {
+    "fixed": 15,
+    "logic": 10,
+    "AI": 5
+  },
+  "lock_seconds": {
+    "straight": 6,
+    "left": 3
+  },
+  "MPC_step_limit": 4,
+  "hardware_manual_burst": 10,
+  "default_test_manual_burst": 1,
+  "fast_plan": "SW1:0=11 peak2x; GPIO/debounce clocks remain50MHz",
+  "model_flow_cap": 15,
+  "model_weights_unchanged": true,
+  "unique_simulation_configurations": 29,
+  "tests": {
+    "vga_backend_core_tb": {
+      "name": "vga_backend_core_tb",
+      "pass": true,
+      "exit": 0,
+      "seconds": 1.63,
+      "errors": 0,
+      "warnings": 0,
+      "markers": [
+        "# VGA_ADAPTIVE_GRADIENT_PASS actual_phase_cases=16 summed_logical_seconds=1214 straight_seconds=15/15/17/20 left_seconds=10/10/10/10 low_lt_mid_lt_high=PASS",
+        "# VGA_BACKEND_CORE_PASS checks=100594 scenarios=29 legacy_compare_clocks=all phase_total_and_tail=PASS"
+      ],
+      "failure_lines": [],
+      "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\demo_final_20261210\\backend_final\\vga_backend_core_tb\\run.log"
+    },
+    "vga_queue_stats_tb": {
+      "name": "vga_queue_stats_tb",
+      "pass": true,
+      "exit": 0,
+      "seconds": 1.62,
+      "errors": 0,
+      "warnings": 0,
+      "markers": [
+        "# BURST_STATS_CASE_PASS N=2 checks=10635 cycles=1519 rejected=231",
+        "# BURST_STATS_CASE_PASS N=3 checks=10635 cycles=1519 rejected=554",
+        "# BURST_STATS_CASE_PASS N=4 checks=10635 cycles=1519 rejected=965",
+        "# QUEUE_STATS_CASE_PASS id=1 periods=2/4/1 capacity=7 scenarios=16 checks=34419 cycles=3816 randomized_cycles=2500",
+        "# QUEUE_STATS_CASE_PASS id=0 periods=6/3/2 capacity=63 scenarios=16 checks=37445 cycles=4152 randomized_cycles=2500",
+        "# BURST_STATS_CASE_PASS N=10 checks=56875 cycles=8124 rejected=65778",
+        "# VGA_QUEUE_STATS_PASS default_and_parameterized_cases=2"
+      ],
+      "failure_lines": [],
+      "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\demo_final_20261210\\backend_final\\vga_queue_stats_tb\\run.log"
+    },
+    "vga_backend_tb": {
+      "name": "vga_backend_tb",
+      "pass": true,
+      "exit": 0,
+      "seconds": 1.66,
+      "errors": 0,
+      "warnings": 0,
+      "markers": [
+        "# NIGHT_CASE_PASS residual_drain,entry_mask,long_idle,manual drain_events=15 half_checks=71",
+        "# NIGHT_CASE_PASS KEY1 night-plan automatic-arrival suppression and safe return",
+        "# NIGHT_CASE_PASS KEY2 independent8s,automatic-arrival suppression,night return",
+        "# NIGHT_CASE_PASS plan exit,high2s restore,normal4flow queues",
+        "# VGA_BACKEND_NIGHT_PASS cases=4 checks=141166 exits=3 independent_starts=1 entry_nonzero_mask=1 real_half_no_drain_checks=90"
+      ],
+      "failure_lines": [],
+      "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\demo_final_20261210\\backend_final\\vga_backend_tb\\run.log"
+    },
+    "vga_backend_top_tb": {
+      "name": "vga_backend_top_tb",
+      "pass": true,
+      "exit": 0,
+      "seconds": 2.58,
+      "errors": 0,
+      "warnings": 0,
+      "markers": [
+        "# BACKEND_QUEUE_HEX_PASS selector=0 EW=16 NS=36 displayed=10",
+        "# BACKEND_QUEUE_HEX_PASS selector=1 EW=16 NS=36 displayed=24",
+        "# BACKEND_QUEUE_HEX_PASS selector=0 EW=36 NS=126 displayed=24",
+        "# BACKEND_QUEUE_HEX_PASS selector=1 EW=36 NS=126 displayed=7e",
+        "# BACKEND_QUEUE_HEX_PASS selector=0 EW=126 NS=16 displayed=7e",
+        "# BACKEND_QUEUE_HEX_PASS selector=1 EW=126 NS=16 displayed=10",
+        "# BACKEND_QUEUE_HEX_PASS selector=0 EW=5 NS=11 displayed=05",
+        "# BACKEND_QUEUE_HEX_PASS selector=1 EW=5 NS=11 displayed=0b",
+        "# VGA_BACKEND_TOP_PASS checks=858315 scenarios=8 manual_events=6 ped_events=2"
+      ],
+      "failure_lines": [],
+      "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\demo_final_20261210\\backend_final\\vga_backend_top_tb\\run.log"
+    },
+    "vga_backend_transient_tb": {
+      "name": "vga_backend_transient_tb",
+      "pass": true,
+      "exit": 0,
+      "seconds": 8.58,
+      "errors": 0,
+      "warnings": 0,
+      "markers": [
+        "# TRANSIENT_CASE_PASS id=1 request=ew_urgent adaptive=0 event_s=326 phase=3 post600s axis_peak=31/40 class_peak=23/14/25/19 exceed_axis/str/left=1/1/1 overflow=0",
+        "# TRANSIENT_CASE_PASS id=2 request=ns_general adaptive=0 event_s=345 phase=0 post600s axis_peak=42/30 class_peak=34/17/22/17 exceed_axis/str/left=1/1/1 overflow=0",
+        "# TRANSIENT_CASE_PASS id=3 request=dual_ped adaptive=0 event_s=326 phase=3 post600s axis_peak=39/31 class_peak=31/18/22/23 exceed_axis/str/left=1/1/1 overflow=0",
+        "# TRANSIENT_CASE_PASS id=4 request=ew_urgent adaptive=1 event_s=367 phase=3 post600s axis_peak=27/36 class_peak=20/13/23/17 exceed_axis/str/left=0/0/1 overflow=0",
+        "# TRANSIENT_CASE_PASS id=5 request=ns_general adaptive=1 event_s=305 phase=0 post600s axis_peak=38/27 class_peak=31/16/20/16 exceed_axis/str/left=1/1/1 overflow=0",
+        "# TRANSIENT_CASE_PASS id=6 request=dual_ped adaptive=1 event_s=367 phase=3 post600s axis_peak=36/29 class_peak=28/17/20/21 exceed_axis/str/left=0/1/1 overflow=0",
+        "# VGA_BACKEND_TRANSIENT_PASS cases=6 warmup_at_least=300 post_seconds_each=600 checks=5977721; capacity limits reported as observations"
+      ],
+      "failure_lines": [],
+      "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\demo_final_20261210\\backend_final\\vga_backend_transient_tb\\run.log"
+    },
+    "smart_support_tb": {
+      "name": "smart_support_tb",
+      "pass": true,
+      "exit": 0,
+      "seconds": 1.27,
+      "errors": 0,
+      "warnings": 0,
+      "markers": [
+        "# SMART_SUPPORT_PASS checks=37 scenarios=5"
+      ],
+      "failure_lines": [],
+      "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\demo_final_20261210\\backend_final\\smart_support_tb\\run.log"
+    },
+    "smart_traffic_core_tb": {
+      "name": "smart_traffic_core_tb",
+      "pass": true,
+      "exit": 0,
+      "seconds": 1.6,
+      "errors": 0,
+      "warnings": 0,
+      "markers": [
+        "# SMART_TRAFFIC_CORE_PASS checks=71041 scenarios=14 green_visits=145 yellow_checks=124 clearance_checks=176 random_seed=5eed1234"
+      ],
+      "failure_lines": [],
+      "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\demo_final_20261210\\backend_final\\smart_traffic_core_tb\\run.log"
+    },
+    "traffic_smart_board_tb": {
+      "name": "traffic_smart_board_tb",
+      "pass": true,
+      "exit": 0,
+      "seconds": 83.97,
+      "errors": 0,
+      "warnings": 0,
+      "markers": [
+        "# TRAFFIC_SMART_BOARD_PASS checks=4798968 scenarios=5 CLK_HZ=2000 debounce_cycles=40 AI_INPUTS=128"
+      ],
+      "failure_lines": [],
+      "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\demo_final_20261210\\backend_final\\traffic_smart_board_tb\\run.log"
+    },
+    "vga_backend_capacity_tb": {
+      "name": "vga_backend_capacity_tb",
+      "pass": true,
+      "exit": 0,
+      "seconds": 116.87,
+      "errors": 0,
+      "warnings": 0,
+      "markers": [
+        "# CAPACITY_CASE_PASS id=1 pressure=0 plan=0 rates=0/0 adapt=0 seconds=3600 axis_peak=0/0 class_peak=0/0/0/0 end=0/0 budget_max=20 overflow=0",
+        "# CAPACITY_CASE_PASS id=2 pressure=0 plan=0 rates=0/0 adapt=1 seconds=3600 axis_peak=0/0 class_peak=0/0/0/0 end=0/0 budget_max=15 overflow=0",
+        "# CAPACITY_CASE_PASS id=3 pressure=0 plan=0 rates=1/1 adapt=0 seconds=3600 axis_peak=10/11 class_peak=8/4/8/4 end=8/2 budget_max=20 overflow=0",
+        "# CAPACITY_CASE_PASS id=4 pressure=0 plan=0 rates=1/1 adapt=1 seconds=3600 axis_peak=9/8 class_peak=6/4/6/3 end=3/5 budget_max=15 overflow=0",
+        "# CAPACITY_CASE_PASS id=5 pressure=0 plan=0 rates=2/2 adapt=0 seconds=3600 axis_peak=21/21 class_peak=16/8/16/8 end=16/3 budget_max=20 overflow=0",
+        "# CAPACITY_CASE_PASS id=6 pressure=0 plan=0 rates=2/2 adapt=1 seconds=3600 axis_peak=17/17 class_peak=12/7/12/7 end=4/14 budget_max=17 overflow=0",
+        "# CAPACITY_CASE_PASS id=7 pressure=0 plan=0 rates=3/3 adapt=0 seconds=3600 axis_peak=30/31 class_peak=22/12/23/12 end=24/5 budget_max=20 overflow=0",
+        "# CAPACITY_CASE_PASS id=8 pressure=0 plan=0 rates=3/3 adapt=1 seconds=3600 axis_peak=26/26 class_peak=19/11/19/11 end=8/21 budget_max=20 overflow=0",
+        "# CAPACITY_CASE_PASS id=9 pressure=0 plan=1 rates=0/0 adapt=0 seconds=3600 axis_peak=0/0 class_peak=0/0/0/0 end=0/0 budget_max=15 overflow=0",
+        "# CAPACITY_CASE_PASS id=10 pressure=0 plan=1 rates=0/0 adapt=1 seconds=3600 axis_peak=0/0 class_peak=0/0/0/0 end=0/0 budget_max=15 overflow=0",
+        "# CAPACITY_CASE_PASS id=11 pressure=0 plan=1 rates=1/1 adapt=0 seconds=3600 axis_peak=10/10 class_peak=8/4/8/4 end=3/8 budget_max=15 overflow=0",
+        "# CAPACITY_CASE_PASS id=12 pressure=0 plan=1 rates=1/1 adapt=1 seconds=3600 axis_peak=9/8 class_peak=6/4/6/3 end=3/5 budget_max=15 overflow=0",
+        "# CAPACITY_CASE_PASS id=13 pressure=0 plan=1 rates=2/2 adapt=0 seconds=3600 axis_peak=19/19 class_peak=14/7/14/7 end=4/15 budget_max=15 overflow=0",
+        "# CAPACITY_CASE_PASS id=14 pressure=0 plan=1 rates=2/2 adapt=1 seconds=3600 axis_peak=17/17 class_peak=12/7/12/7 end=4/14 budget_max=17 overflow=0",
+        "# CAPACITY_CASE_PASS id=15 pressure=0 plan=1 rates=3/3 adapt=0 seconds=3600 axis_peak=28/28 class_peak=21/11/21/11 end=5/23 budget_max=15 overflow=0",
+        "# CAPACITY_CASE_PASS id=16 pressure=0 plan=1 rates=3/3 adapt=1 seconds=3600 axis_peak=26/26 class_peak=19/11/19/11 end=8/21 budget_max=20 overflow=0",
+        "# CAPACITY_CASE_PASS id=17 pressure=0 plan=0 rates=1/3 adapt=1 seconds=3600 axis_peak=10/24 class_peak=7/4/18/11 end=6/9 budget_max=20 overflow=0",
+        "# CAPACITY_CASE_PASS id=18 pressure=0 plan=0 rates=3/1 adapt=1 seconds=3600 axis_peak=24/10 class_peak=18/11/7/4 end=13/3 budget_max=20 overflow=0",
+        "# CAPACITY_CASE_PASS id=19 pressure=0 plan=0 rates=0/3 adapt=1 seconds=3600 axis_peak=0/24 class_peak=0/0/18/11 end=0/9 budget_max=20 overflow=0",
+        "# CAPACITY_CASE_PASS id=20 pressure=0 plan=0 rates=3/0 adapt=1 seconds=3600 axis_peak=24/0 class_peak=18/11/0/0 end=13/0 budget_max=20 overflow=0",
+        "# CAPACITY_CASE_PASS id=21 pressure=0 plan=1 rates=1/3 adapt=1 seconds=3600 axis_peak=10/24 class_peak=7/4/18/11 end=6/9 budget_max=20 overflow=0",
+        "# CAPACITY_CASE_PASS id=22 pressure=0 plan=1 rates=3/1 adapt=1 seconds=3600 axis_peak=24/10 class_peak=18/11/7/4 end=13/3 budget_max=20 overflow=0",
+        "# CAPACITY_CASE_PASS id=23 pressure=0 plan=1 rates=0/3 adapt=1 seconds=3600 axis_peak=0/24 class_peak=0/0/18/11 end=0/9 budget_max=20 overflow=0",
+        "# CAPACITY_CASE_PASS id=24 pressure=0 plan=1 rates=3/0 adapt=1 seconds=3600 axis_peak=24/0 class_peak=18/11/0/0 end=13/0 budget_max=20 overflow=0",
+        "# CAPACITY_CASE_PASS id=25 pressure=1 plan=2 rates=3/3 adapt=1 seconds=3600 axis_peak=0/0 class_peak=0/0/0/0 end=0/0 budget_max=0 overflow=0",
+        "# VGA_BACKEND_CAPACITY_PASS normal_cases=24 pressure_cases=1 logical_seconds_each=3600 total_seconds=90000 checks=134010423 CLK_HZ=100"
+      ],
+      "failure_lines": [],
+      "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\demo_final_20261210\\backend_final\\vga_backend_capacity_tb\\run.log"
+    },
+    "vga_switch_map_tb": {
+      "name": "vga_switch_map_tb",
+      "pass": true,
+      "exit": 0,
+      "seconds": 1.55,
+      "errors": 0,
+      "warnings": 0,
+      "markers": [
+        "# SWITCH_MODE_PASS SW9:8=00 combinations=256 layer=fixed",
+        "# SWITCH_MODE_PASS SW9:8=01 combinations=256 layer=fixed",
+        "# SWITCH_MODE_PASS SW9:8=10 combinations=256 layer=logic",
+        "# SWITCH_MODE_PASS SW9:8=11 combinations=256 layer=AI",
+        "# SWITCH_REAL_PRIORITY_PASS direction=0 urgent=0 VGA_bit=0 legacy_bit=2",
+        "# SWITCH_REAL_PRIORITY_PASS direction=0 urgent=1 VGA_bit=2 legacy_bit=0",
+        "# SWITCH_REAL_PRIORITY_PASS direction=1 urgent=0 VGA_bit=1 legacy_bit=3",
+        "# SWITCH_REAL_PRIORITY_PASS direction=1 urgent=1 VGA_bit=3 legacy_bit=1",
+        "# SWITCH_REAL_DIRECTION_PASS direction=0 pedestrian=0 manual=1 queue_hex=01",
+        "# SWITCH_REAL_DIRECTION_PASS direction=1 pedestrian=0 manual=2 queue_hex=01",
+        "# VGA_SWITCH_MAP_PASS physical_cases=1024 mode_pairs=4 independent_rate_pairs=16 real_priority_cases=4 real_direction_cases=2 checks=18508"
+      ],
+      "failure_lines": [],
+      "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\demo_final_20261210\\extra_final\\vga_switch_map_tb\\run.log"
+    },
+    "vga_ai_runtime_tb": {
+      "name": "vga_ai_runtime_tb",
+      "pass": true,
+      "exit": 0,
+      "seconds": 16.62,
+      "errors": 0,
+      "warnings": 0,
+      "markers": [
+        "# VGA_AI_RUNTIME_PASS scenarios=4 checks=4074346 logical_seconds=192 real_nn_history=128 qualified_mpc=1 lifts=1"
+      ],
+      "failure_lines": [],
+      "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\demo_final_20261210\\extra_final\\vga_ai_runtime_tb\\run.log"
+    },
+    "traffic_vga_1400p_joint_tb_fast": {
+      "name": "traffic_vga_1400p_joint_tb_fast",
+      "pass": true,
+      "exit": 0,
+      "seconds": 942.58,
+      "errors": 0,
+      "warnings": 0,
+      "markers": [
+        "# JOINT_INITIAL_PASS count=20 total=20 bar=1000",
+        "# JOINT_REAL_MA8_PASS samples=8 backend_second=8",
+        "# JOINT_LAYER2_PASS second=39 phase=2 actual_budget=17",
+        "# JOINT_REAL_NN_PASS samples=128 backend_second=128 inference_clocks=1054",
+        "# JOINT_THREE_LAYER_BUSINESS_PASS first_MA8_sample=8 first_NN_sample=128 first_NN_second=128 NN_cycles=1054 MA8_budget_changes=15 NN_budget_changes=1 FPS_min=30 FPS_max=30 epoch=0",
+        "# JOINT_LEFT_GEOMETRY_PASS axis=0 pair_checks=723 simultaneous_arc_frames=306 min_distance2=6173 min_distance_px=78.568442",
+        "# JOINT_LEFT_GEOMETRY_PASS axis=1 pair_checks=264 simultaneous_arc_frames=109 min_distance2=6173 min_distance_px=78.568442",
+        "# TRAFFIC_VGA_1400P_JOINT_PASS checks=26774499 frames=9882 captures=9882 night_steps=111111 max_night_entities=1 layers=3 MA8_sample=8 NN_sample=128 NN_cycles=1054 actual_MA8_changes=15 actual_NN_changes=5"
+      ],
+      "failure_lines": [],
+      "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\demo_final_20261210\\views_resume\\traffic_vga_1400p_joint_tb_fast\\run.log"
+    },
+    "traffic_vga_1400p_joint_tb_one": {
+      "name": "traffic_vga_1400p_joint_tb_one",
+      "pass": true,
+      "exit": 0,
+      "seconds": 86.79,
+      "errors": 0,
+      "warnings": 0,
+      "markers": [
+        "# JOINT_INITIAL_PASS count=20 total=20 bar=1000",
+        "# JOINT_REAL_MA8_PASS samples=8 backend_second=8",
+        "# JOINT_ONE_EW_PASS"
+      ],
+      "failure_lines": [],
+      "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\demo_final_20261210\\views_resume\\traffic_vga_1400p_joint_tb_one\\run.log"
+    },
+    "vga_video_1400p_tb": {
+      "name": "vga_video_1400p_tb",
+      "pass": true,
+      "exit": 0,
+      "seconds": 15.39,
+      "errors": 0,
+      "warnings": 0,
+      "markers": [
+        "# PASS: vga_video_1400p_tb (1400x1050 RB timing & 4-cycle pipeline alignment)"
+      ],
+      "failure_lines": [],
+      "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\demo_final_20261210\\views_resume\\vga_video_1400p_tb\\run.log"
+    },
+    "traffic_vga_1400p_joint_tb": {
+      "name": "traffic_vga_1400p_joint_tb",
+      "pass": true,
+      "exit": 0,
+      "seconds": 1258.19,
+      "errors": 0,
+      "warnings": 0,
+      "markers": [
+        "# JOINT_INITIAL_PASS count=20 total=20 bar=1000",
+        "# JOINT_REAL_MA8_PASS samples=8 backend_second=8",
+        "# JOINT_LAYER2_PASS second=39 phase=2 actual_budget=17",
+        "# JOINT_REAL_NN_PASS samples=128 backend_second=128 inference_clocks=1054",
+        "# JOINT_THREE_LAYER_BUSINESS_PASS first_MA8_sample=8 first_NN_sample=128 first_NN_second=128 NN_cycles=1054 MA8_budget_changes=15 NN_budget_changes=1 FPS_min=60 FPS_max=60 epoch=0",
+        "# JOINT_LEFT_GEOMETRY_PASS axis=0 pair_checks=1446 simultaneous_arc_frames=609 min_distance2=6173 min_distance_px=78.568442",
+        "# JOINT_LEFT_GEOMETRY_PASS axis=1 pair_checks=528 simultaneous_arc_frames=216 min_distance2=6173 min_distance_px=78.568442",
+        "# TRAFFIC_VGA_1400P_JOINT_PASS checks=29214480 frames=14742 captures=14742 night_steps=111111 max_night_entities=1 layers=3 MA8_sample=8 NN_sample=128 NN_cycles=1054 actual_MA8_changes=15 actual_NN_changes=5"
+      ],
+      "failure_lines": [],
+      "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\demo_final_20261210\\views_resume\\traffic_vga_1400p_joint_tb\\run.log"
+    },
+    "traffic_vga_cdc_tb": {
+      "name": "traffic_vga_cdc_tb",
+      "pass": true,
+      "exit": 0,
+      "seconds": 339.59,
+      "errors": 0,
+      "warnings": 0,
+      "markers": [
+        "# PASS: traffic_vga_cdc_tb (133-bit coherent status+ext CDC across 50MHz->101MHz, 4 updates, 0 tearing)"
+      ],
+      "failure_lines": [],
+      "log": "D:\\EDA-work\\traffic_smart_1400p_allinone\\simulation\\demo_final_20261210\\views_resume\\traffic_vga_cdc_tb\\run.log"
+    },
+    "vga_mpc_guard_tb": {
+      "name": "vga_mpc_guard_tb",
+      "passed": true,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "result": "VGA_MPC_GUARD_PASS arithmetic_cases=268672 checks=853470 publications=3 held_cache_checks=72",
+      "log": "simulation/demo_final_20261210/core_agent/vga_mpc_guard_tb.log"
+    },
+    "vga_mpc_admission_tb": {
+      "name": "vga_mpc_admission_tb",
+      "passed": true,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "result": "VGA_MPC_ADMISSION_PASS scenarios=12 checks=47509 cycles=4824 blocked_terminal_edges=12 original_terminal_edges=0 guarded_applies=52 cache_hold_checks=1248",
+      "log": "simulation/demo_final_20261210/core_agent/vga_mpc_admission_tb.log"
+    },
+    "vga_demo_budget_tb": {
+      "name": "vga_demo_budget_tb",
+      "passed": true,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "result": "VGA_DEMO_BUDGET_PASS checks=15338 vectors=100 full_candidate_cost_checks=4800 default_baseline_clocks=8922 short_left_exits=4",
+      "log": "simulation/demo_final_20261210/core_agent/vga_demo_budget_tb.log"
+    },
+    "smart_green_mpc_tb": {
+      "name": "smart_green_mpc_tb",
+      "passed": true,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "result": "SMART_GREEN_MPC_PASS checks=407077 scenarios=5 states=2048 candidate_costs=32768 HORIZON=32 ETA=8 latency_cycles=83",
+      "log": "simulation/demo_final_20261210/core_agent/smart_green_mpc_tb.log"
+    },
+    "smart_mpc_integration_tb": {
+      "name": "smart_mpc_integration_tb",
+      "passed": true,
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "result": "SMART_MPC_INTEGRATION_PASS checks=16019 scenarios=14 vehicle_exits=19 urgent_exits=2 pedestrian_exits=1 yellow_exits=20 red_exits=41 real_mpc_latency=83",
+      "log": "simulation/demo_final_20261210/core_agent/smart_mpc_integration_tb.log"
+    },
+    "vga_demo_burst_tb": {
+      "status": "PASS",
+      "clock_hz": 4000,
+      "manual_burst": 10,
+      "checks": 6841736,
+      "cycles": 608001,
+      "samples": 191,
+      "first_nn_sample": 128,
+      "nn_latency_clocks": 1054,
+      "nn_publications": 64,
+      "raw20_samples": 1,
+      "normal_second_intervals": 109,
+      "fast_second_intervals": 78,
+      "normal_service_intervals": 221,
+      "fast_service_intervals": 159,
+      "night_suppression_clocks": 152000,
+      "manual_events": 7,
+      "overflow": 0
+    },
+    "traffic_scene_1400p_tb": {
+      "errors": 0,
+      "physics_frames": 3740,
+      "threshold_distance2": 2500,
+      "ew_pair_checks": 480,
+      "ns_pair_checks": 462,
+      "ew_min_distance2": 3060,
+      "ns_min_distance2": 6173,
+      "ew_simultaneous_arc_frames": 201,
+      "ns_simultaneous_arc_frames": 183,
+      "ew_starts": 12,
+      "ns_starts": 12,
+      "ew_completed": 12,
+      "ns_completed": 12
+    },
+    "vga_demo_fast_scene_tb": {
+      "errors": 0,
+      "checks": 244079,
+      "frames": 5124,
+      "left_cases": 12,
+      "total_crossings": 181,
+      "total_completions": 181,
+      "negative_crossings": 1,
+      "opposing_pair_checks": 5940,
+      "min_distance2": 6173,
+      "simultaneous_arc_frames": 2514,
+      "ped_starts": 32,
+      "ped_completions": 32,
+      "ped_approach_steps": 564,
+      "ped_walk_steps": 736,
+      "ped_clear_steps": 1352
+    },
+    "smart_flow_predictor_tb": {
+      "test": "smart_flow_predictor_tb",
+      "testbench_unchanged": true,
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "checks": 2469292,
+      "vectors": 2563,
+      "latency_clocks": 932,
+      "log": "predictor.log"
+    },
+    "smart_forecast_bootstrap_v4_tb": {
+      "test": "smart_forecast_bootstrap_v4_tb",
+      "testbench_unchanged": true,
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "checks": 112298,
+      "scenarios": 13,
+      "frame_vectors": 1024,
+      "log": "bootstrap.log"
+    },
+    "smart_flow_predictor_v3_tb": {
+      "test": "smart_flow_predictor_v3_tb",
+      "testbench_unchanged": true,
+      "status": "PASS",
+      "parameters": {
+        "INPUTS": 128,
+        "HIDDEN": 256,
+        "LANES": 128,
+        "WEIGHTS_FILE": "ai/model/weights_v4.hex",
+        "VECTORS_FILE": "ai/data/predictor_v4_vectors.txt"
+      },
+      "canonical_existing_runner": "scripts/run_neural_v4.do",
+      "log": "predictor_v4.log",
+      "errors": 0,
+      "warnings": 0,
+      "checks": 3566392,
+      "scenarios": 4,
+      "vectors": 2563,
+      "paired_inferences": 1282,
+      "latency_clocks": 1054
+    },
+    "vga_demo_legacy_equivalence_tb": {
+      "status": "PASS",
+      "cycles": 281201,
+      "logical_seconds": 140,
+      "checks": 1406007,
+      "actual_raw_flow_above15_samples": 1,
+      "real_nn_publications": 12,
+      "real_mpc_publications": 100,
+      "log": "legacy_equivalence.log",
+      "method": "Compile saved baseline top/core/MPC using only module-identifier renames into isolated library and compare every current top output plus timebase/rawflow/predictor/bootstrap/MPC state each cycle."
+    },
+    "vga_demo_compare_tb": {
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "experiments": 2,
+      "real_backends": 6
+    }
+  },
+  "modelsim_errors": 0,
+  "modelsim_warnings": 0,
+  "core_results": {
+    "status": "complete",
+    "source_ready": true,
+    "model": "gpt-6.1-sol",
+    "workspace": "D:\\EDA-work\\traffic_smart_1400p_allinone",
+    "owned_changed_files": [
+      "rtl/smart_traffic_core.v",
+      "rtl/smart_green_mpc.v",
+      "tb/vga_backend_core_tb.sv",
+      "tb/vga_mpc_guard_tb.sv",
+      "tb/vga_mpc_admission_tb.sv",
+      "tb/vga_demo_budget_tb.sv"
+    ],
+    "tests": [
+      {
+        "name": "vga_backend_core_tb",
+        "passed": true,
+        "exit_code": 0,
+        "errors": 0,
+        "warnings": 0,
+        "result": "VGA_BACKEND_CORE_PASS checks=100594 scenarios=29 legacy_compare_clocks=all phase_total_and_tail=PASS",
+        "log": "simulation/demo_final_20261210/core_agent/vga_backend_core_tb.log"
+      },
+      {
+        "name": "vga_mpc_guard_tb",
+        "passed": true,
+        "exit_code": 0,
+        "errors": 0,
+        "warnings": 0,
+        "result": "VGA_MPC_GUARD_PASS arithmetic_cases=268672 checks=853470 publications=3 held_cache_checks=72",
+        "log": "simulation/demo_final_20261210/core_agent/vga_mpc_guard_tb.log"
+      },
+      {
+        "name": "vga_mpc_admission_tb",
+        "passed": true,
+        "exit_code": 0,
+        "errors": 0,
+        "warnings": 0,
+        "result": "VGA_MPC_ADMISSION_PASS scenarios=12 checks=47509 cycles=4824 blocked_terminal_edges=12 original_terminal_edges=0 guarded_applies=52 cache_hold_checks=1248",
+        "log": "simulation/demo_final_20261210/core_agent/vga_mpc_admission_tb.log"
+      },
+      {
+        "name": "vga_demo_budget_tb",
+        "passed": true,
+        "exit_code": 0,
+        "errors": 0,
+        "warnings": 0,
+        "result": "VGA_DEMO_BUDGET_PASS checks=15338 vectors=100 full_candidate_cost_checks=4800 default_baseline_clocks=8922 short_left_exits=4",
+        "log": "simulation/demo_final_20261210/core_agent/vga_demo_budget_tb.log"
+      },
+      {
+        "name": "smart_green_mpc_tb",
+        "passed": true,
+        "exit_code": 0,
+        "errors": 0,
+        "warnings": 0,
+        "result": "SMART_GREEN_MPC_PASS checks=407077 scenarios=5 states=2048 candidate_costs=32768 HORIZON=32 ETA=8 latency_cycles=83",
+        "log": "simulation/demo_final_20261210/core_agent/smart_green_mpc_tb.log"
+      },
+      {
+        "name": "smart_mpc_integration_tb",
+        "passed": true,
+        "exit_code": 0,
+        "errors": 0,
+        "warnings": 0,
+        "result": "SMART_MPC_INTEGRATION_PASS checks=16019 scenarios=14 vehicle_exits=19 urgent_exits=2 pedestrian_exits=1 yellow_exits=20 red_exits=41 real_mpc_latency=83",
+        "log": "simulation/demo_final_20261210/core_agent/smart_mpc_integration_tb.log"
+      }
+    ],
+    "legacy_tb_content_unchanged": {
+      "smart_green_mpc_tb": true,
+      "smart_mpc_integration_tb": true
+    },
+    "safety_contracts": [
+      "MODE0 public and AI snapshot differential check against actual baseline",
+      "ordinary left priority gate5;straight15;GENERAL15;urgent hold15",
+      "left complete5/6/7/10second exits preserve yellow3/allred1 and terminal service suppression",
+      "268672 arithmetic guard cases incl empty/noextension and newproposal singleplusminus4",
+      "admission queue, arrival, departure token conservation assertions preserved"
+    ],
+    "candidate_reference": {
+      "vectors": 100,
+      "full_candidate_cost_checks": 4800,
+      "default_vs_actual_baseline_clocks": 8922,
+      "legacy_frozen_fixture": "simulation/demo_final_20261210/core_agent/smart_green_mpc_frozen.v",
+      "expected_latency": 83
+    },
+    "notes": [
+      "Removed q>>2 changes q31 rate0 straight budget23->16 and q63 rate0 straight45->32; default pure-logic LUT reachable max is38, while45 bound remains and MPC45 tests pass.",
+      "New vga_demo_budget_tb requires smart_green_mpc_frozen from actual baseline, generated by core_agent/setup_short.py.",
+      "No Git writes, Quartus or board operation performed by this agent."
+    ],
+    "blocking_conflicts": []
+  },
+  "burst_results": {
+    "status": "PASS",
+    "owned_files": [
+      "rtl/vga_queue_stats.v",
+      "tb/vga_queue_stats_tb.sv",
+      "tb/vga_backend_tb.sv",
+      "tb/vga_demo_burst_tb.sv"
+    ],
+    "changes": {
+      "manual_burst_default": 1,
+      "board_burst": 10,
+      "burst_routing": "constant triplets plus threshold remainder; shared per-axis rotor",
+      "event_metadata": "one toggle per command; lane marks first resident",
+      "queue_max": 63,
+      "overflow_count_max": 65535,
+      "auto_block": "stage==3 OR active_plan==2",
+      "night_drain": "only stage==3, nonzero resident movements once per sec_tick",
+      "temporary_night_service": "actual veh_green and sec/half slots; no unconditional drain",
+      "raw_flow_max": 255,
+      "runtime_divider_or_multiplier_added": false
+    },
+    "queue_unit": {
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "default_case_checks": 37445,
+      "parameterized_case_checks": 34419,
+      "burst_case_checks": {
+        "2": 10635,
+        "3": 10635,
+        "4": 10635,
+        "10": 56875
+      },
+      "splits_10": [
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "overflow_rejections_tested": 65778,
+      "overflow_saturation": 65535,
+      "default_single_car_preserved": true,
+      "log": "queue_stats.log"
+    },
+    "night_backend": {
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "cases": 4,
+      "checks": 141166,
+      "safe_night_exits": 3,
+      "independent_pedestrian_starts": 1,
+      "night_half_no_drain_checks": 90,
+      "log": "backend_night.log"
+    },
+    "real_top_burst": {
+      "status": "PASS",
+      "clock_hz": 4000,
+      "manual_burst": 10,
+      "checks": 6841736,
+      "cycles": 608001,
+      "samples": 191,
+      "first_nn_sample": 128,
+      "nn_latency_clocks": 1054,
+      "nn_publications": 64,
+      "raw20_samples": 1,
+      "normal_second_intervals": 109,
+      "fast_second_intervals": 78,
+      "normal_service_intervals": 221,
+      "fast_service_intervals": 159,
+      "night_suppression_clocks": 152000,
+      "manual_events": 7,
+      "overflow": 0
+    },
+    "compile": {
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "log": "compile_top.log"
+    },
+    "limitations": [],
+    "debugging_notes": [
+      "First draft burst test reset helper left manual_dir at1; fixed helper initialization and reran all cases. RTL had no failing event-reference assertions.",
+      "Initial compile command listed absent smart_flow_predictor_v2.v; corrected to actual files; final compile log has0 errors and0 warnings."
+    ],
+    "production_ready_observed": "simulation/demo_final_20261210/production-ready.json"
+  },
+  "scene_results": {
+    "ready": true,
+    "tests_complete": true,
+    "errors": 0,
+    "warnings": 0,
+    "original_1x_tb_byte_unchanged": true,
+    "renderer_suffix_byte_equal": true,
+    "renderer_boundary": "// 7-segment digit helpers & 2-bit alpha blend helper",
+    "frontend_operator_counts": {
+      "rtl/traffic_scene.v": {
+        "executable_multiplications": 0,
+        "modulo_operators": 0
+      },
+      "rtl/traffic_smart_vga.v": {
+        "executable_multiplications": 0,
+        "modulo_operators": 0
+      },
+      "rtl/vga_video.v": {
+        "executable_multiplications": 0,
+        "modulo_operators": 0
+      }
+    },
+    "fast_scene": {
+      "errors": 0,
+      "checks": 244079,
+      "frames": 5124,
+      "left_cases": 12,
+      "total_crossings": 181,
+      "total_completions": 181,
+      "negative_crossings": 1,
+      "opposing_pair_checks": 5940,
+      "min_distance2": 6173,
+      "simultaneous_arc_frames": 2514,
+      "ped_starts": 32,
+      "ped_completions": 32,
+      "ped_approach_steps": 564,
+      "ped_walk_steps": 736,
+      "ped_clear_steps": 1352
+    },
+    "legacy_1x_scene": {
+      "errors": 0,
+      "physics_frames": 3740,
+      "threshold_distance2": 2500,
+      "ew_pair_checks": 480,
+      "ns_pair_checks": 462,
+      "ew_min_distance2": 3060,
+      "ns_min_distance2": 6173,
+      "ew_simultaneous_arc_frames": 201,
+      "ns_simultaneous_arc_frames": 183,
+      "ew_starts": 12,
+      "ns_starts": 12,
+      "ew_completed": 12,
+      "ns_completed": 12
+    },
+    "fast_left_cases": {
+      "1": {
+        "axis": 0,
+        "green_seconds": 5,
+        "starts": 10,
+        "completed": 10,
+        "max_frames_after_green_to_exit": 94,
+        "negative_crossing_starts": 0,
+        "first_crossing_frame": 15,
+        "last_crossing_frame": 150
+      },
+      "2": {
+        "axis": 0,
+        "green_seconds": 6,
+        "starts": 12,
+        "completed": 12,
+        "max_frames_after_green_to_exit": 94,
+        "negative_crossing_starts": 0,
+        "first_crossing_frame": 15,
+        "last_crossing_frame": 180
+      },
+      "3": {
+        "axis": 0,
+        "green_seconds": 7,
+        "starts": 14,
+        "completed": 14,
+        "max_frames_after_green_to_exit": 94,
+        "negative_crossing_starts": 0,
+        "first_crossing_frame": 15,
+        "last_crossing_frame": 210
+      },
+      "4": {
+        "axis": 0,
+        "green_seconds": 8,
+        "starts": 16,
+        "completed": 16,
+        "max_frames_after_green_to_exit": 94,
+        "negative_crossing_starts": 0,
+        "first_crossing_frame": 15,
+        "last_crossing_frame": 240
+      },
+      "5": {
+        "axis": 0,
+        "green_seconds": 9,
+        "starts": 18,
+        "completed": 18,
+        "max_frames_after_green_to_exit": 94,
+        "negative_crossing_starts": 0,
+        "first_crossing_frame": 15,
+        "last_crossing_frame": 270
+      },
+      "6": {
+        "axis": 0,
+        "green_seconds": 10,
+        "starts": 20,
+        "completed": 20,
+        "max_frames_after_green_to_exit": 94,
+        "negative_crossing_starts": 0,
+        "first_crossing_frame": 15,
+        "last_crossing_frame": 300
+      },
+      "7": {
+        "axis": 1,
+        "green_seconds": 5,
+        "starts": 10,
+        "completed": 10,
+        "max_frames_after_green_to_exit": 94,
+        "negative_crossing_starts": 0,
+        "first_crossing_frame": 15,
+        "last_crossing_frame": 150
+      },
+      "8": {
+        "axis": 1,
+        "green_seconds": 6,
+        "starts": 12,
+        "completed": 12,
+        "max_frames_after_green_to_exit": 94,
+        "negative_crossing_starts": 0,
+        "first_crossing_frame": 15,
+        "last_crossing_frame": 180
+      },
+      "9": {
+        "axis": 1,
+        "green_seconds": 7,
+        "starts": 14,
+        "completed": 14,
+        "max_frames_after_green_to_exit": 94,
+        "negative_crossing_starts": 0,
+        "first_crossing_frame": 15,
+        "last_crossing_frame": 210
+      },
+      "10": {
+        "axis": 1,
+        "green_seconds": 8,
+        "starts": 16,
+        "completed": 16,
+        "max_frames_after_green_to_exit": 94,
+        "negative_crossing_starts": 0,
+        "first_crossing_frame": 15,
+        "last_crossing_frame": 240
+      },
+      "11": {
+        "axis": 1,
+        "green_seconds": 9,
+        "starts": 18,
+        "completed": 18,
+        "max_frames_after_green_to_exit": 94,
+        "negative_crossing_starts": 0,
+        "first_crossing_frame": 15,
+        "last_crossing_frame": 270
+      },
+      "12": {
+        "axis": 1,
+        "green_seconds": 10,
+        "starts": 20,
+        "completed": 20,
+        "max_frames_after_green_to_exit": 94,
+        "negative_crossing_starts": 0,
+        "first_crossing_frame": 15,
+        "last_crossing_frame": 300
+      }
+    },
+    "clearance_deadline": "all actors exited within 120 frames after GREEN: 3 logical s yellow + 1 logical s all-red at2x",
+    "raster_images": [
+      "evidence\\1400p\\1400p-all-red-pending.png",
+      "evidence\\1400p\\1400p-ew-left-turn-yellow.png",
+      "evidence\\1400p\\1400p-ew-straight-ped-concurrent.png",
+      "evidence\\1400p\\1400p-night-car.png",
+      "evidence\\1400p\\1400p-night-ped.png",
+      "evidence\\1400p\\1400p-ns-straight-ped-flash.png"
+    ],
+    "negative_window_actual_crossings": [
+      [
+        -4,
+        4
+      ]
+    ],
+    "initial_coverage_gap": "Added real sparse-arrival negative-window case after saturated queues all crossed from d=0; no production RTL changed for this coverage extension.",
+    "note": "Directed frontend test uses actual RTL serial physics with synthetic complete backend status/ext contract; parent owns actual backend/timebase/CDC end-to-end2x test."
+  },
+  "legacy_and_static_audit": {
+    "frozen_files": [
+      {
+        "file": "rtl/smart_support.v",
+        "baseline_bytes": 6999,
+        "current_bytes": 6999,
+        "identical_bytes": true
+      },
+      {
+        "file": "rtl/smart_flow_predictor.v",
+        "baseline_bytes": 8488,
+        "current_bytes": 8488,
+        "identical_bytes": true
+      },
+      {
+        "file": "rtl/smart_flow_predictor_v3.v",
+        "baseline_bytes": 9238,
+        "current_bytes": 9238,
+        "identical_bytes": true
+      },
+      {
+        "file": "rtl/smart_forecast_bootstrap_v4.v",
+        "baseline_bytes": 2793,
+        "current_bytes": 2793,
+        "identical_bytes": true
+      },
+      {
+        "file": "ai/model/weights_v4.hex",
+        "baseline_bytes": 198790,
+        "current_bytes": 198790,
+        "identical_bytes": true
+      },
+      {
+        "file": "ip/pixel_pll/pixel_pll.v",
+        "baseline_bytes": 2199,
+        "current_bytes": 2199,
+        "identical_bytes": true
+      },
+      {
+        "file": "traffic_smart_vga.qsf",
+        "baseline_bytes": 2142,
+        "current_bytes": 2142,
+        "identical_bytes": true
+      },
+      {
+        "file": "traffic_smart_vga.sdc",
+        "baseline_bytes": 1741,
+        "current_bytes": 1741,
+        "identical_bytes": true
+      }
+    ],
+    "render_suffix": {
+      "marker": "    // 7-segment digit helpers & 2-bit alpha blend helper",
+      "baseline_marker_byte": 56768,
+      "current_marker_byte": 57165,
+      "identical_bytes": true,
+      "suffix_bytes": 87250
+    },
+    "frontend_execution_multiplications": [
+      {
+        "file": "rtl/traffic_scene.v",
+        "execution_multiplication_count": 0,
+        "multiplications": []
+      },
+      {
+        "file": "rtl/vga_video.v",
+        "execution_multiplication_count": 0,
+        "multiplications": []
+      },
+      {
+        "file": "rtl/traffic_smart_vga.v",
+        "execution_multiplication_count": 0,
+        "multiplications": []
+      }
+    ],
+    "switch_wiring": [
+      {
+        "line": 115,
+        "code": "wire prio_urgent_sel = (VGA_MODE != 0) ? sw_sync[3] : sw_sync[4];",
+        "present_in_baseline": true
+      },
+      {
+        "line": 117,
+        "code": "(prio_urgent_sel ? (sw_sync[2] ? 4'b1000 : 4'b0100)",
+        "present_in_baseline": true
+      },
+      {
+        "line": 126,
+        "code": "wire ai_runtime_en=(ENABLE_AI!=0) && ((VGA_MODE==0)?1'b1:sw_sync[8]);",
+        "present_in_baseline": true
+      },
+      {
+        "line": 127,
+        "code": "wire manual_direction=(VGA_MODE!=0)?sw_sync[2]:sw_sync[3];",
+        "present_in_baseline": true
+      },
+      {
+        "line": 159,
+        "code": "wire [1:0] arr_rate_ew=(VGA_MODE!=0)?sw_sync[5:4]:sw_sync[6:5];",
+        "present_in_baseline": true
+      },
+      {
+        "line": 160,
+        "code": "wire [1:0] arr_rate_ns=(VGA_MODE!=0)?sw_sync[7:6]:sw_sync[8:7];",
+        "present_in_baseline": true
+      },
+      {
+        "line": 305,
+        "code": ".plan_req(sw_sync[1:0]), .adapt_enable(sw_sync[9]),",
+        "present_in_baseline": true
+      }
+    ],
+    "old_ai_testbench_bytes": [
+      {
+        "file": "tb/smart_flow_predictor_tb.sv",
+        "identical_bytes": true,
+        "bytes": 8908
+      },
+      {
+        "file": "tb/smart_flow_predictor_v3_tb.sv",
+        "identical_bytes": true,
+        "bytes": 8388
+      },
+      {
+        "file": "tb/smart_forecast_bootstrap_v4_tb.sv",
+        "identical_bytes": true,
+        "bytes": 10591
+      }
+    ],
+    "mode0_static": {
+      "fast_flag_constant_false": true,
+      "sec_tick_equals_base_sec_tick": true,
+      "half_tick_equals_base_half_tick": true,
+      "ai_flow_cap_bypassed": true,
+      "MPC_LEFT_MIN_GREEN": 15,
+      "core_minimum_green": 15,
+      "plan3_normalization": 1,
+      "baseline_dynamic_comparison": {
+        "status": "PASS",
+        "cycles": 281201,
+        "logical_seconds": 140,
+        "checks": 1406007,
+        "actual_raw_flow_above15_samples": 1,
+        "real_nn_publications": 12,
+        "real_mpc_publications": 100,
+        "log": "legacy_equivalence.log",
+        "method": "Compile saved baseline top/core/MPC using only module-identifier renames into isolated library and compare every current top output plus timebase/rawflow/predictor/bootstrap/MPC state each cycle."
+      }
+    },
+    "phase_aligned_enables": {
+      "shared_reset": true,
+      "shared_divisor": true,
+      "all_enables_registered": true,
+      "half_counter_boundary": "CLK_HZ/2-1",
+      "quarter_counter_boundaries": [
+        "CLK_HZ/4-1",
+        "3*CLK_HZ/4-1"
+      ],
+      "fast_mux_sec": "base_sec_tick | base_half_tick",
+      "fast_mux_half": "base_quarter_tick",
+      "legacy_mux": "base_sec_tick/base_half_tick",
+      "actual_top_checkpoint_test": "../stats_agent/top-burst-results.json",
+      "no_timebase_or_debouncer_source_change": true
+    },
+    "burst_and_cap_wiring": {
+      "default_parameter": 1,
+      "real_board_top_parameter": 10,
+      "top_stats_parameter_forwarded": true,
+      "stats_active_plan_connected": true,
+      "both_predictor_branches_and_bootstrap_use_ai_flow": true,
+      "accounting_status_and_core_use_raw_flow": true,
+      "VGA_ai_flow_max": 15,
+      "legacy_ai_flow_max": "unclipped",
+      "division_modulo": "MANUAL_BURST localparams only",
+      "implementation": "shared rotor; full triplets+threshold remainder; no runtime division or multiplication",
+      "unit_tests": "../stats_agent/stats-results.json"
+    },
+    "frontend_render_freeze": {
+      "status": "PASS",
+      "actual_render_stage_declarations": [
+        1365,
+        1401,
+        1520,
+        1951,
+        2385,
+        2640
+      ],
+      "stages": "0,1,2,3,4,5 plus output stage (existing pipeline unchanged)",
+      "suffix_bytes": 87250,
+      "strict_suffix_identical_bytes": true,
+      "scene_changed_region": "fast bit decode and VBLANK movement physical step/release threshold only",
+      "night_animation": "unchanged; fast mode represents peak plan, not active night plan"
+    },
+    "root_tests": {
+      "runtime_phase_specific_oracle": {
+        "status": "PASS",
+        "file": "tb/vga_ai_runtime_tb.sv",
+        "function_line": 26,
+        "adoption_call_line": 69,
+        "final_lock_line": 108,
+        "left_min": 5,
+        "left_lock": 3,
+        "straight_min": 15,
+        "straight_lock": 6
+      },
+      "joint_phase_specific_oracle": {
+        "status": "PASS",
+        "file": "tb/traffic_vga_1400p_joint_tb.sv",
+        "function_line": 76,
+        "adoption_call_line": 152,
+        "final_lock_line": 214,
+        "left_min": 5,
+        "left_lock": 3,
+        "straight_min": 15,
+        "straight_lock": 6
+      },
+      "joint_fast_demo": {
+        "status": "PASS",
+        "parameter_line": 9,
+        "clock_hz": 4000,
+        "initial_plan": 3,
+        "key_stable_clock_scaling_line": 24,
+        "ext56_line": 166,
+        "frame_cadence_line": 233,
+        "nn_1054_deadline_line": 195,
+        "normal_and_fast_frame_expectations": [
+          60,
+          30
+        ]
+      },
+      "findings": [
+        {
+          "severity": "test_coverage_gap",
+          "file": "tb/vga_ai_runtime_tb.sv",
+          "line": 78,
+          "actual": "video_ext[63:56]==0",
+          "expected": "video_ext[63:57]==0 && video_ext[56]==dut.fast_2x",
+          "impact": "Current bench uses plans0/1 and never fast3, so existing scenarios pass; adding FAST_DEMO or hot-switch scenarios would falsely reject legal bit56=1.",
+          "changed_by_audit": false
+        },
+        {
+          "severity": "minor_stale_message",
+          "file": "tb/traffic_vga_1400p_joint_tb.sv",
+          "line": 166,
+          "actual": "assertion correctly checks63:57 and bit56, message says reserved high eight bits",
+          "impact": "No functional coverage or pass/fail effect.",
+          "changed_by_audit": false
+        }
+      ]
+    },
+    "status": "PASS_WITH_TEST_COVERAGE_FINDING",
+    "old_ai_tests": [
+      {
+        "test": "smart_flow_predictor_tb",
+        "testbench_unchanged": true,
+        "status": "PASS",
+        "errors": 0,
+        "warnings": 0,
+        "checks": 2469292,
+        "vectors": 2563,
+        "latency_clocks": 932,
+        "log": "predictor.log"
+      },
+      {
+        "test": "smart_forecast_bootstrap_v4_tb",
+        "testbench_unchanged": true,
+        "status": "PASS",
+        "errors": 0,
+        "warnings": 0,
+        "checks": 112298,
+        "scenarios": 13,
+        "frame_vectors": 1024,
+        "log": "bootstrap.log"
+      },
+      {
+        "test": "smart_flow_predictor_v3_tb",
+        "testbench_unchanged": true,
+        "status": "PASS",
+        "parameters": {
+          "INPUTS": 128,
+          "HIDDEN": 256,
+          "LANES": 128,
+          "WEIGHTS_FILE": "ai/model/weights_v4.hex",
+          "VECTORS_FILE": "ai/data/predictor_v4_vectors.txt"
+        },
+        "canonical_existing_runner": "scripts/run_neural_v4.do",
+        "log": "predictor_v4.log",
+        "errors": 0,
+        "warnings": 0,
+        "checks": 3566392,
+        "scenarios": 4,
+        "vectors": 2563,
+        "paired_inferences": 1282,
+        "latency_clocks": 1054
+      }
+    ],
+    "isolation": {
+      "private_library": "audit_agent/work",
+      "private_ini": "audit_agent/modelsim.ini",
+      "assets_and_ai_links": "junctions used for reads only",
+      "root_source_writes": false,
+      "quartus_git_board_operations": false
+    },
+    "debugging_notes": [
+      "Initial PowerShell unquoted -g file parameters split at extension; corrected by quoting complete arguments. Final vector simulation uses canonical V4 parameters without testbench edits."
+    ],
+    "all_old_ai_tests_pass": true,
+    "old_ai_compile": {
+      "errors": 0,
+      "warnings": 0,
+      "log": "compile_old_ai.log"
+    },
+    "legacy_compile": {
+      "errors": 0,
+      "warnings": 0,
+      "log": "legacy_compile.log"
+    },
+    "final_byte_recheck": true,
+    "production_source_writes": 0
+  },
+  "final_content_audit": {
+    "status": "STATIC_AUDIT_PASS_DYNAMIC_ACCEPTANCE_PENDING",
+    "workspace": "D:\\EDA-work\\traffic_smart_1400p_allinone",
+    "baseline": "a1c37d1",
+    "audited_local": "2026-12-10T17:14:17.863946",
+    "source_changes_by_this_audit": 0,
+    "test_runs_by_this_audit": 0,
+    "hardware_operations_by_this_audit": 0,
+    "method": "Direct bytes against git show baseline, source/oracle diff review, existing log review, panel RGB/alpha reconstruction in memory with all writes suppressed. No digest or SHA-series check used.",
+    "findings": [],
+    "five_requested_changes": [
+      {
+        "item": 1,
+        "status": "PASS_STATIC",
+        "description": "Fixed20/15/20/15 and15/15/15/15 unchanged; logic left10 and no queue>>2 margin; AI left5 with3-second lock and straight15 with6-second lock; one step per new proposal, +/-4, empty queue no extension; planner LEFT_MIN_GREEN defaults15 and actual VGA passes5."
+      },
+      {
+        "item": 2,
+        "status": "PASS_STATIC_AND_EXISTING_DIRECTED_EVIDENCE",
+        "description": "Plan11 normalizes to VGA peak0; same-clock registered sec/half/quarter enables; no generated fast clock or debounce change; ext56 fast flag and63:57 zero; vehicles4->8 and pedestrian steps doubled in VBLANK only."
+      },
+      {
+        "item": 3,
+        "status": "PASS_STATIC_AND_EXISTING_DIRECTED_EVIDENCE",
+        "description": "Burst defaults1 at stats/controller and actual VGA top passes10; independent per-axis2:1 rotor, 7:3/7:3/6:4 splits, queue63 saturation and exact rejected-car overflow; predictor/bootstrap inputs cap15 while original flow remains published."
+      },
+      {
+        "item": 4,
+        "status": "PASS_STATIC_AND_EXISTING_DIRECTED_EVIDENCE",
+        "description": "active_plan2 blocks new automatic arrivals during night priority/pedestrian service; special every-lane night drain and flow-history clearing remain stage3 only."
+      },
+      {
+        "item": 5,
+        "status": "PASS_DIRECT_CONTENT_AND_VISUAL",
+        "description": "Panel KEY3加10车 and SW1:0方案(11快) are centered/unclipped. All367500 alpha entries in HEX and MIF plus PNG RGB pixels match current generator."
+      }
+    ],
+    "frozen_full_files": [
+      {
+        "file": "rtl/smart_support.v",
+        "baseline_bytes": 6999,
+        "current_bytes": 6999,
+        "exact_bytes_equal": true
+      },
+      {
+        "file": "rtl/smart_flow_predictor.v",
+        "baseline_bytes": 8488,
+        "current_bytes": 8488,
+        "exact_bytes_equal": true
+      },
+      {
+        "file": "rtl/smart_flow_predictor_v3.v",
+        "baseline_bytes": 9238,
+        "current_bytes": 9238,
+        "exact_bytes_equal": true
+      },
+      {
+        "file": "rtl/smart_forecast_bootstrap_v4.v",
+        "baseline_bytes": 2793,
+        "current_bytes": 2793,
+        "exact_bytes_equal": true
+      },
+      {
+        "file": "ai/model/weights_v4.hex",
+        "baseline_bytes": 198790,
+        "current_bytes": 198790,
+        "exact_bytes_equal": true
+      },
+      {
+        "file": "ip/pixel_pll/pixel_pll.v",
+        "baseline_bytes": 2199,
+        "current_bytes": 2199,
+        "exact_bytes_equal": true
+      },
+      {
+        "file": "traffic_smart_vga.qsf",
+        "baseline_bytes": 2142,
+        "current_bytes": 2142,
+        "exact_bytes_equal": true
+      },
+      {
+        "file": "traffic_smart_vga.sdc",
+        "baseline_bytes": 1741,
+        "current_bytes": 1741,
+        "exact_bytes_equal": true
+      }
+    ],
+    "frozen_full_files_all_equal": true,
+    "scene_render_suffix": {
+      "marker": "    // 7-segment digit helpers & 2-bit alpha blend helper",
+      "baseline_offset": 56768,
+      "current_offset": 57165,
+      "bytes": 87250,
+      "exact_bytes_equal": true
+    },
+    "frontend_multiply_zero": [
+      {
+        "file": "rtl/traffic_scene.v",
+        "execution_multiplications": 0,
+        "remaining_multiplication_lines": []
+      },
+      {
+        "file": "rtl/vga_video.v",
+        "execution_multiplications": 0,
+        "remaining_multiplication_lines": []
+      },
+      {
+        "file": "rtl/traffic_smart_vga.v",
+        "execution_multiplications": 0,
+        "remaining_multiplication_lines": []
+      }
+    ],
+    "source_and_test_details": [
+      "rtl-frozen.json",
+      "oracle-tests.json",
+      "panel-build.json"
+    ],
+    "mode0": {
+      "static_conditional_equivalence_review": "PASS",
+      "existing_baseline_dynamic_comparison": "audit_agent/legacy_equivalence.log:281201cycles,140logical_seconds,1406007checks,realNNpublications12,realMPCpublications100; unchanged legacy oracle files inspected; no new run by this audit"
+    },
+    "runtime_and_joint_oracles": {
+      "runtime_reserved_fields_correct": true,
+      "left_min5_lock3_straight_min15_lock6": true,
+      "checks_preserved": {
+        "runtime": [
+          34,
+          34
+        ],
+        "joint": [
+          64,
+          64
+        ]
+      },
+      "ledger_epoch_block_byte_unchanged": true,
+      "geometry_and_physics_ledger_block_byte_unchanged": true,
+      "one_ew_scenario_byte_unchanged": true,
+      "FAST_DEMO_expected_frames_per_logical_second": [
+        29,
+        31
+      ],
+      "normal_expected_frames_per_logical_second": [
+        59,
+        61
+      ],
+      "NN_latency_clocks": 1054,
+      "fast_business_pass_observed": [
+        "# JOINT_THREE_LAYER_BUSINESS_PASS first_MA8_sample=8 first_NN_sample=128 first_NN_second=128 NN_cycles=1054 MA8_budget_changes=15 NN_budget_changes=1 FPS_min=30 FPS_max=30 epoch=0"
+      ],
+      "joint_full_completion_inferred": false
+    },
+    "build_input_current_content": [
+      {
+        "file": "assets/panel_1400p.hex",
+        "exact_bytes_equal": true
+      },
+      {
+        "file": "assets/panel_1400p.mif",
+        "exact_bytes_equal": true
+      },
+      {
+        "file": "assets/panel_1400p.png",
+        "exact_bytes_equal": true
+      },
+      {
+        "file": "rtl/smart_green_mpc.v",
+        "exact_bytes_equal": true
+      },
+      {
+        "file": "rtl/smart_traffic_core.v",
+        "exact_bytes_equal": true
+      },
+      {
+        "file": "rtl/traffic_scene.v",
+        "exact_bytes_equal": true
+      },
+      {
+        "file": "rtl/traffic_smart.v",
+        "exact_bytes_equal": true
+      },
+      {
+        "file": "rtl/traffic_smart_vga.v",
+        "exact_bytes_equal": true
+      },
+      {
+        "file": "rtl/vga_queue_stats.v",
+        "exact_bytes_equal": true
+      },
+      {
+        "file": "scripts/make_panel_1400p.py",
+        "exact_bytes_equal": true
+      }
+    ],
+    "build_input_all_equal": true,
+    "acceptance_workers_at_close": {
+      "build": {
+        "status": "running",
+        "pid": 31732,
+        "stage": "fit",
+        "started": "2026-12-10T17:08:10.9643093+08:00"
+      },
+      "compare": {
+        "status": "running",
+        "pid": 12612,
+        "started": "2026-12-10T17:08:10.9543850+08:00",
+        "kind": "compare"
+      },
+      "views": {
+        "status": "running",
+        "pid": 18600,
+        "started": "2026-12-10T17:08:10.9543850+08:00",
+        "kind": "views"
+      }
+    },
+    "acceptance_pending": [
+      "Full normal/fast joint and ONE_EW worker completion",
+      "Full900-second three-layer comparison and46-car pressure aggregation",
+      "New complete Fitter/Assembler/four-corner STA including packed DSP87 andTNS0",
+      "Publication/programming results are owned by root and not performed by this read-only audit"
+    ],
+    "measurement_reporting_note": "Comparison test enforces strict fixed>logic>AI total mean queue in steady and pressure runs. Peak/green range/empty-green strict-order flags are reported separately; fixed high straight20 and logic high floor20 are structurally equal, so this audit does not claim every printed metric is strictly ordered.",
+    "written_reports_only_in": "simulation/demo_final_20261210/final_audit"
+  },
+  "comparison": {
+    "status": "pass",
+    "simulation_errors": 0,
+    "simulation_warnings": 0,
+    "strict_mean_gradient_both_experiments": true,
+    "all_reported_metrics_strict_gradient_both_experiments": false,
+    "experiments": {
+      "steady": {
+        "conditions": {
+          "clock_hz": 2000,
+          "warmup_seconds": 300,
+          "observation_seconds": 900,
+          "flow": "each_axis_high_band_one_vehicle_per2logical_seconds",
+          "plan": "00_peak",
+          "manual_burst_parameter": 1,
+          "manual_added_per_axis": 0,
+          "sampling": "every_system_clock_post_edge_for_exactly1800000cycles",
+          "manual_schedule": "none"
+        },
+        "modes": {
+          "fixed": {
+            "experiment": "steady",
+            "mode": "fixed",
+            "switches_hex": "0f0",
+            "compiled_ai": 0,
+            "clock_hz": 2000,
+            "warmup_seconds": 300,
+            "observation_seconds": 900,
+            "complete_steady_cycles": 9,
+            "warmup_peak_ew": 30,
+            "warmup_peak_ns": 31,
+            "steady_peak_ew": 30,
+            "steady_peak_ns": 31,
+            "steady_single_axis_peak": 31,
+            "steady_class_peak": [
+              22,
+              12,
+              23,
+              12
+            ],
+            "sudden_drop_count": 0,
+            "rejected": 0,
+            "green_min": 15,
+            "green_max": 20,
+            "steady_green_min": 15,
+            "steady_green_max": 20,
+            "nn_first_sample": -1,
+            "nn_first_second": -1,
+            "nn_latency_cycles": 0,
+            "nn_publications": 0,
+            "proposal_publications": 0,
+            "proposal_applies": 0,
+            "budget_changes": 0,
+            "steady_proposal_applies": 0,
+            "steady_budget_changes": 0,
+            "time_weighted_mean_queue_ew": 15.815555556,
+            "time_weighted_mean_queue_ns": 15.841111111,
+            "time_weighted_mean_queue_total": 31.656666667,
+            "queue_area_ew_cycles": 28468000,
+            "queue_area_ns_cycles": 28514000,
+            "observation_cycles": 1800000,
+            "steady_straight_green_range": [
+              20,
+              20
+            ],
+            "steady_left_green_range": [
+              15,
+              15
+            ],
+            "empty_green_seconds": 282.5,
+            "empty_green_ratio": 0.384877384,
+            "empty_green_cycles": 565000,
+            "green_cycles": 1468000,
+            "automatic_axis": [
+              600,
+              600
+            ],
+            "manual_axis": [
+              0,
+              0
+            ],
+            "manual_pulses": 0,
+            "zero_countdown_count": 0,
+            "arrivals_axis": [
+              600,
+              600
+            ],
+            "departures_movement": [
+              380,
+              192,
+              394,
+              199
+            ],
+            "end_queues": [
+              20,
+              8,
+              6,
+              1
+            ],
+            "checks": 67454772,
+            "passed": true,
+            "exact_mean_queue_total_fraction": {
+              "numerator": 56982000,
+              "denominator": 1800000
+            }
+          },
+          "logic": {
+            "experiment": "steady",
+            "mode": "logic",
+            "switches_hex": "2f0",
+            "compiled_ai": 0,
+            "clock_hz": 2000,
+            "warmup_seconds": 300,
+            "observation_seconds": 900,
+            "complete_steady_cycles": 11,
+            "warmup_peak_ew": 26,
+            "warmup_peak_ns": 26,
+            "steady_peak_ew": 26,
+            "steady_peak_ns": 26,
+            "steady_single_axis_peak": 26,
+            "steady_class_peak": [
+              19,
+              11,
+              19,
+              11
+            ],
+            "sudden_drop_count": 0,
+            "rejected": 0,
+            "green_min": 10,
+            "green_max": 20,
+            "steady_green_min": 10,
+            "steady_green_max": 20,
+            "nn_first_sample": -1,
+            "nn_first_second": -1,
+            "nn_latency_cycles": 0,
+            "nn_publications": 0,
+            "proposal_publications": 0,
+            "proposal_applies": 0,
+            "budget_changes": 0,
+            "steady_proposal_applies": 0,
+            "steady_budget_changes": 0,
+            "time_weighted_mean_queue_ew": 13.506666667,
+            "time_weighted_mean_queue_ns": 13.676666667,
+            "time_weighted_mean_queue_total": 27.183333333,
+            "queue_area_ew_cycles": 24312000,
+            "queue_area_ns_cycles": 24618000,
+            "observation_cycles": 1800000,
+            "steady_straight_green_range": [
+              20,
+              20
+            ],
+            "steady_left_green_range": [
+              10,
+              10
+            ],
+            "empty_green_seconds": 261.0,
+            "empty_green_ratio": 0.367088608,
+            "empty_green_cycles": 522000,
+            "green_cycles": 1422000,
+            "automatic_axis": [
+              600,
+              600
+            ],
+            "manual_axis": [
+              0,
+              0
+            ],
+            "manual_pulses": 0,
+            "zero_countdown_count": 0,
+            "arrivals_axis": [
+              600,
+              600
+            ],
+            "departures_movement": [
+              387,
+              195,
+              400,
+              189
+            ],
+            "end_queues": [
+              13,
+              5,
+              0,
+              11
+            ],
+            "checks": 67174759,
+            "passed": true,
+            "exact_mean_queue_total_fraction": {
+              "numerator": 48930000,
+              "denominator": 1800000
+            }
+          },
+          "ai": {
+            "experiment": "steady",
+            "mode": "ai",
+            "switches_hex": "3f0",
+            "compiled_ai": 1,
+            "clock_hz": 2000,
+            "warmup_seconds": 300,
+            "observation_seconds": 900,
+            "complete_steady_cycles": 15,
+            "warmup_peak_ew": 20,
+            "warmup_peak_ns": 20,
+            "steady_peak_ew": 21,
+            "steady_peak_ns": 21,
+            "steady_single_axis_peak": 21,
+            "steady_class_peak": [
+              15,
+              9,
+              15,
+              10
+            ],
+            "sudden_drop_count": 0,
+            "rejected": 0,
+            "green_min": 5,
+            "green_max": 15,
+            "steady_green_min": 5,
+            "steady_green_max": 15,
+            "nn_first_sample": 128,
+            "nn_first_second": 128,
+            "nn_latency_cycles": 1054,
+            "nn_publications": 1072,
+            "proposal_publications": 856,
+            "proposal_applies": 856,
+            "budget_changes": 170,
+            "steady_proposal_applies": 646,
+            "steady_budget_changes": 128,
+            "time_weighted_mean_queue_ew": 11.385555556,
+            "time_weighted_mean_queue_ns": 11.611111111,
+            "time_weighted_mean_queue_total": 22.996666667,
+            "queue_area_ew_cycles": 20494000,
+            "queue_area_ns_cycles": 20900000,
+            "observation_cycles": 1800000,
+            "steady_straight_green_range": [
+              15,
+              15
+            ],
+            "steady_left_green_range": [
+              5,
+              6
+            ],
+            "empty_green_seconds": 186.5,
+            "empty_green_ratio": 0.28869969,
+            "empty_green_cycles": 373000,
+            "green_cycles": 1292000,
+            "automatic_axis": [
+              600,
+              600
+            ],
+            "manual_axis": [
+              0,
+              0
+            ],
+            "manual_pulses": 0,
+            "zero_countdown_count": 0,
+            "arrivals_axis": [
+              600,
+              600
+            ],
+            "departures_movement": [
+              394,
+              193,
+              394,
+              197
+            ],
+            "end_queues": [
+              6,
+              7,
+              6,
+              3
+            ],
+            "checks": 71583037,
+            "passed": true,
+            "exact_mean_queue_total_fraction": {
+              "numerator": 41394000,
+              "denominator": 1800000
+            }
+          }
+        },
+        "gradients": {
+          "mean_queue_total": {
+            "values": [
+              31.656666667,
+              27.183333333,
+              22.996666667
+            ],
+            "strict_fixed_gt_logic_gt_ai": true
+          },
+          "single_axis_peak": {
+            "values": [
+              31,
+              26,
+              21
+            ],
+            "strict_fixed_gt_logic_gt_ai": true
+          },
+          "empty_green_seconds": {
+            "values": [
+              282.5,
+              261.0,
+              186.5
+            ],
+            "strict_fixed_gt_logic_gt_ai": true
+          },
+          "empty_green_ratio": {
+            "values": [
+              0.384877384,
+              0.367088608,
+              0.28869969
+            ],
+            "strict_fixed_gt_logic_gt_ai": true
+          },
+          "straight_green_min": {
+            "values": [
+              20,
+              20,
+              15
+            ],
+            "strict_fixed_gt_logic_gt_ai": false
+          },
+          "straight_green_max": {
+            "values": [
+              20,
+              20,
+              15
+            ],
+            "strict_fixed_gt_logic_gt_ai": false
+          },
+          "left_green_min": {
+            "values": [
+              15,
+              10,
+              5
+            ],
+            "strict_fixed_gt_logic_gt_ai": true
+          },
+          "left_green_max": {
+            "values": [
+              15,
+              10,
+              6
+            ],
+            "strict_fixed_gt_logic_gt_ai": true
+          }
+        },
+        "strict_mean_gradient": true,
+        "all_reported_metrics_strict_gradient": false,
+        "non_strict_metrics": [
+          "straight_green_min",
+          "straight_green_max"
+        ]
+      },
+      "pressure": {
+        "conditions": {
+          "clock_hz": 2000,
+          "warmup_seconds": 300,
+          "observation_seconds": 900,
+          "flow": "each_axis_high_band_one_vehicle_per2logical_seconds",
+          "plan": "00_peak",
+          "manual_burst_parameter": 1,
+          "manual_added_per_axis": 23,
+          "sampling": "every_system_clock_post_edge_for_exactly1800000cycles",
+          "manual_schedule": "common_reset_release+310*HZ+200; alternateEW_NS; every1000clocks; KEY3low100clocks"
+        },
+        "modes": {
+          "fixed": {
+            "experiment": "pressure",
+            "mode": "fixed",
+            "switches_hex": "0f0",
+            "compiled_ai": 0,
+            "clock_hz": 2000,
+            "warmup_seconds": 300,
+            "observation_seconds": 900,
+            "complete_steady_cycles": 9,
+            "warmup_peak_ew": 30,
+            "warmup_peak_ns": 31,
+            "steady_peak_ew": 53,
+            "steady_peak_ns": 39,
+            "steady_single_axis_peak": 53,
+            "steady_class_peak": [
+              37,
+              20,
+              31,
+              17
+            ],
+            "sudden_drop_count": 0,
+            "rejected": 0,
+            "green_min": 15,
+            "green_max": 20,
+            "steady_green_min": 15,
+            "steady_green_max": 20,
+            "nn_first_sample": -1,
+            "nn_first_second": -1,
+            "nn_latency_cycles": 0,
+            "nn_publications": 0,
+            "proposal_publications": 0,
+            "proposal_applies": 0,
+            "budget_changes": 0,
+            "steady_proposal_applies": 0,
+            "steady_budget_changes": 0,
+            "time_weighted_mean_queue_ew": 17.462386667,
+            "time_weighted_mean_queue_ns": 16.66572,
+            "time_weighted_mean_queue_total": 34.128106667,
+            "queue_area_ew_cycles": 31432296,
+            "queue_area_ns_cycles": 29998296,
+            "observation_cycles": 1800000,
+            "steady_straight_green_range": [
+              20,
+              20
+            ],
+            "steady_left_green_range": [
+              15,
+              15
+            ],
+            "empty_green_seconds": 258.748,
+            "empty_green_ratio": 0.352517711,
+            "empty_green_cycles": 517496,
+            "green_cycles": 1468000,
+            "automatic_axis": [
+              600,
+              600
+            ],
+            "manual_axis": [
+              23,
+              23
+            ],
+            "manual_pulses": 46,
+            "zero_countdown_count": 0,
+            "arrivals_axis": [
+              623,
+              623
+            ],
+            "departures_movement": [
+              395,
+              200,
+              409,
+              207
+            ],
+            "end_queues": [
+              21,
+              7,
+              7,
+              0
+            ],
+            "checks": 67454818,
+            "passed": true,
+            "exact_mean_queue_total_fraction": {
+              "numerator": 61430592,
+              "denominator": 1800000
+            }
+          },
+          "logic": {
+            "experiment": "pressure",
+            "mode": "logic",
+            "switches_hex": "2f0",
+            "compiled_ai": 0,
+            "clock_hz": 2000,
+            "warmup_seconds": 300,
+            "observation_seconds": 900,
+            "complete_steady_cycles": 11,
+            "warmup_peak_ew": 26,
+            "warmup_peak_ns": 26,
+            "steady_peak_ew": 33,
+            "steady_peak_ns": 49,
+            "steady_single_axis_peak": 49,
+            "steady_class_peak": [
+              26,
+              18,
+              34,
+              19
+            ],
+            "sudden_drop_count": 0,
+            "rejected": 0,
+            "green_min": 10,
+            "green_max": 21,
+            "steady_green_min": 10,
+            "steady_green_max": 21,
+            "nn_first_sample": -1,
+            "nn_first_second": -1,
+            "nn_latency_cycles": 0,
+            "nn_publications": 0,
+            "proposal_publications": 0,
+            "proposal_applies": 0,
+            "budget_changes": 0,
+            "steady_proposal_applies": 0,
+            "steady_budget_changes": 0,
+            "time_weighted_mean_queue_ew": 14.200164444,
+            "time_weighted_mean_queue_ns": 14.806275556,
+            "time_weighted_mean_queue_total": 29.00644,
+            "queue_area_ew_cycles": 25560296,
+            "queue_area_ns_cycles": 26651296,
+            "observation_cycles": 1800000,
+            "steady_straight_green_range": [
+              20,
+              21
+            ],
+            "steady_left_green_range": [
+              10,
+              12
+            ],
+            "empty_green_seconds": 237.748,
+            "empty_green_ratio": 0.33391573,
+            "empty_green_cycles": 475496,
+            "green_cycles": 1424000,
+            "automatic_axis": [
+              600,
+              600
+            ],
+            "manual_axis": [
+              23,
+              23
+            ],
+            "manual_pulses": 46,
+            "zero_countdown_count": 0,
+            "arrivals_axis": [
+              623,
+              623
+            ],
+            "departures_movement": [
+              404,
+              204,
+              415,
+              197
+            ],
+            "end_queues": [
+              12,
+              3,
+              1,
+              10
+            ],
+            "checks": 67180811,
+            "passed": true,
+            "exact_mean_queue_total_fraction": {
+              "numerator": 52211592,
+              "denominator": 1800000
+            }
+          },
+          "ai": {
+            "experiment": "pressure",
+            "mode": "ai",
+            "switches_hex": "3f0",
+            "compiled_ai": 1,
+            "clock_hz": 2000,
+            "warmup_seconds": 300,
+            "observation_seconds": 900,
+            "complete_steady_cycles": 14,
+            "warmup_peak_ew": 20,
+            "warmup_peak_ns": 20,
+            "steady_peak_ew": 45,
+            "steady_peak_ns": 31,
+            "steady_single_axis_peak": 45,
+            "steady_class_peak": [
+              31,
+              18,
+              23,
+              16
+            ],
+            "sudden_drop_count": 0,
+            "rejected": 0,
+            "green_min": 5,
+            "green_max": 15,
+            "steady_green_min": 5,
+            "steady_green_max": 15,
+            "nn_first_sample": 128,
+            "nn_first_second": 128,
+            "nn_latency_cycles": 1054,
+            "nn_publications": 1072,
+            "proposal_publications": 860,
+            "proposal_applies": 860,
+            "budget_changes": 172,
+            "steady_proposal_applies": 650,
+            "steady_budget_changes": 130,
+            "time_weighted_mean_queue_ew": 12.831275556,
+            "time_weighted_mean_queue_ns": 12.318497778,
+            "time_weighted_mean_queue_total": 25.149773333,
+            "queue_area_ew_cycles": 23096296,
+            "queue_area_ns_cycles": 22173296,
+            "observation_cycles": 1800000,
+            "steady_straight_green_range": [
+              15,
+              15
+            ],
+            "steady_left_green_range": [
+              5,
+              11
+            ],
+            "empty_green_seconds": 168.124,
+            "empty_green_ratio": 0.258652308,
+            "empty_green_cycles": 336248,
+            "green_cycles": 1300000,
+            "automatic_axis": [
+              600,
+              600
+            ],
+            "manual_axis": [
+              23,
+              23
+            ],
+            "manual_pulses": 46,
+            "zero_countdown_count": 0,
+            "arrivals_axis": [
+              623,
+              623
+            ],
+            "departures_movement": [
+              403,
+              202,
+              412,
+              205
+            ],
+            "end_queues": [
+              13,
+              5,
+              4,
+              2
+            ],
+            "checks": 71633938,
+            "passed": true,
+            "exact_mean_queue_total_fraction": {
+              "numerator": 45269592,
+              "denominator": 1800000
+            }
+          }
+        },
+        "gradients": {
+          "mean_queue_total": {
+            "values": [
+              34.128106667,
+              29.00644,
+              25.149773333
+            ],
+            "strict_fixed_gt_logic_gt_ai": true
+          },
+          "single_axis_peak": {
+            "values": [
+              53,
+              49,
+              45
+            ],
+            "strict_fixed_gt_logic_gt_ai": true
+          },
+          "empty_green_seconds": {
+            "values": [
+              258.748,
+              237.748,
+              168.124
+            ],
+            "strict_fixed_gt_logic_gt_ai": true
+          },
+          "empty_green_ratio": {
+            "values": [
+              0.352517711,
+              0.33391573,
+              0.258652308
+            ],
+            "strict_fixed_gt_logic_gt_ai": true
+          },
+          "straight_green_min": {
+            "values": [
+              20,
+              20,
+              15
+            ],
+            "strict_fixed_gt_logic_gt_ai": false
+          },
+          "straight_green_max": {
+            "values": [
+              20,
+              21,
+              15
+            ],
+            "strict_fixed_gt_logic_gt_ai": false
+          },
+          "left_green_min": {
+            "values": [
+              15,
+              10,
+              5
+            ],
+            "strict_fixed_gt_logic_gt_ai": true
+          },
+          "left_green_max": {
+            "values": [
+              15,
+              12,
+              11
+            ],
+            "strict_fixed_gt_logic_gt_ai": true
+          }
+        },
+        "strict_mean_gradient": true,
+        "all_reported_metrics_strict_gradient": false,
+        "non_strict_metrics": [
+          "straight_green_min",
+          "straight_green_max"
+        ]
+      }
+    },
+    "common_manual_events": [
+      {
+        "event": "1",
+        "absolute_cycle": "620256",
+        "logical_second": "310",
+        "axis": "0",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "1"
+      },
+      {
+        "event": "2",
+        "absolute_cycle": "621256",
+        "logical_second": "310",
+        "axis": "1",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "1"
+      },
+      {
+        "event": "3",
+        "absolute_cycle": "622256",
+        "logical_second": "311",
+        "axis": "0",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "4",
+        "absolute_cycle": "623256",
+        "logical_second": "311",
+        "axis": "1",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "5",
+        "absolute_cycle": "624256",
+        "logical_second": "312",
+        "axis": "0",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "6",
+        "absolute_cycle": "625256",
+        "logical_second": "312",
+        "axis": "1",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "7",
+        "absolute_cycle": "626256",
+        "logical_second": "313",
+        "axis": "0",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "8",
+        "absolute_cycle": "627256",
+        "logical_second": "313",
+        "axis": "1",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "9",
+        "absolute_cycle": "628256",
+        "logical_second": "314",
+        "axis": "0",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "10",
+        "absolute_cycle": "629256",
+        "logical_second": "314",
+        "axis": "1",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "11",
+        "absolute_cycle": "630256",
+        "logical_second": "315",
+        "axis": "0",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "12",
+        "absolute_cycle": "631256",
+        "logical_second": "315",
+        "axis": "1",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "13",
+        "absolute_cycle": "632256",
+        "logical_second": "316",
+        "axis": "0",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "14",
+        "absolute_cycle": "633256",
+        "logical_second": "316",
+        "axis": "1",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "15",
+        "absolute_cycle": "634256",
+        "logical_second": "317",
+        "axis": "0",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "16",
+        "absolute_cycle": "635256",
+        "logical_second": "317",
+        "axis": "1",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "17",
+        "absolute_cycle": "636256",
+        "logical_second": "318",
+        "axis": "0",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "18",
+        "absolute_cycle": "637256",
+        "logical_second": "318",
+        "axis": "1",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "19",
+        "absolute_cycle": "638256",
+        "logical_second": "319",
+        "axis": "0",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "20",
+        "absolute_cycle": "639256",
+        "logical_second": "319",
+        "axis": "1",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "21",
+        "absolute_cycle": "640256",
+        "logical_second": "320",
+        "axis": "0",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "22",
+        "absolute_cycle": "641256",
+        "logical_second": "320",
+        "axis": "1",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "23",
+        "absolute_cycle": "642256",
+        "logical_second": "321",
+        "axis": "0",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "24",
+        "absolute_cycle": "643256",
+        "logical_second": "321",
+        "axis": "1",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "25",
+        "absolute_cycle": "644256",
+        "logical_second": "322",
+        "axis": "0",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "26",
+        "absolute_cycle": "645256",
+        "logical_second": "322",
+        "axis": "1",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "27",
+        "absolute_cycle": "646256",
+        "logical_second": "323",
+        "axis": "0",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "28",
+        "absolute_cycle": "647256",
+        "logical_second": "323",
+        "axis": "1",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "29",
+        "absolute_cycle": "648256",
+        "logical_second": "324",
+        "axis": "0",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "30",
+        "absolute_cycle": "649256",
+        "logical_second": "324",
+        "axis": "1",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "31",
+        "absolute_cycle": "650256",
+        "logical_second": "325",
+        "axis": "0",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "32",
+        "absolute_cycle": "651256",
+        "logical_second": "325",
+        "axis": "1",
+        "phase_fixed": "2",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "33",
+        "absolute_cycle": "652256",
+        "logical_second": "326",
+        "axis": "0",
+        "phase_fixed": "3",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "34",
+        "absolute_cycle": "653256",
+        "logical_second": "326",
+        "axis": "1",
+        "phase_fixed": "3",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "35",
+        "absolute_cycle": "654256",
+        "logical_second": "327",
+        "axis": "0",
+        "phase_fixed": "3",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "36",
+        "absolute_cycle": "655256",
+        "logical_second": "327",
+        "axis": "1",
+        "phase_fixed": "3",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "37",
+        "absolute_cycle": "656256",
+        "logical_second": "328",
+        "axis": "0",
+        "phase_fixed": "3",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "38",
+        "absolute_cycle": "657256",
+        "logical_second": "328",
+        "axis": "1",
+        "phase_fixed": "3",
+        "phase_logic": "0",
+        "phase_ai": "2"
+      },
+      {
+        "event": "39",
+        "absolute_cycle": "658256",
+        "logical_second": "329",
+        "axis": "0",
+        "phase_fixed": "3",
+        "phase_logic": "1",
+        "phase_ai": "2"
+      },
+      {
+        "event": "40",
+        "absolute_cycle": "659256",
+        "logical_second": "329",
+        "axis": "1",
+        "phase_fixed": "3",
+        "phase_logic": "1",
+        "phase_ai": "2"
+      },
+      {
+        "event": "41",
+        "absolute_cycle": "660256",
+        "logical_second": "330",
+        "axis": "0",
+        "phase_fixed": "3",
+        "phase_logic": "1",
+        "phase_ai": "3"
+      },
+      {
+        "event": "42",
+        "absolute_cycle": "661256",
+        "logical_second": "330",
+        "axis": "1",
+        "phase_fixed": "3",
+        "phase_logic": "1",
+        "phase_ai": "3"
+      },
+      {
+        "event": "43",
+        "absolute_cycle": "662256",
+        "logical_second": "331",
+        "axis": "0",
+        "phase_fixed": "3",
+        "phase_logic": "1",
+        "phase_ai": "3"
+      },
+      {
+        "event": "44",
+        "absolute_cycle": "663256",
+        "logical_second": "331",
+        "axis": "1",
+        "phase_fixed": "3",
+        "phase_logic": "1",
+        "phase_ai": "3"
+      },
+      {
+        "event": "45",
+        "absolute_cycle": "664256",
+        "logical_second": "332",
+        "axis": "0",
+        "phase_fixed": "3",
+        "phase_logic": "1",
+        "phase_ai": "3"
+      },
+      {
+        "event": "46",
+        "absolute_cycle": "665256",
+        "logical_second": "332",
+        "axis": "1",
+        "phase_fixed": "3",
+        "phase_logic": "1",
+        "phase_ai": "3"
+      }
+    ],
+    "limitations": [
+      "The prescribed fixed high-band straight budget20 and pure-logic straight floor20 can be equal; green-duration ranges are reported separately rather than assumed strictly ordered."
+    ],
+    "frozen_input_content_check": {
+      "comparison_method": "direct_file_content",
+      "unchanged_from_supplied_baseline": {
+        "rtl/smart_support.v": true,
+        "rtl/smart_flow_predictor_v3.v": true,
+        "rtl/smart_forecast_bootstrap_v4.v": true,
+        "ai/model/weights_v4.hex": true
+      }
+    },
+    "source": "actual_current_production_RTL_traffic_smart_backend_and_frozen128sampleNN",
+    "model_changed": false,
+    "traffic_coefficients_changed": false,
+    "phase_dependent_injection": false
+  },
+  "frozen_files_byte_exact": [
+    "rtl/smart_support.v",
+    "rtl/smart_flow_predictor_v3.v",
+    "rtl/smart_forecast_bootstrap_v4.v",
+    "ai/model/weights_v4.hex",
+    "ip/pixel_pll/pixel_pll.v",
+    "traffic_smart_vga.qsf",
+    "traffic_smart_vga.sdc",
+    "rtl/vga_video.v",
+    "traffic_smart_vga.qpf"
+  ],
+  "render_suffix_bytes": 81625,
+  "render_suffix_byte_exact": true,
+  "all_corners_positive_TNS0": true,
+  "timing": [
+    {
+      "type": "Slow 1100mV 85C Model Setup 'VGA_DAC_CLOCK'",
+      "slack": 0.446,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 85C Model Setup 'CLOCK_50'",
+      "slack": 0.613,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 85C Model Setup 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 0.8,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 85C Model Hold 'CLOCK_50'",
+      "slack": 0.306,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 85C Model Hold 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 0.363,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 85C Model Hold 'VGA_DAC_CLOCK'",
+      "slack": 1.318,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 85C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]'",
+      "slack": 0.495,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 85C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 3.712,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 85C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 4.777,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 85C Model Minimum Pulse Width 'CLOCK_50'",
+      "slack": 8.957,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Setup 'CLOCK_50'",
+      "slack": 0.694,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Setup 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 0.875,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Setup 'VGA_DAC_CLOCK'",
+      "slack": 1.182,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Hold 'CLOCK_50'",
+      "slack": 0.27,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Hold 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 0.309,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Hold 'VGA_DAC_CLOCK'",
+      "slack": 0.684,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]'",
+      "slack": 0.495,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 3.691,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 4.742,
+      "tns": 0.0
+    },
+    {
+      "type": "Slow 1100mV 0C Model Minimum Pulse Width 'CLOCK_50'",
+      "slack": 8.989,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Setup 'VGA_DAC_CLOCK'",
+      "slack": 2.334,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Setup 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 4.45,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Setup 'CLOCK_50'",
+      "slack": 9.09,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Hold 'CLOCK_50'",
+      "slack": 0.176,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Hold 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 0.177,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Hold 'VGA_DAC_CLOCK'",
+      "slack": 0.854,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]'",
+      "slack": 0.495,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 3.833,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 4.853,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 85C Model Minimum Pulse Width 'CLOCK_50'",
+      "slack": 8.53,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Setup 'VGA_DAC_CLOCK'",
+      "slack": 2.986,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Setup 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 4.957,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Setup 'CLOCK_50'",
+      "slack": 9.998,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Hold 'CLOCK_50'",
+      "slack": 0.159,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Hold 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 0.17,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Hold 'VGA_DAC_CLOCK'",
+      "slack": 0.245,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]'",
+      "slack": 0.495,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 3.833,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Minimum Pulse Width 'u_pixel_pll|altera_pll_i|general[1].gpll~PLL_OUTPUT_COUNTER|divclk'",
+      "slack": 4.846,
+      "tns": 0.0
+    },
+    {
+      "type": "Fast 1100mV 0C Model Minimum Pulse Width 'CLOCK_50'",
+      "slack": 8.48,
+      "tns": 0.0
+    }
+  ],
+  "pixel_setup_worst_ns": 0.8,
+  "worst_setup_ns": 0.446,
+  "worst_hold_ns": 0.159,
+  "worst_pulse_ns": 0.495,
+  "quartus": {
+    "map": {
+      "errors": 0,
+      "warnings": 52
+    },
+    "fit": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "asm": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "sta": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "fitter_summary": "Fitter Status : Successful - Thu Dec 10 17:19:37 2026\nQuartus Prime Version : 17.1.0 Build 590 10/25/2017 SJ Standard Edition\nRevision Name : traffic_smart_vga\nTop-level Entity Name : traffic_smart_vga\nFamily : Cyclone V\nDevice : 5CSEMA5F31C6\nTiming Models : Final\nLogic utilization (in ALMs) : 23,906 / 32,070 ( 75 % )\nTotal registers : 22502\nTotal pins : 96 / 457 ( 21 % )\nTotal virtual pins : 0\nTotal block memory bits : 1,526,040 / 4,065,280 ( 38 % )\nTotal RAM Blocks : 244 / 397 ( 61 % )\nTotal DSP Blocks : 87 / 87 ( 100 % )\nTotal HSSI RX PCSs : 0\nTotal HSSI PMA RX Deserializers : 0\nTotal HSSI TX PCSs : 0\nTotal HSSI PMA TX Serializers : 0\nTotal PLLs : 1 / 6 ( 17 % )\nTotal DLLs : 0 / 4 ( 0 % )\n",
+  "frontend_DSP": [
+    {
+      "entity": "vga_frontend_1400p",
+      "DSP": 0
+    },
+    {
+      "entity": "traffic_scene",
+      "DSP": 0
+    }
+  ],
+  "pipeline_latency": 7,
+  "images": [
+    {
+      "path": "evidence/1400p/1400p-all-red-pending.png",
+      "size": [
+        1400,
+        1050
+      ],
+      "origin": "actual RTL scene unit raster; synthetic status/ext stimulus"
+    },
+    {
+      "path": "evidence/1400p/1400p-ew-left-turn-yellow.png",
+      "size": [
+        1400,
+        1050
+      ],
+      "origin": "actual RTL scene unit raster; synthetic status/ext stimulus"
+    },
+    {
+      "path": "evidence/1400p/1400p-ew-straight-ped-concurrent.png",
+      "size": [
+        1400,
+        1050
+      ],
+      "origin": "actual RTL scene unit raster; synthetic status/ext stimulus"
+    },
+    {
+      "path": "evidence/1400p/1400p-night-car.png",
+      "size": [
+        1400,
+        1050
+      ],
+      "origin": "actual RTL scene unit raster; synthetic status/ext stimulus"
+    },
+    {
+      "path": "evidence/1400p/1400p-night-ped.png",
+      "size": [
+        1400,
+        1050
+      ],
+      "origin": "actual RTL scene unit raster; synthetic status/ext stimulus"
+    },
+    {
+      "path": "evidence/1400p/1400p-ns-straight-ped-flash.png",
+      "size": [
+        1400,
+        1050
+      ],
+      "origin": "actual RTL scene unit raster; synthetic status/ext stimulus"
+    },
+    {
+      "path": "evidence/1400p/joint-ai-layer3.png",
+      "size": [
+        1400,
+        1050
+      ],
+      "origin": "real backend+frontend raster",
+      "scenario": "normal joint"
+    },
+    {
+      "path": "evidence/1400p/joint-day-concurrent.png",
+      "size": [
+        1400,
+        1050
+      ],
+      "origin": "real backend+frontend raster",
+      "scenario": "normal joint"
+    },
+    {
+      "path": "evidence/1400p/joint-night-showcase.png",
+      "size": [
+        1400,
+        1050
+      ],
+      "origin": "real backend+frontend raster",
+      "scenario": "normal joint"
+    },
+    {
+      "path": "evidence/1400p/joint-after-fast-ai-layer3.png",
+      "size": [
+        1400,
+        1050
+      ],
+      "origin": "real backend+frontend raster",
+      "scenario": "fast joint run; raster exports after return to normal/night plans"
+    },
+    {
+      "path": "evidence/1400p/joint-after-fast-day-concurrent.png",
+      "size": [
+        1400,
+        1050
+      ],
+      "origin": "real backend+frontend raster",
+      "scenario": "fast joint run; raster exports after return to normal/night plans"
+    },
+    {
+      "path": "evidence/1400p/joint-after-fast-night-showcase.png",
+      "size": [
+        1400,
+        1050
+      ],
+      "origin": "real backend+frontend raster",
+      "scenario": "fast joint run; raster exports after return to normal/night plans"
+    }
+  ],
+  "sof": "output_files/traffic_smart_vga.sof",
+  "implementation_directory": "build_seed3_resume",
+  "long_run_interruption": "First unfinished build/views/compare processes stopped before completion; resumed fresh using identical sources and test schedules. Partial results not counted as passing.",
+  "verification_corrections": [
+    {
+      "issue": "Old transient assertion required15s for every vehicle green, including the newly authorized5s normal-left preemption.",
+      "correction": "Use phase/service minimum: GENERAL15; normal-left request preemption5; unpreempted logic-left10; fixed15. Preserve45 maximum and all safety/conservation assertions.",
+      "retest": "backend_final six transient cases PASS,0 errors/0 warnings"
+    },
+    {
+      "issue": "Two test CSV paths pointed into agent-private relative directories and failed under isolated working directories.",
+      "correction": "Write to the test working-directory logs folder.",
+      "retest": "backend_final core/night tests PASS,0 errors/0 warnings"
+    },
+    {
+      "issue": "An earlier runtime test treated ext56 as reserved.",
+      "correction": "Assert ext63:57 zero and ext56 equals fast_2x.",
+      "retest": "extra_final runtime and switch-map tests PASS,0 errors/0 warnings"
+    }
+  ],
+  "programming_order": "Commit and push after all gates; then JTAG configuration. Actual outcome in simulation/demo_final_20261210/programming.log"
+}

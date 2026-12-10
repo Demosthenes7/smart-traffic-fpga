@@ -127,7 +127,7 @@ module vga_switch_map_tb;
       check(video_ext[20:19]===ew_band[1:0] && video_ext[22:21]===ns_band[1:0],"frozen extension positions must publish the newly decoded rates");
       check(dut.ai_runtime_en===SW[8],"VGA runtime AI must use SW8 only");
       check(video_ext[54]===(SW[9]&&SW[8]),"ai_active must be zero for both SW9=0 fixed combinations, including runtime SW8=1");
-      check(video_ext[55]===(SW[9]&&SW[8]&&dut.prediction_ready) && video_ext[63:56]==0,"AI ready and reserved extension bits");
+      check(video_ext[55]===(SW[9]&&SW[8]&&dut.prediction_ready) && video_ext[63:57]==0 && video_ext[56]===(SW[1:0]==3),"AI ready and reserved extension bits");
       check(dut.u_core.adapt_enable===SW[9] && dut.u_core.plan_req===SW[1:0],"SW9 adaptive and SW1:0 plan are independent of all remapped fields");
       check(dut.manual_direction===SW[2],"VGA manual/HEX event direction must use SW2 only");
       display_byte=SW[2]?dut.queue_ns:dut.queue_ew;

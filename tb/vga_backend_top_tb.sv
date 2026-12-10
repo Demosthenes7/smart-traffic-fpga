@@ -126,9 +126,9 @@ module vga_backend_top_tb;
   // without relying on the production counter's hierarchy or implementation.
   reg helper_reset=1;
   wire even_half,even_sec,odd_half,odd_sec;
-  vga_half_second_enable #(.CLK_HZ(8)) helper_even(.clk(CLOCK_50),.rst(helper_reset),.half_tick(even_half));
+  vga_half_second_enable #(.CLK_HZ(8)) helper_even(.clk(CLOCK_50),.rst(helper_reset),.half_tick(even_half),.quarter_tick());
   smart_timebase #(.CLK_HZ(8)) reference_even(.clk(CLOCK_50),.rst(helper_reset),.sec_tick(even_sec));
-  vga_half_second_enable #(.CLK_HZ(7)) helper_odd(.clk(CLOCK_50),.rst(helper_reset),.half_tick(odd_half));
+  vga_half_second_enable #(.CLK_HZ(7)) helper_odd(.clk(CLOCK_50),.rst(helper_reset),.half_tick(odd_half),.quarter_tick());
   smart_timebase #(.CLK_HZ(7)) reference_odd(.clk(CLOCK_50),.rst(helper_reset),.sec_tick(odd_sec));
   integer e_count=0,o_count=0;
   reg e_half_expected,e_sec_expected,o_half_expected,o_sec_expected;

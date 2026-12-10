@@ -49,6 +49,7 @@ module traffic_scene (
     wire [3:0] depart_toggle        = ext[53:50];
     wire       ai_active            = ext[54]; // SW[9] && SW[3] && ENABLE_AI
     wire       ai_nn_ready          = ext[55]; // AI NN 128s ready (LEDR[9])
+    wire       fast_2x              = ext[56]; // peak 0.5s demo: physics advances twice per frame
 
     wire night_mode = (active_plan == 2'd2) || (stage == 3'd3);
 
@@ -421,16 +422,19 @@ module traffic_scene (
             2'd2: u_is_dep_lane = (acc_wait_cnt > u_target_r) || (u_rank_r == dep_rr_ns_str);
             default: u_is_dep_lane = (acc_wait_cnt > u_target_r) || (u_rank_r[0] == dep_rr_ns_lft);
         endcase
-        // Strict crossing invariant: only consume credit when cur_d in [-3..0] and acc_ahead_d > 50,
-        // guaranteeing u_next_d in [+1..+4] < u_max_d (strictly crosses stop line d > 0!).
+        // Strict crossing invariant: credit is consumed only for a real d <= 0 -> d > 0 crossing.
+        // 1x: d in [-3..0], ahead > 50; 2x: d in [-7..0], ahead > 54.
+        // Thus next d <= step < ahead - 46; the spacing clamp cannot swallow a grant.
         u_release_now = u_green_r && (stage != 3'd3) && (dep_credit[u_mvt_r] != 3'd0) && !dep_granted[u_mvt_r] &&
-                        u_is_dep_lane && (cur_d_r <= 12'sd0) && (cur_d_r > -12'sd4) && (acc_ahead_d > 12'sd50);
+                        u_is_dep_lane && (cur_d_r <= 12'sd0) &&
+                        (cur_d_r > (fast_2x ? -12'sd8 : -12'sd4)) &&
+                        (acc_ahead_d > (fast_2x ? 12'sd54 : 12'sd50));
 
         u_max_d = acc_ahead_d - 12'sd46;
         if (cur_d_r <= 12'sd0 && !u_release_now) begin
             if (u_max_d > 12'sd0) u_max_d = 12'sd0;
         end
-        u_next_d = cur_d_r + 12'sd4;
+        u_next_d = cur_d_r + (fast_2x ? 12'sd8 : 12'sd4);
     end
 
     // -------------------------------------------------------------------------
@@ -973,7 +977,7 @@ module traffic_scene (
                             end
                             2'd1: begin
                                 if (ped_prog[pi_u] < 11'sd0)
-                                    p_prog_n = ped_prog[pi_u] + 11'sd1;
+                                    p_prog_n = ped_prog[pi_u] + (fast_2x ? 11'sd2 : 11'sd1);
                                 else begin
                                     ped_state[pi_u] <= 2'd2;
                                     p_prog_n = 11'sd0;
@@ -983,12 +987,13 @@ module traffic_scene (
                                 p_prog_n = 11'sd0;
                                 if (pgo && !pflt && (frame_cnt[3:2] == psl)) begin
                                     ped_state[pi_u] <= 2'd3;
-                                    p_prog_n = 11'sd2;
+                                    p_prog_n = fast_2x ? 11'sd4 : 11'sd2;
                                 end
                             end
                             default: begin
                                 if (ped_prog[pi_u] < (pcw < 2'd2 ? 11'sd372 : 11'sd324))
-                                    p_prog_n = ped_prog[pi_u] + ((pflt || !pgo) ? 11'sd3 : 11'sd2);
+                                    p_prog_n = ped_prog[pi_u] + ((pflt || !pgo) ?
+                                        (fast_2x ? 11'sd6 : 11'sd3) : (fast_2x ? 11'sd4 : 11'sd2));
                                 else begin
                                     ped_state[pi_u] <= 2'd0;
                                     p_prog_n = -11'sd64;

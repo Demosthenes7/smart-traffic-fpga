@@ -35,16 +35,17 @@ module vga_mpc_guard_tb;
   task check(input bit ok,input string message);
     begin checks++;if(!ok)$fatal(1,"MPC_GUARD_FAIL elapsed=%0d budget=%0d: %s",elapsed,dut.green_budget,message);end
   endtask
-  function integer reference_budget(input integer cur,spent,raw,active_q);
-    integer target,minimum,maximum;
+  function integer reference_budget(input integer cur,spent,raw,active_q,is_left);
+    integer target,minimum,maximum,min_b,lock_s;
     begin
-      target=raw;minimum=(spent+6>15)?spent+6:15;if(minimum>45)minimum=45;
+      min_b=is_left?5:15;lock_s=is_left?3:6;
+      target=raw;minimum=(spent+lock_s>min_b)?spent+lock_s:min_b;if(minimum>45)minimum=45;
       maximum=(active_q==0)?cur:45;
-      if(target<15)target=15;if(target>45)target=45;
+      if(target<min_b)target=min_b;if(target>45)target=45;
       if(target<minimum)target=minimum;if(target>maximum)target=maximum;
       if(target<cur-4)target=cur-4;if(target>cur+4)target=cur+4;
-      if(target<minimum)target=minimum;if(target<15)target=15;if(target>45)target=45;
-      reference_budget=(cur-spent<=6)?cur:target;
+      if(target<minimum)target=minimum;if(target<min_b)target=min_b;if(target>45)target=45;
+      reference_budget=(cur-spent<=lock_s)?cur:target;
     end
   endfunction
   task clock_edge;begin @(posedge clk);#2;@(negedge clk);end endtask
@@ -67,28 +68,35 @@ module vga_mpc_guard_tb;
     end
   endtask
   initial begin : run
-    integer cur,spent,raw,nonempty,expected,actual;
+    integer cur,spent,raw,nonempty,expected,actual,is_left,min_b,lock_s;
     repeat(3)clock_edge;rst=0;sec_tick=1;clock_edge;sec_tick=0;clock_edge;
     check(stage==0 && phase_id==0 && countdown==20,"ordinary green starts through the real all-red expiry");
     // Exhaust all 6-bit proposals, legal active budgets, elapsed through one
     // beyond terminal, and both empty/nonempty flow classes.
-    for(cur=15;cur<=45;cur++)for(spent=0;spent<=cur+1;spent++)
+    for(is_left=0;is_left<2;is_left++)begin
+    min_b=is_left?5:15;lock_s=is_left?3:6;
+    for(cur=min_b;cur<=45;cur++)for(spent=0;spent<=cur+1;spent++)
       for(raw=0;raw<64;raw++)for(nonempty=0;nonempty<2;nonempty++)begin
-        expected=reference_budget(cur,spent,raw,nonempty);
-        actual=dut.vga_guarded_mpc_budget(cur[5:0],spent[5:0],raw[5:0],nonempty[5:0]);
+        expected=reference_budget(cur,spent,raw,nonempty,is_left);
+        actual=dut.vga_guarded_mpc_budget(cur[5:0],spent[5:0],raw[5:0],nonempty[5:0],is_left[0]);
         arithmetic_cases++;
         check(actual==expected,"independent exhaustive guard arithmetic mismatch");
-        if(cur-spent<=6)check(actual==cur,"exhaustive last-six-second lock");
+        if(cur-spent<=lock_s)check(actual==cur,"exhaustive movement-specific final-window lock");
         else begin
-          check(actual>=15 && actual<=45 && actual>=spent+6,"exhaustive absolute and remaining-window floors");
+          check(actual>=min_b && actual<=45 && actual>=spent+lock_s,"exhaustive absolute and remaining-window floors");
           check(actual-cur<=4 && cur-actual<=4,"exhaustive one-publication plus/minus4 bound");
           if(nonempty==0)check(actual<=cur,"exhaustive empty own-movement forbids extension");
         end
       end
-    check(dut.vga_guarded_mpc_budget(45,13,15,8)==41,"known45 to15 at13 regression");
-    check(dut.vga_guarded_mpc_budget(37,30,0,8)==36,"known elapsed+6 floor");
-    check(dut.vga_guarded_mpc_budget(36,30,45,8)==36 &&
-          dut.vga_guarded_mpc_budget(36,31,45,8)==36,"known remaining6 and5 lock");
+    end
+    check(dut.vga_guarded_mpc_budget(45,13,15,8,0)==41,"known45 to15 at13 regression");
+    check(dut.vga_guarded_mpc_budget(37,30,0,8,0)==36,"known elapsed+6 floor");
+    check(dut.vga_guarded_mpc_budget(36,30,45,8,0)==36 &&
+          dut.vga_guarded_mpc_budget(36,31,45,8,0)==36,"known remaining6 and5 lock");
+    check(dut.vga_guarded_mpc_budget(10,0,5,8,1)==6,"left10 to5 takes one minus4 step to6");
+    check(dut.vga_guarded_mpc_budget(6,0,5,8,1)==5,"next fresh left step reaches5");
+    check(dut.vga_guarded_mpc_budget(10,4,5,8,1)==7,"left elapsed4 floor permits7");
+    check(dut.vga_guarded_mpc_budget(7,4,45,8,1)==7,"left last3 locks7 budget");
     adapt_enable=1;stats_valid=1;clock_edge;stats_valid=0;clock_edge;
     pulse(45,24);check(legacy.green_budget==45,"VGA_MODE0 retains unguarded45 adoption");
     pulse(15,20);check(legacy.green_budget==15,"VGA_MODE0 retains unguarded45 to15 adoption");

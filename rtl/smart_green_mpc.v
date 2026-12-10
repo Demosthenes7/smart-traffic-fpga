@@ -1,12 +1,14 @@
 `default_nettype none
 
-// Eight candidate lanes, two groups,16 absolute green budgets15,17,...45.
+// Eight candidate lanes, two groups,16 absolute green budgets. The default
+// preserves15,17,...45; VGA left turns may use a shorter candidate family.
 // The external safety FSM retains ownership of minimum/maximum green,
 // priority, pedestrian, yellow and clearance timing.
 module smart_green_mpc #(
     parameter integer HORIZON=32,
     parameter integer TERMINAL_WEIGHT=8,
-    parameter integer LANES=8
+    parameter integer LANES=8,
+    parameter integer LEFT_MIN_GREEN=15
 ) (
     input wire clk,
     input wire rst,
@@ -141,6 +143,10 @@ module smart_green_mpc #(
                     SETUP:begin
                         for(i=0;i<LANES;i=i+1)begin
                             absolute_length=15+2*(group_index*LANES+i);
+                            if(saved_phase[0] && LEFT_MIN_GREEN<15) begin
+                                if(group_index*LANES+i==15) absolute_length=45;
+                                else absolute_length=LEFT_MIN_GREEN+2*(group_index*LANES+i);
+                            end
                             lane_budget[i]<=absolute_length[5:0];
                             lane_phase[i]<=saved_phase;lane_stage[i]<=0;
                             remaining_length=absolute_length-saved_elapsed;
@@ -158,7 +164,13 @@ module smart_green_mpc #(
                             if(lane_remaining[i]>1)lane_remaining[i]<=lane_remaining[i]-1'b1;
                             else if(lane_stage[i]==0)begin lane_stage[i]<=1;lane_remaining[i]<=3;end
                             else if(lane_stage[i]==1)begin lane_stage[i]<=2;lane_remaining[i]<=1;end
-                            else begin lane_stage[i]<=0;lane_remaining[i]<=15;lane_phase[i]<=lane_phase[i]+1'b1;end
+                            else begin
+                                lane_stage[i]<=0;
+                                // The next phase is left precisely when the
+                                // current phase is straight;3->0 enters straight.
+                                lane_remaining[i]<=lane_phase[i][0] ? 15 : LEFT_MIN_GREEN;
+                                lane_phase[i]<=lane_phase[i]+1'b1;
+                            end
                         end
                         if(step_index==HORIZON-1)begin reduce_index<=0;state<=REDUCE;end
                         else step_index<=step_index+1'b1;

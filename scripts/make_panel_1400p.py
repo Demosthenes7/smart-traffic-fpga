@@ -82,9 +82,9 @@ for (x0, x1), label in zip([(20, 119), (126, 225), (232, 331)], ["南北行人",
     center_text(x0, 864, x1, 899, label, font_pill)
 
 # Card 5: Legend & key hints (px 12..337, py 928..1038)
-draw.text((24, 937),  "KEY1 优先   KEY2 行人   KEY3 加车", font=font_tiny, fill=230)
+center_text(20, 932, 331, 955, "KEY1 优先   KEY2 行人   KEY3 加10车", font_tiny)
 center_text(20, 956, 331, 979, "SW9:8 模式   SW7:4 车流(南北/东西)", font_tiny)
-center_text(20, 980, 331, 1003, "SW3 紧急   SW2 选方向   SW1:0 方案", font_tiny)
+center_text(20, 980, 331, 1003, "SW3 紧急   SW2 选方向   SW1:0 方案(11快)", font_tiny)
 draw.text((24, 1009), "斑马线亮绿 = 行人放行（绿闪清场）", font=font_tiny, fill=245)
 
 # Quantize grayscale mask to 2-bit alpha (0..3)

@@ -23,16 +23,17 @@ module vga_ai_runtime_tb;
       12:hex7=7'h46;13:hex7=7'h21;14:hex7=7'h06;default:hex7=7'h0e;
     endcase end
   endfunction
-  function integer guarded_budget(input integer cur,spent,raw,active_q);
-    integer target,minimum,maximum;
+  function integer guarded_budget(input integer cur,spent,raw,active_q,is_left);
+    integer target,minimum,maximum,min_b,lock_s;
     begin
-      target=raw;minimum=(spent+6>15)?spent+6:15;if(minimum>45)minimum=45;
+      min_b=is_left?5:15;lock_s=is_left?3:6;
+      target=raw;minimum=(spent+lock_s>min_b)?spent+lock_s:min_b;if(minimum>45)minimum=45;
       maximum=(active_q==0)?cur:45;
-      if(target<15)target=15;if(target>45)target=45;
+      if(target<min_b)target=min_b;if(target>45)target=45;
       if(target<minimum)target=minimum;if(target>maximum)target=maximum;
       if(target<cur-4)target=cur-4;if(target>cur+4)target=cur+4;
-      if(target<minimum)target=minimum;if(target<15)target=15;if(target>45)target=45;
-      guarded_budget=(cur-spent<=6)?cur:target;
+      if(target<minimum)target=minimum;if(target<min_b)target=min_b;if(target>45)target=45;
+      guarded_budget=(cur-spent<=lock_s)?cur:target;
     end
   endfunction
   task check(input bit ok,input string label);
@@ -66,7 +67,7 @@ module vga_ai_runtime_tb;
     elapsed_before=dut.elapsed;
     proposed=dut.u_core.use_budget_value;
     expected=guarded_budget(budget_before,elapsed_before,proposed,
-      (phase_edge==0)?dut.q_ew_str:((phase_edge==1)?dut.q_ew_lft:((phase_edge==2)?dut.q_ns_str:dut.q_ns_lft)));
+      (phase_edge==0)?dut.q_ew_str:((phase_edge==1)?dut.q_ew_lft:((phase_edge==2)?dut.q_ns_str:dut.q_ns_lft)),phase_edge[0]);
     accepted=dut.u_core.vga_apply_mpc_now;
     normal_before=dut.stage==0 && dut.phase_id<4 && dut.service_level==0;
     if(!reset_edge && dut.arrival_pulse)manual_events++;
@@ -74,7 +75,7 @@ module vga_ai_runtime_tb;
     if(!reset_edge)begin
       if(tick_edge)seconds_seen++;
       check(dut.ai_runtime_en===((dut.ENABLE_AI!=0)&&dut.sw_sync[8]),"runtime qualifier must use synchronized SW8");
-      check(video_ext[63:56]==0 && video_ext[54]==(dut.ai_runtime_en&&dut.sw_sync[9]) &&
+      check(video_ext[63:57]==0 && video_ext[56]===dut.fast_2x && video_ext[54]==(dut.ai_runtime_en&&dut.sw_sync[9]) &&
         video_ext[55]==(dut.ai_runtime_en&&dut.sw_sync[9]&&dut.prediction_ready),"runtime/NN-ready extension bits");
       check(LEDR[9]===((dut.ai_runtime_en&&dut.AI_GENERATION>=3&&dut.sw_sync[9]&&dut.prediction_ready)?1'b1:dut.heartbeat),"runtime-aware ready/heartbeat LED");
       check(dut.phase_total>=1 && dut.countdown<=dut.phase_total,"total bounds");
@@ -104,7 +105,7 @@ module vga_ai_runtime_tb;
             $display("AI_RUNTIME_MPC_LIFT second=%0d phase=%0d before=%0d after=%0d countdown=%0d phase_total=%0d real_mpc=%0d",seconds_seen,dut.phase_id,budget_before,dut.u_core.green_budget,dut.countdown,dut.phase_total,dut.mpc_budget);
           end
         end else check(dut.u_core.green_budget==budget_before,"held cached proposal cannot perform another budget step");
-        if(budget_before-elapsed_before<=6)check(dut.u_core.green_budget==budget_before,"real planner cannot rewrite last six seconds");
+        if(budget_before-elapsed_before<=(phase_edge[0]?3:6))check(dut.u_core.green_budget==budget_before,"real planner cannot rewrite phase-specific final lock window");
         check(dut.countdown>0 && dut.countdown+5>=budget_before-elapsed_before,"normal green stays nonzero and countdown drops at most five per edge");
       end
     end

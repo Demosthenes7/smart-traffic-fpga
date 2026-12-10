@@ -43,7 +43,7 @@ module vga_mpc_admission_tb;
     .arr_rate_ew(arr_rate_ew),.arr_rate_ns(arr_rate_ns),.phase_total(phase_total),
     .veh_cd_valid(),.ped_cd_valid(),.ped_flash(),.ped_countdown(),.vga_service_green(vga_service_green));
   vga_queue_stats stats(
-    .clk(clk),.rst(rst),.sec_tick(sec_tick),.half_tick(half_tick),.stage(stage),
+    .clk(clk),.rst(rst),.sec_tick(sec_tick),.half_tick(half_tick),.stage(stage),.active_plan(active_plan),
     .arr_rate_ew(arr_rate_ew),.arr_rate_ns(arr_rate_ns),.manual_pulse(manual_pulse),.manual_dir(manual_dir),
     .veh_green(vga_service_green),.q_ew_str(q_ew_str),.q_ew_lft(q_ew_lft),
     .q_ns_str(q_ns_str),.q_ns_lft(q_ns_lft),.queue_ew(queue_ew),.queue_ns(queue_ns),
@@ -83,18 +83,19 @@ module vga_mpc_admission_tb;
   endtask
   // Independent test reference: constrain the desired remaining window, then
   // the publication step. No DUT function or next-state signal is evaluated.
-  function integer guarded_budget(input integer cur,spent,raw,active_q);
-    integer target,minimum,maximum;
+  function integer guarded_budget(input integer cur,spent,raw,active_q,is_left);
+    integer target,minimum,maximum,min_b,lock_s;
     begin
+      min_b=is_left?5:15;lock_s=is_left?3:6;
       target=raw;
-      minimum=(spent+6>15)?spent+6:15;if(minimum>45)minimum=45;
+      minimum=(spent+lock_s>min_b)?spent+lock_s:min_b;if(minimum>45)minimum=45;
       maximum=(active_q==0)?cur:45;
-      if(target<15)target=15;if(target>45)target=45;
+      if(target<min_b)target=min_b;if(target>45)target=45;
       if(target<minimum)target=minimum;if(target>maximum)target=maximum;
       if(target<cur-4)target=cur-4;if(target>cur+4)target=cur+4;
       if(target<minimum)target=minimum;
-      if(target<15)target=15;if(target>45)target=45;
-      guarded_budget=(cur-spent<=6)?cur:target;
+      if(target<min_b)target=min_b;if(target>45)target=45;
+      guarded_budget=(cur-spent<=lock_s)?cur:target;
     end
   endfunction
   task cycle(input bit tick,half,arrival,direction);
@@ -133,7 +134,7 @@ module vga_mpc_admission_tb;
       if(!dut.use_adapt)second;
       old_budget=dut.green_budget;old_applies=guard_applies;
       expected=guarded_budget(old_budget,elapsed,proposed,
-        (phase_id==0)?q_ew_str:((phase_id==1)?q_ew_lft:((phase_id==2)?q_ns_str:q_ns_lft)));
+        (phase_id==0)?q_ew_str:((phase_id==1)?q_ew_lft:((phase_id==2)?q_ns_str:q_ns_lft)),phase_id[0]);
       adaptive_budget_available=1;adaptive_budget_valid=1;
       adaptive_budget=proposed;adaptive_budget_phase=phase_id[1:0];
       cycle(0,0,0,0);
@@ -216,7 +217,7 @@ module vga_mpc_admission_tb;
     apply_before=dut.vga_apply_mpc_now;
     normal_before=stage==0 && phase_id<4 && service_level==0;
     expected=guarded_budget(old_budget,old_elapsed,dut.use_budget_value,
-      (phase_id==0)?q_ew_str:((phase_id==1)?q_ew_lft:((phase_id==2)?q_ns_str:q_ns_lft)));
+      (phase_id==0)?q_ew_str:((phase_id==1)?q_ew_lft:((phase_id==2)?q_ns_str:q_ns_lft)),phase_id[0]);
     cycles++;
     if(rst)begin
       for(lane=0;lane<4;lane++)begin expected_q[lane]=0;served[lane]=0;end
@@ -242,7 +243,7 @@ module vga_mpc_admission_tb;
       end else check(dut.green_budget==old_budget,"cached acceptance cannot change an active budget");
       check(countdown>0,"ordinary GREEN cannot expose zero countdown");
       check(countdown+5>=old_budget-old_elapsed,"one edge cannot remove more than four budget seconds plus one elapsed second");
-      if(old_budget-old_elapsed<=6)check(dut.green_budget==old_budget,"last six seconds lock the actual phase budget");
+      if(old_budget-old_elapsed<=(old_phase[0]?3:6))check(dut.green_budget==old_budget,"movement-specific final window locks the actual phase budget");
     end
     check(q_ew_str==expected_q[0] && q_ew_lft==expected_q[1] && q_ns_str==expected_q[2] && q_ns_lft==expected_q[3],"four-movement arrival/service ledger");
     check(queue_ew==received[0]-served[0]-served[1] && queue_ns==received[1]-served[2]-served[3],"all actual arrivals remain queued or served");
@@ -252,7 +253,7 @@ module vga_mpc_admission_tb;
     check(legacy_service===legacy_green && !legacy.mpc_phase_active,"VGA_MODE0 service remains identical to original lamp");
     if(!rst)begin
       check($countones(veh_green)<=1,"vehicle light safety interlock");
-      if(stage==0 && phase_id<4)check(phase_total==dut.green_budget && phase_total>=15 && phase_total<=45,"unique existing budget drives phase_total");
+      if(stage==0 && phase_id<4)check(phase_total==dut.green_budget && phase_total>=(phase_id[0]?5:15) && phase_total<=45,"unique existing budget drives phase_total");
       if(stage!=0)check(!dut.mpc_phase_active,"clearance and night cannot inherit MPC ownership");
     end
   end

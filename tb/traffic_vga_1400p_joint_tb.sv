@@ -6,14 +6,14 @@
 // per logical second. Dedicated video/CDC benches retain physical 101/50MHz.
 // No raster dump is allowed until real MA8/128-sample NN and budget adoption
 // have already been observed on the business trace in one reset epoch.
-module traffic_vga_1400p_joint_tb;
+module traffic_vga_1400p_joint_tb #(parameter integer FAST_DEMO=0);
   reg sys_clk=0,pixel_clk=0,video_reset=1;
-  localparam integer SIM_CLK_HZ=2000,FAST_FRAME_CYCLES=1136,VBLANK_WAIT_CYCLES=180;
+  localparam integer SIM_CLK_HZ=(FAST_DEMO?4000:2000),FAST_FRAME_CYCLES=1136,VBLANK_WAIT_CYCLES=180;
   localparam realtime PIXEL_HALF_NS=4.950495;
   localparam realtime SYS_HALF_NS=FAST_FRAME_CYCLES*(2.0*PIXEL_HALF_NS)*60.0/(2.0*SIM_CLK_HZ);
   always #(SYS_HALF_NS) sys_clk=~sys_clk;
   always #(PIXEL_HALF_NS) pixel_clk=~pixel_clk;
-  reg [3:0] KEY=14;reg [9:0] SW=0;
+  reg [3:0] KEY=14;reg [9:0] SW=(FAST_DEMO?3:0);
   wire [9:0] LEDR;wire [6:0] HEX0,HEX1,HEX2,HEX3,HEX4,HEX5;
   wire [68:0] live_status;wire [63:0] live_ext;
   wire [23:0] dac_rgb;wire dac_blank_n,hsync,vsync_n;
@@ -73,16 +73,17 @@ module traffic_vga_1400p_joint_tb;
     begin active_peds=0;for(n=0;n<32;n++)if(fe.u_scene.ped_state[n]!=0)active_peds++;end
   endfunction
   // Test-side arithmetic reference, independent of all DUT guard functions.
-  function integer guarded_budget(input integer cur,spent,raw,active_q);
-    integer target,minimum,maximum;
+  function integer guarded_budget(input integer cur,spent,raw,active_q,is_left);
+    integer target,minimum,maximum,min_b,lock_s;
     begin
-      target=raw;minimum=(spent+6>15)?spent+6:15;if(minimum>45)minimum=45;
+      min_b=is_left?5:15;lock_s=is_left?3:6;
+      target=raw;minimum=(spent+lock_s>min_b)?spent+lock_s:min_b;if(minimum>45)minimum=45;
       maximum=(active_q==0)?cur:45;
-      if(target<15)target=15;if(target>45)target=45;
+      if(target<min_b)target=min_b;if(target>45)target=45;
       if(target<minimum)target=minimum;if(target>maximum)target=maximum;
       if(target<cur-4)target=cur-4;if(target>cur+4)target=cur+4;
-      if(target<minimum)target=minimum;if(target<15)target=15;if(target>45)target=45;
-      guarded_budget=(cur-spent<=6)?cur:target;
+      if(target<minimum)target=minimum;if(target<min_b)target=min_b;if(target>45)target=45;
+      guarded_budget=(cur-spent<=lock_s)?cur:target;
     end
   endfunction
   task check(input bit ok,input string message);
@@ -148,7 +149,7 @@ module traffic_vga_1400p_joint_tb;
       0:active_q_before=backend.q_ew_str;1:active_q_before=backend.q_ew_lft;
       2:active_q_before=backend.q_ns_str;default:active_q_before=backend.q_ns_lft;
     endcase
-    expected_budget=guarded_budget(budget_before,elapsed_before,use_value_before,active_q_before);
+    expected_budget=guarded_budget(budget_before,elapsed_before,use_value_before,active_q_before,phase_before[0]);
     normal_unrequested_before=stage_before==0 && phase_before<4 && level_before==0 &&
       backend.pending_priority==0 && backend.priority_req==0 && backend.pending_ped==0 && backend.ped_req==0;
     #0.002;
@@ -162,7 +163,7 @@ module traffic_vga_1400p_joint_tb;
     end else begin
       sys_cycles++;
       if(stats_before)stats_samples++;
-      check(live_ext[63:56]==0,"new interface reserved high eight bits");
+      check(live_ext[63:57]==0 && live_ext[56]===backend.fast_2x,"new interface reserved high eight bits");
       check(live_ext[54]===(backend.ai_runtime_en && backend.sw_sync[9]),"runtime AI active bit54");
       check(live_ext[55]===(backend.ai_runtime_en && backend.sw_sync[9] && backend.prediction_ready),"qualified NN-ready bit55");
       check(LEDR[9]===((backend.ai_runtime_en && backend.sw_sync[9] && backend.prediction_ready)?1'b1:backend.heartbeat),"NN-ready/heartbeat LED9 mapping");
@@ -191,7 +192,7 @@ module traffic_vga_1400p_joint_tb;
       end
       if(backend.prediction_valid && backend.prediction_ready)begin
         nn_publications++;nn_latency_cycles=sys_cycles-nn_start_cycle;
-        check(nn_start_cycle>=0 && nn_latency_cycles==1054 && nn_latency_cycles<SIM_CLK_HZ,"real NN inference must take1054 clocks and finish before next second");
+        check(nn_start_cycle>=0 && nn_latency_cycles==1054 && nn_latency_cycles<(SIM_CLK_HZ/(backend.fast_2x?2:1)),"real NN inference must take1054 clocks and finish before next second");
         if(!nn_seen)begin
           nn_seen=1;nn_first_sample=stats_samples;nn_first_second=backend_seconds;
           check(nn_first_sample==128 && nn_first_second>=128,"first NN qualification did not follow real128s history");
@@ -210,7 +211,7 @@ module traffic_vga_1400p_joint_tb;
           end
         end else check(backend.u_core.green_budget==budget_before,"cached accepting level cannot repeat a budget step");
         if(normal_unrequested_before)begin
-          if(countdown_before<=6)check(backend.u_core.green_budget==budget_before,"MPC rewrote normal green during the final six seconds");
+          if(countdown_before<=(phase_before[0]?3:6))check(backend.u_core.green_budget==budget_before,"MPC rewrote normal green during the phase-specific final lock");
           check(backend.countdown+5>=countdown_before,"normal green countdown dropped more than four budget seconds plus one true second");
           check(backend.countdown>0,"normal GREEN countdown abruptly became zero");
         end
@@ -227,9 +228,9 @@ module traffic_vga_1400p_joint_tb;
         end else ai_entries++;
       end
       if(tick_before && !render_only)begin
-        if(backend_seconds>=2)begin
+        if(backend_seconds>=2 && backend.sw_sync[1:0]==(FAST_DEMO?3:0))begin
           frame_delta=frames-frames_at_last_second;
-          check(frame_delta>=59 && frame_delta<=61,"simulation scale must preserve60 physical animation updates per logical second");
+          check(frame_delta>=(FAST_DEMO?29:59) && frame_delta<=(FAST_DEMO?31:61),"simulation scale must preserve60 physical frames/real second: 60 normal or30 fast frames/logical second");
           if(frame_delta<min_frames_per_second)min_frames_per_second=frame_delta;
           if(frame_delta>max_frames_per_second)max_frames_per_second=frame_delta;
           timing_samples++;
@@ -271,7 +272,7 @@ module traffic_vga_1400p_joint_tb;
     begin
       packet=fe.frame_snapshot;frame_ext=packet[132:69];
       {fr,fy,fg,fp,fphase,fstage,fcount,fplan,fservice,fprio,fpped,fqew,fqns,ffew,ffns,fadapt}=packet[68:0];
-      check(frame_ext[63:56]==0 && frame_ext[5:0]>=1 && fcount<=frame_ext[5:0],"real frame phase_total/reserved fields");
+      check(frame_ext[63:57]==0 && frame_ext[5:0]>=1 && fcount<=frame_ext[5:0],"real frame phase_total/reserved fields");
       check(!frame_ext[55] || frame_ext[54],"captured NN-ready cannot exist outside active AI layer");
       if(!fadapt)check(!frame_ext[54] && !frame_ext[55],"fixed frame carries AI-layer flags");
       check(fqew=={2'd0,frame_ext[29:24]}+{2'd0,frame_ext[35:30]} &&
@@ -475,7 +476,7 @@ module traffic_vga_1400p_joint_tb;
     @(negedge sys_clk);SW[8]=1;
     while(nn_budget_changes==0)@(negedge sys_clk);
     while(!(live_ext[54] && live_ext[55] && LEDR[9]))@(negedge sys_clk);
-    check(timing_samples>128 && min_frames_per_second>=59 && max_frames_per_second<=61,"logical-second animation cadence not proven");
+    check(timing_samples>128 && min_frames_per_second>=(FAST_DEMO?29:59) && max_frames_per_second<=(FAST_DEMO?31:61),"logical-second animation cadence not proven");
     check(yellow_seen && allred_after_green && left_seen && ns_seen,"three-layer run omitted real safety transitions/four movements");
     $display("JOINT_THREE_LAYER_BUSINESS_PASS first_MA8_sample=%0d first_NN_sample=%0d first_NN_second=%0d NN_cycles=%0d MA8_budget_changes=%0d NN_budget_changes=%0d FPS_min=%0d FPS_max=%0d epoch=%0d",ma8_first_sample,nn_first_sample,nn_first_second,nn_latency_cycles,ma8_budget_changes,nn_budget_changes,min_frames_per_second,max_frames_per_second,live_ext[23]);
     @(negedge sys_clk);SW[1:0]=2;

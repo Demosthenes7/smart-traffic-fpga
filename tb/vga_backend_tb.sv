@@ -12,6 +12,7 @@ module vga_backend_tb;
   integer age[0:1],saved_rate[0:1],window_ref[0:1],published_ref[0:1],auto_events[0:1];
   integer pre_q[0:3],pre_axis[0:1],next_axis[0:1],rate[0:1],auto_ref[0:1],manual[0:1];
   integer period_value,j,a,stage_started=0;
+  reg [1:0] pre_plan;
   reg [2:0] pre_stage,previous_stage=2,previous_phase=0;
   reg [3:0] pre_green,pre_toggle,expected_depart;
   reg pre_sec,pre_half,pre_manual,pre_dir,pre_reset;
@@ -25,7 +26,7 @@ module vga_backend_tb;
     begin case(band)1:period_for=6;2:period_for=3;3:period_for=2;default:period_for=0;endcase end
   endfunction
   always @(posedge CLOCK_50)begin
-    pre_stage=dut.stage;pre_green=dut.veh_green;pre_toggle=dut.depart_toggle;
+    pre_plan=dut.active_plan;pre_stage=dut.stage;pre_green=dut.veh_green;pre_toggle=dut.depart_toggle;
     // A terminal GREEN clock admits no new resident even while its old lamp
     // is still green. Derive that edge from the actual next phase/stage.
     if(pre_stage==0 && !(dut.u_core.stage_n==0 && dut.u_core.phase_n==dut.phase_id))pre_green=0;
@@ -43,7 +44,7 @@ module vga_backend_tb;
       for(a=0;a<2;a++)begin
         auto_ref[a]=0;manual[a]=pre_manual && pre_dir==a;
         period_value=period_for(rate[a]);
-        if(pre_stage==3 || saved_rate[a]!=rate[a])age[a]=0;
+        if(pre_stage==3 || pre_plan==2 || saved_rate[a]!=rate[a])age[a]=0;
         else if(pre_sec)begin
           if(rate[a]==0)age[a]=0;
           else begin
@@ -67,7 +68,7 @@ module vga_backend_tb;
       check((dut.depart_toggle^pre_toggle)===expected_depart,"every actual night drain/day departure toggles exactly once");
       check(dut.flow_ew==((dut.stage==3)?0:published_ref[0]) && dut.flow_ns==((dut.stage==3)?0:published_ref[1]),"flow must be stage-masked with no stale window on either boundary");
       check(dut.queue_ew==dut.q_ew_str+{2'd0,dut.q_ew_lft} && dut.queue_ns==dut.q_ns_str+{2'd0,dut.q_ns_lft},"aggregate identity");
-      check(video_ext[63:54]==0 && video_ext[5:0]>=1 && dut.countdown<=video_ext[5:0],"frozen extension/total contract");
+      check(video_ext[63:57]==0 && video_ext[56]==dut.fast_2x && video_ext[55:54]==0 && video_ext[5:0]>=1 && dut.countdown<=video_ext[5:0],"frozen extension/total contract");
       check(dut.q_ew_str<=63 && dut.q_ew_lft<=63 && dut.q_ns_str<=63 && dut.q_ns_lft<=63,"true counters bounded");
       if(pre_stage==3 && pre_half)begin
         check(expected_depart==0,"night half-second cannot drain");night_half_checks++;
@@ -150,18 +151,18 @@ module vga_backend_tb;
     while((dut.stage==0 && dut.service_level==2 && dut.phase_id==0)!==1'b1)@(negedge CLOCK_50);
     check(dut.countdown==15 && dut.phase_total==15,"KEY1 urgent exits night to EW15");
     while(dut.stage!=3)@(negedge CLOCK_50);
-    check(auto_while_night_plan_seen,"low6s arrivals must resume during urgent service despite active night plan");
+    check(!auto_while_night_plan_seen && auto_events[0]==0 && auto_events[1]==0,"night-plan urgent service must never resume automatic arrivals");
     wait_seconds(8);check(dut.queue_ew==0 && dut.queue_ns==0,"return from urgent drains remaining queues");
-    $display("NIGHT_CASE_PASS KEY1 low6s normal arrival resume and night return");
+    $display("NIGHT_CASE_PASS KEY1 night-plan automatic-arrival suppression and safe return");
 
     case_id=3;enter_empty_night(2);
     SW[2]=1;clocks(4);press(2);
     while((dut.stage==0 && dut.phase_id==5)!==1'b1)@(negedge CLOCK_50);
     check(dut.countdown==8 && dut.ped_green==2 && dut.ped_cd_valid,"KEY2 obtains NS independent actual8s green");
     while(dut.stage!=3)@(negedge CLOCK_50);
-    check(ped_auto_seen,"mid3s auto_ref arrivals must resume inside night-plan independent pedestrian stage0");
+    check(!ped_auto_seen && !auto_while_night_plan_seen && auto_events[0]==0 && auto_events[1]==0,"night-plan independent pedestrian green must never resume automatic arrivals");
     wait_seconds(8);check(dut.queue_ew==0 && dut.queue_ns==0,"pedestrian completion returns to night drain");
-    $display("NIGHT_CASE_PASS KEY2 independent8s,mid3s restore,night return");
+    $display("NIGHT_CASE_PASS KEY2 independent8s,automatic-arrival suppression,night return");
 
     case_id=4;enter_empty_night(3);
     SW[1:0]=1;
